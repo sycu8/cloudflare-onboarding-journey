@@ -3,23 +3,39 @@
  * Pure orchestration: model calls, fetches and filesystem views are injected
  * so tests run offline and deterministically.
  */
-import { groundDraft, stripReviewedSentences } from './ground.mjs';
-import { discoverLinkedDocs } from './sources.mjs';
+import { ensureMinimumShape, groundDraft, keepSupportedSentences, needsExpansion, sanitizeClaim, stripReviewedSentences } from './ground.mjs';
+import { discoverLinkedDocs, docLinkRank } from './sources.mjs';
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './rubric.mjs';
 import { reviewPost } from './review.mjs';
 import { afterReview } from './state.mjs';
+import { postWordCount } from './checks.mjs';
 
 /**
  * @param {{ sourceHints?: string[], docsHints?: string[] }} item
  * @param {(url: string) => Promise<{ status: number | null, text: string }>} fetchSource
  */
+/** Product-docs folder for a developers.cloudflare.com URL, e.g. /rules/snippets/. */
+function productPrefix(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== 'developers.cloudflare.com') return null;
+    const parts = parsed.pathname.split('/').filter(Boolean);
+    if (parts.length < 2) return null;
+    return `/${parts[0]}/${parts[1]}/`;
+  } catch {
+    return null;
+  }
+}
+
 export async function gatherSources(item, fetchSource) {
   const seeds = [...new Set([...(item.docsHints || []), ...(item.sourceHints || [])])];
+  const prefixes = [...new Set(seeds.map(productPrefix).filter(Boolean))];
   /** @type {Record<string, string>} */
   const out = {};
   const seen = new Set();
   const queue = [...seeds];
-  while (queue.length && Object.keys(out).length < 8) {
+  while (queue.length && Object.keys(out).length < 16) {
+    queue.sort((a, b) => docLinkRank(a) - docLinkRank(b) || a.localeCompare(b));
     const url = queue.shift();
     const key = url.replace(/\/$/, '');
     if (seen.has(key)) continue;
@@ -27,26 +43,65 @@ export async function gatherSources(item, fetchSource) {
     const res = await fetchSource(url);
     if (!(res.status === 200 && res.text)) continue;
     out[url] = res.text;
-    if (!seeds.some((seed) => seed.replace(/\/$/, '') === key)) continue;
-    for (const link of discoverLinkedDocs(url, res.text, 4)) {
+    for (const link of discoverLinkedDocs(url, res.text, 24)) {
+      let path = '';
+      try {
+        path = new URL(link).pathname;
+      } catch {
+        continue;
+      }
+      if (prefixes.length && !prefixes.some((prefix) => path.startsWith(prefix))) continue;
       if (!seen.has(link.replace(/\/$/, ''))) queue.push(link);
     }
   }
   return out;
 }
 
+/**
+ * One expansion pass when deletions leave the post under a length or
+ * structure threshold. The model may add only cited facts or non-factual text.
+ */
+async function expandIfShort(input, post, ledger, sources, report, log) {
+  if (!needsExpansion(post)) return { post, ledger };
+  if (input.models?.expand) {
+    try {
+      const expanded = splitDraft(await input.models.expand({ post, ledger, sources, report }));
+      const next = groundDraft(expanded.post, expanded.ledger, sources);
+      keepSupportedSentences(next.post, next.ledger, sources);
+      next.post.slug = input.item.slug;
+      next.post.date = input.item.date;
+      next.ledger.slug = input.item.slug;
+      next.post.relatedPostSlugs = (next.post.relatedPostSlugs || []).filter((slug) => input.ctx.postSlugs.has(slug));
+      ensureMinimumShape(next.post);
+      const en = postWordCount(next.post, 'en');
+      const vi = postWordCount(next.post, 'vi');
+      const ratio = vi / Math.max(1, en);
+      if (en >= 400 && en <= 2000 && vi >= 400 && vi <= 2000 && ratio >= 0.8 && ratio <= 2.2 && (next.post.faq || []).length >= 3) {
+        log('expanded short post with grounded or non-factual text');
+        return { post: next.post, ledger: next.ledger };
+      }
+      log('discarded expansion that missed length or bilingual bounds');
+    } catch (error) {
+      log(`expand failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  ensureMinimumShape(post);
+  log('padded structure with non-factual text');
+  return { post, ledger };
+}
+
 /** @param {any} draft */
 export function splitDraft(draft) {
   if (!draft || typeof draft !== 'object') throw new Error('model draft must be { post, claims[] }');
   if (draft.post && typeof draft.post === 'object' && Array.isArray(draft.claims)) {
-    return { post: draft.post, ledger: { slug: draft.post.slug, claims: draft.claims } };
+    return { post: draft.post, ledger: { slug: draft.post.slug, claims: draft.claims.map(sanitizeClaim) } };
   }
   if (draft.post && draft.ledger && Array.isArray(draft.ledger.claims)) {
-    return { post: draft.post, ledger: { slug: draft.post.slug, claims: draft.ledger.claims } };
+    return { post: draft.post, ledger: { slug: draft.post.slug, claims: draft.ledger.claims.map(sanitizeClaim) } };
   }
   if (draft.slug && Array.isArray(draft.sections) && Array.isArray(draft.claims)) {
     const { claims, ...post } = draft;
-    return { post, ledger: { slug: post.slug, claims } };
+    return { post, ledger: { slug: post.slug, claims: claims.map(sanitizeClaim) } };
   }
   throw new Error('model draft must be { post, claims[] }');
 }
@@ -111,7 +166,10 @@ export async function runPipeline(input) {
       });
       reports.push(report);
       if (report.verdict !== 'pass') {
-        const stripped = stripReviewedSentences(post, report);
+        const before = JSON.stringify(post);
+        const stripped = stripReviewedSentences(post, report, ledger, sources);
+        post = stripped.post;
+        ledger = stripped.ledger;
         const failedIds = new Set(
           (report.findings || [])
             .filter((finding) => finding.rule === 'FACT-011')
@@ -119,9 +177,11 @@ export async function runPipeline(input) {
             .filter(Boolean),
         );
         if (failedIds.size) ledger = { ...ledger, claims: ledger.claims.filter((claim) => !failedIds.has(claim.id)) };
-        if (JSON.stringify(stripped) !== JSON.stringify(post) || failedIds.size) {
-          post = stripped;
+        if (JSON.stringify(post) !== before || failedIds.size || needsExpansion(post)) {
           ({ post, ledger } = groundDraft(post, ledger, sources));
+          keepSupportedSentences(post, ledger, sources);
+          ({ post, ledger } = await expandIfShort(input, post, ledger, sources, report, log));
+          ensureMinimumShape(post);
           post.slug = input.item.slug;
           post.date = input.item.date;
           ledger.slug = input.item.slug;
@@ -151,9 +211,12 @@ export async function runPipeline(input) {
     let fixError = 'fix failed';
     for (let attempt = 0; attempt < 2 && !fixed; attempt += 1) {
       try {
-        const stripped = stripReviewedSentences(post, report);
-        ({ post, ledger } = splitDraft(await input.models.fix({ post: stripped, ledger, report, sources, repair: attempt > 0 })));
+        const stripped = stripReviewedSentences(post, report, ledger, sources);
+        ({ post, ledger } = splitDraft(await input.models.fix({ post: stripped.post, ledger: stripped.ledger, report, sources, repair: attempt > 0 })));
         ({ post, ledger } = groundDraft(post, ledger, sources));
+        keepSupportedSentences(post, ledger, sources);
+        ({ post, ledger } = await expandIfShort(input, post, ledger, sources, report, log));
+        ensureMinimumShape(post);
         post.slug = input.item.slug;
         post.date = input.item.date;
         ledger.slug = input.item.slug;

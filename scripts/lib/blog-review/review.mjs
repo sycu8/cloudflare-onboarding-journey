@@ -103,6 +103,14 @@ export async function reviewPost(input) {
       add('FACT-009', 'factual', 'blocker', `Model review failed: ${error instanceof Error ? error.message : String(error)}`);
     }
     if (raw != null) {
+      const allowedVerdicts = new Set(['supported', 'contradicted', 'unverifiable', 'outdated']);
+      if (Array.isArray(raw.claims)) {
+        for (const claim of raw.claims) {
+          if (!claim || typeof claim !== 'object') continue;
+          const verdict = String(claim.verdict || '').toLowerCase();
+          claim.verdict = allowedVerdicts.has(verdict) ? verdict : 'unverifiable';
+        }
+      }
       const errors = validate(LLM_REVIEW_SCHEMA, raw);
       if (errors.length) {
         add('FACT-009', 'factual', 'blocker', `Model review output invalid: ${errors.slice(0, 3).join('; ')}`);

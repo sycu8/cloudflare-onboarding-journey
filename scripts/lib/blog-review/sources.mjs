@@ -179,7 +179,16 @@ export function closestVerbatimSentence(pageText, needle) {
  * @param {string} raw
  * @param {number} [limit]
  */
-export function discoverLinkedDocs(pageUrl, raw, limit = 4) {
+/** Lower rank is fetched and shown to the writer first. */
+export function docLinkRank(url) {
+  const path = String(url || '').toLowerCase();
+  if (/limit|availab|\/plans|pricing|subrequest/.test(path)) return 0;
+  if (/how-it-works|when-to-use|get-started|reference/.test(path)) return 1;
+  if (/\/examples\//.test(path)) return 3;
+  return 2;
+}
+
+export function discoverLinkedDocs(pageUrl, raw, limit = 12) {
   let base;
   try {
     base = new URL(pageUrl);
@@ -201,9 +210,9 @@ export function discoverLinkedDocs(pageUrl, raw, limit = 4) {
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(url);
-    if (out.length >= limit) break;
   }
-  return out;
+  out.sort((a, b) => docLinkRank(a) - docLinkRank(b) || a.localeCompare(b));
+  return out.slice(0, limit);
 }
 
 /**
