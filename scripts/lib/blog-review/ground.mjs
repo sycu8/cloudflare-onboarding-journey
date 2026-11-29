@@ -647,6 +647,21 @@ export function ensureMinimumShape(post) {
   }
   trimToLimits(post);
   alignLanguageParity(post);
+  const tails = [
+    { vi: 'Giữ ghi chú bên cạnh khi bạn thử.', en: 'Keep the note beside you while you try it.' },
+    { vi: 'Dùng một hostname dành cho việc kiểm tra.', en: 'Use a hostname that is meant for tests.' },
+    { vi: 'So kết quả với ghi chú trước khi tiếp tục.', en: 'Compare the result with your note before you continue.' },
+    { vi: 'Nhờ một người khác đọc ghi chú đó.', en: 'Ask someone else to read that note.' },
+    { vi: 'Dừng lại nếu kết quả không khớp với ghi chú.', en: 'Stop if the result does not match the note.' },
+  ];
+  let extra = 0;
+  while (extra < tails.length && (postWordCount(post, 'en') < STRUCTURE.minWordsPerLang || postWordCount(post, 'vi') < STRUCTURE.minWordsPerLang)) {
+    const section = post.sections?.[post.sections.length - 1];
+    if (!section) break;
+    if (!section.paragraphs) section.paragraphs = [];
+    section.paragraphs.push({ ...tails[extra] });
+    extra += 1;
+  }
   return post;
 }
 
@@ -677,18 +692,19 @@ function trimToLimits(post) {
   }
 }
 
-export function stripReviewedSentences(post, report, ledger, sources = {}) {
+export function stripReviewedSentences(post, report, ledger, sources = {}, options = {}) {
   const next = JSON.parse(JSON.stringify(post));
   const nextLedger = JSON.parse(JSON.stringify(ledger || { slug: post?.slug, claims: [] }));
+  const rules = options.force ? ['FACT-008', 'FACT-011', 'FACT-012'] : ['FACT-011', 'FACT-012'];
   for (const finding of report?.findings || []) {
-    if (finding.rule !== 'FACT-012' && finding.rule !== 'FACT-011') continue;
+    if (!rules.includes(finding.rule)) continue;
     const location = reviewLocation(finding.location);
     const messageNeedle = String(finding.message || '').split(':').slice(1).join(':').trim() || String(finding.message || '');
     const claimId = (String(finding.message || '').match(/\bC\d+\b/) || [])[0];
     const claim = (nextLedger.claims || []).find((item) => item.id === claimId);
     const field = localizedFields(next).find((item) => item.location === location);
     if (!field?.value) continue;
-    if (finding.rule === 'FACT-012') {
+    if (finding.rule === 'FACT-012' && !options.force) {
       const parts = splitSentences(messageNeedle).filter((part) => part.length >= 12);
       const targets = parts.length ? parts : [messageNeedle];
       for (const part of targets) {

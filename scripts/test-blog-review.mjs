@@ -252,7 +252,14 @@ assert.equal(approved.reports[0].verdict, 'pass');
 assert.equal(fixCalls, 0);
 assert.equal(/Free plan|50 ms/i.test(approved.post.sections[1].paragraphs[0].en), false);
 
-const stillBroken = () => { const p = goodPost(); p.faq[0].answer.en = 'TODO leftover'; return p; };
+const stillBroken = () => {
+  const p = goodPost();
+  p.sections[2].paragraphs[0] = {
+    vi: 'Ghi chú TODO còn sót cho người đọc.',
+    en: 'TODO leftover for the reader note.',
+  };
+  return p;
+};
 const neverFixed = {
   ...modelsFixOnce,
   generate: async () => ({ post: stillBroken(), claims: goodLedger().claims }),
