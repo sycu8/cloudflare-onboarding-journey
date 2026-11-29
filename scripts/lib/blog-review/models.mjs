@@ -5,17 +5,26 @@ import { chatJson, llmConfig } from '../llm.mjs';
 import { failingClaimBrief } from './ground.mjs';
 import { postWordCount } from './checks.mjs';
 import { excerptAround } from './review.mjs';
-import { toPromptPassages } from './sources.mjs';
+import { docLinkRank, toPromptPassages } from './sources.mjs';
 
 /** @param {string} root */
 export function createModels(root, env = process.env) {
   const prompt = (name) => readFileSync(path.join(root, 'scripts/prompts', `${name}.md`), 'utf8');
   const cfg = llmConfig(env);
   const diagrams = JSON.parse(readFileSync(path.join(root, 'src/data/referenceDiagrams.data.json'), 'utf8')).map((d) => d.slug);
-  const sourcesBlock = (sources) =>
-    Object.entries(sources)
-      .map(([url, text]) => `### SOURCE ${url}\n${toPromptPassages(text)}`)
-      .join('\n\n');
+  const sourcesBlock = (sources) => {
+    const entries = Object.entries(sources).sort((a, b) => docLinkRank(a[0]) - docLinkRank(b[0]) || a[0].localeCompare(b[0]));
+    let budget = 24_000;
+    const blocks = [];
+    for (const [url, text] of entries) {
+      if (budget < 400) break;
+      const passage = toPromptPassages(text, Math.min(8_000, budget));
+      if (!passage) continue;
+      budget -= passage.length;
+      blocks.push(`### SOURCE ${url}\n${passage}`);
+    }
+    return blocks.join('\n\n');
+  };
   return {
     name: cfg.model || null,
     configured: cfg.configured,
@@ -43,6 +52,20 @@ export function createModels(root, env = process.env) {
           user: `POST:\n${JSON.stringify(post, null, 2)}\n\nLEDGER:\n${JSON.stringify(ledger, null, 2)}\n\nSOURCE TEXT AROUND EACH QUOTE:\n${JSON.stringify(excerpts, null, 2)}`,
         },
         { env, temperature: 0 },
+      );
+    },
+    async expand({ post, ledger, sources, report }) {
+      const words = `Current length: vi=${postWordCount(post, 'vi')} words, en=${postWordCount(post, 'en')} words. Sections=${(post.sections || []).length}. FAQ=${(post.faq || []).length}.`;
+      const uncited = (report?.findings || [])
+        .filter((finding) => finding.rule === 'FACT-012')
+        .map((finding) => `- ${finding.location || ''} ${finding.message}`)
+        .join('\n');
+      return chatJson(
+        {
+          system: prompt('blog-expand'),
+          user: `${words}\n\nPOST:\n${JSON.stringify(post, null, 2)}\n\nLEDGER:\n${JSON.stringify(ledger, null, 2)}\n\nUNCITED (do not restore these unless a passage quote supports them):\n${uncited || '(none)'}\n\nSOURCE PASSAGES:\n${sourcesBlock(sources)}`,
+        },
+        { env, maxOutputTokens: 16384 },
       );
     },
     async fix({ post, ledger, report, sources, repair = false }) {

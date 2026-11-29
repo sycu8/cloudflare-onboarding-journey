@@ -201,6 +201,9 @@ const uncited = async (i) => ({ ...(await okModelReview(i)), uncitedClaims: [{ l
 assert.ok(rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: uncited, requireModel: true })).findings).has('FACT-012'));
 const garbage = async () => ({ verdict: 'looks fine' });
 assert.ok(rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: garbage, requireModel: true })).findings).has('FACT-009'), 'malformed model output fails closed');
+const oddVerdict = async ({ ledger }) => ({ claims: ledger.claims.map((c) => ({ id: c.id, verdict: c.id === 'C1' ? 'mostly-true' : 'supported' })), uncitedClaims: [], findings: [] });
+assert.ok(rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: oddVerdict, requireModel: true })).findings).has('FACT-011'), 'unknown verdict downgrades that claim');
+assert.ok(!rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: oddVerdict, requireModel: true })).findings).has('FACT-009'), 'unknown verdict does not reject the whole review');
 const throws = async () => { throw new Error('HTTP 500'); };
 assert.equal((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: throws, requireModel: true })).verdict, 'fail');
 

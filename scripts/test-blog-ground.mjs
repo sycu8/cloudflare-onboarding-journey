@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { runDeterministicChecks } from './lib/blog-review/checks.mjs';
-import { failingClaimBrief, groundDraft, stripReviewedSentences } from './lib/blog-review/ground.mjs';
+import { ensureMinimumShape, failingClaimBrief, findVerbatimSupport, groundDraft, keepSupportedSentences, needsExpansion, stripReviewedSentences } from './lib/blog-review/ground.mjs';
 import { splitDraft } from './lib/blog-review/pipeline.mjs';
 import { discoverLinkedDocs, quoteFound } from './lib/blog-review/sources.mjs';
 import { validate, CLAIMS_LEDGER_SCHEMA } from './lib/blog-review/schema.mjs';
@@ -216,6 +216,32 @@ const duped = groundDraft(post(), {
 }, { [DOC]: PAGE });
 assert.equal(new Set(duped.ledger.claims.map((item) => item.id)).size, duped.ledger.claims.length);
 
+const limitsPage = `${PAGE}\nMaximum execution time 5 ms.\nMaximum memory 2 MB.\nMaximum total package size 32 KB.\n`;
+const needle = 'Snippets have a maximum execution time of 5 ms, maximum memory of 2 MB, and maximum total package size of 32 KB.';
+const support = findVerbatimSupport({ [DOC]: limitsPage }, needle);
+assert.ok(support.some((item) => item.text.includes('5 ms')));
+assert.ok(support.some((item) => item.text.includes('2 MB')));
+assert.ok(support.some((item) => item.text.includes('32 KB')));
+const citedPost = post();
+citedPost.sections[1].paragraphs[0] = {
+  vi: 'Snippets có thời gian chạy tối đa 5 ms, bộ nhớ 2 MB và kích thước gói 32 KB.',
+  en: needle,
+};
+const cited = stripReviewedSentences(citedPost, {
+  findings: [{ rule: 'FACT-012', message: `Uncited Cloudflare claim: ${needle}`, location: 's1.p0' }],
+}, { slug: citedPost.slug, claims: [] }, { [DOC]: limitsPage });
+assert.equal(cited.post.sections[1].paragraphs[0].en, needle);
+assert.ok(cited.ledger.claims.some((item) => item.quote.includes('5 ms') && quoteFound(limitsPage, item.quote)));
+assert.equal(needsExpansion(post()), true);
+
+const ranked = discoverLinkedDocs(
+  'https://developers.cloudflare.com/rules/snippets/',
+  'https://developers.cloudflare.com/rules/snippets/examples/a/ https://developers.cloudflare.com/rules/snippets/how-it-works/ https://developers.cloudflare.com/rules/snippets/limits/',
+  10,
+);
+assert.ok(ranked[0].includes('/limits/'));
+assert.ok(ranked.indexOf('https://developers.cloudflare.com/rules/snippets/limits/') < ranked.indexOf('https://developers.cloudflare.com/rules/snippets/examples/a/'));
+
 assert.deepEqual(
   discoverLinkedDocs('https://developers.cloudflare.com/rules/snippets/', 'See [how](https://developers.cloudflare.com/rules/snippets/how-it-works/) and ![x](https://developers.cloudflare.com/rules/snippets/og.png).'),
   ['https://developers.cloudflare.com/rules/snippets/how-it-works/'],
@@ -224,5 +250,64 @@ assert.deepEqual(
 const wrapped = splitDraft({ post: post(), ledger: { claims: [claim('C005', 'excerpt', 'Snippets run short JavaScript on the Cloudflare network.', VERBATIM)] } });
 assert.equal(wrapped.ledger.claims.length, 1);
 assert.equal(wrapped.post.slug, 'snippets-javascript-tren-edge');
+
+const dirty = splitDraft({
+  post: post(),
+  claims: [{ ...claim('C005', 'excerpt', 'Snippets run short JavaScript on the Cloudflare network.', VERBATIM), verdict: 'supported', note: 'extra' }],
+});
+assert.equal(dirty.ledger.claims[0].verdict, undefined);
+assert.equal(dirty.ledger.claims[0].note, undefined);
+assert.equal(validate(CLAIMS_LEDGER_SCHEMA, dirty.ledger).length, 0);
+
+assert.equal(findVerbatimSupport({ [DOC]: limitsPage }, 'Snippets are cost-free and the maximum execution time is 5 ms.').length, 0);
+
+const costPost = post();
+costPost.sections[1].paragraphs[0] = {
+  vi: 'Đoạn này giữ lại vì không bị gắn cờ. Snippets không tốn phí trên mọi gói.',
+  en: 'This sentence stays because it was not flagged. Snippets are cost-free on every plan.',
+};
+const costOut = stripReviewedSentences(costPost, {
+  findings: [{ rule: 'FACT-011', message: 'Claim C4 is unverifiable: Source does not mention cost-free.', location: 's1.p0' }],
+}, { slug: costPost.slug, claims: [claim('C4', 's1.p0', 'Snippets are cost-free on every plan.', VERBATIM)] }, { [DOC]: limitsPage });
+assert.match(costOut.post.sections[1].paragraphs[0].en, /^This sentence stays/);
+assert.equal(/cost-free/i.test(costOut.post.sections[1].paragraphs[0].en), false);
+assert.equal(/không tốn phí/.test(costOut.post.sections[1].paragraphs[0].vi), false);
+
+const apiPost = post();
+apiPost.sections[0].paragraphs[0] = {
+  vi: 'API yêu cầu token có quyền quản lý Snippet. Các endpoint bao gồm GET cho zones.',
+  en: 'The API requires a token that can manage a Snippet. The endpoints include GET for zones.',
+};
+const apiOut = stripReviewedSentences(apiPost, {
+  findings: [{
+    rule: 'FACT-012',
+    message: 'Uncited Cloudflare claim: API yêu cầu token có quyền quản lý Snippet. Các endpoint bao gồm GET cho zones.',
+    location: 's0.p0',
+  }],
+}, { slug: apiPost.slug, claims: [] }, { [DOC]: PAGE });
+assert.equal(apiOut.post.sections.some((section) => section.heading?.en === 'What Snippets are'), false);
+
+const shortFaq = post();
+shortFaq.faq = shortFaq.faq.slice(0, 2);
+ensureMinimumShape(shortFaq);
+assert.equal(shortFaq.faq.length >= 3, true);
+assert.equal(shortFaq.faq[2].question.vi.length > 0 && shortFaq.faq[2].question.en.length > 0, true);
+assert.equal(/See the official documentation/i.test(JSON.stringify(shortFaq)), false);
+
+const invented = post();
+invented.sections[0].paragraphs[0] = {
+  vi: 'Snippets chạy trên Ruleset Engine và xong trong vài mili giây.',
+  en: 'Snippets run on the Ruleset Engine and finish in a few milliseconds.',
+};
+const keptLimits = post();
+keptLimits.sections[1].paragraphs[0] = {
+  vi: 'Thời gian chạy tối đa là 5 ms.',
+  en: 'The maximum execution time is 5 ms.',
+};
+const filtered = keepSupportedSentences(invented, { slug: invented.slug, claims: [] }, { [DOC]: limitsPage });
+assert.equal(/Ruleset|milliseconds/i.test(JSON.stringify(filtered.post)), false);
+const kept = keepSupportedSentences(keptLimits, { slug: keptLimits.slug, claims: [] }, { [DOC]: limitsPage });
+assert.match(kept.post.sections[1].paragraphs[0].en, /5 ms/);
+assert.ok(kept.ledger.claims.some((item) => item.quote.includes('5 ms')));
 
 console.log('test-blog-ground: all assertions passed');
