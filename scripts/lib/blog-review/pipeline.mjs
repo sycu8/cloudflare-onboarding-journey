@@ -149,7 +149,7 @@ export async function runPipeline(input) {
     return { state: 'held', reason: `generation failed: ${error instanceof Error ? error.message : String(error)}`, post, ledger, reports };
   }
 
-  for (let round = 1; ; round += 1) {
+    for (let round = 1; ; round += 1) {
     let report;
     let reviewError = null;
     try {
