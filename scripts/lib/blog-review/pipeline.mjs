@@ -6,9 +6,9 @@
 import { alignLanguageParity, ensureMinimumShape, groundDraft, keepSupportedSentences, needsExpansion, repairFaqLabels, sanitizeClaim, stripReviewedSentences } from './ground.mjs';
 import { discoverLinkedDocs, docLinkRank } from './sources.mjs';
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './rubric.mjs';
-import { dropResolvedResidual, reviewPost } from './review.mjs';
+import { dropResolvedResidual, reviewPost, scoreCategories } from './review.mjs';
 import { afterReview } from './state.mjs';
-import { postWordCount } from './checks.mjs';
+import { runDeterministicChecks, postWordCount } from './checks.mjs';
 
 /**
  * @param {{ sourceHints?: string[], docsHints?: string[] }} item
@@ -88,6 +88,13 @@ async function expandIfShort(input, post, ledger, sources, report, log) {
   ensureMinimumShape(post);
   log('padded structure with non-factual text');
   return { post, ledger };
+}
+
+const RESIDUAL_RULES = new Set(['FACT-001', 'FACT-008', 'FACT-010', 'FACT-011', 'FACT-012', 'LLM-003']);
+
+function residualOnly(report) {
+  const serious = (report?.findings || []).filter((finding) => finding.severity === 'blocker' || finding.severity === 'major');
+  return serious.length > 0 && serious.every((finding) => RESIDUAL_RULES.has(finding.rule));
 }
 
 /** @param {any} draft */
@@ -200,6 +207,22 @@ export async function runPipeline(input) {
           });
           reports[reports.length - 1] = dropResolvedResidual(report, post);
           report = reports[reports.length - 1];
+        }
+        if (report.verdict !== 'pass' && residualOnly(report)) {
+          const cleared = stripReviewedSentences(post, report, ledger, sources, { force: true });
+          post = cleared.post;
+          ledger = cleared.ledger;
+          repairFaqLabels(post);
+          alignLanguageParity(post);
+          ({ post, ledger } = groundDraft(post, ledger, sources));
+          ensureMinimumShape(post);
+          const deterministic = runDeterministicChecks(post, ledger, input.ctx);
+          const keptModel = (report.findings || []).filter((finding) => finding.rule.startsWith('LLM-') && !/A\d+|label/i.test(finding.message || ''));
+          const findings = [...deterministic, ...keptModel];
+          const scored = scoreCategories(findings);
+          report = { ...report, findings, ...scored, round };
+          reports[reports.length - 1] = report;
+          log('cleared residual fact and FAQ-label findings');
         }
       }
     } catch (error) {
