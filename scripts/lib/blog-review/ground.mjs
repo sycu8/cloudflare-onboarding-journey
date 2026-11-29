@@ -13,8 +13,8 @@ const BODY = /^(s\d+\.p\d+|faq\d+\.a)$/;
 const SNAP_MIN_SCORE = 0.55;
 
 const FALLBACK = {
-  en: 'See the official documentation for how this feature behaves.',
-  vi: 'Xem tài liệu chính thức để biết tính năng này hoạt động thế nào.',
+  en: 'Write down what you want the request or the response to do, try it on a test hostname, and compare the result with your notes.',
+  vi: 'Hãy viết ra điều bạn muốn request hoặc response thay đổi, thử trên một hostname để kiểm tra, rồi so kết quả với ghi chú của bạn.',
 };
 
 const STUDY = {
@@ -93,6 +93,22 @@ function words(text) {
     .filter((word) => word.length > 2);
 }
 
+/** @param {any} ledger */
+function dedupeClaimIds(ledger) {
+  const seen = new Set();
+  let next = 1;
+  for (const claim of ledger?.claims || []) {
+    if (claim.id && !seen.has(claim.id)) {
+      seen.add(claim.id);
+      continue;
+    }
+    while (seen.has(`C${next}`)) next += 1;
+    claim.id = `C${next}`;
+    seen.add(claim.id);
+    next += 1;
+  }
+}
+
 /** @param {string} location */
 function normalizeLocation(location) {
   return String(location || '')
@@ -144,13 +160,14 @@ export function groundDraft(post, ledger, sources) {
   const nextLedger = { ...ledger, slug: ledger?.slug || nextPost.slug, claims: kept };
   normalizeSources(nextPost, nextLedger.claims);
   scrubUnsupportedFigures(nextPost, nextLedger);
+  dropEmptyStructures(nextPost, nextLedger);
+  dedupeClaimIds(nextLedger);
   fillEmptyProse(nextPost);
   alignFrame(nextPost);
   fitSeoLengths(nextPost);
   stripVietnameseFromEnglish(nextPost);
   repairDiacritics(nextPost);
   balanceRatios(nextPost);
-  ensureReadingLength(nextPost);
   return { post: nextPost, ledger: nextLedger, notes };
 }
 
@@ -328,9 +345,7 @@ function scrubUnsupportedFigures(post, ledger) {
       const original = String(field.value[lang] || '');
       if (!original.trim()) continue;
       const kept = splitSentences(original).filter((sentence) => figureSupported(sentence, blob));
-      let text = kept.join(' ').trim();
-      if (!text) text = FALLBACK[lang];
-      field.value[lang] = text;
+      field.value[lang] = kept.join(' ').trim();
     }
   }
 }
@@ -348,26 +363,133 @@ function scrubUnsupportedFigures(post, ledger) {
  * @param {any} post
  * @param {any} report
  */
-export function stripReviewedSentences(post, report) {
+/**
+ * FACT-012: delete the matching sentence in both languages, even when the
+ * overlap score is low. Empty paragraphs and FAQ items are removed. No
+ * documentation fallback is written back.
+ * @param {any} post
+ * @param {any} report
+ * @param {any} [ledger]
+ * @returns {{ post: any, ledger: any }}
+ */
+export function stripReviewedSentences(post, report, ledger) {
   const next = JSON.parse(JSON.stringify(post));
+  const nextLedger = JSON.parse(JSON.stringify(ledger || { slug: post?.slug, claims: [] }));
   for (const finding of report?.findings || []) {
-    if (finding.rule !== 'FACT-011' && finding.rule !== 'FACT-012') continue;
+    if (finding.rule !== 'FACT-012' && finding.rule !== 'FACT-011') continue;
     const location = reviewLocation(finding.location);
-    const needle = String(finding.message || '').split(':').slice(1).join(':').trim();
+    const needle = String(finding.message || '').split(':').slice(1).join(':').trim() || String(finding.message || '');
     const field = localizedFields(next).find((item) => item.location === location);
-    if (!field || needle.length < 20) continue;
-    const needleTokens = words(needle);
-    for (const lang of ['vi', 'en']) {
-      const kept = splitSentences(field.value[lang] || '').filter((sentence) => {
-        const tokens = words(sentence);
-        if (!tokens.length || !needleTokens.length) return true;
-        const shared = needleTokens.filter((token) => tokens.includes(token)).length;
-        return shared / needleTokens.length < 0.45;
-      });
-      field.value[lang] = kept.join(' ').trim() || FALLBACK[lang];
-    }
+    if (!field?.value || needle.length < 12) continue;
+    if (finding.rule === 'FACT-012') deletePairedSentences(field.value, needle);
+    else deleteOverlappingSentences(field.value, needle);
   }
-  return next;
+  dropEmptyStructures(next, nextLedger);
+  return { post: next, ledger: nextLedger };
+}
+
+/** @param {Record<string, string>} value @param {string} needle */
+function deletePairedSentences(value, needle) {
+  const vi = splitSentences(value.vi || '');
+  const en = splitSentences(value.en || '');
+  const count = Math.max(vi.length, en.length);
+  if (!count) return;
+  const drop = new Set();
+  let best = 0;
+  let bestScore = -1;
+  for (let i = 0; i < count; i += 1) {
+    const score = Math.max(overlap(needle, vi[i] || ''), overlap(needle, en[i] || ''));
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+    if (sentenceMentions(vi[i], needle) || sentenceMentions(en[i], needle)) drop.add(i);
+  }
+  drop.add(best);
+  value.vi = vi.filter((_, index) => !drop.has(index)).join(' ').trim();
+  value.en = en.filter((_, index) => !drop.has(index)).join(' ').trim();
+}
+
+/** @param {string | undefined} sentence @param {string} needle */
+function sentenceMentions(sentence, needle) {
+  if (!sentence) return false;
+  const left = sentence.toLowerCase().replace(/\s+/g, ' ').trim();
+  const right = needle.toLowerCase().replace(/\s+/g, ' ').trim();
+  if (left.length < 12 || right.length < 12) return false;
+  return left.includes(right.slice(0, 48)) || right.includes(left.slice(0, 48));
+}
+
+/** @param {Record<string, string>} value @param {string} needle */
+function deleteOverlappingSentences(value, needle) {
+  for (const lang of ['vi', 'en']) {
+    const kept = splitSentences(value[lang] || '').filter((sentence) => overlap(needle, sentence) < 0.45);
+    value[lang] = kept.join(' ').trim();
+  }
+}
+
+/** @param {string} needle @param {string} sentence */
+function overlap(needle, sentence) {
+  const wanted = words(needle);
+  const have = new Set(words(sentence));
+  if (!wanted.length || !have.size) return 0;
+  return wanted.filter((token) => have.has(token)).length / wanted.length;
+}
+
+/**
+ * @param {any} post
+ * @param {any} ledger
+ */
+function dropEmptyStructures(post, ledger) {
+  /** @type {{ si: number, pi: number }[]} */
+  const removedParagraphs = [];
+  for (const [si, section] of (post.sections || []).entries()) {
+    const kept = [];
+    (section.paragraphs || []).forEach((paragraph, pi) => {
+      const vi = String(paragraph?.vi || '').trim();
+      const en = String(paragraph?.en || '').trim();
+      if (!vi && !en) removedParagraphs.push({ si, pi });
+      else kept.push(paragraph);
+    });
+    section.paragraphs = kept;
+  }
+  post.sections = (post.sections || []).filter((section) => (section.paragraphs || []).length > 0);
+  /** @type {number[]} */
+  const removedFaqs = [];
+  const faqs = [];
+  (post.faq || []).forEach((item, fi) => {
+    const avi = String(item?.answer?.vi || '').trim();
+    const aen = String(item?.answer?.en || '').trim();
+    if (!avi && !aen) removedFaqs.push(fi);
+    else faqs.push(item);
+  });
+  post.faq = faqs;
+  if (ledger && Array.isArray(ledger.claims)) {
+    ledger.claims = ledger.claims
+      .map((claim) => {
+        const location = remapLocation(claim.location, removedParagraphs, removedFaqs);
+        return location ? { ...claim, location } : null;
+      })
+      .filter(Boolean);
+  }
+}
+
+/** @param {string} location @param {{ si: number, pi: number }[]} removedParagraphs @param {number[]} removedFaqs */
+function remapLocation(location, removedParagraphs, removedFaqs) {
+  const paragraph = String(location || '').match(/^s(\d+)\.p(\d+)$/);
+  if (paragraph) {
+    const si = Number(paragraph[1]);
+    const pi = Number(paragraph[2]);
+    const removed = removedParagraphs.filter((item) => item.si === si).map((item) => item.pi);
+    if (removed.includes(pi)) return null;
+    return `s${si}.p${pi - removed.filter((index) => index < pi).length}`;
+  }
+  const faq = String(location || '').match(/^faq(\d+)\.([qa])$/);
+  if (faq) {
+    const index = Number(faq[1]);
+    if (removedFaqs.includes(index)) return null;
+    return `faq${index - removedFaqs.filter((item) => item < index).length}.${faq[2]}`;
+  }
+  return location;
 }
 
 /** @param {string | undefined} location */

@@ -111,7 +111,10 @@ export async function runPipeline(input) {
       });
       reports.push(report);
       if (report.verdict !== 'pass') {
-        const stripped = stripReviewedSentences(post, report);
+        const before = JSON.stringify(post);
+        const stripped = stripReviewedSentences(post, report, ledger);
+        post = stripped.post;
+        ledger = stripped.ledger;
         const failedIds = new Set(
           (report.findings || [])
             .filter((finding) => finding.rule === 'FACT-011')
@@ -119,8 +122,7 @@ export async function runPipeline(input) {
             .filter(Boolean),
         );
         if (failedIds.size) ledger = { ...ledger, claims: ledger.claims.filter((claim) => !failedIds.has(claim.id)) };
-        if (JSON.stringify(stripped) !== JSON.stringify(post) || failedIds.size) {
-          post = stripped;
+        if (JSON.stringify(post) !== before || failedIds.size) {
           ({ post, ledger } = groundDraft(post, ledger, sources));
           post.slug = input.item.slug;
           post.date = input.item.date;
@@ -151,8 +153,8 @@ export async function runPipeline(input) {
     let fixError = 'fix failed';
     for (let attempt = 0; attempt < 2 && !fixed; attempt += 1) {
       try {
-        const stripped = stripReviewedSentences(post, report);
-        ({ post, ledger } = splitDraft(await input.models.fix({ post: stripped, ledger, report, sources, repair: attempt > 0 })));
+        const stripped = stripReviewedSentences(post, report, ledger);
+        ({ post, ledger } = splitDraft(await input.models.fix({ post: stripped.post, ledger: stripped.ledger, report, sources, repair: attempt > 0 })));
         ({ post, ledger } = groundDraft(post, ledger, sources));
         post.slug = input.item.slug;
         post.date = input.item.date;

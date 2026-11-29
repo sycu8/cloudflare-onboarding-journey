@@ -5,7 +5,6 @@
  */
 import assert from 'node:assert/strict';
 import { runDeterministicChecks } from './lib/blog-review/checks.mjs';
-import { postWordCount } from './lib/blog-review/checks.mjs';
 import { failingClaimBrief, groundDraft, stripReviewedSentences } from './lib/blog-review/ground.mjs';
 import { splitDraft } from './lib/blog-review/pipeline.mjs';
 import { discoverLinkedDocs, quoteFound } from './lib/blog-review/sources.mjs';
@@ -138,9 +137,8 @@ empty.sections.push({
   paragraphs: [{ vi: '', en: '' }, { vi: '   ', en: '' }],
 });
 const cleaned = groundDraft(empty, { slug: empty.slug, claims: [claim('C005', 'excerpt', 'Snippets run short JavaScript on the Cloudflare network.', 'short quote')] }, { [DOC]: PAGE });
-assert.equal(cleaned.post.sections.find((section) => section.heading.en === 'Empty section').paragraphs.length, 0);
-assert.ok(postWordCount(cleaned.post, 'en') >= 400);
-assert.ok(postWordCount(cleaned.post, 'vi') >= 400);
+assert.equal(cleaned.post.sections.some((section) => section.heading?.en === 'Empty section'), false);
+assert.equal(JSON.stringify(cleaned.post).includes('See the official documentation'), false);
 
 const freePlan = groundDraft(post(), {
   slug: 'snippets-javascript-tren-edge',
@@ -156,7 +154,67 @@ const stripped = stripReviewedSentences(post(), {
     location: 's2.p0',
   }],
 });
-assert.equal(/32 ms/i.test(stripped.sections[2].paragraphs[0].en), false);
+assert.equal(/32 ms|See the official documentation/i.test(JSON.stringify(stripped.post)), false);
+assert.equal(stripped.post.sections.some((section) => section.heading?.en === 'Limits'), false, 'a section whose only paragraph was uncited is dropped');
+
+const paired = post();
+paired.sections[0].paragraphs[0] = {
+  vi: 'Đoạn này giữ lại vì không bị gắn cờ. Câu bị gắn cờ nói về JWT và redirect phức tạp trên edge.',
+  en: 'This sentence stays because it was not flagged. The flagged sentence talks about JWT validation and complex redirects at the edge.',
+};
+const pairedOut = stripReviewedSentences(paired, {
+  findings: [{
+    rule: 'FACT-012',
+    message: 'Uncited Cloudflare claim: The flagged sentence talks about JWT validation and complex redirects at the edge.',
+    location: 's0.p0',
+  }],
+});
+assert.match(pairedOut.post.sections[0].paragraphs[0].en, /^This sentence stays/);
+assert.match(pairedOut.post.sections[0].paragraphs[0].vi, /^Đoạn này giữ lại/);
+assert.equal(/JWT|redirect/i.test(pairedOut.post.sections[0].paragraphs[0].en), false);
+assert.equal(/JWT|redirect/i.test(pairedOut.post.sections[0].paragraphs[0].vi), false);
+
+const faqPost = post();
+faqPost.faq[0].answer = {
+  vi: 'Không. Snippets không có trên gói miễn phí theo mô tả này.',
+  en: 'No. Snippets are not included on the free plan in this description.',
+};
+const faqOut = stripReviewedSentences(faqPost, {
+  findings: [{
+    rule: 'FACT-012',
+    message: 'Uncited Cloudflare claim: No. Snippets are not included on the free plan in this description.',
+    location: 'faq[0].answer.en',
+  }],
+});
+assert.equal(faqOut.post.faq.length, 3);
+assert.match(faqOut.post.faq[0].answer.en, /^No\./);
+assert.match(faqOut.post.faq[0].answer.vi, /^Không\./);
+assert.equal(/free plan/i.test(faqOut.post.faq[0].answer.en), false);
+assert.equal(/miễn phí/i.test(faqOut.post.faq[0].answer.vi), false);
+
+faqPost.faq[2].answer = {
+  vi: 'Snippets có thể chạy mà không lo về chi phí sử dụng trên mọi gói trả phí.',
+  en: 'Snippets can run without a usage charge on every paid plan you own.',
+};
+const dropped = stripReviewedSentences(faqPost, {
+  findings: [{
+    rule: 'FACT-012',
+    message: 'Uncited Cloudflare claim: Snippets can run without a usage charge on every paid plan you own.',
+    location: 'faq[2].answer.en',
+  }],
+});
+assert.equal(dropped.post.faq.length, 2);
+assert.equal(/See the official documentation/i.test(JSON.stringify(dropped.post)), false);
+assert.equal(dropped.post.faq.every((item) => item.answer.vi.trim() && item.answer.en.trim()), true);
+
+const duped = groundDraft(post(), {
+  slug: 'snippets-javascript-tren-edge',
+  claims: [
+    claim('C009', 'excerpt', 'Snippets run short JavaScript on the Cloudflare network.', 'short quote'),
+    claim('C009', 'faq0.a', 'Proxy the DNS records through Cloudflare.', 'proxy dns'),
+  ],
+}, { [DOC]: PAGE });
+assert.equal(new Set(duped.ledger.claims.map((item) => item.id)).size, duped.ledger.claims.length);
 
 assert.deepEqual(
   discoverLinkedDocs('https://developers.cloudflare.com/rules/snippets/', 'See [how](https://developers.cloudflare.com/rules/snippets/how-it-works/) and ![x](https://developers.cloudflare.com/rules/snippets/og.png).'),
