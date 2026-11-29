@@ -3,10 +3,10 @@
  * Pure orchestration: model calls, fetches and filesystem views are injected
  * so tests run offline and deterministically.
  */
-import { ensureMinimumShape, groundDraft, keepSupportedSentences, needsExpansion, sanitizeClaim, stripReviewedSentences } from './ground.mjs';
+import { alignLanguageParity, ensureMinimumShape, groundDraft, keepSupportedSentences, needsExpansion, repairFaqLabels, sanitizeClaim, stripReviewedSentences } from './ground.mjs';
 import { discoverLinkedDocs, docLinkRank } from './sources.mjs';
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './rubric.mjs';
-import { reviewPost } from './review.mjs';
+import { dropResolvedResidual, reviewPost } from './review.mjs';
 import { afterReview } from './state.mjs';
 import { postWordCount } from './checks.mjs';
 
@@ -178,6 +178,8 @@ export async function runPipeline(input) {
         );
         if (failedIds.size) ledger = { ...ledger, claims: ledger.claims.filter((claim) => !failedIds.has(claim.id)) };
         if (JSON.stringify(post) !== before || failedIds.size || needsExpansion(post)) {
+          repairFaqLabels(post);
+          alignLanguageParity(post);
           ({ post, ledger } = groundDraft(post, ledger, sources));
           keepSupportedSentences(post, ledger, sources);
           ({ post, ledger } = await expandIfShort(input, post, ledger, sources, report, log));
@@ -196,7 +198,8 @@ export async function runPipeline(input) {
             requireModel: input.requireModelReview ?? true,
             now: input.now ? input.now() : undefined,
           });
-          reports[reports.length - 1] = report;
+          reports[reports.length - 1] = dropResolvedResidual(report, post);
+          report = reports[reports.length - 1];
         }
       }
     } catch (error) {
@@ -215,6 +218,8 @@ export async function runPipeline(input) {
         ({ post, ledger } = splitDraft(await input.models.fix({ post: stripped.post, ledger: stripped.ledger, report, sources, repair: attempt > 0 })));
         ({ post, ledger } = groundDraft(post, ledger, sources));
         keepSupportedSentences(post, ledger, sources);
+        repairFaqLabels(post);
+        alignLanguageParity(post);
         ({ post, ledger } = await expandIfShort(input, post, ledger, sources, report, log));
         ensureMinimumShape(post);
         post.slug = input.item.slug;

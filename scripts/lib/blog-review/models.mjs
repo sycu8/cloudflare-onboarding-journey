@@ -55,7 +55,7 @@ export function createModels(root, env = process.env) {
       );
     },
     async expand({ post, ledger, sources, report }) {
-      const words = `Current length: vi=${postWordCount(post, 'vi')} words, en=${postWordCount(post, 'en')} words. Sections=${(post.sections || []).length}. FAQ=${(post.faq || []).length}.`;
+      const words = `Current length: vi=${postWordCount(post, 'vi')} words, en=${postWordCount(post, 'en')} words. Sections=${(post.sections || []).length}. FAQ=${(post.faq || []).length}. Keep the vi/en word ratio between 0.8 and 2.2, with a vi and en heading on every section and the same FAQ count in both languages.`;
       const uncited = (report?.findings || [])
         .filter((finding) => finding.rule === 'FACT-012')
         .map((finding) => `- ${finding.location || ''} ${finding.message}`)
@@ -71,7 +71,7 @@ export function createModels(root, env = process.env) {
     async fix({ post, ledger, report, sources, repair = false }) {
       const findings = report.findings.filter((f) => f.severity !== 'minor' || report.verdict === 'fail');
       const brief = failingClaimBrief(report, ledger, sources);
-      const words = `Current length: vi=${postWordCount(post, 'vi')} words, en=${postWordCount(post, 'en')} words. Each language needs at least 450.`;
+      const words = `Current length: vi=${postWordCount(post, 'vi')} words, en=${postWordCount(post, 'en')} words. Each language needs at least 450. Keep the vi/en word ratio between 0.8 and 2.2. Headings and FAQ entries must exist in both languages, with the same FAQ count.`;
       const shape = repair
         ? '\n\nYour previous reply was rejected. Return one JSON object shaped exactly {"post":{...},"claims":[...]} and nothing else.'
         : '';

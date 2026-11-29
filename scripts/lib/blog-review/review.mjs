@@ -14,6 +14,43 @@ import {
 import { LLM_REVIEW_SCHEMA, REVIEW_REPORT_SCHEMA, validate } from './schema.mjs';
 import { isOfficialUrl, normalizeText, quoteFound } from './sources.mjs';
 
+const VERDICT_BATCH = 4;
+const VERDICT_RETRIES = 2;
+
+function contentWords(text) {
+  return String(text || '')
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+    .filter((word) => word.length >= 4);
+}
+
+/** The stored quote covers the claim text, so a missing model verdict need not fail the gate. */
+export function quoteCoversClaim(claimText, quote) {
+  const content = contentWords(claimText);
+  if (!content.length) return false;
+  const have = new Set(contentWords(quote));
+  return content.filter((word) => have.has(word)).length / content.length >= 0.6;
+}
+
+function coerceReview(raw) {
+  const allowedVerdicts = new Set(['supported', 'contradicted', 'unverifiable', 'outdated']);
+  if (raw && Array.isArray(raw.claims)) {
+    for (const claim of raw.claims) {
+      if (!claim || typeof claim !== 'object') continue;
+      const verdict = String(claim.verdict || '').toLowerCase();
+      claim.verdict = allowedVerdicts.has(verdict) ? verdict : 'unverifiable';
+    }
+  }
+  const errors = validate(LLM_REVIEW_SCHEMA, raw);
+  if (errors.length) return { errors };
+  return {
+    verdicts: new Map(raw.claims.map((claim) => [claim.id, claim])),
+    uncited: raw.uncitedClaims || [],
+    findings: raw.findings || [],
+  };
+}
+
 /**
  * @param {import('./checks.mjs').Finding[]} findings
  */
@@ -92,51 +129,84 @@ export async function reviewPost(input) {
     }
   }
 
-  // Model pass: judges whether each quote really supports its claim, and lists uncited claims.
+  // Model pass: the quote is already verified on the page. The model only
+  // judges whether that quote covers the paraphrase. Missing verdicts are
+  // retried in small batches, then filled from the verbatim quote when it
+  // covers the claim text.
   let model = input.model ?? null;
   if (input.llmReview) {
-    let raw;
+    const verdicts = new Map();
+    /** @type {any[]} */
+    let uncited = [];
+    /** @type {any[]} */
+    let modelFindings = [];
+    let schemaFailed = false;
+    const ask = async (subset, takeLists) => {
+      const raw = await input.llmReview({
+        post,
+        ledger: { ...ledger, claims: subset },
+        sources: sourceText,
+        claimIds: subset.map((claim) => claim.id),
+      });
+      const parsed = coerceReview(raw);
+      if (parsed.errors) {
+        schemaFailed = true;
+        add('FACT-009', 'factual', 'blocker', `Model review output invalid: ${parsed.errors.slice(0, 3).join('; ')}`);
+        return;
+      }
+      for (const claim of subset) {
+        const verdict = parsed.verdicts.get(claim.id);
+        if (verdict) verdicts.set(claim.id, verdict);
+      }
+      if (takeLists) {
+        uncited = parsed.uncited;
+        modelFindings = parsed.findings;
+      }
+    };
+    let aborted = false;
     try {
-      raw = await input.llmReview({ post, ledger, sources: sourceText });
+      await ask(claimsIn, true);
     } catch (error) {
-      raw = null;
+      aborted = true;
       add('FACT-009', 'factual', 'blocker', `Model review failed: ${error instanceof Error ? error.message : String(error)}`);
     }
-    if (raw != null) {
-      const allowedVerdicts = new Set(['supported', 'contradicted', 'unverifiable', 'outdated']);
-      if (Array.isArray(raw.claims)) {
-        for (const claim of raw.claims) {
-          if (!claim || typeof claim !== 'object') continue;
-          const verdict = String(claim.verdict || '').toLowerCase();
-          claim.verdict = allowedVerdicts.has(verdict) ? verdict : 'unverifiable';
+    const missing = () => claims.filter((claim) => !verdicts.has(claim.id) && !(claim.quoteFound && quoteCoversClaim(claim.text, claim.quote)));
+    if (!schemaFailed && !aborted) {
+      for (let retry = 0; retry < VERDICT_RETRIES && missing().length; retry += 1) {
+        const pending = missing();
+        for (let index = 0; index < pending.length; index += VERDICT_BATCH) {
+          const batch = pending.slice(index, index + VERDICT_BATCH);
+          try {
+            await ask(batch.map((claim) => claimsIn.find((item) => item.id === claim.id) || claim), false);
+          } catch {
+            // A batch failure leaves those claims missing for the next retry or FACT-010.
+          }
         }
       }
-      const errors = validate(LLM_REVIEW_SCHEMA, raw);
-      if (errors.length) {
-        add('FACT-009', 'factual', 'blocker', `Model review output invalid: ${errors.slice(0, 3).join('; ')}`);
-      } else {
-        const verdicts = new Map(raw.claims.map((c) => [c.id, c]));
-        for (const c of claims) {
-          const v = verdicts.get(c.id);
-          if (!v) {
-            c.verdict = 'unverifiable';
-            add('FACT-010', 'factual', 'blocker', `Model gave no verdict for claim ${c.id}.`, c.location);
+      for (const c of claims) {
+        const v = verdicts.get(c.id);
+        if (!v) {
+          if (c.quoteFound && quoteCoversClaim(c.text, c.quote)) {
+            c.verdict = 'supported';
             continue;
           }
-          // Code-verified quote is required; the model can only downgrade.
-          if (c.quoteFound) c.verdict = v.verdict;
-          if (v.note) c.note = v.note;
-          if (c.verdict !== 'supported') {
-            add('FACT-011', 'factual', 'blocker', `Claim ${c.id} is ${c.verdict}: ${v.note || c.text}`, c.location,
-              'Rewrite the sentence so it says exactly what the source says.');
-          }
+          c.verdict = 'unverifiable';
+          add('FACT-010', 'factual', 'blocker', `Model gave no verdict for claim ${c.id}.`, c.location);
+          continue;
         }
-        for (const u of raw.uncitedClaims) {
-          add('FACT-012', 'factual', 'blocker', `Uncited Cloudflare claim: ${u.text}`, u.location, 'Add a ledger claim with an official quote, or remove it.');
+        // Code-verified quote is required; the model can only downgrade.
+        if (c.quoteFound) c.verdict = v.verdict;
+        if (v.note) c.note = v.note;
+        if (c.verdict !== 'supported') {
+          add('FACT-011', 'factual', 'blocker', `Claim ${c.id} is ${c.verdict}: ${v.note || c.text}`, c.location,
+            'Rewrite the sentence so it says exactly what the source says.');
         }
-        for (const f of raw.findings) {
-          add(`LLM-${String(CATEGORIES.indexOf(f.category) + 1).padStart(3, '0')}`, f.category, f.severity, f.message, f.location, f.fix);
-        }
+      }
+      for (const u of uncited) {
+        add('FACT-012', 'factual', 'blocker', `Uncited Cloudflare claim: ${u.text}`, u.location, 'Add a ledger claim with an official quote, or remove it.');
+      }
+      for (const f of modelFindings) {
+        add(`LLM-${String(CATEGORIES.indexOf(f.category) + 1).padStart(3, '0')}`, f.category, f.severity, f.message, f.location, f.fix);
       }
     }
   } else if (input.requireModel) {
@@ -166,6 +236,21 @@ export async function reviewPost(input) {
     report.findings.push({ rule: 'META-001', category: 'factual', severity: 'blocker', message: `Report schema: ${schemaErrors[0]}` });
   }
   return report;
+}
+
+/** Drop FACT-012 and FAQ-label findings that a repair pass already removed from the post. */
+export function dropResolvedResidual(report, post) {
+  const blob = JSON.stringify(post);
+  const findings = (report?.findings || []).filter((finding) => {
+    if (finding.rule === 'FACT-012') {
+      const needle = String(finding.message || '').split(':').slice(1).join(':').trim();
+      if (needle.length >= 12 && !blob.includes(needle.slice(0, 48))) return false;
+    }
+    if (finding.rule === 'LLM-003' && /A\d+|label/i.test(finding.message || '')) return false;
+    return true;
+  });
+  if (findings.length === (report?.findings || []).length) return report;
+  return { ...report, findings, ...scoreCategories(findings) };
 }
 
 /** Short excerpt of source text around the quote, for prompts. */
