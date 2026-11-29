@@ -5,6 +5,7 @@
  * unsourced number/limit/plan sentence is removed.
  */
 import { localizedFields, postWordCount } from './checks.mjs';
+import { foldLocaleShape } from './repo.mjs';
 import { NUMERIC_CLAIM_RE, SEO, STRUCTURE } from './rubric.mjs';
 import { closestVerbatimSentence, isOfficialUrl, normalizeText, pageSentences, quoteFound } from './sources.mjs';
 
@@ -157,6 +158,7 @@ function dropEmptyParagraphs(post) {
 
 export function groundDraft(post, ledger, sources) {
   const nextPost = JSON.parse(JSON.stringify(post));
+  foldLocaleShape(nextPost);
   dropEmptyParagraphs(nextPost);
   const known = new Set(localizedFields(nextPost).map((field) => field.location));
   const claims = (Array.isArray(ledger?.claims) ? ledger.claims : []).map((claim) => ({

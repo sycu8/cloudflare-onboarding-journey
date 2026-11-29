@@ -11,14 +11,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runDeterministicChecks, postWordCount } from './lib/blog-review/checks.mjs';
 import { runPipeline } from './lib/blog-review/pipeline.mjs';
-import { buildCheckContext } from './lib/blog-review/repo.mjs';
+import { buildCheckContext, foldLocaleShape, renderPostModule } from './lib/blog-review/repo.mjs';
 import { reviewPost, scoreCategories } from './lib/blog-review/review.mjs';
 import { CATEGORIES } from './lib/blog-review/rubric.mjs';
 import { REVIEW_REPORT_SCHEMA, validate } from './lib/blog-review/schema.mjs';
 import { cachedSourceFetcher, candidateFetchUrls, isOfficialUrl, quoteFound } from './lib/blog-review/sources.mjs';
 import { afterReview, canStart, normalizeStatus } from './lib/blog-review/state.mjs';
 import { chatJson, extractJson, llmConfig } from './lib/llm.mjs';
-import { parseMaxRounds, processTargets, summaryEmail, writeApproved } from './blog-auto.mjs';
+import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved } from './blog-auto.mjs';
+import { blogKeywordText } from '../src/lib/search/localeText.ts';
 import { publishedOnDisk } from './blog-on-approve.mjs';
 import { countBlogWordsIsCorrupted } from './blog-register-scaffold.mjs';
 
@@ -334,5 +335,39 @@ assert.deepEqual(committed, JSON.parse(JSON.stringify(REVIEW_REPORT_SCHEMA)), 'r
 const repoCtx = buildCheckContext(root, { today: '2026-11-22', allowExistingSlug: true });
 assert.ok(repoCtx.diagramSlugs.has('fullstack-application'));
 assert.ok(repoCtx.postSlugs.size >= 30);
+
+const dotted = goodPost();
+delete dotted.keywords;
+delete dotted.sections[0].heading;
+dotted['keywords.vi'] = 'snippets, edge';
+dotted['keywords.en'] = 'snippets, edge';
+dotted.sections[0]['heading.vi'] = 'Snippets là gì';
+dotted.sections[0]['heading.en'] = 'What Snippets are';
+foldLocaleShape(dotted);
+assert.equal(dotted.keywords.en, 'snippets, edge');
+assert.equal(dotted.sections[0].heading.en, 'What Snippets are');
+assert.equal(dotted['keywords.en'], undefined);
+const rendered = renderPostModule(dotted, { exportName: 'postSnippet', reportRel: 'src/data/blogReviews/x.review.json' });
+assert.match(rendered, /keywords: \{/);
+assert.match(rendered, /heading: \{/);
+assert.equal(/'keywords\.en'/.test(rendered), false);
+
+const missingKeywords = goodPost();
+delete missingKeywords.keywords;
+assert.ok(rules(runDeterministicChecks(missingKeywords, goodLedger(), ctx)).has('I18N-001'), 'keywords without vi/en fail review');
+const missingHeading = goodPost();
+missingHeading.sections[0].heading = undefined;
+assert.ok(
+  runDeterministicChecks(missingHeading, goodLedger(), ctx).some((f) => f.rule === 'I18N-001' && f.location === 's0.heading'),
+  'a heading without vi/en fails review',
+);
+
+assert.equal(blogKeywordText({ slug: 'x', topic: 'workers', level: 'entry' }), 'workers entry');
+assert.equal(blogKeywordText({ keywords: undefined }).includes('undefined'), false);
+
+assert.equal(mirrorRow({ state: 'approved', reason: 'all rubric thresholds met' }, {}).state, 'held');
+assert.match(mirrorRow({ state: 'approved', reason: 'ok' }, {}).note, /publish build did not succeed/);
+assert.equal(mirrorRow({ state: 'approved', reason: 'ok' }, { PUBLISH_SUCCEEDED: 'true' }).state, 'approved');
+assert.equal(mirrorRow({ state: 'held', reason: 'no' }, { PUBLISH_SUCCEEDED: 'true' }).state, 'held');
 
 console.log('test-blog-review: all assertions passed');

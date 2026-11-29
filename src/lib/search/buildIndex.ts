@@ -13,6 +13,7 @@ import { getAllTutorialPreviews, getTutorialHubPath } from '../../data/tutorialP
 import { developerLabTracks, developerLabsIntro, DEVELOPER_LABS_HUB_PATH, developerLabHubPath } from '../../data/developerLabs';
 import { getLabArticles, loc } from '../../data/developerLabArticles';
 import type { SearchDocument } from '../../types/search';
+import { blogKeywordText, localePair, localeText } from './localeText';
 
 function doc(
   id: string,
@@ -148,7 +149,7 @@ export function buildSearchDocuments(): SearchDocument[] {
         `nav-${item.href}`,
         item.href,
         item.label,
-        { vi: `Trang ${item.label.vi}`, en: `${item.label.en} page` },
+        { vi: `Trang ${localeText(item.label, 'vi')}`, en: `${localeText(item.label, 'en')} page` },
         'Navigation',
       ),
     );
@@ -175,7 +176,7 @@ export function buildSearchDocuments(): SearchDocument[] {
         lesson.title,
         lesson.body,
         'Lesson',
-        `${lesson.trackTitle.en} ${lesson.moduleTitle.en}`,
+        `${localeText(lesson.trackTitle, 'en')} ${localeText(lesson.moduleTitle, 'en')}`,
       ),
     );
   }
@@ -201,7 +202,7 @@ export function buildSearchDocuments(): SearchDocument[] {
         product.name,
         product.summary,
         'Product',
-        `${product.categoryLabel.en} ${product.relatedTrack}`,
+        `${localeText(product.categoryLabel, 'en')} ${product.relatedTrack}`,
       ),
     );
   }
@@ -228,7 +229,7 @@ export function buildSearchDocuments(): SearchDocument[] {
           { vi: term.term, en: term.term },
           term.definition,
           'Cloudflare 101',
-          section.title.en,
+          localeText(section.title, 'en'),
         ),
       );
     }
@@ -299,7 +300,7 @@ export function buildSearchDocuments(): SearchDocument[] {
         lab.title,
         lab.description,
         'Lab',
-        `${lab.tags.join(' ')} ${lab.outcome.en}`,
+        `${lab.tags.join(' ')} ${localeText(lab.outcome, 'en')}`,
       ),
     );
     for (const article of getLabArticles(lab.id)) {
@@ -353,16 +354,20 @@ export function buildSearchDocuments(): SearchDocument[] {
   }
 
   for (const post of blogPosts) {
-    out.push(
-      doc(
-        `blog-${post.slug}`,
-        `/blog/${post.slug}/`,
-        post.title,
-        post.description,
-        'Blog',
-        `${post.topic} ${post.level} ${post.keywords.en} ${post.keywords.vi}`,
-      ),
-    );
+    try {
+      out.push(
+        doc(
+          `blog-${post.slug}`,
+          `/blog/${post.slug}/`,
+          localePair(post.title),
+          localePair(post.description),
+          'Blog',
+          blogKeywordText(post),
+        ),
+      );
+    } catch (error) {
+      console.warn(`search index skipped blog ${post?.slug}: ${error instanceof Error ? error.message : error}`);
+    }
   }
 
   const seen = new Set<string>();

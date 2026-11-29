@@ -129,6 +129,21 @@ async function sendEmail(env, { subject, text }) {
   if (!res.ok) throw new Error(`email send failed: HTTP ${res.status}`);
 }
 
+/**
+ * `approved` is written to D1 only after the publish build and PR step
+ * succeed. A review-approved post whose build failed is stored as held.
+ * @param {{ state: string, reason?: string }} result
+ * @param {NodeJS.ProcessEnv} env
+ */
+export function mirrorRow(result, env) {
+  const publishOk = env.PUBLISH_SUCCEEDED === 'true';
+  const state = result.state === 'approved' && !publishOk ? 'held' : result.state;
+  const note = result.state === 'approved' && !publishOk
+    ? 'auto: review passed but the publish build did not succeed'
+    : `auto: ${String(result.reason || '').slice(0, 180)}`;
+  return { state, note };
+}
+
 /** D1 mirror of the state, best effort (git + PR stay the source of truth). */
 async function mirrorD1(env, results) {
   const accountId = env.CLOUDFLARE_ACCOUNT_ID || env.CF_ACCOUNT_ID_FALLBACK;
@@ -136,6 +151,7 @@ async function mirrorD1(env, results) {
   const dbId = env.D1_DATABASE_ID;
   if (!accountId || !token || !dbId) return console.log('D1 mirror skipped (no credentials)');
   for (const r of results) {
+    const row = mirrorRow(r, env);
     const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${dbId}/query`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -145,10 +161,10 @@ async function mirrorD1(env, results) {
               ON CONFLICT(date, slug) DO UPDATE SET
                 status = CASE WHEN blog_editorial.status = 'published' THEN blog_editorial.status ELSE excluded.status END,
                 note = excluded.note, updated_at = datetime('now')`,
-        params: [r.date, r.slug, r.state, `auto: ${String(r.reason).slice(0, 180)}`],
+        params: [r.date, r.slug, row.state, row.note],
       }),
     });
-    console.log('D1 mirror', r.slug, r.state, res.ok ? 'ok' : `HTTP ${res.status}`);
+    console.log('D1 mirror', r.slug, row.state, res.ok ? 'ok' : `HTTP ${res.status}`);
   }
 }
 

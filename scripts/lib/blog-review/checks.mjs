@@ -14,6 +14,7 @@ import {
   SEO,
   STRUCTURE,
 } from './rubric.mjs';
+import { foldLocaleShape } from './repo.mjs';
 import { CLAIMS_LEDGER_SCHEMA, validate } from './schema.mjs';
 import { isOfficialUrl } from './sources.mjs';
 
@@ -100,7 +101,12 @@ export function allImages(post) {
  * @param {CheckContext} ctx
  * @returns {Finding[]}
  */
+function localeComplete(value) {
+  return Boolean(value && typeof value === 'object' && String(value.vi || '').trim() && String(value.en || '').trim());
+}
+
 export function runDeterministicChecks(post, ledger, ctx) {
+  foldLocaleShape(post);
   /** @type {Finding[]} */
   const findings = [];
   const add = (rule, category, severity, message, location, fix) =>
@@ -192,6 +198,14 @@ export function runDeterministicChecks(post, ledger, ctx) {
   }
 
   // ---------- BILINGUAL ----------
+  if (!localeComplete(post.keywords)) {
+    add('I18N-001', 'bilingual', 'blocker', 'Missing vi or en text.', 'keywords', 'Set keywords to { vi, en }.');
+  }
+  (post.sections || []).forEach((section, si) => {
+    if (!localeComplete(section?.heading)) {
+      add('I18N-001', 'bilingual', 'blocker', 'Missing vi or en text.', `s${si}.heading`, 'Set heading to { vi, en }.');
+    }
+  });
   for (const f of fields) {
     if (f.location === 'keywords') continue;
     for (const lang of ['vi', 'en']) {
