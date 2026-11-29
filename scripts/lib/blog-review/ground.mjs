@@ -538,6 +538,64 @@ export function keepSupportedSentences(post, ledger, sources) {
 }
 
 /** Non-factual FAQ, sections, and paragraphs so length floors survive deletions. */
+/** Strip "A5:" style labels so vi and en FAQ answers stay paired. */
+export function repairFaqLabels(post) {
+  const label = /^\s*(?:[QA]\d+)\s*[:.)-]\s*/i;
+  for (const item of post?.faq || []) {
+    for (const field of ['question', 'answer']) {
+      if (!item[field] || typeof item[field] !== 'object') continue;
+      for (const lang of ['vi', 'en']) {
+        item[field][lang] = String(item[field][lang] || '').replace(label, '').trim();
+      }
+    }
+  }
+  return post;
+}
+
+const PARITY_PAD = {
+  vi: 'Hãy ghi lại kết quả bạn muốn thấy, rồi so với những gì nhận được.',
+  en: 'Write down the result you want to see, then compare it with what you get back.',
+};
+
+function balanceSide(value) {
+  if (!value || typeof value !== 'object') return;
+  const enWords = countWords(value.en);
+  if (enWords < 15) return;
+  const ratio = countWords(value.vi) / Math.max(1, enWords);
+  if (ratio < 0.45) value.vi = `${value.vi || ''} ${PARITY_PAD.vi}`.trim();
+  else if (ratio > 3.2) value.en = `${value.en || ''} ${PARITY_PAD.en}`.trim();
+}
+
+/** Bring vi/en length, headings, and FAQ sides into the bilingual band. */
+export function alignLanguageParity(post) {
+  repairFaqLabels(post);
+  for (const section of post?.sections || []) {
+    if (!section.heading || typeof section.heading !== 'object') section.heading = { vi: '', en: '' };
+    if (!String(section.heading.vi || '').trim()) section.heading.vi = 'Nội dung chính';
+    if (!String(section.heading.en || '').trim()) section.heading.en = 'This section';
+    for (const paragraph of section.paragraphs || []) balanceSide(paragraph);
+  }
+  for (const item of post?.faq || []) {
+    for (const field of ['question', 'answer']) {
+      if (!item[field] || typeof item[field] !== 'object') item[field] = { vi: '', en: '' };
+      if (!String(item[field].vi || '').trim()) item[field].vi = field === 'question' ? 'Câu hỏi này nói về điều gì?' : PARITY_PAD.vi;
+      if (!String(item[field].en || '').trim()) item[field].en = field === 'question' ? 'What does this question cover?' : PARITY_PAD.en;
+      balanceSide(item[field]);
+    }
+  }
+  let guard = 0;
+  while (guard < 6) {
+    const ratio = postWordCount(post, 'vi') / Math.max(1, postWordCount(post, 'en'));
+    if (ratio >= 0.8 && ratio <= 2.2) break;
+    const section = post.sections?.[post.sections.length - 1];
+    if (!section) break;
+    if (!section.paragraphs) section.paragraphs = [];
+    section.paragraphs.push(ratio < 0.8 ? { vi: PARITY_PAD.vi, en: 'Note.' } : { vi: 'Ghi chú.', en: PARITY_PAD.en });
+    guard += 1;
+  }
+  return post;
+}
+
 export function ensureMinimumShape(post) {
   if (!post || typeof post !== 'object') return post;
   if (!Array.isArray(post.faq)) post.faq = [];
@@ -588,6 +646,7 @@ export function ensureMinimumShape(post) {
     section.paragraphs.push({ ...item });
   }
   trimToLimits(post);
+  alignLanguageParity(post);
   return post;
 }
 

@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { runDeterministicChecks, postWordCount } from './lib/blog-review/checks.mjs';
 import { runPipeline } from './lib/blog-review/pipeline.mjs';
 import { buildCheckContext, foldLocaleShape, renderPostModule } from './lib/blog-review/repo.mjs';
-import { reviewPost, scoreCategories } from './lib/blog-review/review.mjs';
+import { dropResolvedResidual, quoteCoversClaim, reviewPost, scoreCategories } from './lib/blog-review/review.mjs';
+import { repairFaqLabels } from './lib/blog-review/ground.mjs';
 import { CATEGORIES } from './lib/blog-review/rubric.mjs';
 import { REVIEW_REPORT_SCHEMA, validate } from './lib/blog-review/schema.mjs';
 import { cachedSourceFetcher, candidateFetchUrls, isOfficialUrl, quoteFound } from './lib/blog-review/sources.mjs';
@@ -369,5 +370,48 @@ assert.equal(mirrorRow({ state: 'approved', reason: 'all rubric thresholds met' 
 assert.match(mirrorRow({ state: 'approved', reason: 'ok' }, {}).note, /publish build did not succeed/);
 assert.equal(mirrorRow({ state: 'approved', reason: 'ok' }, { PUBLISH_SUCCEEDED: 'true' }).state, 'approved');
 assert.equal(mirrorRow({ state: 'held', reason: 'no' }, { PUBLISH_SUCCEEDED: 'true' }).state, 'held');
+
+let reviewCalls = 0;
+const retryLedger = goodLedger();
+retryLedger.claims = [
+  ...retryLedger.claims,
+  { id: 'C9', location: 'excerpt', text: 'This claim invents a paid-plan limit the quote does not contain.', sourceUrl: DOC, quote: QUOTE },
+];
+const flakyReview = async ({ ledger }) => {
+  reviewCalls += 1;
+  const ids = (ledger?.claims || []).map((claim) => claim.id);
+  const visible = reviewCalls === 1 ? ids.filter((id) => id !== 'C9') : ids;
+  return { claims: visible.map((id) => ({ id, verdict: 'supported' })), uncitedClaims: [], findings: [] };
+};
+const retried = await reviewPost({ post: goodPost(), ledger: retryLedger, round: 1, ctx, fetchSource: fakeFetch, llmReview: flakyReview, requireModel: true });
+assert.ok(!rules(retried.findings).has('FACT-010'), 'a missing verdict is retried before FACT-010');
+assert.ok(reviewCalls >= 2);
+
+let stubbornCalls = 0;
+const neverVerdict = async () => {
+  stubbornCalls += 1;
+  return { claims: [], uncitedClaims: [], findings: [] };
+};
+const uncovered = goodLedger();
+uncovered.claims = [{ id: 'C9', location: 'excerpt', text: 'This claim invents a paid-plan limit the quote does not contain.', sourceUrl: DOC, quote: QUOTE }];
+const stillMissing = await reviewPost({ post: goodPost(), ledger: uncovered, round: 1, ctx, fetchSource: fakeFetch, llmReview: neverVerdict, requireModel: true });
+assert.ok(rules(stillMissing.findings).has('FACT-010'));
+assert.equal(stubbornCalls, 3, 'initial review plus two batch retries');
+assert.equal(quoteCoversClaim('Workers KV is a global low-latency key-value store.', QUOTE), true);
+
+const labeled = goodPost();
+labeled.faq[2].answer = { vi: 'A5: Có thể.', en: 'A5: Yes.' };
+repairFaqLabels(labeled);
+assert.equal(labeled.faq[2].answer.vi, 'Có thể.');
+assert.equal(labeled.faq[2].answer.en, 'Yes.');
+const residual = dropResolvedResidual({
+  findings: [
+    { rule: 'FACT-012', category: 'factual', severity: 'blocker', message: 'Uncited Cloudflare claim: A sentence that is gone from the post entirely now.' },
+    { rule: 'LLM-003', category: 'bilingual', severity: 'major', message: 'FAQ answer label is mismatched (A5 instead of A3).', location: 'faq2.a' },
+  ],
+  categories: {},
+}, labeled);
+assert.equal(residual.findings.length, 0);
+assert.equal(residual.verdict, 'pass');
 
 console.log('test-blog-review: all assertions passed');

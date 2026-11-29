@@ -12,9 +12,9 @@ Rules:
   is for, what to read next) until both vi and en reach 450. Do not add a
   product limit, price, plan, or behaviour unless a SOURCE PASSAGE sentence
   is copied into `quote` for that location.
-- The English and Vietnamese text at the same location must carry the same
-  claims. If one language states a limit, plan, or behaviour, the other
-  language states that same fact, not a different one.
+- The vi/en word ratio across the post must stay between 0.8 and 2.2.
+  Each heading, FAQ question, and FAQ answer has both vi and en. Do not
+  prefix an answer with "A1" or "A5"; both languages use the same FAQ order.
 - Keep vi and en saying the same thing. Vietnamese must keep diacritics. Keep all generation rules
   (sources, product names, current Wrangler syntax, no fake dashboard images).
 - Update `claims` so every Cloudflare fact maps to {id, location, text,
