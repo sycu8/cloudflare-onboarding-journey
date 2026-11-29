@@ -197,10 +197,10 @@ export function blogPostPath(slug: string): string {
 /** Approximate word count for a language (space-separated tokens). */
 export function countBlogWords(post: BlogPost, lang: 'vi' | 'en'): number {
   const parts: string[] = [
-    post.title[lang],
-    post.description[lang],
-    ...post.sections.flatMap((s) => [s.heading[lang], ...s.paragraphs.map((p) => p[lang])]),
-    ...post.faq.flatMap((f) => [f.question[lang], f.answer[lang]]),
+    post.title?.[lang] ?? '',
+    post.description?.[lang] ?? '',
+    ...post.sections.flatMap((s) => [s.heading?.[lang] ?? '', ...s.paragraphs.map((p) => p?.[lang] ?? '')]),
+    ...post.faq.flatMap((f) => [f.question?.[lang] ?? '', f.answer?.[lang] ?? '']),
   ];
   return parts.join(' ').trim().split(/\s+/).filter(Boolean).length;
 }

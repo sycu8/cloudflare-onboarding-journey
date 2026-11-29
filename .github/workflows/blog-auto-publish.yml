@@ -155,6 +155,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_DATABASE_ID: ${{ env.D1_DATABASE_ID }}
           CF_ACCOUNT_ID_FALLBACK: ${{ env.CF_ACCOUNT_ID_FALLBACK }}
+          PUBLISH_SUCCEEDED: ${{ steps.pr.conclusion == 'success' }}
         run: |
           test -f /tmp/blog-auto/result.json || exit 0
           node --experimental-strip-types scripts/blog-auto.mjs --mirror-d1=/tmp/blog-auto/result.json

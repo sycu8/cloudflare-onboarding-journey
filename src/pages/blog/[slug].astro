@@ -61,15 +61,15 @@ const jsonLdImage = ogImage ? new URL(ogImage, siteOrigin).href : undefined;
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: post.title.vi,
-  alternativeHeadline: post.title.en,
-  description: post.description.vi,
+  headline: post.title?.vi ?? '',
+  alternativeHeadline: post.title?.en ?? '',
+  description: post.description?.vi ?? '',
   datePublished: post.date,
   dateModified: post.updated ?? post.date,
   inLanguage: ['vi', 'en'],
   mainEntityOfPage: canonicalUrl,
   url: canonicalUrl,
-  keywords: `${post.keywords.en}, ${post.keywords.vi}`,
+  keywords: `${post.keywords?.en ?? ''}, ${post.keywords?.vi ?? ''}`,
   ...(jsonLdImage ? { image: [jsonLdImage] } : {}),
   author: { '@id': personId },
   publisher: { '@id': personId },
@@ -109,7 +109,7 @@ const breadcrumbJsonLd = {
     {
       '@type': 'ListItem',
       position: 2,
-      name: post.title.en,
+      name: post.title?.en ?? post.slug,
       item: canonicalUrl,
     },
   ],
@@ -125,7 +125,7 @@ const breadcrumbJsonLd = {
   ogImage={ogImage}
 >
   <Fragment slot="head">
-    <meta name="keywords" content={`${post.keywords.vi}, ${post.keywords.en}`} />
+    <meta name="keywords" content={`${post.keywords?.vi ?? ''}, ${post.keywords?.en ?? ''}`} />
     <meta property="article:published_time" content={post.date} />
     {post.updated ? <meta property="article:modified_time" content={post.updated} /> : null}
     <meta property="article:section" content={blogTopicLabels[post.topic].en} />
@@ -181,7 +181,7 @@ const breadcrumbJsonLd = {
           const sectionDiagram = section.diagramSlug ? getDiagramBySlug(section.diagramSlug) : undefined;
           return (
             <section>
-              <LangText as="h2" class="text-xl font-semibold" text={section.heading} />
+              <LangText as="h2" class="text-xl font-semibold" text={section.heading ?? { vi: '', en: '' }} />
               {section.paragraphs.map((paragraph) => (
                 <LangText as="p" class="text-muted mt-3 text-sm leading-relaxed md:text-base" text={paragraph} />
               ))}

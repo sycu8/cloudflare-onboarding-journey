@@ -39,14 +39,14 @@ HARD RULES — a post that breaks one is rejected and rewritten:
 Return ONE strict JSON object and nothing else, with double-quoted keys:
 {"post": <BlogPost object>, "claims": []}
 
-Name each language as its own field. Do not invent a brace shorthand for the language pair:
-slug, date, topic, level, readingMinutes,
-title.vi, title.en,
-description.vi, description.en (70–200 chars),
-excerpt.vi, excerpt.en,
-keywords.vi, keywords.en (3–10 comma-separated),
-sections: heading.vi, heading.en, paragraphs as objects with vi and en strings, optional diagramSlug,
-faq: question.vi, question.en, answer.vi, answer.en,
+Name each language as a nested object. Never use a dotted key such as "title.vi" or "heading.en":
+"title": { "vi": "...", "en": "..." },
+"description": { "vi": "...", "en": "..." },
+"excerpt": { "vi": "...", "en": "..." },
+"keywords": { "vi": "a, b, c", "en": "a, b, c" },
+sections: "heading": { "vi": "...", "en": "..." }, paragraphs as { "vi", "en" },
+faq: "question": { "vi", "en" }, "answer": { "vi", "en" },
+Every one of those objects must include both vi and en. Description is 70–200 characters. Keywords are 3–10 comma-separated values.
 sources: title, href,
 relatedTrack, relatedProductSlugs,
 relatedPostSlugs (only from the allowed list),

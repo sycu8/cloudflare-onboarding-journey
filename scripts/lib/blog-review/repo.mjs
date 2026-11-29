@@ -98,8 +98,51 @@ export function readJsonIfExists(file) {
   }
 }
 
+/**
+ * Models sometimes emit "heading.vi" instead of heading: { vi, en }.
+ * Fold those keys into nested locale objects. A longer dotted string
+ * wins over a short placeholder already stored on the nested object.
+ * @param {any} post
+ */
+export function foldLocaleShape(post) {
+  const visit = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    /** @type {Record<string, Record<string, string>>} */
+    const dotted = {};
+    for (const key of Object.keys(node)) {
+      const match = key.match(/^([A-Za-z]+)\.(vi|en|km)$/);
+      if (!match) continue;
+      const field = match[1];
+      const lang = match[2];
+      if (!dotted[field]) dotted[field] = {};
+      dotted[field][lang] = node[key];
+      delete node[key];
+    }
+    for (const [field, langs] of Object.entries(dotted)) {
+      const current = node[field];
+      if (!current || typeof current !== 'object' || Array.isArray(current)) {
+        node[field] = { ...langs };
+      } else {
+        for (const lang of ['vi', 'en', 'km']) {
+          const nested = String(current[lang] || '').trim();
+          const incoming = String(langs[lang] || '').trim();
+          if (incoming && (!nested || incoming.length > nested.length)) current[lang] = langs[lang];
+        }
+      }
+    }
+    for (const value of Object.values(node)) visit(value);
+  };
+  visit(post);
+  return post;
+}
+
 /** Keep only BlogPost fields, in a stable order. */
 export function cleanPost(post) {
+  foldLocaleShape(post);
   const out = {};
   for (const key of POST_KEYS) if (post[key] !== undefined) out[key] = post[key];
   return out;

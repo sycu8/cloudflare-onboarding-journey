@@ -9,12 +9,13 @@ type Props = {
 };
 
 const { text, as = 'span', class: className, id } = Astro.props;
+const safe = text ?? { vi: '', en: '' };
 const Tag = as;
 ---
 
 <Tag class={className} id={id}>
-  <span class="lang-vi">{text.vi}</span>
-  <span class="lang-en">{text.en}</span>
-  <span class="lang-km">{text.km ?? text.en}</span>
+  <span class="lang-vi">{safe.vi ?? ''}</span>
+  <span class="lang-en">{safe.en ?? ''}</span>
+  <span class="lang-km">{safe.km ?? safe.en ?? ''}</span>
 </Tag>
 
