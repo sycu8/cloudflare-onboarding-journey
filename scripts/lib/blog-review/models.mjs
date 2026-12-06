@@ -68,6 +68,16 @@ export function createModels(root, env = process.env) {
         { env, maxOutputTokens: 16384 },
       );
     },
+    async translate({ text, from, to }) {
+      const raw = await chatJson(
+        {
+          system: 'You translate one paragraph for a bilingual Cloudflare explainer. Return JSON {"text":"..."} and nothing else. Vietnamese must use diacritics. English must not contain Vietnamese. Do not add a product limit, price, plan, or behaviour that is not already in the source sentence.',
+          user: `Translate from ${from} to ${to}:\n${text}`,
+        },
+        { env, maxOutputTokens: 2048 },
+      );
+      return String(raw?.text || '').trim();
+    },
     async fix({ post, ledger, report, sources, repair = false }) {
       const findings = report.findings.filter((f) => f.severity !== 'minor' || report.verdict === 'fail');
       const brief = failingClaimBrief(report, ledger, sources);

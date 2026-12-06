@@ -27,6 +27,17 @@ on:
         description: Git ref (branch or SHA)
         required: false
         default: main
+  workflow_call:
+    inputs:
+      target:
+        description: Deploy target
+        required: true
+        type: string
+      ref:
+        description: Git ref to deploy
+        required: false
+        type: string
+        default: main
 
 concurrency:
   group: deploy-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -49,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          ref: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call' || github.event_name == 'schedule') && inputs.ref || github.sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -217,7 +228,9 @@ jobs:
     needs: verify
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'production') ||
+      (github.event_name == 'schedule' && inputs.target == 'production') ||
+      (github.event_name == 'workflow_call' && inputs.target == 'production')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -226,7 +239,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          ref: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call' || github.event_name == 'schedule') && inputs.ref || github.sha }}
 
       - uses: actions/setup-node@v4
         with:

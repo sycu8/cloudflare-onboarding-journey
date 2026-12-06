@@ -25,6 +25,7 @@ import { buildCheckContext, ledgerPath, publishedSlugs, renderPostModule, report
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './lib/blog-review/rubric.mjs';
 import { cachedSourceFetcher, httpFetchText } from './lib/blog-review/sources.mjs';
 import { canStart } from './lib/blog-review/state.mjs';
+import { MAX_ATTEMPTS, noteWithAttempts, selectRunQueue } from './lib/blog-review/queue.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -69,22 +70,28 @@ export function writeApproved(repoRoot, result) {
  *           published: Set<string>, run: (item: any) => Promise<any> }} input
  */
 export async function processTargets(input) {
-  const targets =
-    resolveEditorialTargets(input.queue, input.selectors) ?? input.queue.filter((row) => row.date === input.today);
+  const targets = Array.isArray(input.targets)
+    ? input.targets
+    : (resolveEditorialTargets(input.queue, input.selectors) ?? input.queue.filter((row) => row.date === input.today));
   const results = [];
   for (const item of targets) {
     const gate = canStart({
       item,
       autoEnabled: input.env.BLOG_AUTO_ENABLED === 'true',
-      alreadyPublished: input.published.has(item.slug),
+      alreadyPublished: input.published.has(item.slug) || input.live?.has?.(item.slug),
       requireEmailApproval: input.env.BLOG_REQUIRE_EMAIL_APPROVAL === 'true',
       emailApproved: false,
     });
-    if (!gate.ok) {
-      results.push({ date: item.date, slug: item.slug, state: gate.state, reason: gate.reason, files: [] });
+    const attempts = gate.ok ? Number(item.attempts || 0) + 1 : Number(item.attempts || 0);
+    if (attempts > MAX_ATTEMPTS) {
+      results.push({ date: item.date, slug: item.slug, state: 'held', reason: `retry cap of ${MAX_ATTEMPTS} attempts reached`, files: [], attempts });
       continue;
     }
-    results.push({ date: item.date, slug: item.slug, ...(await input.run(item)) });
+    if (!gate.ok) {
+      results.push({ date: item.date, slug: item.slug, state: gate.state, reason: gate.reason, files: [], attempts });
+      continue;
+    }
+    results.push({ date: item.date, slug: item.slug, attempts, ...(await input.run(item)) });
   }
   return results;
 }
@@ -143,9 +150,12 @@ async function sendEmail(env, { subject, text }) {
 export function mirrorRow(result, env) {
   const publishOk = env.PUBLISH_SUCCEEDED === 'true';
   const state = result.state === 'approved' && !publishOk ? 'held' : result.state;
-  const note = result.state === 'approved' && !publishOk
-    ? 'auto: review passed but the publish build did not succeed'
-    : `auto: ${String(result.reason || '').slice(0, 180)}`;
+  const note = noteWithAttempts(
+    result.state === 'approved' && !publishOk
+      ? 'auto: review passed but the publish build did not succeed'
+      : `auto: ${String(result.reason || '').slice(0, 160)}`,
+    Number(result.attempts || 0),
+  );
   return { state, note };
 }
 
@@ -173,6 +183,58 @@ async function mirrorD1(env, results) {
   }
 }
 
+async function loadEditorial(env) {
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID || env.CF_ACCOUNT_ID_FALLBACK;
+  const token = env.CLOUDFLARE_API_TOKEN;
+  const dbId = env.D1_DATABASE_ID;
+  if (!accountId || !token || !dbId) return [];
+  try {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${dbId}/query`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sql: `SELECT date, slug, status, note FROM blog_editorial`, params: [] }),
+    });
+    if (!res.ok) return [];
+    const body = await res.json();
+    return body?.result?.[0]?.results || [];
+  } catch {
+    return [];
+  }
+}
+
+async function liveSlugSet(slugs) {
+  const live = new Set();
+  for (const slug of slugs) {
+    try {
+      const res = await fetch(`https://onboarding.orangecloud.vn/blog/${slug}/`, {
+        redirect: 'follow',
+        signal: AbortSignal.timeout(8000),
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; OrangeCloudBlogPublish/1.0; +https://onboarding.orangecloud.vn/)' },
+      });
+      if (res.status === 200) live.add(slug);
+    } catch {
+      // A failed lookup is not proof the page is live.
+    }
+  }
+  return live;
+}
+
+async function chooseQueue(env, explicit) {
+  const queue = JSON.parse(readFileSync(path.join(root, 'src/data/blogSchedule.data.json'), 'utf8'));
+  const today = explicit.date || todayVn();
+  const published = publishedSlugs(root);
+  const explicitSlugs = String(explicit.slug || '').split(',').map((slug) => slug.trim()).filter(Boolean);
+  const candidates = explicitSlugs.length
+    ? explicitSlugs
+    : queue.filter((item) => item.date <= today).map((item) => item.slug);
+  const live = env.BLOG_SKIP_LIVE_CHECK === '1' ? new Set() : await liveSlugSet(candidates);
+  if (explicit.slug || (explicit.date && explicit.date !== todayVn())) {
+    return { queue, today, targets: null, live };
+  }
+  const editorial = await loadEditorial(env);
+  return { queue, today, live, targets: selectRunQueue({ queue, today, published, live, editorial }) };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const get = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -185,19 +247,33 @@ async function main() {
   if (get('mirror-d1')) {
     return mirrorD1(process.env, JSON.parse(readFileSync(get('mirror-d1'), 'utf8')).results || []);
   }
+  if (get('pick-only') != null || args.includes('--pick-only')) {
+    const picked = await chooseQueue(process.env, { date: get('date') || '', slug: get('slug') || '' });
+    const targets = picked.targets || [];
+    for (const item of targets) console.log(`pick ${item.date} ${item.slug} attempts=${item.attempts}`);
+    if (!targets.length) console.log('pick (none)');
+    return;
+  }
 
   const out = get('out') || '/tmp/blog-auto/result.json';
   const queue = JSON.parse(readFileSync(path.join(root, 'src/data/blogSchedule.data.json'), 'utf8'));
   const today = todayVn();
+  const explicit = { date: get('date') || process.env.OVERRIDE_DATE || '', slug: get('slug') || process.env.OVERRIDE_SLUG || '' };
+  const picked = await chooseQueue(process.env, explicit);
+  if (!explicit.date && !explicit.slug) {
+    console.log(`publish queue (${today}): ${picked.targets.map((item) => item.slug).join(', ') || '(none)'}`);
+  }
   const models = createModels(root);
   const fetchSource = cachedSourceFetcher(httpFetchText);
   const maxRounds = parseMaxRounds(process.env.BLOG_REVIEW_MAX_ROUNDS);
   const results = await processTargets({
     queue,
+    targets: explicit.date || explicit.slug ? undefined : picked.targets,
     env: process.env,
-    selectors: { date: get('date') || process.env.OVERRIDE_DATE || '', slug: get('slug') || process.env.OVERRIDE_SLUG || '' },
+    selectors: explicit,
     today,
     published: publishedSlugs(root),
+    live: picked.live,
     async run(item) {
       if (!models.configured) {
         return { state: 'held', reason: 'model not configured (BLOG_LLM_MODEL / AI token); failing closed', files: [] };

@@ -21,6 +21,8 @@ import { cachedSourceFetcher, candidateFetchUrls, isOfficialUrl, quoteFound } fr
 import { afterReview, canStart, normalizeStatus } from './lib/blog-review/state.mjs';
 import { chatJson, extractJson, llmConfig } from './lib/llm.mjs';
 import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved } from './blog-auto.mjs';
+import { healStep } from './lib/blog-review/heal.mjs';
+import { noteWithAttempts, parseAttempts, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
 import { publishedOnDisk } from './blog-on-approve.mjs';
 import { countBlogWordsIsCorrupted } from './blog-register-scaffold.mjs';
@@ -287,6 +289,90 @@ const r2 = await processTargets({ queue, env: {}, selectors: {}, today: '2026-11
 assert.equal(r2[0].state, 'held_by_editor');
 const r3 = await processTargets({ queue, env: { BLOG_AUTO_ENABLED: 'true' }, selectors: { slug: 'snippets-javascript-tren-edge,next-one' }, today: '2026-11-01', published: new Set(['next-one']), run: async () => ({ state: 'held', reason: 'x', files: [] }) });
 assert.deepEqual(r3.map((r) => r.state), ['held', 'published']);
+assert.equal(r1[0].attempts, 1, 'a real attempt is counted');
+const capped = await processTargets({
+  queue,
+  targets: [{ date: '2026-11-22', slug: 'snippets-javascript-tren-edge', attempts: 5 }],
+  env: { BLOG_AUTO_ENABLED: 'true' },
+  selectors: {},
+  today: '2026-11-22',
+  published: new Set(),
+  run: async () => assert.fail('the retry cap must stop generation'),
+});
+assert.match(capped[0].reason, /retry cap/);
+assert.equal(parseAttempts(noteWithAttempts('auto: held', 3)), 3);
+assert.match(mirrorRow({ state: 'held', reason: 'facts', attempts: 4 }, {}).note, /attempts=4/);
+
+const schedule = JSON.parse(readFileSync(path.join(root, 'src/data/blogSchedule.data.json'), 'utf8'));
+const nextRun = selectRunQueue({ queue: schedule, today: '2026-12-07', published: new Set(), editorial: [] });
+assert.deepEqual(nextRun.map((item) => item.slug), ['workers-static-assets-frontend', 'waiting-room-bao-ve-khi-traffic-bung']);
+const afterCap = selectRunQueue({
+  queue: schedule,
+  today: '2026-12-07',
+  published: new Set(['workers-static-assets-frontend']),
+  editorial: [{ slug: 'waiting-room-bao-ve-khi-traffic-bung', status: 'held', note: 'auto: held | attempts=5' }],
+});
+assert.deepEqual(afterCap.map((item) => item.slug), ['zaraz-third-party-script-gon-hon', 'stream-video-cdn-cho-nguoi-moi']);
+const heldOnly = selectRunQueue({
+  queue: schedule,
+  today: '2026-12-08',
+  published: new Set(),
+  editorial: [{ slug: 'hyperdrive-ket-noi-postgres-nhanh-hon', status: 'held', note: 'attempts=1' }],
+});
+assert.equal(heldOnly[0].slug, 'hyperdrive-ket-noi-postgres-nhanh-hon', 'a D1 held slug is picked even when it is outside the named backlog');
+
+const emptySide = goodPost();
+emptySide.sections[0].paragraphs[0] = { vi: 'Workers KV là khoá toàn cục, độ trễ thấp.', en: '' };
+const filled = await healStep({
+  post: emptySide,
+  ledger: goodLedger(),
+  report: { findings: [{ rule: 'I18N-001', severity: 'blocker', location: 's0.p0', message: 'Missing en text' }] },
+  translate: async () => 'Workers KV is a global low-latency store.',
+  step: 'empty',
+});
+assert.equal(filled.changed, true);
+assert.match(emptySide.sections[0].paragraphs[0].en, /global low-latency/);
+const dropped = goodPost();
+dropped.sections[0].paragraphs[0] = { vi: '', en: 'This sentence has no Vietnamese side at all.' };
+const removed = await healStep({
+  post: dropped,
+  ledger: goodLedger(),
+  report: { findings: [{ rule: 'I18N-001', severity: 'blocker', location: 's0.p0', message: 'Missing vi text' }] },
+  translate: async () => 'no diacritics here',
+  step: 'empty',
+});
+assert.equal(removed.changed, true);
+assert.equal(dropped.sections[0].paragraphs.some((p) => /no Vietnamese side/.test(p.en || '')), false);
+
+const uncitedPost = goodPost();
+uncitedPost.sections[1].paragraphs[0] = {
+  vi: 'Snippets không cần một môi trường tính toán đầy đủ.',
+  en: 'Snippets do not need a full compute environment.',
+};
+const strippedClaim = await healStep({
+  post: uncitedPost,
+  ledger: { claims: [] },
+  report: { findings: [{ rule: 'FACT-012', severity: 'blocker', location: 's1.p0', message: 'uncited: Snippets do not need a full compute environment.' }] },
+  step: 'uncited',
+});
+assert.equal(strippedClaim.changed, true);
+assert.equal(JSON.stringify(uncitedPost.sections[1].paragraphs).includes('full compute environment'), false);
+
+const faqPost = goodPost();
+faqPost.faq[0].answer = {
+  en: 'Workers KV is a global low-latency key-value store.',
+  vi: 'Câu trả lời này nói về một chủ đề khác hẳn.',
+};
+const retranslated = await healStep({
+  post: faqPost,
+  ledger: { claims: [{ id: 'C9', location: 'faq0.a', text: 'Workers KV is a global low-latency key-value store.' }] },
+  report: { findings: [{ rule: 'LLM-003', severity: 'blocker', location: 'faq0.a', message: 'Vietnamese answer does not match the English answer' }] },
+  translate: async () => 'Workers KV là khoá toàn cục với độ trễ thấp.',
+  step: 'faq',
+});
+assert.match(faqPost.faq[0].answer.vi, /độ trễ/);
+assert.equal(retranslated.cleared[0].rule, 'LLM-003');
+
 const mail = summaryEmail([{ date: '2026-11-22', slug: 'a', state: 'held', reason: 'still failing', lastReport: held.reports.at(-1) }]);
 assert.match(mail.subject, /bị giữ/);
 assert.match(mail.text, /KHÔNG được đăng/);

@@ -792,7 +792,7 @@ function overlap(needle, sentence) {
  * @param {any} post
  * @param {any} ledger
  */
-function dropEmptyStructures(post, ledger) {
+export function dropEmptyStructures(post, ledger) {
   /** @type {{ si: number, pi: number }[]} */
   const removedParagraphs = [];
   for (const [si, section] of (post.sections || []).entries()) {
