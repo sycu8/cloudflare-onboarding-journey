@@ -11,7 +11,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runDeterministicChecks, postWordCount } from './lib/blog-review/checks.mjs';
 import { runPipeline } from './lib/blog-review/pipeline.mjs';
-import { buildCheckContext, foldLocaleShape, renderPostModule } from './lib/blog-review/repo.mjs';
+import { applyScheduleDefaults, buildCheckContext, foldLocaleShape, renderPostModule } from './lib/blog-review/repo.mjs';
+import { blogPostSchemaErrors } from './lib/blog-review/postSchema.mjs';
 import { dropResolvedResidual, quoteCoversClaim, reviewPost, scoreCategories } from './lib/blog-review/review.mjs';
 import { repairFaqLabels } from './lib/blog-review/ground.mjs';
 import { CATEGORIES } from './lib/blog-review/rubric.mjs';
@@ -420,5 +421,18 @@ const residual = dropResolvedResidual({
 }, labeled);
 assert.equal(residual.findings.length, 0);
 assert.equal(residual.verdict, 'pass');
+
+const bare = goodPost();
+delete bare.topic;
+delete bare.title.en;
+assert.ok(blogPostSchemaErrors(bare).some((issue) => issue.startsWith('topic')));
+assert.ok(blogPostSchemaErrors(bare).some((issue) => issue.includes('title.en')));
+assert.ok(rules(runDeterministicChecks(bare, goodLedger(), ctx)).has('I18N-001'), 'schema gaps block review');
+const scheduled = goodPost();
+delete scheduled.topic;
+delete scheduled.level;
+applyScheduleDefaults(scheduled, { topic: 'workers', level: 'entry' });
+assert.equal(scheduled.topic, 'workers');
+assert.equal(blogPostSchemaErrors(goodPost()).length, 0);
 
 console.log('test-blog-review: all assertions passed');

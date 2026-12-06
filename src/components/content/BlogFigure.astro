@@ -13,8 +13,8 @@ const { image, eager = false } = Astro.props;
 <figure class="blog-figure overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)]">
   <img
     src={image.src}
-    alt={image.alt.en}
-    title={image.alt.en}
+    alt={image.alt?.en ?? image.alt?.vi ?? ''}
+    title={image.alt?.en ?? image.alt?.vi ?? ''}
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
     class="blog-figure-img w-full"

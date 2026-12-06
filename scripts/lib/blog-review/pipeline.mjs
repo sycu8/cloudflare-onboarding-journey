@@ -9,6 +9,7 @@ import { MAX_REVIEW_ROUNDS_DEFAULT } from './rubric.mjs';
 import { dropResolvedResidual, reviewPost, scoreCategories } from './review.mjs';
 import { afterReview } from './state.mjs';
 import { runDeterministicChecks, postWordCount } from './checks.mjs';
+import { applyScheduleDefaults, foldLocaleShape } from './repo.mjs';
 
 /**
  * @param {{ sourceHints?: string[], docsHints?: string[] }} item
@@ -144,6 +145,8 @@ export async function runPipeline(input) {
       return { state: 'held', reason: 'no official source could be fetched for this topic', post, ledger, reports };
     }
     ({ post, ledger } = splitDraft(await input.models.generate({ item: input.item, sources, existingSlugs: [...input.ctx.postSlugs] })));
+    foldLocaleShape(post);
+    applyScheduleDefaults(post, input.item);
     ({ post, ledger } = groundDraft(post, ledger, sources));
     if (post.slug !== input.item.slug || post.date !== input.item.date) {
       // The schedule owns slug and date; never let the model move a post.
