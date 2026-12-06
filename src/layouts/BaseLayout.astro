@@ -35,10 +35,20 @@ const siteName = siteSeo.name;
 const siteOrigin = Astro.site ?? siteSeo.origin;
 const canonical = canonicalUrl(canonicalPath ?? Astro.url.pathname, siteOrigin);
 const websiteLd = websiteJsonLd(siteOrigin);
-const titleVi = formatTitle(title.vi, siteName);
-const titleEn = formatTitle(title.en, siteName);
-const titleKm = formatTitle(title.km ?? title.en, siteName);
-const descKm = description.km ?? description.en;
+const safeTitle = {
+  vi: title?.vi ?? '',
+  en: title?.en ?? title?.vi ?? '',
+  km: title?.km,
+};
+const safeDescription = {
+  vi: description?.vi ?? '',
+  en: description?.en ?? description?.vi ?? '',
+  km: description?.km,
+};
+const titleVi = formatTitle(safeTitle.vi, siteName);
+const titleEn = formatTitle(safeTitle.en, siteName);
+const titleKm = formatTitle(safeTitle.km ?? safeTitle.en, siteName);
+const descKm = safeDescription.km ?? safeDescription.en;
 const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
 ---
 
@@ -48,8 +58,8 @@ const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
   data-seo-title-vi={titleVi}
   data-seo-title-en={titleEn}
   data-seo-title-km={titleKm}
-  data-seo-desc-vi={description.vi}
-  data-seo-desc-en={description.en}
+  data-seo-desc-vi={safeDescription.vi}
+  data-seo-desc-en={safeDescription.en}
   data-seo-desc-km={descKm}
 >
   <head>
@@ -110,7 +120,7 @@ const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
     </style>
 
     <title>{titleVi}</title>
-    <meta name="description" content={description.vi} />
+    <meta name="description" content={safeDescription.vi} />
 
     <link rel="canonical" href={canonical.href} />
     <link rel="alternate" hreflang="vi" href={canonical.href} />
@@ -123,20 +133,20 @@ const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
     <meta property="og:locale" content={siteSeo.locale} />
     <meta property="og:locale:alternate" content={siteSeo.localeAlternate} />
     <meta property="og:title" content={titleVi} />
-    <meta property="og:description" content={description.vi} />
+    <meta property="og:description" content={safeDescription.vi} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={imageUrl} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titleVi} />
-    <meta name="twitter:description" content={description.vi} />
+    <meta name="twitter:description" content={safeDescription.vi} />
     <meta name="twitter:image" content={imageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
 
     <slot name="head" />
 
-    <script is:inline define:vars={{ titleVi, titleEn, titleKm, descriptionVi: description.vi, descriptionEn: description.en, descriptionKm: descKm }}>
+    <script is:inline define:vars={{ titleVi, titleEn, titleKm, descriptionVi: safeDescription.vi, descriptionEn: safeDescription.en, descriptionKm: descKm }}>
       (function () {
         var pageTitle = { vi: titleVi, en: titleEn, km: titleKm };
         var pageDesc = { vi: descriptionVi, en: descriptionEn, km: descriptionKm };

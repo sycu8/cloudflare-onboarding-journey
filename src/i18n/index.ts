@@ -11,10 +11,11 @@ export const dictionaries: Record<Language, Dictionary> = {
   km: km as unknown as Dictionary,
 };
 
-export function pickLocalizedText(text: LocalizedString, lang: Language): string {
-  if (lang === 'en') return text.en;
-  if (lang === 'km') return text.km ?? text.en;
-  return text.vi;
+export function pickLocalizedText(text: LocalizedString | null | undefined, lang: Language): string {
+  if (!text) return '';
+  if (lang === 'en') return text.en ?? '';
+  if (lang === 'km') return text.km ?? text.en ?? '';
+  return text.vi ?? '';
 }
 
 export function pickPageMeta(text: PageMeta, lang: Language): string {

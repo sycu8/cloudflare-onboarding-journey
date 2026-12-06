@@ -20,6 +20,7 @@ import { exportNameFromSlug, fileStemFromSlug, resolveEditorialTargets } from '.
 import { applyScaffoldRegistration } from './blog-register-scaffold.mjs';
 import { createModels } from './lib/blog-review/models.mjs';
 import { runPipeline } from './lib/blog-review/pipeline.mjs';
+import { blogPostSchemaErrors } from './lib/blog-review/postSchema.mjs';
 import { buildCheckContext, ledgerPath, publishedSlugs, renderPostModule, reportPath, writeJson } from './lib/blog-review/repo.mjs';
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './lib/blog-review/rubric.mjs';
 import { cachedSourceFetcher, httpFetchText } from './lib/blog-review/sources.mjs';
@@ -45,6 +46,10 @@ export function parseMaxRounds(raw) {
  */
 export function writeApproved(repoRoot, result) {
   const { post, ledger } = result;
+  const schemaErrors = blogPostSchemaErrors(post);
+  if (schemaErrors.length) {
+    throw new Error(`refusing to write ${post?.slug || 'post'}: ${schemaErrors.slice(0, 4).join('; ')}`);
+  }
   const report = result.reports.at(-1);
   const stem = fileStemFromSlug(post.slug);
   const exportName = exportNameFromSlug(post.slug);

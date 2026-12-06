@@ -14,7 +14,7 @@ const href = blogPostPath(post.slug);
 const thumb =
   post.images?.[0]?.src ??
   (post.diagramSlugs?.[0] ? getDiagramBySlug(post.diagramSlugs[0])?.primaryImageUrl : undefined);
-const thumbAlt = post.images?.[0]?.alt.en ?? post.title.en;
+const thumbAlt = post.images?.[0]?.alt?.en ?? post.title?.en ?? post.slug;
 ---
 
 <article class="card flex h-full flex-col overflow-hidden p-0">
@@ -34,10 +34,10 @@ const thumbAlt = post.images?.[0]?.alt.en ?? post.title.en;
   <div class="flex flex-1 flex-col p-5">
     <div class="mb-3 flex flex-wrap items-center gap-2 text-xs">
       <span class="badge">
-        <LangText text={blogTopicLabels[post.topic]} />
+        <LangText text={blogTopicLabels[post.topic] ?? { vi: '', en: '' }} />
       </span>
       <span class="badge">
-        <LangText text={blogLevelLabels[post.level]} />
+        <LangText text={blogLevelLabels[post.level] ?? { vi: '', en: '' }} />
       </span>
       <time class="text-muted" datetime={post.date}>{post.date}</time>
       <span class="text-muted">

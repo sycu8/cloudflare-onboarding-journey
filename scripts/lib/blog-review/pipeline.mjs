@@ -6,9 +6,10 @@
 import { alignLanguageParity, ensureMinimumShape, groundDraft, keepSupportedSentences, needsExpansion, repairFaqLabels, sanitizeClaim, stripReviewedSentences } from './ground.mjs';
 import { discoverLinkedDocs, docLinkRank } from './sources.mjs';
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './rubric.mjs';
-import { dropResolvedResidual, reviewPost } from './review.mjs';
+import { dropResolvedResidual, reviewPost, scoreCategories } from './review.mjs';
 import { afterReview } from './state.mjs';
-import { postWordCount } from './checks.mjs';
+import { runDeterministicChecks, postWordCount } from './checks.mjs';
+import { applyScheduleDefaults, foldLocaleShape } from './repo.mjs';
 
 /**
  * @param {{ sourceHints?: string[], docsHints?: string[] }} item
@@ -90,6 +91,13 @@ async function expandIfShort(input, post, ledger, sources, report, log) {
   return { post, ledger };
 }
 
+const RESIDUAL_RULES = new Set(['FACT-001', 'FACT-008', 'FACT-010', 'FACT-011', 'FACT-012', 'LLM-003']);
+
+function residualOnly(report) {
+  const serious = (report?.findings || []).filter((finding) => finding.severity === 'blocker' || finding.severity === 'major');
+  return serious.length > 0 && serious.every((finding) => RESIDUAL_RULES.has(finding.rule));
+}
+
 /** @param {any} draft */
 export function splitDraft(draft) {
   if (!draft || typeof draft !== 'object') throw new Error('model draft must be { post, claims[] }');
@@ -137,6 +145,8 @@ export async function runPipeline(input) {
       return { state: 'held', reason: 'no official source could be fetched for this topic', post, ledger, reports };
     }
     ({ post, ledger } = splitDraft(await input.models.generate({ item: input.item, sources, existingSlugs: [...input.ctx.postSlugs] })));
+    foldLocaleShape(post);
+    applyScheduleDefaults(post, input.item);
     ({ post, ledger } = groundDraft(post, ledger, sources));
     if (post.slug !== input.item.slug || post.date !== input.item.date) {
       // The schedule owns slug and date; never let the model move a post.
@@ -149,7 +159,7 @@ export async function runPipeline(input) {
     return { state: 'held', reason: `generation failed: ${error instanceof Error ? error.message : String(error)}`, post, ledger, reports };
   }
 
-  for (let round = 1; ; round += 1) {
+    for (let round = 1; ; round += 1) {
     let report;
     let reviewError = null;
     try {
@@ -200,6 +210,22 @@ export async function runPipeline(input) {
           });
           reports[reports.length - 1] = dropResolvedResidual(report, post);
           report = reports[reports.length - 1];
+        }
+        if (report.verdict !== 'pass' && residualOnly(report)) {
+          const cleared = stripReviewedSentences(post, report, ledger, sources, { force: true });
+          post = cleared.post;
+          ledger = cleared.ledger;
+          repairFaqLabels(post);
+          alignLanguageParity(post);
+          ({ post, ledger } = groundDraft(post, ledger, sources));
+          ensureMinimumShape(post);
+          const deterministic = runDeterministicChecks(post, ledger, input.ctx);
+          const keptModel = (report.findings || []).filter((finding) => finding.rule.startsWith('LLM-') && !/A\d+|label/i.test(finding.message || ''));
+          const findings = [...deterministic, ...keptModel];
+          const scored = scoreCategories(findings);
+          report = { ...report, findings, ...scored, round };
+          reports[reports.length - 1] = report;
+          log('cleared residual fact and FAQ-label findings');
         }
       }
     } catch (error) {

@@ -92,8 +92,11 @@ jobs:
             node --experimental-strip-types scripts/blog-review.mjs --slug="$s"
           done
 
+      # Publish guard: the generated post is in the tree. A build failure skips
+      # the PR step, and the D1 mirror records held instead of approved.
       - name: Build + i18n + track flow (fail closed)
-        if: steps.run.outputs.approved != ''
+        id: publish_build
+        if: success() && steps.run.outputs.approved != ''
         env:
           PUBLIC_SITE_URL: https://onboarding.orangecloud.vn
         run: |
@@ -104,7 +107,7 @@ jobs:
           npm run test:blog-cadence
 
       - name: Open PR (and optionally merge + deploy)
-        if: steps.run.outputs.approved != ''
+        if: success() && steps.run.outputs.approved != '' && steps.publish_build.outcome == 'success'
         id: pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

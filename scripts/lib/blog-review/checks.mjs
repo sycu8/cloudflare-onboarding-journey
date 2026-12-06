@@ -15,6 +15,7 @@ import {
   STRUCTURE,
 } from './rubric.mjs';
 import { foldLocaleShape } from './repo.mjs';
+import { blogPostSchemaErrors } from './postSchema.mjs';
 import { CLAIMS_LEDGER_SCHEMA, validate } from './schema.mjs';
 import { isOfficialUrl } from './sources.mjs';
 
@@ -198,6 +199,9 @@ export function runDeterministicChecks(post, ledger, ctx) {
   }
 
   // ---------- BILINGUAL ----------
+  for (const issue of blogPostSchemaErrors(post)) {
+    add('I18N-001', 'bilingual', 'blocker', `Post schema: ${issue}`, undefined, 'Give every locale field both vi and en, and set topic and level.');
+  }
   if (!localeComplete(post.keywords)) {
     add('I18N-001', 'bilingual', 'blocker', 'Missing vi or en text.', 'keywords', 'Set keywords to { vi, en }.');
   }

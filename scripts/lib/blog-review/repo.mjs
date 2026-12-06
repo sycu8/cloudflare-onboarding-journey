@@ -140,6 +140,30 @@ export function foldLocaleShape(post) {
   return post;
 }
 
+/**
+ * Fill fields the schedule already decided when the model omits them.
+ * Locale strings are not invented here; a missing vi/en stays missing so
+ * schema validation can block the post.
+ * @param {any} post
+ * @param {any} item
+ */
+export function applyScheduleDefaults(post, item) {
+  if (!post || typeof post !== 'object') return post;
+  if (!post.topic && item?.topic) post.topic = item.topic;
+  if (!post.level && item?.level) post.level = item.level;
+  if (!post.readingMinutes) post.readingMinutes = 8;
+  if (!post.relatedTrack && item?.relatedTrack) post.relatedTrack = item.relatedTrack;
+  if ((!Array.isArray(post.relatedProductSlugs) || !post.relatedProductSlugs.length) && Array.isArray(item?.relatedProductSlugs)) {
+    post.relatedProductSlugs = item.relatedProductSlugs;
+  }
+  if (!Array.isArray(post.sources)) post.sources = [];
+  if (!Array.isArray(post.hubLinks)) post.hubLinks = [];
+  if (!Array.isArray(post.faq)) post.faq = [];
+  if (!Array.isArray(post.sections)) post.sections = [];
+  if (!Array.isArray(post.relatedPostSlugs)) post.relatedPostSlugs = [];
+  return post;
+}
+
 /** Keep only BlogPost fields, in a stable order. */
 export function cleanPost(post) {
   foldLocaleShape(post);
