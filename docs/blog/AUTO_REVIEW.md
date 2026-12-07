@@ -16,7 +16,7 @@ scheduled ─▶ generating ─▶ reviewing ──pass──▶ approved ─▶
 
 | Piece | Path |
 |---|---|
-| Workflow | `.github/workflows/blog-auto-publish.yml` (00:15 ICT daily + manual dispatch) |
+| Workflow | `.github/workflows/blog-auto-publish.yml` (every 2 hours at :37 UTC, plus manual dispatch). A pre-check skips the model when nothing is eligible. |
 | Orchestrator | `scripts/blog-auto.mjs` |
 | Reviewer CLI | `scripts/blog-review.mjs` (`npm run blog:review -- --slug=…`, `npm run blog:audit`) |
 | Rules + thresholds | `scripts/lib/blog-review/rubric.mjs`, `docs/blog/RUBRIC.md` |

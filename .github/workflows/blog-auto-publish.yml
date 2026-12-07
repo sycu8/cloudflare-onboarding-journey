@@ -17,10 +17,11 @@ name: Blog auto publish
 
 on:
   schedule:
-    # 00:15 Asia/Ho_Chi_Minh = 17:15 UTC previous day (after the queue date flips)
-    - cron: '15 17 * * *'
-    # 12:15 Asia/Ho_Chi_Minh, so a held backlog can move the same day
-    - cron: '15 5 * * *'
+    # Every 2 hours at :37 UTC, off the crowded top of the hour. A dropped
+    # GitHub cron slot is recovered by the next one. The precheck job exits
+    # without the model when today's post is already live and the backlog
+    # has nothing left under the attempt cap.
+    - cron: '37 */2 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -37,6 +38,9 @@ permissions:
   pull-requests: write
   actions: write
 
+# One publish at a time. A later cron waits instead of starting a second
+# generation of the same slug. cancel-in-progress stays false so a slow
+# review is never killed by the next slot.
 concurrency:
   group: blog-auto-publish
   cancel-in-progress: false
@@ -46,9 +50,39 @@ env:
   CF_ACCOUNT_ID_FALLBACK: 4c15704ef706b9c8954cd6f9feb678d8
 
 jobs:
+  precheck:
+    name: Pre-check
+    if: vars.BLOG_AUTO_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: production
+    outputs:
+      needed: ${{ steps.gate.outputs.needed }}
+      slugs: ${{ steps.gate.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Decide whether anything is eligible
+        id: gate
+        env:
+          OVERRIDE_DATE: ${{ inputs.date }}
+          OVERRIDE_SLUG: ${{ inputs.slug }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ env.D1_DATABASE_ID }}
+          CF_ACCOUNT_ID_FALLBACK: ${{ env.CF_ACCOUNT_ID_FALLBACK }}
+        run: node --experimental-strip-types scripts/blog-precheck.mjs
+
   pipeline:
     name: Generate, review, publish
-    if: vars.BLOG_AUTO_ENABLED == 'true'
+    needs: precheck
+    if: vars.BLOG_AUTO_ENABLED == 'true' && needs.precheck.outputs.needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     environment: production

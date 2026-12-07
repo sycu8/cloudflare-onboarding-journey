@@ -87,6 +87,10 @@ export async function processTargets(input) {
       results.push({ date: item.date, slug: item.slug, state: 'held', reason: `retry cap of ${MAX_ATTEMPTS} attempts reached`, files: [], attempts });
       continue;
     }
+    if (gate.ok && input.confirmUnpublished && !(await input.confirmUnpublished(item.slug))) {
+      results.push({ date: item.date, slug: item.slug, state: 'published', reason: 'already published or live', files: [], attempts: Number(item.attempts || 0) });
+      continue;
+    }
     if (!gate.ok) {
       results.push({ date: item.date, slug: item.slug, state: gate.state, reason: gate.reason, files: [], attempts });
       continue;
@@ -274,6 +278,12 @@ async function main() {
     today,
     published: publishedSlugs(root),
     live: picked.live,
+    async confirmUnpublished(slug) {
+      if (publishedSlugs(root).has(slug)) return false;
+      if (process.env.BLOG_SKIP_LIVE_CHECK === '1') return true;
+      const liveNow = await liveSlugSet([slug]);
+      return !liveNow.has(slug);
+    },
     async run(item) {
       if (!models.configured) {
         return { state: 'held', reason: 'model not configured (BLOG_LLM_MODEL / AI token); failing closed', files: [] };
