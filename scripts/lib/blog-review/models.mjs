@@ -28,7 +28,10 @@ export function createModels(root, env = process.env) {
   return {
     name: cfg.model || null,
     configured: cfg.configured,
-    async generate({ item, sources, existingSlugs = [] }) {
+    async generate({ item, sources, existingSlugs = [], repair = false }) {
+      const shape = repair
+        ? '\n\nYour previous reply was rejected. Return one JSON object shaped exactly {"post":{...},"claims":[...]} and nothing else.'
+        : '';
       return chatJson(
         {
           system: prompt('blog-generate'),
@@ -37,7 +40,7 @@ export function createModels(root, env = process.env) {
             `ALLOWED diagramSlugs: ${diagrams.join(', ')}`,
             `ALLOWED relatedPostSlugs: ${existingSlugs.join(', ')}`,
             `SOURCE EXCERPTS:\n${sourcesBlock(sources)}`,
-          ].join('\n\n'),
+          ].join('\n\n') + shape,
         },
         { env, maxOutputTokens: 16384 },
       );

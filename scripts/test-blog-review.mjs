@@ -14,7 +14,7 @@ import { runPipeline } from './lib/blog-review/pipeline.mjs';
 import { applyScheduleDefaults, buildCheckContext, foldLocaleShape, renderPostModule } from './lib/blog-review/repo.mjs';
 import { blogPostSchemaErrors } from './lib/blog-review/postSchema.mjs';
 import { dropResolvedResidual, quoteCoversClaim, reviewPost, scoreCategories } from './lib/blog-review/review.mjs';
-import { repairFaqLabels } from './lib/blog-review/ground.mjs';
+import { normalizeClaimId, repairFaqLabels, sanitizeClaim } from './lib/blog-review/ground.mjs';
 import { CATEGORIES } from './lib/blog-review/rubric.mjs';
 import { REVIEW_REPORT_SCHEMA, validate } from './lib/blog-review/schema.mjs';
 import { cachedSourceFetcher, candidateFetchUrls, isOfficialUrl, quoteFound } from './lib/blog-review/sources.mjs';
@@ -209,6 +209,8 @@ assert.ok(rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), roun
 const oddVerdict = async ({ ledger }) => ({ claims: ledger.claims.map((c) => ({ id: c.id, verdict: c.id === 'C1' ? 'mostly-true' : 'supported' })), uncitedClaims: [], findings: [] });
 assert.ok(rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: oddVerdict, requireModel: true })).findings).has('FACT-011'), 'unknown verdict downgrades that claim');
 assert.ok(!rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: oddVerdict, requireModel: true })).findings).has('FACT-009'), 'unknown verdict does not reject the whole review');
+const aliasedIds = async ({ ledger }) => ({ claims: ledger.claims.map((c) => ({ id: `claim-${String(c.id).replace(/^C/i, '')}`, verdict: 'supported' })), uncitedClaims: [], findings: [] });
+assert.ok(!rules((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: aliasedIds, requireModel: true })).findings).has('FACT-009'), 'claim-1 is normalized to C1');
 const throws = async () => { throw new Error('HTTP 500'); };
 assert.equal((await reviewPost({ post: goodPost(), ledger: goodLedger(), round: 1, ctx, fetchSource: fakeFetch, llmReview: throws, requireModel: true })).verdict, 'fail');
 
@@ -276,6 +278,29 @@ const moved = await runPipeline({ item, models: { ...modelsFixOnce, generate: as
 assert.equal(moved.post.slug, item.slug, 'schedule owns slug/date');
 
 assert.equal((await runPipeline({ item, models: { ...modelsFixOnce, generate: throws }, fetchSource: fakeFetch, ctx })).state, 'held');
+let shapeTries = 0;
+const shapeRetried = await runPipeline({
+  item: { ...item, topic: 'ai', level: 'entry' },
+  models: {
+    ...modelsFixOnce,
+    generate: async (call) => {
+      shapeTries += 1;
+      if (shapeTries === 1) return { nope: true };
+      assert.equal(call.repair, true);
+      const post = goodPost();
+      post.topic = 'AI Crawl Control';
+      post.level = 'Beginner';
+      return { post, claims: goodLedger().claims.map((claim, index) => ({ ...claim, id: index === 0 ? 'claim-1' : claim.id })) };
+    },
+  },
+  fetchSource: fakeFetch,
+  ctx,
+});
+assert.equal(shapeRetried.state, 'approved', shapeRetried.reason);
+assert.equal(shapeTries, 2);
+assert.equal(shapeRetried.post.topic, 'ai');
+assert.equal(shapeRetried.post.level, 'entry');
+assert.ok(shapeRetried.ledger.claims.every((claim) => /^C\d{1,3}$/.test(claim.id)));
 assert.equal((await runPipeline({ item: { ...item, sourceHints: [], docsHints: ['https://developers.cloudflare.com/nope/'] }, models: modelsFixOnce, fetchSource: fakeFetch, ctx })).state, 'held', 'no sources → held');
 assert.equal((await runPipeline({ item, models: { ...modelsFixOnce, fix: throws, generate: async () => ({ post: stillBroken(), claims: goodLedger().claims }) }, fetchSource: fakeFetch, ctx })).state, 'held');
 
@@ -520,5 +545,20 @@ delete scheduled.level;
 applyScheduleDefaults(scheduled, { topic: 'workers', level: 'entry' });
 assert.equal(scheduled.topic, 'workers');
 assert.equal(blogPostSchemaErrors(goodPost()).length, 0);
+const coerced = goodPost();
+coerced.topic = 'AI Crawl Control';
+coerced.level = 'Beginner';
+applyScheduleDefaults(coerced, { topic: 'ai', level: 'entry' });
+assert.equal(coerced.topic, 'ai');
+assert.equal(coerced.level, 'entry');
+const kept = goodPost();
+kept.topic = 'security';
+applyScheduleDefaults(kept, { topic: 'ai', level: 'entry' });
+assert.equal(kept.topic, 'security', 'a valid enum is not replaced by the schedule');
+assert.equal(normalizeClaimId('claim-1'), 'C1');
+assert.equal(normalizeClaimId('C01'), 'C01');
+assert.equal(normalizeClaimId('c2'), 'C2');
+assert.equal(sanitizeClaim({ id: 'c2', location: 's0.p0', text: 'x', sourceUrl: DOC, quote: QUOTE, verdict: 'supported' }).id, 'C2');
+assert.equal('verdict' in sanitizeClaim({ id: 'C2', text: 'x', verdict: 'supported' }), false);
 
 console.log('test-blog-review: all assertions passed');

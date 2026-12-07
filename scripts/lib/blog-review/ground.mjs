@@ -110,12 +110,32 @@ function words(text) {
     .filter((word) => word.length > 2);
 }
 
+/**
+ * Claim ids must match `C` plus 1–3 digits. Models often emit `claim-1`,
+ * `c1`, or a bare number. An id with no usable number is left blank so the
+ * ledger can assign the next free `C<n>`.
+ * @param {unknown} id
+ */
+export function normalizeClaimId(id) {
+  const raw = String(id ?? '').trim();
+  if (/^C\d{1,3}$/.test(raw)) return raw;
+  const loose = raw.match(/^c(\d{1,3})$/i);
+  const digits = loose?.[1] || raw.match(/(\d{1,3})/)?.[1];
+  if (!digits) return '';
+  const n = Number(digits);
+  if (!Number.isInteger(n) || n < 0 || n > 999) return '';
+  return `C${n}`;
+}
+
 /** Keep only the ledger fields the fact gate accepts. Models sometimes add verdict. */
 export function sanitizeClaim(claim) {
   /** @type {Record<string, string>} */
   const next = {};
   for (const key of CLAIM_KEYS) {
-    if (claim && claim[key] != null) next[key] = claim[key];
+    if (claim && claim[key] != null && claim[key] !== '') {
+      next[key] = key === 'id' ? normalizeClaimId(claim[key]) : String(claim[key]);
+      if (key === 'id' && !next[key]) delete next[key];
+    }
   }
   return next;
 }
