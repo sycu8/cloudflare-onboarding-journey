@@ -19,6 +19,8 @@ on:
   schedule:
     # 00:15 Asia/Ho_Chi_Minh = 17:15 UTC previous day (after the queue date flips)
     - cron: '15 17 * * *'
+    # 12:15 Asia/Ho_Chi_Minh, so a held backlog can move the same day
+    - cron: '15 5 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -48,8 +50,11 @@ jobs:
     name: Generate, review, publish
     if: vars.BLOG_AUTO_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     environment: production
+    outputs:
+      merged: ${{ steps.pr.outputs.merged }}
+      merge_sha: ${{ steps.pr.outputs.merge_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -133,10 +138,10 @@ jobs:
           SHA=$(git rev-parse HEAD)
           if [ "${AUTO_MERGE:-}" = "true" ]; then
             gh pr merge "$BRANCH" --squash --match-head-commit "$SHA" --delete-branch
-            # Pushes made with GITHUB_TOKEN do not trigger other workflows,
-            # so dispatch Deploy explicitly. It does not add an approval step.
-            gh workflow run deploy.yml --ref main -f target=production -f ref=main
+            # A GITHUB_TOKEN merge does not start the push-triggered Deploy
+            # workflow. The deploy-production job below calls it instead.
             echo "merged=true" >> "$GITHUB_OUTPUT"
+            echo "merge_sha=$(git rev-parse origin/main 2>/dev/null || echo main)" >> "$GITHUB_OUTPUT"
           else
             echo "merged=false" >> "$GITHUB_OUTPUT"
           fi
@@ -175,3 +180,13 @@ jobs:
         run: |
           test -f /tmp/blog-auto/result.json || exit 0
           node --experimental-strip-types scripts/blog-auto.mjs --notify=/tmp/blog-auto/result.json
+
+  deploy-production:
+    name: Deploy production after auto-merge
+    needs: pipeline
+    if: always() && needs.pipeline.outputs.merged == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      target: production
+      ref: main
+    secrets: inherit

@@ -7,6 +7,7 @@ import { alignLanguageParity, ensureMinimumShape, groundDraft, keepSupportedSent
 import { discoverLinkedDocs, docLinkRank } from './sources.mjs';
 import { MAX_REVIEW_ROUNDS_DEFAULT } from './rubric.mjs';
 import { dropResolvedResidual, reviewPost, scoreCategories } from './review.mjs';
+import { healStep } from './heal.mjs';
 import { afterReview } from './state.mjs';
 import { runDeterministicChecks, postWordCount } from './checks.mjs';
 import { applyScheduleDefaults, foldLocaleShape } from './repo.mjs';
@@ -96,6 +97,32 @@ const RESIDUAL_RULES = new Set(['FACT-001', 'FACT-008', 'FACT-010', 'FACT-011', 
 function residualOnly(report) {
   const serious = (report?.findings || []).filter((finding) => finding.severity === 'blocker' || finding.severity === 'major');
   return serious.length > 0 && serious.every((finding) => RESIDUAL_RULES.has(finding.rule));
+}
+
+async function healAndRescore(input, post, ledger, report, sources, log) {
+  const translate = input.models?.translate;
+  for (const step of ['empty', 'uncited', 'faq']) {
+    const healed = await healStep({ post, ledger, report, sources, translate, step });
+    if (!healed.changed) continue;
+    const grounded = groundDraft(post, ledger, sources);
+    post = grounded.post;
+    ledger = grounded.ledger;
+    post.slug = input.item.slug;
+    post.date = input.item.date;
+    ledger.slug = input.item.slug;
+    ensureMinimumShape(post);
+    const deterministic = runDeterministicChecks(post, ledger, input.ctx);
+    const modelFindings = (report.findings || []).filter((finding) => {
+      if (!String(finding.rule || '').startsWith('LLM-')) return false;
+      return !healed.cleared.some((item) => item.rule === finding.rule && (item.location || '') === (finding.location || ''));
+    });
+    const findings = [...deterministic, ...modelFindings];
+    const scored = scoreCategories(findings);
+    report = { ...report, findings, claims: ledger.claims || report.claims, ...scored };
+    log(`healed ${step} → ${report.verdict} overall ${report.overallScore}`);
+    if (report.verdict === 'pass') break;
+  }
+  return { post, ledger, report };
 }
 
 /** @param {any} draft */
@@ -230,6 +257,11 @@ export async function runPipeline(input) {
       }
     } catch (error) {
       reviewError = error instanceof Error ? error.message : String(error);
+    }
+    if (round >= maxRounds && report?.verdict === 'fail') {
+      ({ post, ledger, report } = await healAndRescore(input, post, ledger, report, sources, log));
+      reports[reports.length - 1] = report;
+      if (report?.verdict === 'pass') reviewError = null;
     }
     const decision = afterReview({ verdict: report?.verdict, error: reviewError, round, maxRounds });
     log(`round ${round}: ${report?.verdict ?? 'error'} → ${decision.next} (${decision.reason})`);
