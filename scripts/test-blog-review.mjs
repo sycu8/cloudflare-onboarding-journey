@@ -22,7 +22,7 @@ import { afterReview, canStart, normalizeStatus } from './lib/blog-review/state.
 import { chatJson, extractJson, llmConfig } from './lib/llm.mjs';
 import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved } from './blog-auto.mjs';
 import { healStep } from './lib/blog-review/heal.mjs';
-import { noteWithAttempts, parseAttempts, selectRunQueue } from './lib/blog-review/queue.mjs';
+import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
 import { publishedOnDisk } from './blog-on-approve.mjs';
 import { countBlogWordsIsCorrupted } from './blog-register-scaffold.mjs';
@@ -345,6 +345,41 @@ const heldOnly = selectRunQueue({
   editorial: [{ slug: 'hyperdrive-ket-noi-postgres-nhanh-hon', status: 'held', note: 'attempts=1' }],
 });
 assert.equal(heldOnly[0].slug, 'hyperdrive-ket-noi-postgres-nhanh-hon', 'a D1 held slug is picked even when it is outside the named backlog');
+const openNow = precheckDecision({ queue: schedule, today: '2026-12-07', published: new Set(), live: new Set(), editorial: [] });
+assert.equal(openNow.needed, true);
+assert.deepEqual(openNow.targets.map((item) => item.slug), ['workers-static-assets-frontend', 'waiting-room-bao-ve-khi-traffic-bung']);
+const idle = precheckDecision({
+  queue: schedule,
+  today: '2026-12-07',
+  published: new Set(schedule.filter((item) => item.date < '2026-12-07').map((item) => item.slug)),
+  live: new Set(['workers-static-assets-frontend']),
+  editorial: [],
+});
+assert.equal(idle.needed, false);
+assert.match(idle.reason, /skip/);
+const backlogOnly = precheckDecision({
+  queue: schedule,
+  today: '2026-12-07',
+  published: new Set(),
+  live: new Set(['workers-static-assets-frontend']),
+  editorial: [],
+});
+assert.equal(backlogOnly.needed, true);
+assert.equal(backlogOnly.targets[0].slug, 'waiting-room-bao-ve-khi-traffic-bung');
+const raced = [];
+const racedResult = await processTargets({
+  queue,
+  targets: [{ date: '2026-11-22', slug: 'snippets-javascript-tren-edge', attempts: 1 }],
+  env: { BLOG_AUTO_ENABLED: 'true' },
+  selectors: {},
+  today: '2026-11-22',
+  published: new Set(),
+  confirmUnpublished: async () => false,
+  run: async () => { raced.push('ran'); return { state: 'approved', reason: 'ok', files: [] }; },
+});
+assert.deepEqual(raced, []);
+assert.equal(racedResult[0].state, 'published');
+assert.equal(racedResult[0].attempts, 1, 'a slug that became live is not charged another attempt');
 
 const emptySide = goodPost();
 emptySide.sections[0].paragraphs[0] = { vi: 'Workers KV là khoá toàn cục, độ trễ thấp.', en: '' };
