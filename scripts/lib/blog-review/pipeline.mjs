@@ -171,7 +171,19 @@ export async function runPipeline(input) {
     if (!Object.keys(sources).length) {
       return { state: 'held', reason: 'no official source could be fetched for this topic', post, ledger, reports };
     }
-    ({ post, ledger } = splitDraft(await input.models.generate({ item: input.item, sources, existingSlugs: [...input.ctx.postSlugs] })));
+    try {
+      ({ post, ledger } = splitDraft(await input.models.generate({ item: input.item, sources, existingSlugs: [...input.ctx.postSlugs] })));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (!message.includes('{ post, claims[] }')) throw error;
+      log('generation shape rejected; retrying once');
+      ({ post, ledger } = splitDraft(await input.models.generate({
+        item: input.item,
+        sources,
+        existingSlugs: [...input.ctx.postSlugs],
+        repair: true,
+      })));
+    }
     foldLocaleShape(post);
     applyScheduleDefaults(post, input.item);
     ({ post, ledger } = groundDraft(post, ledger, sources));

@@ -12,6 +12,7 @@ import {
   SEVERITY_PENALTY,
 } from './rubric.mjs';
 import { LLM_REVIEW_SCHEMA, REVIEW_REPORT_SCHEMA, validate } from './schema.mjs';
+import { normalizeClaimId } from './ground.mjs';
 import { isOfficialUrl, normalizeText, quoteFound } from './sources.mjs';
 
 const VERDICT_BATCH = 4;
@@ -33,8 +34,30 @@ export function quoteCoversClaim(claimText, quote) {
   return content.filter((word) => have.has(word)).length / content.length >= 0.6;
 }
 
-function coerceReview(raw) {
+function nextFreeId(seen) {
+  let n = 1;
+  while (seen.has(`C${n}`)) n += 1;
+  return `C${n}`;
+}
+
+function normalizeReviewIds(raw, ledgerIds) {
+  if (!raw || !Array.isArray(raw.claims)) return;
+  const wanted = (ledgerIds || []).map((id) => normalizeClaimId(id)).filter(Boolean);
+  const seen = new Set();
+  for (const claim of raw.claims) {
+    if (!claim || typeof claim !== 'object') continue;
+    let id = normalizeClaimId(claim.id);
+    if (!id || seen.has(id)) {
+      id = wanted.find((candidate) => !seen.has(candidate)) || nextFreeId(seen);
+    }
+    claim.id = id;
+    seen.add(id);
+  }
+}
+
+function coerceReview(raw, ledgerIds = []) {
   const allowedVerdicts = new Set(['supported', 'contradicted', 'unverifiable', 'outdated']);
+  normalizeReviewIds(raw, ledgerIds);
   if (raw && Array.isArray(raw.claims)) {
     for (const claim of raw.claims) {
       if (!claim || typeof claim !== 'object') continue;
@@ -148,7 +171,7 @@ export async function reviewPost(input) {
         sources: sourceText,
         claimIds: subset.map((claim) => claim.id),
       });
-      const parsed = coerceReview(raw);
+      const parsed = coerceReview(raw, subset.map((claim) => claim.id));
       if (parsed.errors) {
         schemaFailed = true;
         add('FACT-009', 'factual', 'blocker', `Model review output invalid: ${parsed.errors.slice(0, 3).join('; ')}`);

@@ -147,10 +147,42 @@ export function foldLocaleShape(post) {
  * @param {any} post
  * @param {any} item
  */
+const TOPICS = ['ai', 'security', 'cdn', 'workers', 'developer-platform'];
+const LEVELS = ['entry', 'intermediate'];
+const TOPIC_ALIASES = {
+  'artificial-intelligence': 'ai',
+  'machine-learning': 'ai',
+  developerplatform: 'developer-platform',
+  'dev-platform': 'developer-platform',
+  'developer-platforms': 'developer-platform',
+};
+const LEVEL_ALIASES = {
+  beginner: 'entry',
+  intro: 'entry',
+  introductory: 'entry',
+  basic: 'entry',
+  newcomer: 'entry',
+  mid: 'intermediate',
+  medium: 'intermediate',
+};
+
+/** Map a model value onto a schema enum, or use the schedule value when it is not one. */
+export function coerceEnum(value, allowed, aliases, fallback) {
+  const norm = (input) => String(input || '').trim().toLowerCase().replace(/[\s_]+/g, '-');
+  const pick = (input) => {
+    const key = norm(input);
+    if (allowed.includes(key)) return key;
+    return aliases[key] || '';
+  };
+  return pick(value) || pick(fallback) || undefined;
+}
+
 export function applyScheduleDefaults(post, item) {
   if (!post || typeof post !== 'object') return post;
-  if (!post.topic && item?.topic) post.topic = item.topic;
-  if (!post.level && item?.level) post.level = item.level;
+  const topic = coerceEnum(post.topic, TOPICS, TOPIC_ALIASES, item?.topic);
+  if (topic) post.topic = topic;
+  const level = coerceEnum(post.level, LEVELS, LEVEL_ALIASES, item?.level);
+  if (level) post.level = level;
   if (!post.readingMinutes) post.readingMinutes = 8;
   if (!post.relatedTrack && item?.relatedTrack) post.relatedTrack = item.relatedTrack;
   if ((!Array.isArray(post.relatedProductSlugs) || !post.relatedProductSlugs.length) && Array.isArray(item?.relatedProductSlugs)) {
