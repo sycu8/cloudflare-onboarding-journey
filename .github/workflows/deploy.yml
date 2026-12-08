@@ -47,6 +47,7 @@ permissions:
   contents: read
   deployments: write
   pull-requests: write
+  actions: write
 
 env:
   NODE_VERSION: '22'
@@ -301,4 +302,11 @@ jobs:
             sleep 20
           done
           # Custom domain is not smoke-tested in CI — GitHub Actions egress often gets HTTP 403 (WAF).
+
+      - name: Nudge blog auto-publish if its cron was skipped
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/blog-nudge.mjs
 

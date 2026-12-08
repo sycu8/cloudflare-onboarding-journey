@@ -22,6 +22,11 @@ on:
     # without the model when today's post is already live and the backlog
     # has nothing left under the attempt cap.
     - cron: '37 */2 * * *'
+  workflow_run:
+    # Blog on approve still runs when the publish cron is dropped. This
+    # starts the same precheck; the model runs only when a post is eligible.
+    workflows: ["Blog on approve"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       date:
@@ -71,8 +76,8 @@ jobs:
       - name: Decide whether anything is eligible
         id: gate
         env:
-          OVERRIDE_DATE: ${{ inputs.date }}
-          OVERRIDE_SLUG: ${{ inputs.slug }}
+          OVERRIDE_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
+          OVERRIDE_SLUG: ${{ github.event_name == 'workflow_dispatch' && inputs.slug || '' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_DATABASE_ID: ${{ env.D1_DATABASE_ID }}
@@ -108,8 +113,8 @@ jobs:
       - name: Generate + review + fix
         id: run
         env:
-          OVERRIDE_DATE: ${{ inputs.date }}
-          OVERRIDE_SLUG: ${{ inputs.slug }}
+          OVERRIDE_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
+          OVERRIDE_SLUG: ${{ github.event_name == 'workflow_dispatch' && inputs.slug || '' }}
           BLOG_AUTO_ENABLED: ${{ vars.BLOG_AUTO_ENABLED }}
           BLOG_REQUIRE_EMAIL_APPROVAL: ${{ vars.BLOG_REQUIRE_EMAIL_APPROVAL }}
           BLOG_REVIEW_MAX_ROUNDS: ${{ vars.BLOG_REVIEW_MAX_ROUNDS }}

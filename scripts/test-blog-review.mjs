@@ -23,6 +23,7 @@ import { chatJson, extractJson, llmConfig } from './lib/llm.mjs';
 import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved } from './blog-auto.mjs';
 import { healStep } from './lib/blog-review/heal.mjs';
 import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
+import { shouldNudgePublish } from './blog-nudge.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
 import { publishedOnDisk } from './blog-on-approve.mjs';
 import { countBlogWordsIsCorrupted } from './blog-register-scaffold.mjs';
@@ -595,5 +596,12 @@ assert.equal(normalizeClaimId('C01'), 'C01');
 assert.equal(normalizeClaimId('c2'), 'C2');
 assert.equal(sanitizeClaim({ id: 'c2', location: 's0.p0', text: 'x', sourceUrl: DOC, quote: QUOTE, verdict: 'supported' }).id, 'C2');
 assert.equal('verdict' in sanitizeClaim({ id: 'C2', text: 'x', verdict: 'supported' }), false);
+
+const now = Date.parse('2026-12-08T00:00:00Z');
+assert.equal(shouldNudgePublish([], now).dispatch, true);
+assert.equal(shouldNudgePublish([{ status: 'completed', createdAt: '2026-12-07T20:00:00Z' }], now).dispatch, true, 'a run older than 2 hours can be nudged');
+assert.equal(shouldNudgePublish([{ status: 'completed', createdAt: '2026-12-07T23:00:00Z' }], now).dispatch, false);
+assert.equal(shouldNudgePublish([{ status: 'in_progress', createdAt: '2026-12-07T18:00:00Z' }], now).dispatch, false);
+assert.equal(shouldNudgePublish([{ status: 'queued', createdAt: '2026-12-07T18:00:00Z' }], now).dispatch, false);
 
 console.log('test-blog-review: all assertions passed');
