@@ -164,11 +164,12 @@ jobs:
           set -euo pipefail
           git config user.name 'blog-editorial-bot'
           git config user.email 'onboarding@orangecloud.vn'
-          BRANCH="blog-auto/$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+          # One branch per run attempt. A rerun must not reuse the branch
+          # the previous attempt already pushed. Never force-push.
+          BRANCH=$(node --experimental-strip-types scripts/blog-publish-ref.mjs)
           git checkout -b "$BRANCH"
           git add -- src/data/blogPosts src/data/blogReviews src/data/blog.ts
           git commit -m "blog: publish ${APPROVED} (auto-reviewed)"
-          # New branch name per run: never force-push.
           git push -u origin "HEAD:refs/heads/${BRANCH}"
           {
             echo "Auto-generated and auto-reviewed posts: \`${APPROVED}\`"
@@ -176,7 +177,15 @@ jobs:
             echo "Every Cloudflare claim maps to a verbatim quote on an official page (see \`src/data/blogReviews/<slug>.review.json\`)."
             echo "Rubric: docs/blog/RUBRIC.md. Re-review, build, verify:i18n and test:track-flow passed in run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."
           } > /tmp/pr-body.md
-          gh pr create --base main --head "$BRANCH" --title "Blog: ${APPROVED} (auto-reviewed)" --body-file /tmp/pr-body.md
+          if ! gh pr create --base main --head "$BRANCH" --title "Blog: ${APPROVED} (auto-reviewed)" --body-file /tmp/pr-body.md > /tmp/pr-create.out 2> /tmp/pr-create.err; then
+            cat /tmp/pr-create.err >&2
+            HINT=$(node --experimental-strip-types scripts/blog-publish-ref.mjs hint /tmp/pr-create.err || true)
+            if [ -n "$HINT" ]; then
+              echo "::error title=Actions cannot open pull requests::$HINT"
+            fi
+            exit 1
+          fi
+          cat /tmp/pr-create.out
           SHA=$(git rev-parse HEAD)
           if [ "${AUTO_MERGE:-}" = "true" ]; then
             gh pr merge "$BRANCH" --squash --match-head-commit "$SHA" --delete-branch

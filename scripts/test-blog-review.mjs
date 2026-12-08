@@ -24,6 +24,7 @@ import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved 
 import { healStep } from './lib/blog-review/heal.mjs';
 import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { shouldNudgePublish } from './blog-nudge.mjs';
+import { actionsPrPermissionHint, publishBranchName } from './blog-publish-ref.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
 import { publishedOnDisk } from './blog-on-approve.mjs';
 import { countBlogWordsIsCorrupted } from './blog-register-scaffold.mjs';
@@ -620,5 +621,12 @@ assert.equal(shouldNudgePublish([
   at('startup_failure', '2026-12-07T19:00:00Z'),
   at('startup_failure', '2026-12-07T23:21:00Z'),
 ], now).dispatch, true, 'failures older than 2 hours do not count toward the cap');
+
+assert.equal(publishBranchName({ runId: '47979982416', attempt: '1', day: '20261208' }), 'blog-auto/20261208-47979982416-1');
+assert.equal(publishBranchName({ runId: '47979982416', attempt: '2', day: '20261208' }), 'blog-auto/20261208-47979982416-2');
+assert.equal(publishBranchName({ runId: '47979982416', day: '20261208' }), 'blog-auto/20261208-47979982416-1');
+const permissionError = 'pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)';
+assert.match(actionsPrPermissionHint(permissionError), /Allow GitHub Actions to create and approve pull requests/);
+assert.equal(actionsPrPermissionHint('branch already exists'), '');
 
 console.log('test-blog-review: all assertions passed');
