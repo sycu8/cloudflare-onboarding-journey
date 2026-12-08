@@ -1,0 +1,75 @@
+{
+  "slug": "zaraz-third-party-script-gon-hon",
+  "claims": [
+    {
+      "id": "C2",
+      "location": "s1.p1",
+      "text": "You can add new third‑party tools and load them into your website through the Cloudflare dashboard.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "You can add new third-party tools and load them into your website through the Cloudflare dashboard."
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "In the Cloudflare dashboard, go to the Tag Setup page.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "In the Cloudflare dashboard, go to the Tag Setup page."
+    },
+    {
+      "id": "C4",
+      "location": "s2.p0",
+      "text": "Zaraz relies on events, triggers and actions to determine when to load the tools you need in your website, and what action they need to perform.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "Zaraz relies on events, triggers and actions to determine when to load the tools you need in your website, and what action they need to perform."
+    },
+    {
+      "id": "C5",
+      "location": "s3.p0",
+      "text": "Zaraz is available to all Cloudflare users, across all tiers.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
+      "quote": "Zaraz is available to all Cloudflare users, across all tiers."
+    },
+    {
+      "id": "C6",
+      "location": "faq0.q",
+      "text": "Zaraz is available to all Cloudflare users, across all tiers.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
+      "quote": "Zaraz is available to all Cloudflare users, across all tiers."
+    },
+    {
+      "id": "C7",
+      "location": "faq1.q",
+      "text": "Before being able to use Zaraz, it is recommended that you proxy your website through Cloudflare.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "Before being able to use Zaraz, it is recommended that you proxy your website through Cloudflare."
+    },
+    {
+      "id": "C8",
+      "location": "faq2.q",
+      "text": "system.consent Object Key‑value object containing the current consent status from the Zaraz Consent Manager.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/reference/context/",
+      "quote": "system.consent Object Key-value object containing the current consent status from the Zaraz Consent Manager."
+    },
+    {
+      "id": "C1",
+      "location": "description",
+      "text": "You can add a new tool directly in the Cloudflare dashboard.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "You can add new third-party tools and load them into your website through the Cloudflare dashboard."
+    },
+    {
+      "id": "C9",
+      "location": "s0.p0",
+      "text": "You can add a new tool directly in the Cloudflare dashboard.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "You can add new third-party tools and load them into your website through the Cloudflare dashboard."
+    },
+    {
+      "id": "C10",
+      "location": "faq0.a",
+      "text": "Yes, Zaraz is available to all Cloudflare users, across all tiers.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
+      "quote": "Zaraz is available to all Cloudflare users, across all tiers."
+    }
+  ]
+}
