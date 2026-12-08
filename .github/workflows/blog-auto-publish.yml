@@ -175,8 +175,8 @@ jobs:
           # the previous attempt already pushed. Never force-push.
           BRANCH=$(node --experimental-strip-types scripts/blog-publish-ref.mjs)
           git checkout -b "$BRANCH"
-          node --experimental-strip-types scripts/blog-plan.mjs
           node --experimental-strip-types scripts/blog-cadence-log.mjs
+          node --experimental-strip-types scripts/blog-plan.mjs
           git add -- src/data/blogPosts src/data/blogReviews src/data/blog.ts src/data/blogCadence.json src/data/blogSchedule.data.json docs/blog/PLAN.md
           git commit -m "blog: publish ${APPROVED} (auto-reviewed)"
           git push -u origin "HEAD:refs/heads/${BRANCH}"

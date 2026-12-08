@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { cadenceDecision, ictDay, mergePublishRecords, todayInVietnam } from './lib/blog-review/cadence.mjs';
+import { cadenceDecision, mergePublishRecords, todayInVietnam } from './lib/blog-review/cadence.mjs';
 
 export const NUDGE_WINDOW_MS = 2 * 60 * 60 * 1000;
 export const MAX_FAILED_NUDGES = 3;
@@ -65,16 +65,7 @@ function postRecords(root) {
     const text = readFileSync(path.join(dir, file), 'utf8');
     const slug = text.match(/slug:\s*'([^']+)'/)?.[1];
     const date = text.match(/date:\s*'([^']+)'/)?.[1];
-    let gitOn = '';
-    if (slug) {
-      try {
-        const stamped = execFileSync('git', ['log', '-1', '--format=%cI', '--', path.join('src/data/blogPosts', file)], { cwd: root, encoding: 'utf8' }).trim();
-        gitOn = ictDay(stamped);
-      } catch {
-        gitOn = '';
-      }
-    }
-    if (slug) records.push({ slug, date: date || '', gitOn });
+    if (slug) records.push({ slug, date: date || '' });
   }
   return records;
 }

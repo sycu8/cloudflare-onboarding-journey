@@ -25,7 +25,7 @@ import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved 
 import { healStep } from './lib/blog-review/heal.mjs';
 import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { shouldNudgePublish } from './blog-nudge.mjs';
-import { assignPublishSlots, cadenceDecision, capForRun, mergePublishRecords, recordShipped, weekday } from './lib/blog-review/cadence.mjs';
+import { assignPublishSlots, cadenceDecision, capForRun, countThisWeek, mergePublishRecords, recordShipped, weekday } from './lib/blog-review/cadence.mjs';
 import { acceptCandidates, isNearDuplicate, isOfficialDocsUrl } from './lib/blog-review/planner.mjs';
 import { afterMainPushRejected, prCreateBlocked, publishBranchName } from './blog-publish-ref.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
@@ -708,7 +708,11 @@ const afterFullWeek = assignPublishSlots({
   count: 8,
 });
 assert.deepEqual(afterFullWeek.map((item) => item.date), ['2026-12-15', '2026-12-18', '2026-12-22', '2026-12-25', '2026-12-29', '2027-01-01', '2027-01-05', '2027-01-08']);
-assert.equal(mergePublishRecords([{ slug: 'stream', date: '2026-11-13', gitOn: '2026-12-08' }], { published: [] }, [])[0].publishedOn, '2026-12-08');
+assert.equal(mergePublishRecords([{ slug: 'stream', date: '2026-11-13', gitOn: '2026-12-08' }], { published: [] }, [])[0].publishedOn, '', 'a git stamp is not a ship day');
+const shallowClone = Array.from({ length: 33 }, (_, index) => ({ slug: `old-${index}`, date: '2026-08-01', gitOn: '2026-12-08' }));
+const depth1 = mergePublishRecords(shallowClone, { published: [{ slug: 'old-0', on: '2026-12-08' }] }, []);
+assert.equal(countThisWeek(depth1, '2026-12-08'), 1, 'one shallow commit must not fill the week');
+assert.notEqual(cadenceDecision({ today: '2026-12-08', records: depth1 }).reason, 'skip: weekly cap');
 assert.equal(capForRun({ explicit: true, force: false, today: '2026-12-08', records: shippedToday }).reason, 'skip: weekly cap');
 assert.equal(capForRun({ explicit: true, force: true, today: '2026-12-08', records: shippedToday }).reason, 'force');
 const nudgeCli = spawnSync(process.execPath, ['--experimental-strip-types', 'scripts/blog-nudge.mjs'], {

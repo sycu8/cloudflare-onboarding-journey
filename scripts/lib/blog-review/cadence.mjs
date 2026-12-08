@@ -123,13 +123,14 @@ export function assignPublishSlots(input) {
 
 /**
  * Real ship day, in order: the cadence log, then D1 updated_at for a
- * published row, then the git commit day of the post file.
+ * published row. A schedule date or a git commit time is not a ship day.
+ * Shallow clones stamp every file with the latest commit, so git is ignored.
  */
 export function mergePublishRecords(posts, log, editorial) {
   const bySlug = new Map();
   for (const post of posts || []) {
     if (!post?.slug) continue;
-    bySlug.set(post.slug, { slug: post.slug, date: post.date || '', publishedOn: post.gitOn || '' });
+    bySlug.set(post.slug, { slug: post.slug, date: post.date || '', publishedOn: '' });
   }
   for (const row of editorial || []) {
     if (row?.status !== 'published' || !row.slug) continue;
