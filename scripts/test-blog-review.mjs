@@ -4,6 +4,7 @@
  * Offline and deterministic (fake fetch and fake models).
  */
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -24,7 +25,7 @@ import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved 
 import { healStep } from './lib/blog-review/heal.mjs';
 import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { shouldNudgePublish } from './blog-nudge.mjs';
-import { assignPublishSlots, cadenceDecision, mergePublishRecords, recordShipped, weekday } from './lib/blog-review/cadence.mjs';
+import { assignPublishSlots, cadenceDecision, capForRun, mergePublishRecords, recordShipped, weekday } from './lib/blog-review/cadence.mjs';
 import { acceptCandidates, isNearDuplicate, isOfficialDocsUrl } from './lib/blog-review/planner.mjs';
 import { afterMainPushRejected, prCreateBlocked, publishBranchName } from './blog-publish-ref.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
@@ -697,5 +698,26 @@ const accepted = await acceptCandidates([
 ], existingTopics, async (url) => ({ status: url.includes('spectrum') ? 404 : 200 }));
 assert.deepEqual(accepted.map((item) => item.slug), ['turnstile-forms']);
 assert.equal(accepted[0].sources[0], 'https://developers.cloudflare.com/turnstile/');
+const shippedToday = ['waiting-room', 'zaraz', 'stream', 'transform'].map((slug) => ({ slug, publishedOn: '2026-12-08' }));
+assert.equal(cadenceDecision({ today: '2026-12-08', records: shippedToday }).reason, 'skip: weekly cap');
+assert.equal(cadenceDecision({ today: '2026-12-13', records: shippedToday }).reason, 'skip: weekly cap');
+const afterFullWeek = assignPublishSlots({
+  topics: ['hyperdrive', 'browser', 'shield', 'snippets', 'cache', 'gateway', 'warp', 'crawl'].map((slug) => ({ slug, topic: 'cdn' })),
+  today: '2026-12-08',
+  records: shippedToday,
+  count: 8,
+});
+assert.deepEqual(afterFullWeek.map((item) => item.date), ['2026-12-15', '2026-12-18', '2026-12-22', '2026-12-25', '2026-12-29', '2027-01-01', '2027-01-05', '2027-01-08']);
+assert.equal(mergePublishRecords([{ slug: 'stream', date: '2026-11-13', gitOn: '2026-12-08' }], { published: [] }, [])[0].publishedOn, '2026-12-08');
+assert.equal(capForRun({ explicit: true, force: false, today: '2026-12-08', records: shippedToday }).reason, 'skip: weekly cap');
+assert.equal(capForRun({ explicit: true, force: true, today: '2026-12-08', records: shippedToday }).reason, 'force');
+const nudgeCli = spawnSync(process.execPath, ['--experimental-strip-types', 'scripts/blog-nudge.mjs'], {
+  cwd: root,
+  encoding: 'utf8',
+  env: { PATH: process.env.PATH || '', HOME: process.env.HOME || '' },
+});
+assert.equal(/ReferenceError/.test(`${nudgeCli.stdout}${nudgeCli.stderr}`), false, nudgeCli.stderr);
+assert.equal(nudgeCli.status, 0, nudgeCli.stderr);
+assert.match(nudgeCli.stdout, /skip: weekly cap/);
 
 console.log('test-blog-review: all assertions passed');

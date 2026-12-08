@@ -7,10 +7,11 @@
  *
  *   node --experimental-strip-types scripts/blog-plan.mjs
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignPublishSlots, todayInVietnam } from './lib/blog-review/cadence.mjs';
+import { execFileSync } from 'node:child_process';
+import { assignPublishSlots, ictDay, mergePublishRecords, todayInVietnam } from './lib/blog-review/cadence.mjs';
 import { chatJson, llmConfig } from './lib/llm.mjs';
 import { acceptCandidates } from './lib/blog-review/planner.mjs';
 
@@ -78,14 +79,27 @@ if (unpublished.length < MIN_BACKLOG) {
   if (added.length) writeFileSync(path.join(root, 'src/data/blogSchedule.data.json'), `${JSON.stringify(queue, null, 2)}\n`);
 }
 
-const posts = [...published].map((slug) => {
-  const item = queue.find((row) => row.slug === slug);
-  return { slug, date: item?.date || '' };
-});
+const posts = [];
+for (const file of readdirSync(path.join(root, 'src/data/blogPosts'))) {
+  if (!file.endsWith('.ts')) continue;
+  const text = readFileSync(path.join(root, 'src/data/blogPosts', file), 'utf8');
+  const slug = text.match(/slug:\s*'([^']+)'/)?.[1];
+  const date = text.match(/date:\s*'([^']+)'/)?.[1];
+  if (!slug) continue;
+  let gitOn = '';
+  try {
+    gitOn = ictDay(execFileSync('git', ['log', '-1', '--format=%cI', '--', path.join('src/data/blogPosts', file)], { cwd: root, encoding: 'utf8' }).trim());
+  } catch {
+    gitOn = '';
+  }
+  posts.push({ slug, date: date || '', gitOn });
+}
+const cadencePath = path.join(root, 'src/data/blogCadence.json');
+const cadenceLog = existsSync(cadencePath) ? JSON.parse(readFileSync(cadencePath, 'utf8')) : { published: [] };
 const planned = assignPublishSlots({
   topics: queue.filter((item) => !published.has(item.slug)),
   today: todayInVietnam(),
-  records: posts,
+  records: mergePublishRecords(posts, cadenceLog, []),
   count: 8,
 });
 const lines = [

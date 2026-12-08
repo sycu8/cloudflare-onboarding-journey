@@ -22,11 +22,6 @@ on:
     # backup when GitHub drops this cron. The precheck still enforces the
     # weekly cap, so a backup run cannot publish a third post.
     - cron: '37 1 * * 2,5'
-  workflow_run:
-    # Blog on approve still runs when the publish cron is dropped. This
-    # starts the same precheck; the model runs only when a post is eligible.
-    workflows: ["Blog on approve"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       date:
@@ -37,6 +32,11 @@ on:
         description: One slug or comma-separated slugs (backfill)
         required: false
         default: ''
+      force:
+        description: Skip the weekly cap for this explicit slug or date
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -81,6 +81,7 @@ jobs:
         env:
           OVERRIDE_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
           OVERRIDE_SLUG: ${{ github.event_name == 'workflow_dispatch' && inputs.slug || '' }}
+          OVERRIDE_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == true && 'true' || '' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_DATABASE_ID: ${{ env.D1_DATABASE_ID }}
@@ -118,6 +119,7 @@ jobs:
         env:
           OVERRIDE_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
           OVERRIDE_SLUG: ${{ github.event_name == 'workflow_dispatch' && inputs.slug || '' }}
+          OVERRIDE_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == true && 'true' || '' }}
           BLOG_AUTO_ENABLED: ${{ vars.BLOG_AUTO_ENABLED }}
           BLOG_REQUIRE_EMAIL_APPROVAL: ${{ vars.BLOG_REQUIRE_EMAIL_APPROVAL }}
           BLOG_REVIEW_MAX_ROUNDS: ${{ vars.BLOG_REVIEW_MAX_ROUNDS }}
@@ -160,6 +162,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APPROVED: ${{ steps.run.outputs.approved }}
           AUTO_MERGE: ${{ vars.BLOG_AUTO_MERGE }}
+          BLOG_LLM_MODEL: ${{ vars.BLOG_LLM_MODEL }}
+          BLOG_AI_GATEWAY_ID: ${{ vars.BLOG_AI_GATEWAY_ID }}
+          BLOG_AI_API_TOKEN: ${{ secrets.BLOG_AI_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
           git config user.name 'blog-editorial-bot'
@@ -168,8 +175,9 @@ jobs:
           # the previous attempt already pushed. Never force-push.
           BRANCH=$(node --experimental-strip-types scripts/blog-publish-ref.mjs)
           git checkout -b "$BRANCH"
+          node --experimental-strip-types scripts/blog-plan.mjs
           node --experimental-strip-types scripts/blog-cadence-log.mjs
-          git add -- src/data/blogPosts src/data/blogReviews src/data/blog.ts src/data/blogCadence.json
+          git add -- src/data/blogPosts src/data/blogReviews src/data/blog.ts src/data/blogCadence.json src/data/blogSchedule.data.json docs/blog/PLAN.md
           git commit -m "blog: publish ${APPROVED} (auto-reviewed)"
           git push -u origin "HEAD:refs/heads/${BRANCH}"
           {

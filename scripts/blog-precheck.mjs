@@ -11,7 +11,8 @@
 import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cadenceDecision, mergePublishRecords } from './lib/blog-review/cadence.mjs';
+import { execFileSync } from 'node:child_process';
+import { capForRun, ictDay, mergePublishRecords } from './lib/blog-review/cadence.mjs';
 import { publishedSlugs } from './lib/blog-review/repo.mjs';
 import { MAX_POSTS_PER_RUN, isPublishBlocked, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 
@@ -36,7 +37,7 @@ async function loadEditorial(env) {
     const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${dbId}/query`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sql: 'SELECT date, slug, status, note FROM blog_editorial', params: [] }),
+      body: JSON.stringify({ sql: 'SELECT date, slug, status, note, updated_at FROM blog_editorial', params: [] }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return { rows: [], source: `http-${res.status}` };
@@ -67,6 +68,7 @@ async function liveSlugSet(slugs) {
 const queue = JSON.parse(readFileSync(path.join(root, 'src/data/blogSchedule.data.json'), 'utf8'));
 const explicitDate = arg('date') || process.env.OVERRIDE_DATE || '';
 const explicitSlug = arg('slug') || process.env.OVERRIDE_SLUG || '';
+const force = (arg('force') || process.env.OVERRIDE_FORCE || '') === 'true';
 const today = explicitDate && !explicitDate.includes(',') ? explicitDate : todayVn();
 const published = publishedSlugs(root);
 const { rows: editorial, source: d1 } = await loadEditorial(process.env);
@@ -86,7 +88,16 @@ function postRecords() {
     const text = readFileSync(path.join(dir, file), 'utf8');
     const slug = text.match(/slug:\s*'([^']+)'/)?.[1];
     const date = text.match(/date:\s*'([^']+)'/)?.[1];
-    if (slug) records.push({ slug, date: date || '' });
+    let gitOn = '';
+    if (slug) {
+      try {
+        const stamped = execFileSync('git', ['log', '-1', '--format=%cI', '--', path.join('src/data/blogPosts', file)], { cwd: root, encoding: 'utf8' }).trim();
+        gitOn = ictDay(stamped);
+      } catch {
+        gitOn = '';
+      }
+    }
+    if (slug) records.push({ slug, date: date || '', gitOn });
   }
   return records;
 }
@@ -94,8 +105,8 @@ function postRecords() {
 const cadencePath = path.join(root, 'src/data/blogCadence.json');
 const cadenceLog = existsSync(cadencePath) ? JSON.parse(readFileSync(cadencePath, 'utf8')) : { published: [] };
 const records = mergePublishRecords(postRecords(), cadenceLog, editorial);
-const cadence = explicitTargets ? { due: true, reason: 'explicit' } : cadenceDecision({ today, records });
-if (!explicitTargets && !cadence.due) {
+const cadence = capForRun({ explicit: Boolean(explicitTargets), force, today, records });
+if (!cadence.due) {
   console.log(`precheck today=${today} d1=${d1}`);
   console.log(`precheck needed=false ${cadence.reason}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'needed=false\nslugs=\n');

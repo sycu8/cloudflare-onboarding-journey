@@ -44,13 +44,18 @@ export function ictDay(timestamp) {
   return todayInVietnam(date);
 }
 
+/** The day the post actually shipped. The schedule date is not a publish day. */
+export function shipDay(record) {
+  return record?.publishedOn || '';
+}
+
 export function countThisWeek(records, today) {
   const { mon, sun } = weekSlots(today);
   const seen = new Set();
   for (const record of records || []) {
-    const days = [record.date, record.publishedOn].filter(Boolean);
-    if (!days.some((day) => day >= mon && day <= sun)) continue;
-    seen.add(record.slug || days.join('|'));
+    const day = shipDay(record);
+    if (!day || day < mon || day > sun) continue;
+    seen.add(record.slug || day);
   }
   return seen.size;
 }
@@ -58,9 +63,8 @@ export function countThisWeek(records, today) {
 export function lastPublishedDay(records) {
   let last = '';
   for (const record of records || []) {
-    for (const day of [record.publishedOn, record.date]) {
-      if (day && day > last) last = day;
-    }
+    const day = shipDay(record);
+    if (day && day > last) last = day;
   }
   return last;
 }
@@ -77,7 +81,10 @@ export function cadenceDecision(input) {
   const dueSlots = [slots.tue, slots.fri].filter((slot) => slot <= today);
   const fills = (slot) => {
     const end = slot === slots.tue ? slots.fri : addDays(slots.sun, 1);
-    return records.some((record) => [record.date, record.publishedOn].filter(Boolean).some((day) => day >= slot && day < end));
+    return records.some((record) => {
+      const day = shipDay(record);
+      return day && day >= slot && day < end;
+    });
   };
   const open = dueSlots.find((slot) => !fills(slot)) || '';
   if (!open) return { due: false, reason: 'skip: no slot due', count, slot: '' };
@@ -114,27 +121,37 @@ export function assignPublishSlots(input) {
   return planned;
 }
 
+/**
+ * Real ship day, in order: the cadence log, then D1 updated_at for a
+ * published row, then the git commit day of the post file.
+ */
 export function mergePublishRecords(posts, log, editorial) {
   const bySlug = new Map();
   for (const post of posts || []) {
     if (!post?.slug) continue;
-    bySlug.set(post.slug, { slug: post.slug, date: post.date || '' });
-  }
-  for (const row of log?.published || []) {
-    if (!row?.slug) continue;
-    const current = bySlug.get(row.slug) || { slug: row.slug, date: '' };
-    if (row.on) current.publishedOn = row.on;
-    bySlug.set(row.slug, current);
+    bySlug.set(post.slug, { slug: post.slug, date: post.date || '', publishedOn: post.gitOn || '' });
   }
   for (const row of editorial || []) {
     if (row?.status !== 'published' || !row.slug) continue;
-    const current = bySlug.get(row.slug) || { slug: row.slug, date: row.date || '' };
+    const current = bySlug.get(row.slug) || { slug: row.slug, date: row.date || '', publishedOn: '' };
     const on = ictDay(row.updated_at || row.updatedAt);
-    if (on && (!current.publishedOn || on > current.publishedOn)) current.publishedOn = on;
+    if (on) current.publishedOn = on;
     if (!current.date && row.date) current.date = row.date;
     bySlug.set(row.slug, current);
   }
+  for (const row of log?.published || []) {
+    if (!row?.slug) continue;
+    const current = bySlug.get(row.slug) || { slug: row.slug, date: '', publishedOn: '' };
+    if (row.on) current.publishedOn = row.on;
+    bySlug.set(row.slug, current);
+  }
   return [...bySlug.values()];
+}
+
+/** Explicit slug/date skips the cap only when force is set. */
+export function capForRun({ explicit, force, today, records }) {
+  if (explicit && force) return { due: true, reason: 'force', count: 0, slot: '' };
+  return cadenceDecision({ today, records });
 }
 
 export function recordShipped(log, entries) {
