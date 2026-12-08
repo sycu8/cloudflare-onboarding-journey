@@ -1,23 +1,11 @@
 /**
- * What the scheduled publish run will generate. Today's post comes first.
- * Held and unpublished backlog posts follow, oldest schedule date first.
+ * What the scheduled publish run will generate. One post per run.
+ * Today's schedule row comes first, then older unpublished rows.
  * Already-published slugs and slugs that have used their attempt budget
- * are never selected.
+ * are never selected. The weekly cap is applied by the precheck before this.
  */
-export const MAX_POSTS_PER_RUN = 2;
+export const MAX_POSTS_PER_RUN = 1;
 export const MAX_ATTEMPTS = 5;
-
-export const BACKLOG_SLUGS = [
-  'warp-client-ket-noi-thiet-bi',
-  'ai-crawl-control-bot-ai',
-  'workers-static-assets-frontend',
-  'snippets-javascript-tren-edge',
-  'waiting-room-bao-ve-khi-traffic-bung',
-  'zaraz-third-party-script-gon-hon',
-  'stream-video-cdn-cho-nguoi-moi',
-  'transform-rules-sua-header-url',
-  'api-shield-bao-ve-api-schema',
-];
 
 export function parseAttempts(note) {
   const match = String(note || '').match(/attempts=(\d+)/);
@@ -60,10 +48,8 @@ export function selectRunQueue(input) {
     chosen.push({ ...item, attempts: attemptsFor(editorial, item.slug) });
   };
   push((input.queue || []).find((item) => item.date === input.today));
-  const heldSlugs = new Set(editorial.filter((row) => row.status === 'held' || row.status === 'approved').map((row) => row.slug));
   const backlog = (input.queue || [])
     .filter((item) => item.date < input.today)
-    .filter((item) => BACKLOG_SLUGS.includes(item.slug) || heldSlugs.has(item.slug))
     .sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug));
   for (const item of backlog) push(bySlug.get(item.slug));
   return chosen;
@@ -76,6 +62,10 @@ export function selectRunQueue(input) {
  * @param {{ queue: any[], today: string, published?: Set<string>, live?: Set<string>, editorial?: any[], explicitTargets?: any[] | null, limit?: number, maxAttempts?: number }} input
  */
 export function precheckDecision(input) {
+  const cadence = input.cadence;
+  if (!Array.isArray(input.explicitTargets) && cadence && cadence.due === false) {
+    return { needed: false, targets: [], reason: cadence.reason };
+  }
   const published = input.published || new Set();
   const live = input.live || new Set();
   const editorial = input.editorial || [];
