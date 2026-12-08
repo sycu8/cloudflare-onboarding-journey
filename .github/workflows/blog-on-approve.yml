@@ -25,6 +25,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: blog-on-approve
@@ -71,3 +72,10 @@ jobs:
           INPUT_DATE: ${{ inputs.date }}
           INPUT_SLUG: ${{ inputs.slug }}
         run: node scripts/blog-on-approve.mjs
+
+      - name: Nudge blog auto-publish if its cron was skipped
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/blog-nudge.mjs
