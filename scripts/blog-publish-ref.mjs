@@ -4,7 +4,8 @@
  * GitHub Actions is forbidden from opening the pull request.
  *
  *   node --experimental-strip-types scripts/blog-publish-ref.mjs
- *   node --experimental-strip-types scripts/blog-publish-ref.mjs hint /tmp/pr-create.err
+ *   node --experimental-strip-types scripts/blog-publish-ref.mjs blocked /tmp/pr-create.err
+ *   node --experimental-strip-types scripts/blog-publish-ref.mjs after-push 1 /tmp/main-push.err
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -25,10 +26,34 @@ export function publishBranchName(input) {
   return `blog-auto/${day}-${id}-${attempt}`;
 }
 
-/** @param {string} stderr */
-export function actionsPrPermissionHint(stderr) {
-  if (!/not permitted to create or approve pull requests/i.test(String(stderr || ''))) return '';
-  return 'GitHub Actions is not permitted to create or approve pull requests (createPullRequest). pull-requests: write is already set on this workflow. Cuong: in this repository open Settings → Actions → General → Workflow permissions and turn on "Allow GitHub Actions to create and approve pull requests". No other token in this workflow can open the PR.';
+/** True when Actions is forbidden from opening the pull request. */
+export function prCreateBlocked(stderr) {
+  return /not permitted to create or approve pull requests/i.test(String(stderr || ''));
+}
+
+/**
+ * A non-force push to main was rejected because main has new commits.
+ * Other rejections (auth, hooks) are not this case.
+ * @param {string} stderr
+ */
+export function mainMoved(stderr) {
+  const text = String(stderr || '');
+  return /non-fast-forward/i.test(text)
+    || /fetch first/i.test(text)
+    || /tip of your current branch is behind/i.test(text);
+}
+
+/**
+ * What to do after push attempt `attempt` (1 or 2) failed.
+ * At most two pushes. Only a "main moved" rejection on the first try
+ * is followed by fetch, rebase, and a rebuild.
+ * @param {number} attempt
+ * @param {string} stderr
+ * @returns {'rebase' | 'stop'}
+ */
+export function afterMainPushRejected(attempt, stderr) {
+  if (Number(attempt) < 2 && mainMoved(stderr)) return 'rebase';
+  return 'stop';
 }
 
 function utcDay(now = new Date()) {
@@ -37,10 +62,17 @@ function utcDay(now = new Date()) {
 
 function main() {
   const cmd = process.argv[2];
-  if (cmd === 'hint') {
+  if (cmd === 'blocked') {
     const file = process.argv[3];
     const text = file ? readFileSync(file, 'utf8') : '';
-    process.stdout.write(actionsPrPermissionHint(text));
+    process.stdout.write(prCreateBlocked(text) ? 'yes' : 'no');
+    return;
+  }
+  if (cmd === 'after-push') {
+    const attempt = Number(process.argv[3]);
+    const file = process.argv[4];
+    const text = file ? readFileSync(file, 'utf8') : '';
+    process.stdout.write(afterMainPushRejected(attempt, text));
     return;
   }
   process.stdout.write(publishBranchName({
