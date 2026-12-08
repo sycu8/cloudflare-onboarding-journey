@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "rubricVersion": "2026-11-22.1",
+  "slug": "transform-rules-sua-header-url",
+  "date": "2026-11-16",
+  "round": 3,
+  "reviewedAt": "2026-12-08T04:49:14.362Z",
+  "reviewer": {
+    "deterministic": true,
+    "model": "@cf/openai/gpt-oss-120b",
+    "network": true
+  },
+  "verdict": "pass",
+  "overallScore": 100,
+  "categories": {
+    "factual": {
+      "score": 100,
+      "threshold": 100,
+      "pass": true
+    },
+    "structure": {
+      "score": 100,
+      "threshold": 80,
+      "pass": true
+    },
+    "bilingual": {
+      "score": 100,
+      "threshold": 80,
+      "pass": true
+    },
+    "seo": {
+      "score": 100,
+      "threshold": 80,
+      "pass": true
+    },
+    "code": {
+      "score": 100,
+      "threshold": 90,
+      "pass": true
+    },
+    "images": {
+      "score": 100,
+      "threshold": 90,
+      "pass": true
+    },
+    "diagrams": {
+      "score": 100,
+      "threshold": 90,
+      "pass": true
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "You can use Managed Transforms to quickly add security or location headers.",
+      "location": "s0.p2",
+      "sourceUrl": "https://developers.cloudflare.com/rules/transform/managed-transforms/reference/",
+      "quote": "Yes No Edit page Report issue On this page Overview Important remarks HTTP request headers Add bot protection headers Add TLS client auth headers Add visitor location headers Add \"True-Client-IP\" header Remove visitor IP headers Add leaked credentials checks header Add malicious uploads detection header HTTP response headers Remove \"X-Powered-By\" headers Add security headers Edit page Report issue Rules / Overview Examples Configuration Rules Overview Create a rule in the dashboard Create a rule via API Available settings Response body inspection Examples Overview Define a single configuration rule using Terraform Snippets Overview How it works Create in the dashboard Configure via API Configure using Terraform Examples Troubleshooting When to use Snippets vs Workers Transform Rules Overview Rewrite URLs Overview Create a rule in the dashboard Create a rule via API Create a rule using Terraform ↗︎ Reference URL rewrite parameters Available fields and functions Modify request headers Overview Create a rule in the dashboard Create a rule via API Create a rule using Terraform ↗︎ Reference Format of header names and values Available fields and functions API parameter reference Modify response headers Overview Create a rule in the dashboard Create a rule via API Create a rule using Terraform ↗︎ Reference Format of header names and values Available fields and functions API parameter reference Managed Transforms Overview Configure Managed Transforms Available Managed Transforms Troubleshooting Examples Overview Sign requests to private S3 and GCS buckets Add a request header for subrequests from other zones Add a request header with the current bot score Add a response header with a static value Add a wildcard CORS response header Add request header with a static value Normalize encoded slashes in URL path Remove a request header Remove a response header Rewrite blog archive URLs Rewrite image paths with several URL segments Rewrite page path for visitors in specific countries Rewrite path for object storage bucket Rewrite path of archived blog posts Rewrite path of moved section of a website Rewrite URL query string Set a response header with the current bot score Set response header with a static value Redirects Overview Single Redirects Overview Create rule in the dashboard Create rule via API Create rule using Terraform Available settings Bulk Redirects Overview Concepts How it works Create in the dashboard Create via API Configure using Terraform Reference URL redirect parameters Supported URL components Available fields and functions CSV file format API JSON objects FAQ Examples Overview Perform mobile redirects Redirect a website section to a subdomain Redirect admin area requests to HTTPS Redirect from root to WWW Redirect from WWW to root Redirect local visitors to specific subdomains Redirect requests for a domain to a new domain Redirect requests from one country to a domain Redirect requests from one domain to another Redirect requests to a different hostname Redirect visitors from one country to a subdomain Redirect visitors to a new page URL Remove locale from URL path Origin Rules Overview Create a rule in the dashboard Create a rule via API Examples Overview Change the destination port Change the HTTP Host header and DNS record Define a single origin rule using Terraform Tutorials Overview Change URI path and Host header Point to Pages with a custom domain Point to R2 bucket with a custom domain Available settings API parameter reference FAQ Cache Rules ↗︎ Cloud Connector Overview Configure a rule in the dashboard Configure a rule via API Configure rules using Terraform Supported cloud providers Examples Overview Route /images to an S3 Bucket Route /images to an S3 Bucket using Terraform Send EU visitors to a Google Cloud Storage bucket Serve /static-assets from Azure Blob Storage Custom Errors Overview Edit Error Pages Create custom error rules Example rules Common API calls Reference Parameters Error tokens Error page types Troubleshooting Compression Rules Overview Create a rule in the dashboard Create a rule via API Available settings Examples Overview Disable Brotli compression Disable compression for AVIF images Enable Zstandard compression for default content types Use Gzip compression for CSV files Use only Brotli compression for a specific path Page Rules Overview Manage How to URL forwarding Reference Settings Additional reference Wildcard matching Recommended rules Troubleshooting General Billing and subscription URL normalization Overview How it works Configure in the dashboard Settings Examples Rules simulator Beta Overview Use Rules simulator Limitations Changelog Reference Rules language ↗︎ Troubleshooting Page Rules migration guide Changelog Agent resources Agent setup ↗︎ Cloudflare Skills ↗︎ Code Mode MCP Server ↗︎ Domain-specific MCP Servers ↗︎ MCP Rules llms.txt ↗︎ Rules llms-full.txt ↗︎ Cloudflare Docs llms.txt ↗︎ Cloudflare Docs llms-full.txt ↗︎ Getting started Plans Contact sales Partners Find a partner Startups Under attack?",
+      "quoteFound": true,
+      "verdict": "supported"
+    }
+  ],
+  "findings": [],
+  "sourcesChecked": [
+    {
+      "url": "https://developers.cloudflare.com/rules/transform/examples/add-request-header-subrequest-other-zone/",
+      "official": true,
+      "status": 200
+    },
+    {
+      "url": "https://developers.cloudflare.com/rules/transform/managed-transforms/reference/",
+      "official": true,
+      "status": 200
+    },
+    {
+      "url": "https://developers.cloudflare.com/rules/transform/request-header-modification/reference/header-format/",
+      "official": true,
+      "status": 200
+    },
+    {
+      "url": "https://developers.cloudflare.com/rules/transform/request-header-modification/reference/fields-functions/",
+      "official": true,
+      "status": 200
+    },
+    {
+      "url": "https://developers.cloudflare.com/rules/transform/",
+      "official": true,
+      "status": 200
+    }
+  ]
+}

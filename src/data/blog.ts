@@ -34,6 +34,8 @@ import { postEmailRoutingVaEmailWorkers } from './blogPosts/email-routing-va-ema
 import { postArgoSmartRoutingGiamDoTre } from './blogPosts/argo-smart-routing-giam-do-tre';
 import { postWaitingRoomBaoVeKhiTrafficBung } from './blogPosts/waiting-room-bao-ve-khi';
 import { postZarazThirdPartyScriptGonHon } from './blogPosts/zaraz-third-party-script-gon';
+import { postStreamVideoCdnChoNguoiMoi } from './blogPosts/stream-video-cdn-cho-nguoi';
+import { postTransformRulesSuaHeaderUrl } from './blogPosts/transform-rules-sua-header-url';
 
 export type BlogTopic = 'ai' | 'security' | 'cdn' | 'workers' | 'developer-platform';
 export type BlogLevel = 'entry' | 'intermediate';
@@ -173,6 +175,8 @@ export const blogPosts: BlogPost[] = [
   postArgoSmartRoutingGiamDoTre,
   postWaitingRoomBaoVeKhiTrafficBung,
   postZarazThirdPartyScriptGonHon,
+  postStreamVideoCdnChoNguoiMoi,
+  postTransformRulesSuaHeaderUrl,
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 export function getBlogPost(slug: string): BlogPost | undefined {

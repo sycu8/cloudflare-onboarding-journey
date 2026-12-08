@@ -1,0 +1,82 @@
+{
+  "slug": "stream-video-cdn-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C0",
+      "location": "s0.p0",
+      "text": "Cloudflare Stream lets you or your end users upload, store, encode, and deliver live and on‑demand video with one API, without configuring or maintaining infrastructure.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/",
+      "quote": "Cloudflare Stream lets you or your end users upload, store, encode, and deliver live and on-demand video with one API, without configuring or maintaining infrastructure."
+    },
+    {
+      "id": "C4",
+      "location": "s2.p0",
+      "text": "Stream bills on two dimensions only: minutes of video stored and minutes of video delivered.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/pricing/",
+      "quote": "description: Cloudflare Stream pricing for minutes of video stored and minutes of video delivered."
+    },
+    {
+      "id": "C15",
+      "location": "s2.p0",
+      "text": "Ingress (sending your content to us) and encoding are always free.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/pricing/",
+      "quote": "Ingress (sending your content to us) and encoding are always free."
+    },
+    {
+      "id": "C16",
+      "location": "s2.p0",
+      "text": "Bandwidth is already included in \"video delivered\" with no additional egress fees.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/pricing/",
+      "quote": "Bandwidth is already included in \"video delivered\" with no additional egress (traffic/bandwidth) fees."
+    },
+    {
+      "id": "C7",
+      "location": "s2.p0",
+      "text": "You can upload videos using the API or directly on the Stream page of the Cloudflare dashboard.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/get-started/",
+      "quote": "You can upload videos using the API or directly on the Stream page of the Cloudflare dashboard."
+    },
+    {
+      "id": "C8",
+      "location": "s3.p0",
+      "text": "Poll the API until `readyToStream` is true or use a webhook for notification.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/get-started/",
+      "quote": "You should poll the Stream API until readyToStream is true , or use webhooks to be notified when a video is ready for streaming."
+    },
+    {
+      "id": "C1",
+      "location": "description",
+      "text": "Cloudflare Stream is a serverless video service that lets you upload, store, encode, and deliver live and on‑demand video with a single API.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/",
+      "quote": "Cloudflare Stream lets you or your end users upload, store, encode, and deliver live and on-demand video with one API, without configuring or maintaining infrastructure."
+    },
+    {
+      "id": "C2",
+      "location": "excerpt",
+      "text": "Cloudflare Stream lets you upload, encode and deliver video with a single API, no custom server setup required.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/",
+      "quote": "Cloudflare Stream lets you or your end users upload, store, encode, and deliver live and on-demand video with one API, without configuring or maintaining infrastructure."
+    },
+    {
+      "id": "C9",
+      "location": "s2.p0",
+      "text": "You can poll the API until `readyToStream` is true or use a webhook for notification.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/get-started/",
+      "quote": "You should poll the Stream API until readyToStream is true , or use webhooks to be notified when a video is ready for streaming."
+    },
+    {
+      "id": "C17",
+      "location": "s3.p1",
+      "text": "Let users in your app upload videos directly to Stream with a unique, one‑time upload URL.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/",
+      "quote": "Let users in your app upload videos directly to Stream with a unique, one-time upload URL."
+    },
+    {
+      "id": "C3",
+      "location": "s1.p2",
+      "text": "You can check how much storage you have and how much you have used on the Stream page of the Cloudflare dashboard.",
+      "sourceUrl": "https://developers.cloudflare.com/stream/pricing/",
+      "quote": "You can check how much storage you have and how much you have used on the Stream page of the Cloudflare dashboard."
+    }
+  ]
+}
