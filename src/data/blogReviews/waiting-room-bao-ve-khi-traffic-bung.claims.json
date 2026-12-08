@@ -1,0 +1,54 @@
+{
+  "slug": "waiting-room-bao-ve-khi-traffic-bung",
+  "claims": [
+    {
+      "id": "C10",
+      "location": "faq0.a",
+      "text": "One basic waiting room is included in all Business and Enterprise plans.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/plans/",
+      "quote": "One basic waiting room is included in all Business and Enterprise plans."
+    },
+    {
+      "id": "C11",
+      "location": "s2.p0",
+      "text": "Advanced Waiting Room customers can also specify multiple hostname and path combinations for the same zone.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/get-started/",
+      "quote": "Advanced Waiting Room customers can also specify multiple hostname and path combinations for the same zone."
+    },
+    {
+      "id": "C2",
+      "location": "faq1.a",
+      "text": "Enable **SEO Crawler Bypassing** in the Dashboard or via API.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/reference/best-practices/",
+      "quote": "To avoid this, you can enable SEO Crawler Bypassing from the Waiting Room dashboard or via API."
+    },
+    {
+      "id": "C1",
+      "location": "s2.p1",
+      "text": "When you have multiple waiting rooms, the one with the most specific sub‑path takes precedence.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/reference/best-practices/",
+      "quote": "Additionally, if you have multiple waiting rooms, the waiting room with the most specific subpath takes precedence."
+    },
+    {
+      "id": "C12",
+      "location": "s3.p0",
+      "text": "Add additional hostnames and/or paths to your waiting room coverage.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/reference/configuration-settings/",
+      "quote": "Add additional hostnames and/or paths to your waiting room coverage."
+    },
+    {
+      "id": "C13",
+      "location": "s3.p1",
+      "text": "Additional hostnames must be within the same zone.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/reference/configuration-settings/",
+      "quote": "Additional hostnames must be within the same zone."
+    },
+    {
+      "id": "C14",
+      "location": "s3.p2",
+      "text": "The waiting room will be enabled for all subpaths.",
+      "sourceUrl": "https://developers.cloudflare.com/waiting-room/reference/configuration-settings/",
+      "quote": "The waiting room will be enabled for all subpaths."
+    }
+  ]
+}
