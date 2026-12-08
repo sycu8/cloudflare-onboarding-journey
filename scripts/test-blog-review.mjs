@@ -598,10 +598,27 @@ assert.equal(sanitizeClaim({ id: 'c2', location: 's0.p0', text: 'x', sourceUrl: 
 assert.equal('verdict' in sanitizeClaim({ id: 'C2', text: 'x', verdict: 'supported' }), false);
 
 const now = Date.parse('2026-12-08T00:00:00Z');
+const at = (conclusion, createdAt, status = 'completed') => ({ status, conclusion, createdAt });
 assert.equal(shouldNudgePublish([], now).dispatch, true);
-assert.equal(shouldNudgePublish([{ status: 'completed', createdAt: '2026-12-07T20:00:00Z' }], now).dispatch, true, 'a run older than 2 hours can be nudged');
-assert.equal(shouldNudgePublish([{ status: 'completed', createdAt: '2026-12-07T23:00:00Z' }], now).dispatch, false);
-assert.equal(shouldNudgePublish([{ status: 'in_progress', createdAt: '2026-12-07T18:00:00Z' }], now).dispatch, false);
-assert.equal(shouldNudgePublish([{ status: 'queued', createdAt: '2026-12-07T18:00:00Z' }], now).dispatch, false);
+assert.equal(shouldNudgePublish([at('success', '2026-12-07T20:00:00Z')], now).dispatch, true, 'a success older than 2 hours can be nudged');
+assert.equal(shouldNudgePublish([at('success', '2026-12-07T23:00:00Z')], now).dispatch, false);
+assert.equal(shouldNudgePublish([at('skipped', '2026-12-07T23:30:00Z')], now).dispatch, false);
+assert.equal(shouldNudgePublish([{ status: 'in_progress', conclusion: '', createdAt: '2026-12-07T18:00:00Z' }], now).dispatch, false);
+assert.equal(shouldNudgePublish([{ status: 'queued', conclusion: '', createdAt: '2026-12-07T18:00:00Z' }], now).dispatch, false);
+assert.equal(shouldNudgePublish([at('startup_failure', '2026-12-07T23:21:00Z')], now).dispatch, true, 'one startup_failure does not block');
+assert.equal(shouldNudgePublish([
+  at('startup_failure', '2026-12-07T23:21:00Z'),
+  at('failure', '2026-12-07T23:40:00Z'),
+], now).dispatch, true, 'two failures stay under the cap');
+assert.equal(shouldNudgePublish([
+  at('startup_failure', '2026-12-07T22:10:00Z'),
+  at('failure', '2026-12-07T22:40:00Z'),
+  at('cancelled', '2026-12-07T23:10:00Z'),
+], now).dispatch, false, 'three failed runs in 2 hours stop the nudge');
+assert.equal(shouldNudgePublish([
+  at('startup_failure', '2026-12-07T18:00:00Z'),
+  at('startup_failure', '2026-12-07T19:00:00Z'),
+  at('startup_failure', '2026-12-07T23:21:00Z'),
+], now).dispatch, true, 'failures older than 2 hours do not count toward the cap');
 
 console.log('test-blog-review: all assertions passed');
