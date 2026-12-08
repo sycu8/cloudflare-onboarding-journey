@@ -16,7 +16,7 @@ scheduled ─▶ generating ─▶ reviewing ──pass──▶ approved ─▶
 
 | Piece | Path |
 |---|---|
-| Workflow | `.github/workflows/blog-auto-publish.yml` (every 2 hours at :37 UTC, on completion of Blog on approve, and a nudge from that workflow and from production deploy). A pre-check skips the model when nothing is eligible. |
+| Workflow | `.github/workflows/blog-auto-publish.yml` (Tuesday and Friday 08:37 ICT, plus a nudge from Blog on approve and from production deploy). The pre-check allows one post per run and at most two per ISO week. |
 | Orchestrator | `scripts/blog-auto.mjs` |
 | Reviewer CLI | `scripts/blog-review.mjs` (`npm run blog:review -- --slug=…`, `npm run blog:audit`) |
 | Rules + thresholds | `scripts/lib/blog-review/rubric.mjs`, `docs/blog/RUBRIC.md` |

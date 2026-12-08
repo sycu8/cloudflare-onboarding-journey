@@ -8,8 +8,10 @@
  *   GH_TOKEN=… node scripts/blog-nudge.mjs
  */
 import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { cadenceDecision, mergePublishRecords, todayInVietnam } from './lib/blog-review/cadence.mjs';
 
 export const NUDGE_WINDOW_MS = 2 * 60 * 60 * 1000;
 export const MAX_FAILED_NUDGES = 3;
@@ -21,7 +23,10 @@ const FAILED = new Set(['failure', 'startup_failure', 'cancelled', 'timed_out'])
  * @param {{ status?: string, conclusion?: string, createdAt?: string }[]} runs
  * @param {number} [now]
  */
-export function shouldNudgePublish(runs, now = Date.now()) {
+export function shouldNudgePublish(runs, now = Date.now(), slot = { due: true }) {
+  if (slot && slot.due === false) {
+    return { dispatch: false, reason: slot.reason || 'skip: no slot due' };
+  }
   const cutoff = now - NUDGE_WINDOW_MS;
   let failed = 0;
   for (const run of runs || []) {
@@ -52,9 +57,51 @@ function gh(args) {
   return execFileSync('gh', args, { encoding: 'utf8' });
 }
 
-function main() {
+function postRecords(root) {
+  const dir = path.join(root, 'src/data/blogPosts');
+  const records = [];
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.ts')) continue;
+    const text = readFileSync(path.join(dir, file), 'utf8');
+    const slug = text.match(/slug:\s*'([^']+)'/)?.[1];
+    const date = text.match(/date:\s*'([^']+)'/)?.[1];
+    if (slug) records.push({ slug, date: date || '' });
+  }
+  return records;
+}
+
+async function editorialRows(env) {
+  const accountId = env.CLOUDFLARE_ACCOUNT_ID || env.CF_ACCOUNT_ID_FALLBACK;
+  const token = env.CLOUDFLARE_API_TOKEN;
+  const dbId = env.D1_DATABASE_ID;
+  if (!accountId || !token || !dbId) return [];
+  try {
+    const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${dbId}/query`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sql: 'SELECT date, slug, status, updated_at FROM blog_editorial WHERE status = ?', params: ['published'] }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return [];
+    const body = await response.json();
+    return body?.result?.[0]?.results || [];
+  } catch {
+    return [];
+  }
+}
+
+export function slotForRepo(root, editorial, now = new Date()) {
+  const logPath = path.join(root, 'src/data/blogCadence.json');
+  const log = existsSync(logPath) ? JSON.parse(readFileSync(logPath, 'utf8')) : { published: [] };
+  const records = mergePublishRecords(postRecords(root), log, editorial);
+  return cadenceDecision({ today: todayInVietnam(now), records });
+}
+
+async function main() {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const slot = slotForRepo(root, await editorialRows(process.env));
   const raw = gh(['run', 'list', '--workflow', 'blog-auto-publish.yml', '--limit', '30', '--json', 'status,conclusion,createdAt,databaseId']);
-  const decision = shouldNudgePublish(JSON.parse(raw || '[]'));
+  const decision = shouldNudgePublish(JSON.parse(raw || '[]'), Date.now(), slot);
   console.log(`nudge: ${decision.reason}`);
   if (!decision.dispatch) return;
   gh(['workflow', 'run', 'blog-auto-publish.yml', '--ref', 'main']);
@@ -63,10 +110,8 @@ function main() {
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 if (isMain) {
-  try {
-    main();
-  } catch (error) {
+  main().catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
-  }
+  });
 }

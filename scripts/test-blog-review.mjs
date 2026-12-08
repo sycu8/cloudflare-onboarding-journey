@@ -24,6 +24,8 @@ import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved 
 import { healStep } from './lib/blog-review/heal.mjs';
 import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { shouldNudgePublish } from './blog-nudge.mjs';
+import { assignPublishSlots, cadenceDecision, mergePublishRecords, recordShipped, weekday } from './lib/blog-review/cadence.mjs';
+import { acceptCandidates, isNearDuplicate, isOfficialDocsUrl } from './lib/blog-review/planner.mjs';
 import { afterMainPushRejected, prCreateBlocked, publishBranchName } from './blog-publish-ref.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
 import { publishedOnDisk } from './blog-on-approve.mjs';
@@ -332,24 +334,24 @@ assert.match(mirrorRow({ state: 'held', reason: 'facts', attempts: 4 }, {}).note
 
 const schedule = JSON.parse(readFileSync(path.join(root, 'src/data/blogSchedule.data.json'), 'utf8'));
 const nextRun = selectRunQueue({ queue: schedule, today: '2026-12-07', published: new Set(), editorial: [] });
-assert.deepEqual(nextRun.map((item) => item.slug), ['workers-static-assets-frontend', 'waiting-room-bao-ve-khi-traffic-bung']);
+assert.deepEqual(nextRun.map((item) => item.slug), ['workers-static-assets-frontend']);
 const afterCap = selectRunQueue({
   queue: schedule,
   today: '2026-12-07',
   published: new Set(['workers-static-assets-frontend']),
   editorial: [{ slug: 'waiting-room-bao-ve-khi-traffic-bung', status: 'held', note: 'auto: held | attempts=5' }],
 });
-assert.deepEqual(afterCap.map((item) => item.slug), ['zaraz-third-party-script-gon-hon', 'stream-video-cdn-cho-nguoi-moi']);
+assert.deepEqual(afterCap.map((item) => item.slug), ['dns-proxy-dam-may-cam-cho-nguoi-moi']);
 const heldOnly = selectRunQueue({
   queue: schedule,
   today: '2026-12-08',
-  published: new Set(),
+  published: new Set(schedule.map((item) => item.slug).filter((slug) => slug !== 'hyperdrive-ket-noi-postgres-nhanh-hon')),
   editorial: [{ slug: 'hyperdrive-ket-noi-postgres-nhanh-hon', status: 'held', note: 'attempts=1' }],
 });
-assert.equal(heldOnly[0].slug, 'hyperdrive-ket-noi-postgres-nhanh-hon', 'a D1 held slug is picked even when it is outside the named backlog');
+assert.equal(heldOnly[0].slug, 'hyperdrive-ket-noi-postgres-nhanh-hon', 'a held unpublished slug is still eligible');
 const openNow = precheckDecision({ queue: schedule, today: '2026-12-07', published: new Set(), live: new Set(), editorial: [] });
 assert.equal(openNow.needed, true);
-assert.deepEqual(openNow.targets.map((item) => item.slug), ['workers-static-assets-frontend', 'waiting-room-bao-ve-khi-traffic-bung']);
+assert.deepEqual(openNow.targets.map((item) => item.slug), ['workers-static-assets-frontend']);
 const idle = precheckDecision({
   queue: schedule,
   today: '2026-12-07',
@@ -367,7 +369,7 @@ const backlogOnly = precheckDecision({
   editorial: [],
 });
 assert.equal(backlogOnly.needed, true);
-assert.equal(backlogOnly.targets[0].slug, 'waiting-room-bao-ve-khi-traffic-bung');
+assert.equal(backlogOnly.targets[0].slug, 'dns-proxy-dam-may-cam-cho-nguoi-moi');
 const raced = [];
 const racedResult = await processTargets({
   queue,
@@ -633,5 +635,67 @@ assert.equal(afterMainPushRejected(1, mainMovedText), 'rebase');
 assert.equal(afterMainPushRejected(1, '! [rejected] HEAD -> main (fetch first)'), 'rebase');
 assert.equal(afterMainPushRejected(2, mainMovedText), 'stop', 'the second push is the last try');
 assert.equal(afterMainPushRejected(1, 'Permission to push to main was denied'), 'stop');
+
+assert.equal(weekday('2026-12-08'), 2, '8 Dec 2026 is Tuesday');
+const tue = cadenceDecision({ today: '2026-12-08', records: [{ slug: 'old', date: '2026-11-10' }] });
+assert.equal(tue.due, true);
+assert.equal(tue.slot, '2026-12-08');
+const cappedWeek = cadenceDecision({
+  today: '2026-12-11',
+  records: [
+    { slug: 'a', publishedOn: '2026-12-08' },
+    { slug: 'b', publishedOn: '2026-12-11' },
+  ],
+});
+assert.equal(cappedWeek.due, false);
+assert.equal(cappedWeek.reason, 'skip: weekly cap');
+const tooClose = cadenceDecision({ today: '2026-12-11', records: [{ slug: 'a', publishedOn: '2026-12-10' }] });
+assert.equal(tooClose.due, false);
+assert.equal(tooClose.reason, 'skip: spacing');
+const fridayOpen = cadenceDecision({ today: '2026-12-11', records: [{ slug: 'a', publishedOn: '2026-12-08' }] });
+assert.equal(fridayOpen.due, true);
+assert.equal(fridayOpen.slot, '2026-12-11');
+const monday = cadenceDecision({ today: '2026-12-07', records: [] });
+assert.equal(monday.due, false);
+assert.equal(monday.reason, 'skip: no slot due');
+const cappedPrecheck = precheckDecision({
+  queue: schedule,
+  today: '2026-12-11',
+  published: new Set(),
+  live: new Set(),
+  editorial: [],
+  cadence: { due: false, reason: 'skip: weekly cap' },
+});
+assert.equal(cappedPrecheck.needed, false);
+assert.equal(cappedPrecheck.reason, 'skip: weekly cap');
+assert.equal(shouldNudgePublish([], Date.parse('2026-12-08T02:00:00Z'), { due: false, reason: 'skip: weekly cap' }).dispatch, false);
+assert.equal(shouldNudgePublish([], Date.parse('2026-12-08T02:00:00Z'), { due: false, reason: 'skip: weekly cap' }).reason, 'skip: weekly cap');
+const merged = mergePublishRecords(
+  [{ slug: 'zaraz', date: '2026-11-10' }],
+  { published: [{ slug: 'zaraz', on: '2026-12-08' }] },
+  [{ slug: 'warp', status: 'published', date: '2026-12-01', updated_at: '2026-12-08 03:00:00' }],
+);
+assert.equal(cadenceDecision({ today: '2026-12-08', records: merged }).reason, 'skip: weekly cap');
+assert.equal(recordShipped({ published: [] }, [{ slug: 'hyperdrive', on: '2026-12-08' }]).published[0].on, '2026-12-08');
+const eight = assignPublishSlots({
+  topics: ['hyperdrive', 'browser', 'stream', 'transform', 'shield', 'snippets', 'cache', 'gateway', 'extra'].map((slug) => ({ slug, topic: 'cdn' })),
+  today: '2026-12-08',
+  records: [{ slug: 'old', date: '2026-11-10' }],
+  count: 8,
+});
+assert.equal(eight.length, 8);
+assert.deepEqual(eight.map((item) => item.date), ['2026-12-08', '2026-12-11', '2026-12-15', '2026-12-18', '2026-12-22', '2026-12-25', '2026-12-29', '2027-01-01']);
+assert.equal(isOfficialDocsUrl('https://developers.cloudflare.com/workers/'), true);
+assert.equal(isOfficialDocsUrl('https://blog.cloudflare.com/workers/'), false);
+const existingTopics = [{ slug: 'workers-intro', product: 'workers', topic: 'workers', angle: { en: 'run javascript at the edge' }, relatedProductSlugs: ['workers'] }];
+assert.equal(isNearDuplicate({ slug: 'workers-kv', product: 'workers', angle: { en: 'store keys' } }, existingTopics), true);
+assert.equal(isNearDuplicate({ slug: 'turnstile-forms', product: 'turnstile', angle: { en: 'replace a captcha on a form' } }, existingTopics), false);
+const accepted = await acceptCandidates([
+  { slug: 'turnstile-forms', product: 'turnstile', angle: { en: 'replace a captcha on a form' }, sources: ['https://developers.cloudflare.com/turnstile/', 'https://example.com/nope'] },
+  { slug: 'workers-again', product: 'workers', angle: { en: 'another workers post' }, sources: ['https://developers.cloudflare.com/workers/'] },
+  { slug: 'no-docs', product: 'spectrum', angle: { en: 'tcp proxy for beginners' }, sources: ['https://developers.cloudflare.com/spectrum/'] },
+], existingTopics, async (url) => ({ status: url.includes('spectrum') ? 404 : 200 }));
+assert.deepEqual(accepted.map((item) => item.slug), ['turnstile-forms']);
+assert.equal(accepted[0].sources[0], 'https://developers.cloudflare.com/turnstile/');
 
 console.log('test-blog-review: all assertions passed');

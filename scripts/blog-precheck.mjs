@@ -8,9 +8,10 @@
  *
  * Writes needed=true|false and slugs=a,b to GITHUB_OUTPUT when that file is set.
  */
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cadenceDecision, mergePublishRecords } from './lib/blog-review/cadence.mjs';
 import { publishedSlugs } from './lib/blog-review/repo.mjs';
 import { MAX_POSTS_PER_RUN, isPublishBlocked, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 
@@ -77,6 +78,29 @@ const explicitTargets = explicitSlugs.length || explicitDates.length
     && (!explicitDates.length || explicitDates.includes(item.date))
   ))
   : null;
+function postRecords() {
+  const dir = path.join(root, 'src/data/blogPosts');
+  const records = [];
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.ts')) continue;
+    const text = readFileSync(path.join(dir, file), 'utf8');
+    const slug = text.match(/slug:\s*'([^']+)'/)?.[1];
+    const date = text.match(/date:\s*'([^']+)'/)?.[1];
+    if (slug) records.push({ slug, date: date || '' });
+  }
+  return records;
+}
+
+const cadencePath = path.join(root, 'src/data/blogCadence.json');
+const cadenceLog = existsSync(cadencePath) ? JSON.parse(readFileSync(cadencePath, 'utf8')) : { published: [] };
+const records = mergePublishRecords(postRecords(), cadenceLog, editorial);
+const cadence = explicitTargets ? { due: true, reason: 'explicit' } : cadenceDecision({ today, records });
+if (!explicitTargets && !cadence.due) {
+  console.log(`precheck today=${today} d1=${d1}`);
+  console.log(`precheck needed=false ${cadence.reason}`);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'needed=false\nslugs=\n');
+  process.exit(0);
+}
 const todayItem = queue.find((item) => item.date === today);
 const pool = explicitTargets
   || selectRunQueue({ queue, today, published, live: new Set(), editorial, limit: 50 });
@@ -89,6 +113,7 @@ const decision = precheckDecision({
   live,
   editorial,
   explicitTargets,
+  cadence,
   limit: MAX_POSTS_PER_RUN,
 });
 console.log(`precheck today=${today} d1=${d1}`);

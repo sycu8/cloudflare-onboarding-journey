@@ -308,5 +308,9 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: df92a9b8-1410-41c3-8d95-ee0f9ebf84ca
+          CF_ACCOUNT_ID_FALLBACK: 4c15704ef706b9c8954cd6f9feb678d8
         run: node scripts/blog-nudge.mjs
 

@@ -17,11 +17,11 @@ name: Blog auto publish
 
 on:
   schedule:
-    # Every 2 hours at :37 UTC, off the crowded top of the hour. A dropped
-    # GitHub cron slot is recovered by the next one. The precheck job exits
-    # without the model when today's post is already live and the backlog
-    # has nothing left under the attempt cap.
-    - cron: '37 */2 * * *'
+    # 08:37 Asia/Ho_Chi_Minh on Tuesday and Friday (01:37 UTC).
+    # The nudge from Blog on approve and from production deploy is the
+    # backup when GitHub drops this cron. The precheck still enforces the
+    # weekly cap, so a backup run cannot publish a third post.
+    - cron: '37 1 * * 2,5'
   workflow_run:
     # Blog on approve still runs when the publish cron is dropped. This
     # starts the same precheck; the model runs only when a post is eligible.
@@ -168,7 +168,8 @@ jobs:
           # the previous attempt already pushed. Never force-push.
           BRANCH=$(node --experimental-strip-types scripts/blog-publish-ref.mjs)
           git checkout -b "$BRANCH"
-          git add -- src/data/blogPosts src/data/blogReviews src/data/blog.ts
+          node --experimental-strip-types scripts/blog-cadence-log.mjs
+          git add -- src/data/blogPosts src/data/blogReviews src/data/blog.ts src/data/blogCadence.json
           git commit -m "blog: publish ${APPROVED} (auto-reviewed)"
           git push -u origin "HEAD:refs/heads/${BRANCH}"
           {
