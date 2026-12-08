@@ -42,6 +42,9 @@ permissions:
   contents: write
   pull-requests: write
   actions: write
+  # deploy.yml requests this. Without it, every run dies at startup with
+  # "requesting deployments: write, but is only allowed deployments: none".
+  deployments: write
 
 # One publish at a time. A later cron waits instead of starting a second
 # generation of the same slug. cancel-in-progress stays false so a slow
