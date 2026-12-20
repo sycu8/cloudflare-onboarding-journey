@@ -324,6 +324,10 @@ const breadcrumbJsonLd = {
       </section>
     </div>
   </article>
+  {import.meta.env.PROD && Astro.site?.hostname === 'onboarding.orangecloud.vn' && (
+    <div data-oc-display></div>
+  )}
+  <script is:inline defer src="/scripts/article-ad.js"></script>
 
   <section class="mt-12" aria-labelledby="related-posts">
     <LangText
