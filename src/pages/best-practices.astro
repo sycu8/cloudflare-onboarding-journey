@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { zeroWire } from '../data/appsec/zeroWire';
 import AppSecGuide from '../components/interactive/AppSecGuide.astro';
 import AppSecComparison from '../components/interactive/AppSecComparison.astro';
 import L from '../components/ui/LangText.astro';
@@ -611,7 +612,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
           />
           <div class="doclinks">
             <a href={docs + 'waf/change-log/scheduled-changes/'}>WAF changelog →</a>
-            <a href="https://blog.cloudflare.com/zero-wire/">Zero Wire →</a>
+            <a href="#zero-wire">Zero Wire · CVE →</a>
             <a href={docs + 'changelog/rss/waf.xml'}>WAF RSS →</a>
           </div>
         </div>
@@ -635,6 +636,10 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
         ))}
       </section>
       <footer id="sources">
+        <div class="doclinks">
+          <a href={zeroWire}>Cloudflare Radar · Zero Wire →</a>
+          <a href={zeroWire + '/cves'}>Cloudflare Radar · CVE →</a>
+        </div>
         <L text={t('Hướng dẫn độc lập. Tình huống phỏng theo', 'Independent guide. Scenario index adapted from')} />{' '}
         <a href={reference}>Pongpisit · AppSec Field Guide →</a>
         <div class="doclinks">

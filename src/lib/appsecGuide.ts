@@ -37,7 +37,7 @@ function markdown() {
   const intro = root.querySelector('#welcome')!;
   const clone = intro.cloneNode(true) as HTMLElement;
   clone
-    .querySelectorAll('.field-meta,.field-contents,.field-actions,.field-jump,.field-eyebrow,button,small')
+    .querySelectorAll('.field-meta,.field-contents,.field-actions,.field-jump,.field-eyebrow,.wire-panel,button,small')
     .forEach((node) => node.remove());
   const lang = document.documentElement.dataset.lang ?? 'vi';
   clone.querySelectorAll('.lang-en,.lang-vi,.lang-km').forEach((node) => {

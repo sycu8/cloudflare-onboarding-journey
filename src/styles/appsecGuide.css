@@ -200,6 +200,8 @@
     border-radius: 3px;
   }
   & #results {
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     position: absolute;
     top: calc(100% + 4px);
     right: 0;
@@ -830,5 +832,63 @@
 @media (max-width: 355px) {
   .field-page .appsec .field-brand svg {
     display: none;
+  }
+}
+
+.field-page .appsec #zero-wire {
+  & .wire-panel {
+    padding: 1rem;
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+  }
+  & label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  & input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    font-size: 1rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--strong);
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  & .tool-actions button {
+    background: var(--type);
+    color: var(--paper);
+  }
+  & #wire-cve,
+  & #wire-more {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+  & #wire-status,
+  & time {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  & #wire-status {
+    margin-top: 0.6rem;
+  }
+  & li {
+    border-top: 1px solid var(--edge);
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  & li > a {
+    color: var(--type);
+  }
+  & li div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
+    font-size: 0.8125rem;
   }
 }

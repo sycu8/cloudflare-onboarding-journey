@@ -1,0 +1,60 @@
+---
+import L from '../ui/LangText.astro';
+import { t } from '../../data/appsec/guide';
+import { zeroWire } from '../../data/appsec/zeroWire';
+---
+
+<div id="zero-wire">
+  <L
+    as="h3"
+    id="cve-fixes"
+    text={t('Zero Wire · Tra cứu CVE và bản tin bảo mật', 'Zero Wire · CVE lookup and briefings')}
+  />
+  <L
+    as="p"
+    text={t(
+      'Nhập mã CVE để mở hồ sơ trên Cloudflare Radar hoặc tìm theo sản phẩm trong các bản tin gần đây. Mở bản tin để xem phiên bản bị ảnh hưởng, cách khắc phục và phạm vi bảo vệ của Cloudflare.',
+      'Enter a CVE ID to open its Cloudflare Radar record, or search recent briefings by product. Open a briefing to check affected versions, recommended actions and Cloudflare coverage.',
+    )}
+  />
+  <div class="wire-panel" hidden>
+    <form id="wire-form" role="search" aria-labelledby="cve-fixes">
+      <label for="wire-query">
+        <L text={t('Mã CVE hoặc từ khóa', 'CVE ID or keyword')} />
+      </label>
+      <div class="tool-actions">
+        <input
+          id="wire-query"
+          type="search"
+          placeholder="CVE-2021-44228, PHP, Node.js…"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="100"
+          aria-describedby="wire-status"
+        />
+        <button type="submit">
+          <L text={t('Xem bản tin', 'View briefings')} />
+        </button>
+      </div>
+    </form>
+    <a id="wire-cve" target="_blank" rel="noopener noreferrer" hidden>
+      <L text={t('Mở hồ sơ', 'Open record')} /> <span data-cve></span> →
+    </a>
+    <div id="wire-status" role="status"></div>
+    <ul id="wire-list"></ul>
+    <button id="wire-more" type="button" aria-controls="wire-list" hidden>
+      <L text={t('Xem thêm bản tin', 'Show more briefings')} />
+    </button>
+  </div>
+  <div class="doclinks">
+    <a href={zeroWire + '/cves'} target="_blank" rel="noopener noreferrer">
+      <L text={t('Danh mục CVE', 'CVE directory')} /> →
+    </a>
+    <a href={zeroWire} target="_blank" rel="noopener noreferrer">
+      <L text={t('Tất cả bản tin Zero Wire', 'All Zero Wire briefings')} /> →
+    </a>
+    <a href={zeroWire + '/feed'} target="_blank" rel="noopener noreferrer">
+      Zero Wire RSS →
+    </a>
+  </div>
+</div>
