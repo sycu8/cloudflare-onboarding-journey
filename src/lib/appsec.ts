@@ -166,7 +166,11 @@ find('#guide-cve').onclick = openCve;
 search.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') clear();
   if (e.key === 'Enter') {
-    if (cvePattern.test(search.value.trim())) return openCve();
+    if (cvePattern.test(search.value.trim())) {
+      // Focus moves into the lookup form. Do not submit the same query twice.
+      e.preventDefault();
+      return openCve();
+    }
     const row =
       rows.find(({ el }) => !el.hidden && el.id && normalize(el.id) === normalize(search.value.trim()))?.el ??
       rows.find(({ el }) => !el.hidden)?.el;

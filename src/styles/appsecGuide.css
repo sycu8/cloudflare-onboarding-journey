@@ -837,6 +837,8 @@
 
 .field-page .appsec #zero-wire {
   & .wire-panel {
+    overflow-wrap: anywhere;
+    scroll-margin-top: 5rem;
     padding: 1rem;
     background: var(--sheet);
     border: 1px solid var(--edge);
@@ -882,13 +884,96 @@
     display: grid;
     gap: 0.35rem;
   }
-  & li > a {
-    color: var(--type);
-  }
-  & li div {
+  & .wire-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 0.85rem;
     font-size: 0.8125rem;
+  }
+  & small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 0.8125rem;
+  }
+  & .wire-note,
+  & .wire-entry > b {
+    margin-top: 0.6rem;
+  }
+  & .wire-entry > b {
+    display: block;
+  }
+  & h4,
+  & .wire-entry > summary {
+    display: flex;
+    align-items: center;
+    font-size: 0.94rem;
+    font-weight: 600;
+    gap: 0.5rem;
+  }
+  & h4,
+  & #wire-catalog summary {
+    flex-wrap: wrap;
+  }
+  & .wire-score {
+    color: var(--ink);
+    background: var(--wash);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+  & .wire-rules {
+    padding: 0.8rem;
+    border: 1px solid var(--edge);
+    background: var(--paper);
+    border-radius: 8px;
+  }
+  & .wire-rule {
+    display: grid;
+    min-width: 0;
+    gap: 0.35rem;
+    border-top: 1px solid var(--edge);
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    font-size: 0.9rem;
+  }
+  & .wire-id {
+    font-size: 0.8125rem;
+    user-select: all;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  & .wire-entry p,
+  & .wire-rules p {
+    font-size: 0.9rem;
+    white-space: pre-line;
+  }
+  & .wire-entry,
+  & .wire-rules details {
+    padding: 0.6rem 0;
+  }
+  & li > .wire-entry {
+    border: 0;
+    padding: 0;
+  }
+  & #wire-briefings {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  & #wire-catalog > strong {
+    display: block;
+    margin: 0.6rem 0;
+  }
+  & .wire-paging {
+    align-items: center;
+    font-size: 0.85rem;
+    justify-content: space-between;
+  }
+  & .wire-paging button:disabled {
+    opacity: 0.45;
+  }
+  & #wire-jump {
+    font-size: 0.875rem;
+    margin: 0.5rem 0;
   }
 }

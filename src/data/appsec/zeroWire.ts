@@ -1,13 +1,34 @@
 export const zeroWire = 'https://radar.cloudflare.com/zero-wire';
 export const cvePattern = /^CVE-\d{4}-\d{4,}$/i;
 
+export type WireRule = {
+  name: string;
+  plans: string[];
+  action: string;
+  cves: string[];
+  id: string;
+};
+
 export type Briefing = {
   slug: string;
   title: string;
   reviewed: string;
   cves: string[];
   keywords: string;
+  summary: string;
+  recommendation: string;
+  fullText: string;
+  coverage: string;
+  rules: WireRule[];
 };
+
+const text = (s: unknown) => (typeof s === 'string' ? s : '');
+const strings = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((s) => typeof s === 'string') : [];
+const ids = (value: unknown) =>
+  strings(value)
+    .filter((id) => cvePattern.test(id))
+    .map((id) => id.toUpperCase());
 
 // Radar publishes the extension at https://radar.cloudflare.com/zero-wire/feed/schema.json.
 // Only use validated identifiers in links. Ignore feed HTML and third-party URLs.
@@ -33,10 +54,36 @@ export function briefingsFromFeed(feed: unknown): Briefing[] {
       slug: wire.slug,
       title: item.title,
       reviewed: wire.last_reviewed,
-      cves: wire.cves
-        .filter((id: unknown) => typeof id === 'string' && cvePattern.test(id))
-        .map((id: string) => id.toUpperCase()),
-      keywords: [item.title, wire.summary, ...tags]
+      cves: ids(wire.cves),
+      summary: text(wire.summary),
+      recommendation: text(item.summary),
+      fullText: text(item.content_text),
+      coverage: text(wire.product_coverage),
+      rules: (Array.isArray(wire.product_mitigations?.waf?.rules)
+        ? wire.product_mitigations.waf.rules
+        : []
+      ).flatMap((r: Record<string, unknown>) => {
+        if (!text(r?.name)) return [];
+        const id = text(r.rule_id ?? r.id);
+        return [
+          {
+            name: text(r.name),
+            action: text(r.default_action),
+            plans: strings(r.plans),
+            cves: ids(r.cves),
+            id: /^[a-f0-9]{32}$/i.test(id) ? id : '',
+          },
+        ];
+      }),
+      keywords: [
+        item.title,
+        wire.slug,
+        wire.summary,
+        item.summary,
+        wire.product_coverage,
+        item.content_text,
+        ...tags,
+      ]
         .filter((s) => typeof s === 'string')
         .join(' ')
         .toLowerCase(),

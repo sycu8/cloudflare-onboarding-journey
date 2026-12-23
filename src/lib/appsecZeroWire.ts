@@ -1,120 +1,198 @@
-import { briefingsFromFeed, cvePattern, zeroWire, type Briefing } from '../data/appsec/zeroWire';
+import { cvePattern, zeroWire } from '../data/appsec/zeroWire';
+import { pageSize } from '../data/appsec/cve';
+import { loadBriefings, loadChanges, lookupRecord, searchNvd, SourceError } from './appsecWireSources';
+import { tr, el, briefingView, cveView, coverageFor } from './appsecWireView';
 
 export function initZeroWire() {
   const panel = document.querySelector<HTMLElement>('#zero-wire .wire-panel')!;
-  const form = panel.querySelector<HTMLFormElement>('#wire-form')!;
-  const query = panel.querySelector<HTMLInputElement>('#wire-query')!;
-  const record = panel.querySelector<HTMLAnchorElement>('#wire-cve')!;
-  const status = panel.querySelector<HTMLElement>('#wire-status')!;
-  const list = panel.querySelector<HTMLUListElement>('#wire-list')!;
-  const more = panel.querySelector<HTMLButtonElement>('#wire-more')!;
-  const submit = form.querySelector('button')!;
-  const tr = (vi: string, en: string) => (document.documentElement.dataset.lang === 'vi' ? vi : en);
-  let feed: Briefing[] | undefined;
-  let failed = false;
+  const byId = (id: string) => panel.querySelector<HTMLElement>('#wire-' + id)!;
+  const form = byId('form') as HTMLFormElement;
+  const query = byId('query') as HTMLInputElement;
+  const record = byId('cve') as HTMLAnchorElement;
+  const status = byId('status');
+  const results = byId('results');
+  const catalog = byId('catalog');
+  const list = byId('list');
+  const more = byId('more');
+  const prev = byId('prev') as HTMLButtonElement;
+  const next = byId('next') as HTMLButtonElement;
+  const footer = panel.querySelector<HTMLElement>('.wire-paging')!;
+  let request: AbortController | undefined;
   let limit = 3;
-
-  function link(path: string, text: string) {
-    const a = document.createElement('a');
-    a.href = zeroWire + '/' + path;
-    a.textContent = text;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    return a;
-  }
-
-  function card(entry: Briefing) {
-    const li = document.createElement('li');
-    const date = document.createElement('time');
-    date.dateTime = entry.reviewed;
-    date.textContent = tr('Rà soát ngày ', 'Reviewed ') + entry.reviewed;
-    const title = link(entry.slug, entry.title + ' →');
-    title.lang = 'en';
-    li.append(date, title);
-    if (entry.cves.length) {
-      const ids = document.createElement('div');
-      for (const id of entry.cves) ids.append(link('cves/' + id, id));
-      li.append(ids);
-    }
-    return li;
-  }
+  let page: Awaited<ReturnType<typeof searchNvd>> | undefined;
+  let archive: Awaited<ReturnType<typeof loadBriefings>> | undefined;
+  let waf: Awaited<ReturnType<typeof loadChanges>> | undefined;
+  let cveError: number | undefined;
+  let wireError = false;
+  let wafError = false;
+  const term = () => query.value.trim();
+  const cve = () => (cvePattern.test(term()) ? term().toUpperCase() : '');
+  const invalid = () => /^cve-/i.test(term()) && !cve();
 
   function render() {
-    const term = query.value.trim();
-    const id = cvePattern.test(term) ? term.toUpperCase() : '';
-    record.hidden = !id;
+    const id = cve();
+    const exact = !!id;
+    record.hidden = !exact;
     if (id) record.href = zeroWire + '/cves/' + id;
     else record.removeAttribute('href');
     record.querySelector('[data-cve]')!.textContent = id;
-    list.replaceChildren();
-    more.hidden = true;
-    if (/^cve-/i.test(term) && !id) {
-      status.textContent = tr(
-        'Nhập đúng định dạng CVE-YYYY-NNNN, với ít nhất 4 chữ số cuối.',
-        'Use CVE-YYYY-NNNN with at least four trailing digits.',
-      );
-      return;
+    results.hidden = !request;
+    status.textContent = invalid()
+      ? tr(
+          'Nhập đúng định dạng CVE-YYYY-NNNN, với ít nhất 4 chữ số cuối.',
+          'Use CVE-YYYY-NNNN with at least four trailing digits.',
+        )
+      : '';
+    if (!request) return;
+    const data = {
+      briefings: archive?.items ?? [],
+      changes: waf?.rules ?? [],
+      loading: (!archive && !wireError) || (!waf && !wafError),
+      partial: !!(archive?.partial || waf?.partial || wireError || wafError),
+    };
+    const open = new Set(Array.from(results.querySelectorAll('details[open] > summary'), (s) => s.textContent));
+    catalog.replaceChildren();
+    footer.hidden = true;
+    if (cveError !== undefined) {
+      const error =
+        cveError === 404 && exact
+          ? tr('CVE.org chưa có hồ sơ cho mã này.', 'CVE.org has no record for this ID.')
+          : cveError === 429
+            ? tr('Đã chạm giới hạn tra cứu. Vui lòng thử lại sau.', 'Search rate limit reached. Retry later.')
+            : tr('Không tải được dữ liệu CVE. Hãy thử lại.', 'Could not load CVE data. Please retry.');
+      catalog.append(el('p', error));
+    } else if (!page) catalog.append(el('p', tr('Đang tra cứu CVE…', 'Looking up CVEs…')));
+    else {
+      if (!exact) catalog.append(el('strong', 'NVD · ' + page.total.toLocaleString() + ' CVE'));
+      for (const item of page.items) catalog.append(cveView(item, exact, data));
+      if (!page.total)
+        catalog.append(el('p', tr('Không tìm thấy CVE phù hợp trong NVD.', 'No matching CVEs in NVD.')));
+      footer.hidden = page.total <= pageSize;
+      prev.disabled = page.start === 0;
+      next.disabled = page.start + page.items.length >= page.total;
+      byId('page').textContent = page.start + 1 + '–' + (page.start + page.items.length) + ' / ' + page.total;
     }
-    if (!feed) {
-      status.textContent = submit.disabled
-        ? tr('Đang tải bản tin…', 'Loading briefings…')
-        : failed
-          ? tr(
-              'Không tải được bản tin. Thử lại hoặc mở trực tiếp Zero Wire bên dưới.',
-              'Briefings unavailable. Retry or open Zero Wire below.',
-            )
-          : tr(
-              'Để trống để xem bản tin mới. Từ khóa được lọc trên thiết bị.',
-              'Leave blank for recent briefings. Keywords are filtered on this device.',
-            );
-      return;
-    }
-    const matches = feed.filter((item) =>
-      id ? item.cves.includes(id) : item.keywords.includes(term.toLowerCase()),
+    byId('coverage').replaceChildren(...(id ? [coverageFor([id], data)] : []));
+    const matches = data.briefings.filter((b) =>
+      id ? b.cves.includes(id) : b.keywords.includes(term().toLowerCase()),
     );
-    status.textContent = matches.length
-      ? tr('Bản tin gần đây phù hợp', 'Recent briefings matched') + ' · ' + matches.length + ' / ' + feed.length
-      : tr(
-          'Không có kết quả trong các bản tin gần đây. Kiểm tra danh mục CVE hoặc toàn bộ Zero Wire.',
-          'No match in recent briefings. Check the CVE directory or all Zero Wire briefings.',
+    const title = byId('briefings');
+    if (wireError)
+      title.textContent = tr(
+        'Không tải được bản tin Zero Wire. Vui lòng thử lại.',
+        'Could not load Zero Wire briefings. Retry.',
+      );
+    else if (!archive) title.textContent = tr('Đang tải bản tin…', 'Loading briefings…');
+    else {
+      title.textContent =
+        tr('Bản tin Zero Wire', 'Zero Wire briefings') + ' · ' + matches.length + ' / ' + archive.items.length;
+      if (archive.partial)
+        title.append(
+          el('small', tr('Chưa xác minh đủ toàn bộ kho bản tin.', 'The complete archive could not be verified.')),
         );
-    list.append(...matches.slice(0, limit).map(card));
+      if (!matches.length)
+        title.append(
+          el(
+            'small',
+            tr('Không có bản tin khớp trong dữ liệu đã tải.', 'No matching briefing in the loaded data.'),
+          ),
+        );
+    }
+    list.replaceChildren(...matches.slice(0, limit).map((item) => briefingView(item, openCve, data, exact)));
     more.hidden = matches.length <= limit;
+    for (const summary of results.querySelectorAll('details > summary')) {
+      if (open.has(summary.textContent)) summary.closest('details')!.open = true;
+    }
   }
 
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    const term = query.value.trim();
-    if (submit.disabled || (/^cve-/i.test(term) && !cvePattern.test(term))) return;
-    limit = 3;
-    if (feed) return render();
-    submit.disabled = true;
-    render();
-    try {
-      const res = await fetch(zeroWire + '/feed?format=json', {
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        redirect: 'error',
-        signal: AbortSignal.timeout(12000),
-      });
-      if (!res.ok) throw new Error('Feed unavailable');
-      feed = briefingsFromFeed(await res.json());
-    } catch {
-      failed = true;
-    } finally {
-      submit.disabled = false;
-      render();
+  function run(start = 0) {
+    request?.abort();
+    if (invalid()) {
+      reset();
+      return;
     }
-  };
-  query.oninput = () => {
-    limit = 3;
+    const controller = new AbortController();
+    request = controller;
+    const { signal } = controller;
+    const id = cve();
+    page = undefined;
+    cveError = undefined;
+    if (!start) {
+      limit = 3;
+      archive = undefined;
+      waf = undefined;
+      wireError = false;
+      wafError = false;
+    }
     render();
+    // The catalog, briefings and rules can succeed independently. Ignore out-of-order replies.
+    function update<T>(promise: Promise<T>, success: (value: T) => void, failure: (error: unknown) => void) {
+      promise.then(
+        (value) => {
+          if (!signal.aborted) {
+            success(value);
+            render();
+          }
+        },
+        (error) => {
+          if (!signal.aborted) {
+            failure(error);
+            render();
+          }
+        },
+      );
+    }
+    update(
+      id ? lookupRecord(id, signal) : searchNvd(term(), start, signal),
+      (value) => (page = value),
+      (error) => (cveError = error instanceof SourceError ? error.status : 0),
+    );
+    if (!archive)
+      update(
+        loadBriefings(),
+        (value) => (archive = value),
+        () => (wireError = true),
+      );
+    if (!waf)
+      update(
+        loadChanges(),
+        (value) => (waf = value),
+        () => (wafError = true),
+      );
+  }
+  function reset() {
+    request?.abort();
+    request = undefined;
+    list.replaceChildren();
+    catalog.replaceChildren();
+    byId('coverage').replaceChildren();
+    render();
+  }
+  function openCve(value: string) {
+    query.value = value;
+    query.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'start' });
+    run();
+  }
+  byId('jump').onclick = () => byId('briefings').scrollIntoView();
+  query.oninput = reset;
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    run();
+  };
+  prev.onclick = () => {
+    if (page) run(Math.max(0, page.start - pageSize));
+    catalog.scrollIntoView();
+  };
+  next.onclick = () => {
+    if (page) run(page.start + pageSize);
+    catalog.scrollIntoView();
   };
   more.onclick = () => {
     const firstNew = list.children.length;
     limit += 5;
     render();
-    list.children[firstNew]?.querySelector('a')?.focus();
+    list.children[firstNew]?.querySelector('summary')?.focus();
   };
   new MutationObserver(render).observe(document.documentElement, {
     attributes: true,
@@ -122,10 +200,5 @@ export function initZeroWire() {
   });
   panel.hidden = false;
   render();
-  return (value: string) => {
-    query.value = value;
-    query.focus();
-    render();
-    form.requestSubmit();
-  };
+  return openCve;
 }
