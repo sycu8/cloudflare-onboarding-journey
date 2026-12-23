@@ -1,8 +1,3 @@
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
-@import '@fontsource-variable/ibm-plex-sans/index.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
-
 .field-page {
   --paper: #f3f4f4;
   --type: #0f1319;
@@ -14,8 +9,6 @@
   --orange: #f6821f;
   --accent: #8a4400;
   --wash: #fff1e3;
-  --mono: 'IBM Plex Mono', monospace;
-  --display: 'Bricolage Grotesque Variable', 'IBM Plex Sans Variable', sans-serif;
   --lift: 0 1px 2px #0f131910, 0 2px 8px #0f13190a;
   background: var(--paper);
   min-height: 100dvh;
@@ -40,31 +33,24 @@
   --cf-text-muted: var(--muted);
   --cf-bg-elevated: var(--sheet);
   --cf-border: var(--edge);
-  font:
-    400 16px/1.65 'IBM Plex Sans Variable',
-    system-ui,
-    sans-serif;
   color: var(--type);
-  font-feature-settings: 'kern' 1;
-  text-rendering: optimizeLegibility;
-  & code,
-  & pre,
-  & kbd {
-    font-family: var(--mono);
-  }
   & :is(h1, h2, h3) {
-    font-family: var(--display);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
     color: var(--type);
     text-wrap: balance;
   }
   & h2 {
-    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+    @media (min-width: 48rem) {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
   }
   & h3 {
-    font-size: 1.2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.75rem;
   }
   & p {
     color: var(--body);
@@ -103,7 +89,9 @@
   & .field-brand small,
   & .field-contents summary,
   & #field-nav small {
-    font: 400 11px/1.5 var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
     color: var(--muted);
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -127,7 +115,9 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font: 700 15px/1.1 var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
     color: var(--type);
     white-space: nowrap;
     text-decoration: none;
@@ -331,7 +321,8 @@
     margin: 10px 0;
   }
   & .field-toc dt {
-    font: 11px var(--mono);
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
     padding: 4px 6px;
     background: var(--sheet);
     color: var(--type);
@@ -380,9 +371,6 @@
     letter-spacing: 0.085em;
   }
   & .field-hero h1 {
-    font-size: clamp(2.4rem, 5.6vw, 4rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
     margin: 12px 0 20px;
   }
   & .field-hero em {
@@ -416,7 +404,6 @@
     color: var(--accent);
   }
   & .field-lead {
-    font-size: 17px;
     max-width: 52ch;
     margin: 0;
   }
@@ -457,7 +444,8 @@
     line-height: 1.5;
   }
   & .field-notice strong {
-    font: 600 12px var(--mono);
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent);
@@ -483,7 +471,6 @@
     padding: 18px;
   }
   & .field-jump h2 {
-    font-size: 23px;
     margin: 12px 0;
   }
   & .field-jump a {
@@ -518,7 +505,7 @@
     color: var(--muted);
   }
   & .field-contents summary:after {
-    font: 14px var(--mono);
+    font-size: 14px;
   }
   & .field-contents a {
     font-size: 14px;
@@ -780,9 +767,6 @@
   .field-page .appsec {
     & .guide-body {
       padding-inline: 16px;
-    }
-    & .field-hero h1 {
-      font-size: clamp(2.2rem, 9vw, 2.5rem);
     }
     & .field-brand {
       gap: 7px;
