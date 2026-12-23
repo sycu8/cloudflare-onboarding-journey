@@ -9,6 +9,7 @@ import { limits } from '../data/appsec/limits';
 import { fields, actions, syntax } from '../data/appsec/reference';
 import { corrections, setup, signals, feeds, community, snapshot } from '../data/appsec/review';
 import AppSecPci from '../components/interactive/AppSecPci.astro';
+import AppSecReview from '../components/interactive/AppSecReview.astro';
 import AppSecBuilder from '../components/interactive/AppSecBuilder.astro';
 import { plans, recipePlan, fieldPlan, requirement } from '../data/appsec/plans';
 import '../styles/appsec.css';
@@ -35,11 +36,11 @@ const counterIndex = [...new Set(limits.flatMap((r) => r.keys))].map((key) => ({
 const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
 ---
 
-<BaseLayout title={title} description={intro} canonicalPath="/best-practice">
+<BaseLayout title={title} description={intro} canonicalPath="/best-practices/">
   <Breadcrumbs
     items={[
       { href: '/resources', label: t('Tài nguyên', 'Resources') },
-      { href: '/best-practice', label: title },
+      { href: '/best-practices/', label: title },
     ]}
   />
   <div class="appsec">
@@ -127,6 +128,12 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
         <nav aria-label="AppSec">
           <a href="#builder" class="builder-link">
             <L text={t('Tạo biểu thức WAF', 'WAF builder')} /> <span aria-hidden="true">{'{ }'}</span>
+          </a>
+          <a href="#expression">
+            <L text={t('Thử biểu thức', 'Test expressions')} />
+          </a>
+          <a href="#conflicts">
+            <L text={t('Kiểm tra xung đột', 'Rule conflicts')} />
           </a>
           {controls.map((c, i) => (
             <a href={'#' + c.id}>
@@ -216,6 +223,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
           />
         </section>
         <AppSecBuilder />
+        <AppSecReview />
         <section id="overview" data-group>
           <div class="section-head">
             <L as="h2" text={controls[0].label} />

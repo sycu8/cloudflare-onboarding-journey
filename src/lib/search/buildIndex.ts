@@ -42,11 +42,11 @@ export function buildSearchDocuments(): SearchDocument[] {
       category: 'Hub',
     },
     {
-      href: '/best-practice',
+      href: '/best-practices/',
       title: { vi: 'AppSec Best Practices', en: 'AppSec Best Practices' },
       description: {
-        vi: 'Bảo mật ứng dụng, WAF, Rate Limiting, API Shield, Bot Management, JWT và kiểm tra triển khai.',
-        en: 'Application security, WAF, rate limiting, API Shield, Bot Management, JWT and rollout checklist.',
+        vi: 'Thử biểu thức WAF, kiểm tra xung đột quy tắc, Rate Limiting, API Shield, Bot Management, JWT, PCI DSS và OWASP.',
+        en: 'Test WAF expressions and check rule conflicts, rate limiting, API Shield, Bot Management, JWT, PCI DSS and OWASP.',
       },
       category: 'Learning',
     },

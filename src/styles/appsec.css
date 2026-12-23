@@ -723,3 +723,181 @@ html.dark .appsec {
     overflow-wrap: anywhere;
   }
 }
+
+.appsec #expression {
+  & .syntax-note {
+    font-size: 0.84rem;
+  }
+  & .review-head {
+    margin: 0.75rem 0;
+  }
+  & .policy-row {
+    border: 1px solid var(--line);
+    padding: 0.8rem;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    background: var(--cf-bg);
+  }
+  & .policy-toolbar,
+  & .policy-on,
+  & .policy-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  & .policy-toolbar {
+    font-size: 0.83rem;
+  }
+  & .policy-on {
+    gap: 0.3rem;
+    font-weight: 600;
+  }
+  & .policy-on input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--ink);
+  }
+  & .policy-controls {
+    margin-left: auto;
+    gap: 0.3rem;
+  }
+  & .policy-controls button {
+    min-width: 2rem;
+    min-height: 2rem;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 0 0.5rem;
+  }
+  & button:disabled {
+    opacity: 0.5;
+    cursor: default;
+    text-decoration: none;
+  }
+  & .policy-source,
+  & .policy-action {
+    color: var(--cf-text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.5rem;
+    max-width: 100%;
+  }
+  & .policy-source {
+    display: block;
+    width: 100%;
+    resize: vertical;
+    min-height: 5rem;
+    margin-top: 0.65rem;
+    font:
+      0.85rem/1.6 ui-monospace,
+      monospace;
+  }
+  & .policy-source:focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+  }
+  & [aria-invalid='true'] {
+    border-color: var(--ink) !important;
+  }
+  & .policy-error,
+  & #policy-message {
+    font-size: 0.84rem;
+    color: var(--ink);
+    margin-top: 0.4rem;
+  }
+  & [data-enabled='false'] textarea {
+    color: var(--cf-text-muted);
+  }
+  & .review-buttons {
+    margin-bottom: 1rem;
+  }
+  & #policy-inputs {
+    margin: 0.6rem 0 1rem;
+  }
+  & #policy-inputs .sim-flag {
+    align-self: center;
+  }
+  & #policy-trace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+  }
+  & #policy-trace div {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+  }
+  & #policy-trace [data-result='match'] {
+    background: var(--tint);
+    color: var(--ink);
+    font-weight: 650;
+  }
+  & #policy-trace [data-result='skipped'] {
+    border-style: dashed;
+  }
+  & #policy-pairs {
+    font-size: 0.88rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  & #policy-pairs div {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.8rem 1rem;
+    background: var(--cf-bg);
+    border-radius: 10px;
+    border-left: 3px solid var(--line);
+  }
+  & #policy-pairs div:has(button) {
+    border-color: var(--cf-accent);
+  }
+  & #policy-pairs button {
+    justify-self: start;
+    text-align: left;
+  }
+  & .model-note {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+  @media (max-width: 680px) {
+    & .policy-toolbar {
+      gap: 0.45rem;
+    }
+    & .policy-action {
+      width: 100%;
+      order: 2;
+      font-size: 1rem;
+    }
+    & .policy-source {
+      font-size: 1rem;
+    }
+  }
+}
+
+.appsec #expression {
+  & .policy-example {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+    background: var(--tint);
+    padding: 0.75rem;
+    border-radius: 9px;
+    font-size: 0.83rem;
+    margin-bottom: 0.75rem;
+  }
+  & .review-links {
+    font-size: 0.86rem;
+    margin-bottom: 0.65rem;
+  }
+  & .policy-controls button {
+    display: grid;
+    place-items: center;
+    min-height: 2.35rem;
+    min-width: 2.35rem;
+  }
+}

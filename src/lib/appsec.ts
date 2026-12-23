@@ -1,3 +1,4 @@
+import { initReview } from './appsecReview';
 import { plans, supports, type Plan } from '../data/appsec/plans';
 import { initBuilder } from './appsecBuilder';
 const root = document.querySelector<HTMLElement>('.appsec')!;
@@ -23,6 +24,7 @@ new MutationObserver(labelFilters).observe(document.documentElement, {
 });
 labelFilters();
 initBuilder(plan);
+initReview(find('#expression'), vi);
 const normalize = (s: string) =>
   s
     .toLowerCase()
@@ -79,7 +81,7 @@ function filter() {
       goal.value ? !el.hidden : hasPlan(el),
     ).length;
     link.hidden = goal.value
-      ? find('#' + id).hidden
+      ? !!find('#' + id).closest('[hidden]')
       : !!plan.value && ['foundation', 'enterprise', 'advanced'].includes(id) && !total;
     if (id === 'fields') find('#field-count').textContent = String(total);
     if (id === 'fields' || id === 'rate-limiting') link.querySelector('small')!.textContent = String(total);
@@ -198,8 +200,8 @@ filter();
 if (location.hash) reveal();
 function highlight() {
   const current =
-    sections.filter((s) => !s.hidden && s.getBoundingClientRect().top < 160).at(-1) ??
-    sections.find((s) => !s.hidden);
+    sections.filter((s) => !s.closest('[hidden]') && s.getBoundingClientRect().top < 160).at(-1) ??
+    sections.find((s) => !s.closest('[hidden]'));
   links.forEach((a, i) => {
     if (sections[i] === current) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
