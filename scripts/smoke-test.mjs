@@ -278,11 +278,8 @@ for (const path of ASSET_ROUTES) {
   try {
     const res = await siteFetch(`${BASE}${path}`, { redirect: 'follow' });
     if (!res.ok) {
-      if (R2_ASSET_PREVIEW && res.status === 503 && path.startsWith('/assets/')) {
-        warnings.push(`${path} → HTTP 503 (R2 /assets/* unavailable on Pages preview URL)`);
-      } else {
-        errors.push(`${path} → HTTP ${res.status}`);
-      }
+      // Bundled images must work even on Pages previews without an R2 binding.
+      errors.push(`${path} → HTTP ${res.status}`);
     }
     else {
       const ct = res.headers.get('content-type') || '';
