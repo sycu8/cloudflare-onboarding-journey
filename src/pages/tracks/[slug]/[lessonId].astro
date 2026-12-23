@@ -6,6 +6,7 @@ import ReferenceDiagramFigure from '../../../components/content/ReferenceDiagram
 import CloudflareResourceCard from '../../../components/content/CloudflareResourceCard.astro';
 import LessonKindBadge from '../../../components/content/LessonKindBadge.astro';
 import KnowledgeLesson from '../../../components/content/KnowledgeLesson.astro';
+import AppSecGuideLink from '../../../components/content/AppSecGuideLink.astro';
 import FlowNav from '../../../components/content/FlowNav.astro';
 import {
   getAllFlatTrackLessons,
@@ -197,6 +198,12 @@ const tocItems = flow.map((item) => ({
         ) : null}
       </section>
     </>
+  )}
+
+  {lesson.moduleId === 'as-3' && (
+    <aside class="card mb-6 text-sm">
+      <AppSecGuideLink />
+    </aside>
   )}
 
   {enrichment.bestPracticeNote ? (
