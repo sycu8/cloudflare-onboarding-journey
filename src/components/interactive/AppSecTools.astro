@@ -1,0 +1,138 @@
+---
+import L from '../ui/LangText.astro';
+import { t, docs } from '../../data/appsec/guide';
+import { phase } from '../../data/appsec/ruleTools';
+const flags = [
+  ['listed', 'admin', t('IP thuộc danh sách', 'IP is on the list')],
+  ['leaked', 'leaked', t('Cặp tên đăng nhập và mật khẩu bị lộ', 'Username and password pair leaked')],
+  ['verified', 'bot', t('Bot đã xác minh', 'Verified bot')],
+  ['staticResource', 'bot', t('Tài nguyên tĩnh', 'Static resource')],
+  ['malicious', 'upload', t('Tệp có mã độc', 'Malicious object detected')],
+] as const;
+---
+
+<div class="rule-tools" id="rule-tools" hidden>
+  <details>
+    <summary id="simulator">
+      <L text={t('Mô phỏng quy tắc WAF', 'WAF policy simulator')} />
+    </summary>
+    <p>
+      <L
+        text={t(
+          'Thử một yêu cầu giả lập với quy tắc trên. Bạn tự đặt các tín hiệu phát hiện. Kết quả chỉ xét quy tắc này nếu được bật.',
+          'Try a sample request against the rule above. You supply the detection signals. Results describe this rule alone if enabled.',
+        )}
+      />
+    </p>
+    <div class="section-head">
+      <strong id="sim-goal"></strong>
+      <div class="tool-actions">
+        <button type="button" id="sim-match">
+          <L text={t('Mẫu khớp', 'Matching sample')} />
+        </button>
+        <button type="button" id="sim-miss">
+          <L text={t('Mẫu không khớp', 'Non-matching sample')} />
+        </button>
+      </div>
+    </div>
+    <div class="builder-grid" id="sim-inputs">
+      <label>
+        Hostname
+        <input id="sim-host" type="text" autocomplete="off" spellcheck="false" maxlength="253" />
+      </label>
+      <label>
+        <L text={t('Đường dẫn đã chuẩn hóa, bỏ truy vấn', 'Normalized path without query')} />
+        <input type="text" autocomplete="off" id="sim-path" spellcheck="false" maxlength="512" />
+      </label>
+      <label data-for="readonly leaked bot">
+        <L text={t('Phương thức HTTP', 'HTTP method')} />
+        <select id="sim-method">
+          {['GET', 'HEAD', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE'].map((method) => (
+            <option value={method}>{method}</option>
+          ))}
+        </select>
+      </label>
+      <label data-for="attack">
+        <L text={t('Nhóm điểm tấn công', 'Attack score class')} />
+        <select id="sim-attackClass">
+          {['attack', 'likely_attack', 'likely_clean', 'clean'].map((cl) => (
+            <option value={cl}>{cl}</option>
+          ))}
+        </select>
+      </label>
+      <label data-for="score sqli bot">
+        <span id="sim-score-label"></span>
+        <input id="sim-score" type="text" inputmode="numeric" autocomplete="off" maxlength="3" />
+      </label>
+      {flags.map(([key, id, label]) => (
+        <label data-for={id} class="sim-flag">
+          <input id={'sim-' + key} type="checkbox" />
+          <L text={label} />
+        </label>
+      ))}
+    </div>
+    <div id="sim-result" role="status" aria-live="polite" aria-atomic="true">
+      <strong id="sim-verdict"></strong>
+      <ul id="sim-checks"></ul>
+    </div>
+    <small>
+      <L
+        text={t(
+          'Mô phỏng không gửi yêu cầu, không tính điểm thực và không xét các quy tắc khác.',
+          'The simulator sends no requests, calculates no live scores and ignores other rules.',
+        )}
+      />
+    </small>
+  </details>
+  <details>
+    <summary id="export">
+      <L text={t('Xuất Terraform và Cloudflare API', 'Export Terraform and Cloudflare API')} />
+    </summary>
+    <p>
+      <L
+        text={t(
+          'Quy tắc xuất ra luôn tắt. Kiểm tra gói, danh sách IP và thứ tự quy tắc trước khi bật.',
+          'Exports are disabled by default. Check entitlements, IP lists and rule order before enabling.',
+        )}
+      />
+    </p>
+    <div class="builder-grid" id="export-inputs">
+      <label>
+        <L text={t('Định dạng', 'Format')} />
+        <select id="export-format">
+          <option value="api">Cloudflare API · JSON</option>
+          <option value="tf">Terraform · HCL · v5</option>
+        </select>
+      </label>
+      <label>
+        <L text={t('Bộ quy tắc của zone', 'Zone ruleset')} />
+        <select id="export-target">
+          <option value="existing" data-vi="Thêm vào bộ hiện có" data-en="Add to existing ruleset">
+            Thêm vào bộ hiện có
+          </option>
+          <option value="new" data-vi="Tạo bộ mới" data-en="Create new ruleset">
+            Tạo bộ mới
+          </option>
+        </select>
+      </label>
+    </div>
+    <p id="export-help"></p>
+    <code id="export-endpoint"></code>
+    <div class="sample">
+      <pre><code id="export-code"></code></pre>
+      <button type="button" data-copy id="export-copy" aria-live="polite">
+        <L text={t('Sao chép mã', 'Copy code')} />
+      </button>
+    </div>
+    <div class="section-head tool-footer">
+      <span>
+        <L text={t('Pha', 'Phase')} /> <code>{phase}</code>
+      </span>
+      <button type="button" id="export-download"></button>
+    </div>
+    <small>
+      <a href={docs + 'waf/custom-rules/create-api/'}>Cloudflare API ↗</a> ·{' '}
+      <a href={docs + 'terraform/examples-by-product/security/waf-custom-rules/'}>Terraform ↗</a>
+    </small>
+  </details>
+</div>

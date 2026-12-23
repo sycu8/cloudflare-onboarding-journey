@@ -566,3 +566,98 @@ html.dark .appsec {
     }
   }
 }
+
+.appsec {
+  & .tool-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  & .quick-tools {
+    margin: 0.5rem 0 1rem;
+  }
+  & .tool-actions :is(a, button),
+  & #export-download {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 0.83rem;
+    padding: 0.48rem 0.85rem;
+    background: var(--panel);
+  }
+  & .tool-actions :is(a, button):hover {
+    background: var(--tint);
+  }
+  & .rule-tools {
+    margin-top: 1.1rem;
+  }
+  & .rule-tools details:last-child:not([open]) {
+    padding-bottom: 0;
+  }
+  & .rule-tools summary {
+    display: flex;
+    gap: 0.4rem;
+  }
+  & .rule-tools .builder-grid {
+    margin: 1rem 0;
+  }
+  & .rule-tools .sim-flag {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.8rem;
+  }
+  & .rule-tools .sim-flag input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--ink);
+  }
+  & #sim-result {
+    background: var(--cf-bg);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--cf-text-muted);
+    margin-bottom: 0.5rem;
+  }
+  & #sim-result[data-state='match'] {
+    background: var(--tint);
+    border-color: var(--cf-accent);
+  }
+  & #sim-result[data-state='invalid'] {
+    color: var(--ink);
+  }
+  & #sim-checks {
+    display: flex;
+    gap: 0.4rem 1.35rem;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+    list-style: none;
+    padding: 0;
+  }
+  & #sim-checks:not(:empty) {
+    margin-top: 0.45rem;
+  }
+  & #sim-checks [data-ok='false'] {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  & #export-endpoint {
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 0.6rem;
+    overflow-wrap: anywhere;
+  }
+  & .tool-footer {
+    margin: 0.85rem 0 0.4rem;
+  }
+  & #export-download {
+    background: var(--ink);
+    color: var(--panel);
+    border-color: transparent;
+  }
+  & #export-code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

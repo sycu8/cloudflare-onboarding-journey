@@ -109,6 +109,13 @@ function reveal() {
   const target = document.getElementById(location.hash.slice(1));
   if (!target || !root.contains(target)) return;
   if (target.closest('[hidden]')) clear();
+  if (target.matches('#simulator, #export')) {
+    if (target.closest('[hidden]')) {
+      find('#rule-error').scrollIntoView();
+      return;
+    }
+    target.closest('details')!.open = true;
+  }
   // Explicit deep links take priority over an incompatible plan in the URL.
   if (target.closest('[hidden]') && plan.value) {
     plan.value = '';

@@ -166,3 +166,132 @@ test('accepted corrections stay in the guide and the applicable controls', async
   await expect(page.locator('#E-03')).toContainText('fewer scores');
   await expect(page.locator('#checklist')).toContainText('SNI');
 });
+
+test('simulator distinguishes matching samples, route boundaries, methods and score ranges', async ({ page }) => {
+  await page.goto('/best-practice/?plan=Enterprise#simulator');
+  const result = page.locator('#sim-result');
+  const state = (value: string) => expect(result).toHaveAttribute('data-state', value);
+  const preset = page.locator('#rule-preset');
+  await expect(result).toBeVisible();
+  await state('match');
+  await page.locator('#sim-path').fill('/administrator');
+  await state('miss');
+  await page.locator('#sim-path').fill('/admin/logs');
+  await state('match');
+  await page.locator('#sim-listed').check();
+  await state('miss');
+  await page.locator('#sim-match').click();
+  await page.locator('#sim-host').fill('test.example.com');
+  await state('miss');
+  await page.locator('#sim-host').fill('https://example.com');
+  await state('invalid');
+  for (const id of ['admin', 'readonly', 'leaked', 'attack', 'score', 'sqli', 'bot', 'upload']) {
+    await preset.selectOption(id);
+    await state('match');
+    await expect(result).toContainText(['bot', 'leaked'].includes(id) ? 'Managed Challenge' : 'Block');
+    const data = JSON.parse((await page.locator('#export-code').textContent()) || '{}');
+    expect(data).toMatchObject({
+      enabled: false,
+      action: ['bot', 'leaked'].includes(id) ? 'managed_challenge' : 'block',
+      expression: await page.locator('#rule-expression').textContent(),
+    });
+    await page.locator('#sim-miss').click();
+    await state('miss');
+  }
+  await preset.selectOption('bot');
+  const score = page.locator('#sim-score');
+  for (const [value, expected] of [
+    ['0', 'miss'],
+    ['1', 'match'],
+    ['29', 'match'],
+    ['30', 'miss'],
+    ['100', 'invalid'],
+  ]) {
+    await score.fill(value);
+    await state(expected);
+  }
+  await score.fill('5');
+  await page.locator('#sim-verified').check();
+  await state('miss');
+  await page.locator('#sim-match').click();
+  await page.locator('#sim-staticResource').check();
+  await state('miss');
+  await preset.selectOption('sqli');
+  await score.fill('16');
+  await state('miss');
+  await page.locator('#rule-score').fill('16');
+  await state('match');
+  await score.fill('100');
+  await state('miss');
+  await preset.selectOption('readonly');
+  await page.locator('#sim-method').selectOption('OPTIONS');
+  await state('miss');
+  await page.locator('#sim-method').selectOption('PATCH');
+  await state('match');
+  await page.locator('#rule-scope').selectOption('exact');
+  await page.locator('#sim-path').fill('/api/catalog/child');
+  await state('miss');
+  await page.locator('#guide-plan').selectOption('Enterprise');
+  await preset.selectOption('leaked');
+  await page.locator('#sim-method').selectOption('GET');
+  await state('miss');
+  await page.locator('#guide-plan').selectOption('Free');
+  await expect(preset).toHaveValue('admin');
+  await state('match');
+});
+
+test('exports disabled rules for an existing or new zone entry point with no stale downloads', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/best-practice/#export');
+  const code = page.locator('#export-code');
+  const target = page.locator('#export-target');
+  const format = page.locator('#export-format');
+  const download = page.locator('#export-download');
+  const checkDownload = async (name: string) => {
+    const ready = page.waitForEvent('download');
+    await download.click();
+    const file = await ready;
+    expect(file.suggestedFilename()).toBe(name);
+    const chunks: Buffer[] = [];
+    for await (const chunk of await file.createReadStream()) chunks.push(chunk);
+    expect(Buffer.concat(chunks).toString()).toBe(await code.textContent());
+  };
+  await expect(code).toBeVisible();
+  await page.locator('#rule-list').fill('staff_test');
+  const expression = await page.locator('#rule-expression').textContent();
+  const body = JSON.parse((await code.textContent()) || '{}');
+  expect(body).toMatchObject({ enabled: false, action: 'block', expression });
+  expect(body.expression).toContain('$staff_test');
+  await expect(page.locator('#export-endpoint')).toContainText('/rulesets/{ruleset_id}/rules');
+  await page.locator('#export-copy').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await code.textContent());
+  await checkDownload('appsec_admin.json');
+  await target.selectOption('new');
+  expect(JSON.parse((await code.textContent()) || '{}')).toMatchObject({
+    kind: 'zone',
+    phase: 'http_request_firewall_custom',
+    rules: [body],
+  });
+  await expect(page.locator('#export-endpoint')).not.toContainText('{ruleset_id}');
+  await format.selectOption('tf');
+  await expect(code).toContainText('resource "cloudflare_ruleset"');
+  await expect(code).toContainText(JSON.stringify(expression));
+  await expect(code).toContainText('enabled     = false', { useInnerText: false });
+  await checkDownload('appsec_admin.tf');
+  await target.selectOption('existing');
+  await expect(code).not.toContainText('resource "cloudflare_ruleset"');
+  await expect(code).toContainText('local.appsec_admin');
+  await page.getByRole('button', { name: 'Choose language' }).click();
+  await page.getByRole('menuitemradio', { name: /English/ }).click();
+  await expect(download).toContainText('Download');
+  await expect(page.locator('#export-help')).toContainText('Append');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.locator('#rule-host').fill('https://bad.example');
+  await expect(download).toBeDisabled();
+  await expect(code).toHaveText('');
+  await expect(page.locator('#sim-verdict')).toHaveText('');
+});
