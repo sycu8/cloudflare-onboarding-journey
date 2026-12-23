@@ -1,4 +1,5 @@
 ---
+import AppSecTools from './AppSecTools.astro';
 import L from '../ui/LangText.astro';
 import { t, link } from '../../data/appsec/guide';
 import { presets } from '../../data/appsec/builder';
@@ -17,6 +18,14 @@ import { presets } from '../../data/appsec/builder';
         'Pick a preset and scope to preview matching requests. This runs locally in your browser and leaves Cloudflare settings unchanged.',
       )}
     />
+    <div class="tool-actions quick-tools">
+      <a href="#simulator">
+        <L text={t('Mô phỏng WAF', 'Simulate rule')} /> ↓
+      </a>
+      <a href="#export">
+        <L text={t('Xuất Terraform / API', 'Export Terraform / API')} /> ↓
+      </a>
+    </div>
     <div class="builder-grid">
       <label>
         <L text={t('Mục tiêu', 'Protection goal')} />
@@ -87,5 +96,6 @@ import { presets } from '../../data/appsec/builder';
         </a>
       </div>
     </div>
+    <AppSecTools />
   </div>
 </section>

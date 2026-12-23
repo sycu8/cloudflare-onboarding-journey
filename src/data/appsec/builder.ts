@@ -112,6 +112,31 @@ export const presets = {
 } satisfies Record<string, Preset>;
 export type PresetId = keyof typeof presets;
 
+export function validateScope(host: string, path: string, subtree = false) {
+  if (
+    host.length > 253 ||
+    !host.includes('.') ||
+    !/^[a-z0-9.-]+$/i.test(host) ||
+    host.split('.').some((part) => !part || part.length > 63 || part.startsWith('-') || part.endsWith('-')) ||
+    /^\d+$/.test(host.split('.').at(-1)!)
+  )
+    return t(
+      'Nhập hostname đầy đủ, không gồm giao thức, cổng hoặc đường dẫn.',
+      'Use a full hostname without a scheme, port or path.',
+    );
+  if (
+    !/^\/[A-Za-z0-9_.~/-]*$/.test(path) ||
+    path.includes('//') ||
+    /(?:^|\/)\.{1,2}(?:\/|$)/.test(path) ||
+    path.length > 512 ||
+    (subtree && path === '/')
+  )
+    return t(
+      'Dùng đường dẫn đơn giản bắt đầu bằng /. Bỏ tham số, ký tự đặc biệt và phạm vi toàn website.',
+      'Use a simple path starting with /. Omit query strings, special characters and site-wide subtrees.',
+    );
+}
+
 export function buildRule(
   id: PresetId,
   plan: string,
@@ -124,32 +149,8 @@ export function buildRule(
   const host = hostname.trim().toLowerCase();
   if (!preset || !supports(plan, preset.tier))
     return { error: t('Chọn mẫu phù hợp với gói.', 'Choose a preset supported by the plan.') };
-  if (
-    host.length > 253 ||
-    !host.includes('.') ||
-    !/^[a-z0-9.-]+$/i.test(host) ||
-    host.split('.').some((part) => !part || part.length > 63 || part.startsWith('-') || part.endsWith('-')) ||
-    /^\d+$/.test(host.split('.').at(-1)!)
-  )
-    return {
-      error: t(
-        'Nhập hostname đầy đủ, không gồm giao thức, cổng hoặc đường dẫn.',
-        'Use a full hostname without a scheme, port or path.',
-      ),
-    };
-  if (
-    !/^\/[A-Za-z0-9_.~/-]*$/.test(path) ||
-    path.includes('//') ||
-    /(?:^|\/)\.{1,2}(?:\/|$)/.test(path) ||
-    path.length > 512 ||
-    (subtree && path === '/')
-  )
-    return {
-      error: t(
-        'Dùng đường dẫn đơn giản bắt đầu bằng /. Bỏ tham số, ký tự đặc biệt và phạm vi toàn website.',
-        'Use a simple path starting with /. Omit query strings, special characters and site-wide subtrees.',
-      ),
-    };
+  const error = validateScope(host, path, subtree);
+  if (error) return { error };
   if (id === 'admin' && !/^[a-z][a-z0-9_]{0,49}$/.test(value))
     return {
       error: t(
@@ -167,5 +168,12 @@ export function buildRule(
   const base = subtree ? path.replace(/\/$/, '') : path;
   const exact = 'http.request.uri.path eq "' + base + '"';
   const route = subtree ? '(' + exact + ' or starts_with(http.request.uri.path, "' + base + '/"))' : exact;
-  return { expression: ['http.host eq "' + host + '"', route, preset.condition(value)].join('\nand ') };
+  return {
+    id,
+    host,
+    base,
+    subtree,
+    value,
+    expression: ['http.host eq "' + host + '"', route, preset.condition(value)].join('\nand '),
+  };
 }
