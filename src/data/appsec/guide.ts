@@ -135,8 +135,8 @@ export const checklist = [
     check(
       'origin',
       'origin',
-      'Giới hạn nguồn truy cập origin. Buộc kiểm tra chứng chỉ AOP tại máy chủ, kiểm tra cả IPv4, IPv6 và từng hostname.',
-      'Restrict origin ingress. Enforce Authenticated Origin Pulls at the server and check each hostname over IPv4 and IPv6.',
+      'Buộc xác thực AOP tại origin. Kiểm tra từng hostname với SNI đúng qua IPv4 và IPv6, thử cả khi có và khi thiếu chứng chỉ khách.',
+      'Enforce Authenticated Origin Pulls at the origin. Verify each hostname with correct SNI over IPv4 and IPv6, with and without the required client certificate.',
     ),
     check(
       'ddos',

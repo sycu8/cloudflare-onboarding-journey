@@ -480,3 +480,89 @@ html.dark .appsec {
     }
   }
 }
+
+.appsec {
+  & #guide-plan,
+  & .builder-grid :is(input, select) {
+    display: block;
+    margin-top: 0.36rem;
+    color: var(--cf-text);
+    width: 100%;
+    min-width: 0;
+    background: var(--panel);
+    padding: 0.68rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 450;
+  }
+  & select {
+    cursor: pointer;
+  }
+  & :is(select, input, button, summary):focus-visible {
+    outline: 2px solid var(--cf-accent);
+    outline-offset: 2px;
+  }
+  & #plan-note {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin: 0.55rem 0 1rem;
+    color: var(--cf-text-muted);
+  }
+  & .builder-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1rem;
+  }
+  & .builder-grid label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 0;
+  }
+  & .builder-output {
+    margin: 1.2rem 0 0.55rem;
+  }
+  & #rule-preview {
+    border-left: 3px solid var(--cf-accent);
+  }
+  & #rule-preview pre {
+    line-height: 1.75;
+  }
+  & #rule-advice {
+    margin-top: 0.9rem;
+  }
+  & #rule-advice strong {
+    margin-bottom: 0.3rem;
+  }
+  & #rule-advice a {
+    display: inline-block;
+    margin-top: 0.4rem;
+  }
+  & #rule-error {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  & .tier {
+    margin: 0.45rem 0;
+    display: inline-block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  & #rate-plan-note {
+    margin: 0.8rem 0;
+  }
+}
+@media (max-width: 680px) {
+  .appsec {
+    & .builder-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & #guide-plan,
+    & .builder-grid :is(input, select) {
+      font-size: 1rem;
+    }
+    & .builder-grid {
+      gap: 0.65rem;
+    }
+  }
+}

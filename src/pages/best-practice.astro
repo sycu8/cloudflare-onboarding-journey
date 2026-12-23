@@ -7,6 +7,8 @@ import { scenarios } from '../data/appsec/scenarios';
 import { limits } from '../data/appsec/limits';
 import { fields, actions, syntax } from '../data/appsec/reference';
 import { corrections, setup, signals, feeds, community, snapshot } from '../data/appsec/review';
+import AppSecBuilder from '../components/interactive/AppSecBuilder.astro';
+import { plans, recipePlan, fieldPlan, requirement } from '../data/appsec/plans';
 import '../styles/appsec.css';
 
 const controls = [
@@ -55,6 +57,25 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
     </header>
     <div class="guide-layout">
       <aside>
+        <label for="guide-plan">
+          <L text={t('Gói Cloudflare', 'Cloudflare plan')} />
+        </label>
+        <select id="guide-plan" aria-describedby="plan-note">
+          <option value="" data-vi="Tất cả các gói" data-en="All plans">
+            Tất cả các gói
+          </option>
+          {plans.map((plan) => (
+            <option value={plan}>{plan}</option>
+          ))}
+        </select>
+        <div id="plan-note">
+          <L
+            text={t(
+              'Lọc mẫu, tình huống và trường theo gói. Kiểm tra riêng các tiện ích bổ sung.',
+              'Filters presets, scenarios and fields by tier. Check add-ons separately.',
+            )}
+          />
+        </div>
         <label for="guide-search">
           <L text={t('Tìm trong hướng dẫn', 'Search this guide')} />
         </label>
@@ -80,6 +101,9 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
           </button>
         </div>
         <nav aria-label="AppSec">
+          <a href="#builder" class="builder-link">
+            <L text={t('Tạo biểu thức WAF', 'WAF builder')} /> <span aria-hidden="true">{'{ }'}</span>
+          </a>
           {controls.map((c, i) => (
             <a href={'#' + c.id}>
               <L text={c.label} />
@@ -99,6 +123,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
         </nav>
       </aside>
       <div class="guide-body">
+        <AppSecBuilder />
         <section id="overview" data-group>
           <div class="section-head">
             <L as="h2" text={controls[0].label} />
@@ -138,12 +163,13 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
           <div class="section-head">
             <L as="h2" text={t('Lộ trình tham khảo', 'Suggested rollout')} />
             <span>
-              {rulesCount} <L text={t('tình huống', 'scenarios')} /> + {signals.length} ARTEX
+              <span id="scenario-count">{rulesCount + signals.length}</span>{' '}
+              <L text={t('tình huống gồm cả ARTEX', 'scenarios including ARTEX')} />
             </span>
           </div>
           <div class="stage-grid">
             {stages.map((s, i) => (
-              <a data-row href={'#' + s.id}>
+              <a data-row data-stage={s.id} href={'#' + s.id}>
                 <small>
                   <L text={t('Ngày', 'Days')} /> {s.days}
                 </small>
@@ -154,7 +180,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
               </a>
             ))}
           </div>
-          <div data-row class="notice">
+          <div data-row data-plan="Enterprise" class="notice">
             <strong>A-11 · API Shield JWT</strong>
             <L
               text={t(
@@ -173,8 +199,8 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             <L
               as="p"
               text={t(
-                'Các ví dụ giả định Enterprise, tùy hợp đồng. Thử trong Log nếu có, hoặc trên hostname thử nghiệm. Thay host, danh sách, ID và ngưỡng. VN chỉ là ví dụ, mỗi chính sách địa lý là một phương án riêng.',
-                'Examples assume Enterprise, subject to contract. Start in Log where available or use a staging hostname. Replace hosts, lists, IDs and thresholds. VN is illustrative. Choose one regional policy at a time.',
+                'Gói tối thiểu áp dụng cho ví dụ cụ thể. Kiểm tra quyền sử dụng từng tính năng. Thử trong Log nếu có, hoặc trên hostname thử nghiệm. Thay host, danh sách, ID và ngưỡng. VN chỉ là ví dụ, mỗi chính sách địa lý là một phương án riêng.',
+                'The minimum tier applies to each example as written. Verify individual feature access. Start in Log where available or use a staging hostname. Replace hosts, lists, IDs and thresholds. VN is illustrative. Choose one regional policy at a time.',
               )}
             />
             <div class="doclinks">
@@ -205,12 +231,13 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             {scenarios
               .filter((r) => r.id.startsWith(['F-', 'E-', 'A-'][i]))
               .map((r) => (
-                <details data-row id={r.id}>
+                <details data-row data-recipe data-plan={recipePlan(r.id)} id={r.id}>
                   <summary>
                     <code>{r.id}</code>
                     <L text={r.title} />
                     <small>{r.action === 'Review' ? <L text={t('Rà soát', 'Review')} /> : r.action}</small>
                   </summary>
+                  <small class="tier">{requirement(r.id)}</small>
                   <L as="p" text={r.detail} />
                   {r.id === 'A-11' && (
                     <div class="notice">
@@ -299,7 +326,16 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
               <a href={docs + 'waf/rate-limiting-rules/troubleshooting/'}>Troubleshooting →</a>
             </div>
           </div>
-          <details data-row>
+          <div class="notice" id="rate-plan-note" hidden>
+            <L
+              text={t(
+                'JSON bên dưới dùng Log nên chỉ hiển thị với Enterprise. Xem giới hạn của gói và chọn hành động sau khi thử nghiệm.',
+                'The JSON templates use Log and appear only for Enterprise. Check your plan limits and test before choosing an action.',
+              )}
+            />{' '}
+            <a href={link('rate')}>Cloudflare →</a>
+          </div>
+          <details data-row data-plan="Enterprise">
             <summary>
               <L text={t('Tra cứu theo khóa đếm', 'Find examples by counter key')} />
             </summary>
@@ -315,7 +351,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             ))}
           </details>
           {limits.map((r) => (
-            <details data-row id={r.id}>
+            <details data-row data-recipe data-plan={recipePlan(r.id)} id={r.id}>
               <summary>
                 <code>{r.id}</code>
                 <L text={r.title} />
@@ -325,6 +361,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
                 </small>
               </summary>
               <p>
+                {r.plan.startsWith('Advanced') ? 'Enterprise · ' : ''}
                 {r.plan} · <code>{r.keys.join(' + ')}</code>
               </p>
               <div class="sample">
@@ -364,8 +401,9 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             </a>
           </div>
           {signals.map((r) => (
-            <details data-row id={r.name.slice(0, 5)}>
+            <details data-row data-recipe data-plan={recipePlan(r.name.slice(0, 5))} id={r.name.slice(0, 5)}>
               <summary>{r.name}</summary>
+              <small class="tier">{requirement(r.name.slice(0, 5))}</small>
               <L as="p" text={r} />
               <a href={link(r.source)}>
                 <L text={sourceLabel} />
@@ -402,7 +440,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
           <div class="section-head">
             <L as="h2" text={controls[7].label} />
             <a href={link('fields')}>
-              {fields.length} <L text={t('trường', 'fields')} /> →
+              <span id="field-count">{fields.length}</span> <L text={t('trường', 'fields')} /> →
             </a>
           </div>
           <L
@@ -413,7 +451,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             )}
           />
           {fields.map((f) => (
-            <div class="field" data-row id={'field-' + f.name}>
+            <div class="field" data-row data-plan={fieldPlan(f.plan, f.name)} id={'field-' + f.name}>
               <a href={f.href}>
                 <code>{f.name}</code> →
               </a>
@@ -434,7 +472,11 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             )}
           />
           {syntax.map(([name, vi, en], i) => (
-            <div data-row class="field">
+            <div
+              data-row
+              data-plan={name === 'matches ~' ? 'Business' : name === 'is_jwt_valid()' ? 'Enterprise' : 'Free'}
+              class="field"
+            >
               <a href={link(i < 7 ? 'operators' : 'functions')}>
                 <code>{name}</code> →
               </a>
@@ -442,7 +484,7 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             </div>
           ))}
           {actions.map(([name, vi, en], i) => (
-            <div data-row class="field">
+            <div data-row data-plan={name === 'log' ? 'Enterprise' : 'Free'} class="field">
               <a href={link('actions')}>
                 <code>{name}</code> →
               </a>

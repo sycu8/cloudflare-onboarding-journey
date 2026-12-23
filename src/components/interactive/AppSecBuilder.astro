@@ -1,0 +1,91 @@
+---
+import L from '../ui/LangText.astro';
+import { t, link } from '../../data/appsec/guide';
+import { presets } from '../../data/appsec/builder';
+---
+
+<section id="builder" data-group>
+  <div class="section-head">
+    <L as="h2" text={t('Tạo biểu thức WAF', 'WAF expression builder')} />
+    <a href={link('custom')}>WAF custom rules →</a>
+  </div>
+  <div data-row>
+    <L
+      as="p"
+      text={t(
+        'Chọn mẫu và phạm vi để xem điều kiện khớp. Công cụ chạy trong trình duyệt và không thay đổi cấu hình Cloudflare.',
+        'Pick a preset and scope to preview matching requests. This runs locally in your browser and leaves Cloudflare settings unchanged.',
+      )}
+    />
+    <div class="builder-grid">
+      <label>
+        <L text={t('Mục tiêu', 'Protection goal')} />
+        <select id="rule-preset">
+          {Object.entries(presets).map(([id, p]) => (
+            <option value={id} data-tier={p.tier} data-vi={p.name.vi} data-en={p.name.en}>
+              {p.name.vi} · {p.tier}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Hostname
+        <input
+          type="text"
+          autocomplete="off"
+          id="rule-host"
+          spellcheck="false"
+          value="www.example.com"
+          maxlength="253"
+        />
+      </label>
+      <label>
+        <L text={t('Đường dẫn', 'Path')} />
+        <input type="text" id="rule-path" autocomplete="off" spellcheck="false" value="/admin" maxlength="512" />
+      </label>
+      <label>
+        <L text={t('Phạm vi', 'Match scope')} />
+        <select id="rule-scope">
+          <option value="exact" data-vi="Đúng đường dẫn" data-en="Exact path">
+            Đúng đường dẫn
+          </option>
+          <option value="tree" data-vi="Gồm cả đường dẫn con" data-en="Path and subpaths" selected>
+            Gồm cả đường dẫn con
+          </option>
+        </select>
+      </label>
+      <label id="list-setting">
+        <L text={t('Tên danh sách IP (bỏ $)', 'IP list name (omit $)')} />
+        <input id="rule-list" type="text" autocomplete="off" spellcheck="false" value="staff" />
+      </label>
+      <label id="score-setting" hidden>
+        <L text={t('Ngưỡng thử nghiệm · 1–20', 'Trial threshold · 1–20')} />
+        <input id="rule-score" type="text" inputmode="numeric" value="20" />
+      </label>
+    </div>
+    <div class="section-head builder-output">
+      <strong>
+        <L text={t('Biểu thức', 'Expression')} />
+      </strong>
+      <button type="button" id="builder-reset">
+        <L text={t('Đặt lại mẫu', 'Reset preset')} />
+      </button>
+    </div>
+    <p role="alert" id="rule-error" hidden></p>
+    <div class="sample" id="rule-preview">
+      <pre><code id="rule-expression"></code></pre>
+      <button type="button" data-copy aria-live="polite">
+        <L text={t('Sao chép biểu thức', 'Copy expression')} />
+      </button>
+    </div>
+    <div id="rule-advice" class="notice">
+      <strong id="action-advice"></strong>
+      <span id="preset-advice"></span>
+      <div>
+        <a id="rule-doc" href={link('admin')}>
+          <L text={t('Tài liệu Cloudflare', 'Cloudflare docs')} /> →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

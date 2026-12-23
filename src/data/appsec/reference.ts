@@ -91,9 +91,9 @@ export const fields = [
   field(
     'cf.bot_management.verified_bot',
     'Boolean',
-    'Bot hợp lệ, mọi gói khi dùng trong giới hạn tốc độ',
-    'Verified bot, all plans in rate limiting',
-    bot,
+    'Bot đã xác minh. Ngoài giới hạn tốc độ, cần Enterprise và Bot Management.',
+    'Verified bot. Outside rate limiting, requires Enterprise with Bot Management.',
+    'Rate limiting · Free+',
   ),
   field('cf.bot_management.static_resource', 'Boolean', 'Yêu cầu tài nguyên tĩnh', 'Static asset request', bot),
   field('cf.bot_management.ja3_hash', 'String', 'Dấu vân tay TLS JA3', 'JA3 TLS fingerprint', bot),
