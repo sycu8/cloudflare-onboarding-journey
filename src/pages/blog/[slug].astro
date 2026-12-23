@@ -56,13 +56,13 @@ const galleryDiagrams = diagrams
   .slice(1)
   .filter((d) => !sectionDiagramSlugs.has(d.slug));
 const customImages = post.images ?? [];
-const ogImage = customImages[0]?.src ?? heroDiagram?.primaryImageUrl;
+const articleImage = customImages[0]?.src ?? heroDiagram?.primaryImageUrl;
 
 const siteOrigin = Astro.site ?? siteSeo.origin;
 const canonicalUrl = new URL(`/blog/${post.slug}/`, siteOrigin).href;
 const wordsVi = countBlogWords(post, 'vi');
 const wordsEn = countBlogWords(post, 'en');
-const jsonLdImage = ogImage ? new URL(ogImage, siteOrigin).href : undefined;
+const jsonLdImage = articleImage ? new URL(articleImage, siteOrigin).href : undefined;
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -128,7 +128,6 @@ const breadcrumbJsonLd = {
   canonicalPath={`/blog/${post.slug}/`}
   showProgressBar
   ogType="article"
-  ogImage={ogImage}
 >
   <Fragment slot="head">
     <meta name="keywords" content={`${post.keywords?.vi ?? ''}, ${post.keywords?.en ?? ''}`} />
