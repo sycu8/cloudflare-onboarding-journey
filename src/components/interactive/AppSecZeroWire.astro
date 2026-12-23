@@ -13,8 +13,8 @@ import { zeroWire } from '../../data/appsec/zeroWire';
   <L
     as="p"
     text={t(
-      'Nhập mã CVE để mở hồ sơ trên Cloudflare Radar hoặc tìm theo sản phẩm trong các bản tin gần đây. Mở bản tin để xem phiên bản bị ảnh hưởng, cách khắc phục và phạm vi bảo vệ của Cloudflare.',
-      'Enter a CVE ID to open its Cloudflare Radar record, or search recent briefings by product. Open a briefing to check affected versions, recommended actions and Cloudflare coverage.',
+      'Tra mã CVE hoặc tên sản phẩm để xem hồ sơ, bản tin Zero Wire và quy tắc WAF liên quan. Để trống để duyệt danh mục.',
+      'Search by CVE ID or product to see records, Zero Wire briefings and related WAF rules. Leave blank to browse the catalog.',
     )}
   />
   <div class="wire-panel" hidden>
@@ -26,25 +26,61 @@ import { zeroWire } from '../../data/appsec/zeroWire';
         <input
           id="wire-query"
           type="search"
-          placeholder="CVE-2021-44228, PHP, Node.js…"
+          placeholder="CVE-2021-44228, Log4j, Node.js…"
           autocomplete="off"
           spellcheck="false"
           maxlength="100"
           aria-describedby="wire-status"
         />
         <button type="submit">
-          <L text={t('Xem bản tin', 'View briefings')} />
+          <L text={t('Tra cứu', 'Search')} />
         </button>
       </div>
+      <small class="wire-note">
+        <L
+          text={t(
+            'Mã CVE được gửi đến CVE.org, từ khóa đến NIST NVD. Chỉ nhập thông tin công khai.',
+            'IDs are sent to CVE.org and keywords to NIST NVD. Enter public information only.',
+          )}
+        />
+      </small>
     </form>
     <a id="wire-cve" target="_blank" rel="noopener noreferrer" hidden>
-      <L text={t('Mở hồ sơ', 'Open record')} /> <span data-cve></span> →
+      <L text={t('Xem trên Radar', 'View on Radar')} /> <span data-cve></span> →
     </a>
     <div id="wire-status" role="status"></div>
-    <ul id="wire-list"></ul>
-    <button id="wire-more" type="button" aria-controls="wire-list" hidden>
-      <L text={t('Xem thêm bản tin', 'Show more briefings')} />
-    </button>
+    <div id="wire-results" hidden>
+      <button type="button" id="wire-jump">
+        <L text={t('Đến bản tin Zero Wire ↓', 'Jump to Zero Wire briefings ↓')} />
+      </button>
+      <div id="wire-catalog" aria-live="polite"></div>
+      <div class="wire-paging tool-actions" hidden>
+        <button id="wire-prev" type="button">
+          <L text={t('← Trước', '← Previous')} />
+        </button>
+        <span id="wire-page"></span>
+        <button id="wire-next" type="button">
+          <L text={t('Tiếp →', 'Next →')} />
+        </button>
+      </div>
+      <div id="wire-coverage"></div>
+      <div id="wire-briefings" role="status"></div>
+      <ul id="wire-list"></ul>
+      <button id="wire-more" type="button" aria-controls="wire-list" hidden>
+        <L text={t('Xem thêm bản tin', 'Show more briefings')} />
+      </button>
+      <small class="wire-note">
+        <L
+          text={t(
+            'Quy tắc và hành động được công bố có thể khác cấu hình tại zone. Kiểm tra ngoại lệ, trạng thái và bản vá của nhà cung cấp.',
+            'Published rules and actions may differ from your zone. Check overrides, rule status and vendor patches.',
+          )}
+        />
+      </small>
+      <small class="wire-note" lang="en">
+        This product uses data from the NVD API but is not endorsed or certified by the NVD.
+      </small>
+    </div>
   </div>
   <div class="doclinks">
     <a href={zeroWire + '/cves'} target="_blank" rel="noopener noreferrer">
