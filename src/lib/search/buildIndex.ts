@@ -51,6 +51,15 @@ export function buildSearchDocuments(): SearchDocument[] {
       category: 'Learning',
     },
     {
+      href: '/best-practices/#zero-wire',
+      title: { vi: 'Zero Wire · CVE và bản tin', en: 'Zero Wire · CVEs and briefings' },
+      description: {
+        vi: 'Tra mã CVE và tìm bản tin bảo mật trên Cloudflare Radar. Đối chiếu phạm vi bảo vệ của WAF.',
+        en: 'Look up a CVE, search Cloudflare Radar security briefings and verify WAF coverage.',
+      },
+      category: 'Learning',
+    },
+    {
       href: '/start-here/',
       title: { vi: 'Bắt đầu tại đây', en: 'Start here', km: 'ចាប់ផ្តើមនៅទីនេះ' },
       description: {

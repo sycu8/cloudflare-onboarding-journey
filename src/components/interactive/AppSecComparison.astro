@@ -1,5 +1,6 @@
 ---
 import L from '../ui/LangText.astro';
+import AppSecZeroWire from './AppSecZeroWire.astro';
 import { t, link, stages, docs } from '../../data/appsec/guide';
 import { setup } from '../../data/appsec/review';
 const matrix = [
@@ -103,7 +104,7 @@ const settings = [
 <section id="releases">
   <L as="h2" text={t('Cập nhật Managed Rules và phạm vi CVE', 'Managed rule releases and CVE coverage')} />
   <L as="p" text={setup[0]} />
-  <L as="h3" id="cve-fixes" text={t('Cách kiểm tra một CVE', 'Check coverage for a CVE')} />
+  <AppSecZeroWire />
   <L
     as="p"
     text={t(

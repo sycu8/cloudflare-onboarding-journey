@@ -18,6 +18,7 @@ const groups = [
   {
     name: t('Tra cứu', 'Reference'),
     items: [
+      section('zero-wire', 'Zero Wire · CVE và bản tin', 'Zero Wire · CVEs & briefings'),
       section('fields', 'Các trường', 'Fields'),
       section('language', 'Toán tử và hàm', 'Operators & functions'),
       section('actions', 'Hành động', 'Actions'),
@@ -51,7 +52,7 @@ const contents = [
   section('start', 'Bắt đầu', 'Start here'),
   section('stages', 'Chọn giai đoạn', 'Choose your depth'),
   section('releases', 'Cập nhật Managed Rules', 'Managed rule releases'),
-  section('cve-fixes', 'Kiểm tra phạm vi CVE', 'Check WAF coverage for a CVE'),
+  section('zero-wire', 'Zero Wire · CVE và bản tin', 'Zero Wire · CVEs & briefings'),
   section('assumptions', 'Điều kiện từng giai đoạn', 'Stage assumptions'),
   section('matrix', 'So sánh tính năng', 'Capability matrix'),
   section('compare', 'So sánh giải pháp bot', 'Compare bot products'),
@@ -66,9 +67,9 @@ const tasks = [
     t('SBFM và Bot Management', 'SBFM vs. Bot Management'),
   ],
   [
-    'cve-fixes',
-    t('Kiểm tra phạm vi CVE', 'Check CVE coverage'),
-    t('Xác nhận quy tắc và hành động', 'Verify the rule and its action'),
+    'zero-wire',
+    t('Tra cứu CVE', 'Look up a CVE'),
+    t('Bản tin Zero Wire và phạm vi WAF', 'Zero Wire briefings and WAF coverage'),
   ],
   [
     'feeds',
@@ -151,7 +152,13 @@ const steps = [
       <kbd>⌘K</kbd>
     </label>
     <div id="results" role="status" hidden>
-      <b></b> <L text={t('kết quả', 'matches')} /> ·{' '}
+      <span id="guide-count">
+        <b></b> <L text={t('kết quả', 'matches')} />
+      </span>
+      <button type="button" id="guide-cve" hidden>
+        <L text={t('Tra CVE trên Zero Wire', 'Look up CVE on Zero Wire')} /> →
+      </button>{' '}
+      ·{' '}
       <button id="clear">
         <L text={t('Xóa', 'Clear')} />
       </button>

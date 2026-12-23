@@ -1,3 +1,5 @@
+import { cvePattern } from '../data/appsec/zeroWire';
+import { initZeroWire } from './appsecZeroWire';
 import { initReview } from './appsecReview';
 import { plans, supports, type Plan } from '../data/appsec/plans';
 import { initBuilder } from './appsecBuilder';
@@ -24,6 +26,7 @@ new MutationObserver(labelFilters).observe(document.documentElement, {
   attributeFilter: ['data-lang'],
 });
 labelFilters();
+const lookupCve = initZeroWire();
 initBuilder(plan);
 initReview(find('#expression'), vi);
 const normalize = (s: string) =>
@@ -93,6 +96,9 @@ function filter() {
   find('#scenario-count').textContent = String(recipes.filter(hasPlan).length);
   find('#rate-plan-note').hidden = !plan.value || plan.value === 'Enterprise';
   find('#results').hidden = !search.value.trim();
+  const isCve = cvePattern.test(search.value.trim());
+  find('#guide-count').hidden = isCve;
+  find('#guide-cve').hidden = !isCve;
   find('#results b').textContent = String(count);
   highlight();
 }
@@ -146,9 +152,21 @@ find('#clear').onclick = () => {
   clear();
   search.focus();
 };
+function openCve() {
+  const term = search.value.trim();
+  if (!cvePattern.test(term)) return;
+  search.value = '';
+  goal.value = '';
+  changeFilters();
+  location.hash = 'zero-wire';
+  find('#zero-wire').scrollIntoView();
+  lookupCve(term);
+}
+find('#guide-cve').onclick = openCve;
 search.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') clear();
   if (e.key === 'Enter') {
+    if (cvePattern.test(search.value.trim())) return openCve();
     const row =
       rows.find(({ el }) => !el.hidden && el.id && normalize(el.id) === normalize(search.value.trim()))?.el ??
       rows.find(({ el }) => !el.hidden)?.el;
