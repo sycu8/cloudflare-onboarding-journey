@@ -1,0 +1,382 @@
+---
+import L from '../ui/LangText.astro';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
+import ThemeToggle from '../ui/ThemeToggle';
+import { t, stages, link } from '../../data/appsec/guide';
+import { scenarios } from '../../data/appsec/scenarios';
+import { limits } from '../../data/appsec/limits';
+const section = (id: string, vi: string, en: string) => ({ id, label: t(vi, en) });
+const groups = [
+  {
+    name: t('Lộ trình', 'Stages'),
+    items: [
+      section('welcome', 'Bắt đầu', 'Start here'),
+      ...stages.map((s) => ({ id: s.id, label: s.name })),
+      section('matrix', 'Tiện ích bổ sung', 'Add-ons'),
+    ],
+  },
+  {
+    name: t('Tra cứu', 'Reference'),
+    items: [
+      section('fields', 'Các trường', 'Fields'),
+      section('language', 'Toán tử và hàm', 'Operators & functions'),
+      section('actions', 'Hành động', 'Actions'),
+      section('compare', 'So sánh bot', 'Compare bot products'),
+    ],
+  },
+  {
+    name: t('Công cụ', 'Toolkit'),
+    items: [
+      section('compare-settings', 'Cấu hình Bot và WAF', 'Bot & WAF setup'),
+      section('agentic-waf-rules', 'ARTEX và tác nhân AI', 'ARTEX & agentic rules'),
+      section('feeds', 'Nguồn dữ liệu đe dọa', 'Threat intelligence feeds'),
+      section('rate-limiting', 'Giới hạn tốc độ', 'Rate limiting'),
+      section('checklist', 'Kiểm tra triển khai', 'Rollout checklist'),
+      section('browse', 'Xem tất cả', 'Browse everything'),
+    ],
+  },
+  {
+    name: t('Cấu hình và thử nghiệm', 'Configuration & testing'),
+    items: [
+      section('setup', 'Cấu hình và gói dịch vụ', 'Setup and Plans'),
+      section('builder', 'Tạo biểu thức WAF', 'WAF Builder'),
+      section('overview', 'Luồng yêu cầu', 'Request Flow'),
+      section('expression', 'Thử biểu thức', 'Test expressions'),
+      section('conflicts', 'Kiểm tra xung đột', 'Rule conflicts'),
+      section('review', 'Điểm cần đính chính', 'Reference corrections'),
+    ],
+  },
+];
+const contents = [
+  section('start', 'Bắt đầu', 'Start here'),
+  section('stages', 'Chọn giai đoạn', 'Choose your depth'),
+  section('releases', 'Cập nhật Managed Rules', 'Managed rule releases'),
+  section('cve-fixes', 'Kiểm tra phạm vi CVE', 'Check WAF coverage for a CVE'),
+  section('assumptions', 'Điều kiện từng giai đoạn', 'Stage assumptions'),
+  section('matrix', 'So sánh tính năng', 'Capability matrix'),
+  section('compare', 'So sánh giải pháp bot', 'Compare bot products'),
+  section('overview', 'Thứ tự xử lý', 'Where rules run'),
+  section('sources', 'Nguồn tham khảo', 'Primary sources'),
+];
+const tasks = [
+  ['managed-ruleset', t('Cài đặt WAF', 'Set up WAF'), t('Chọn Default hoặc Log', 'Choose Default or Log')],
+  [
+    'compare',
+    t('So sánh giải pháp bot', 'Compare bot products'),
+    t('SBFM và Bot Management', 'SBFM vs. Bot Management'),
+  ],
+  [
+    'cve-fixes',
+    t('Kiểm tra phạm vi CVE', 'Check CVE coverage'),
+    t('Xác nhận quy tắc và hành động', 'Verify the rule and its action'),
+  ],
+  [
+    'feeds',
+    t('Kiểm tra nguồn đe dọa', 'Review threat feeds'),
+    t('Đối chiếu nguồn và trạng thái', 'Check sources and status'),
+  ],
+] as const;
+const steps = [
+  [
+    'managed-ruleset',
+    t('Bật bộ quy tắc quản lý', 'Enable managed protection'),
+    t(
+      'Giữ hành động và trạng thái ở Default. Nếu gói hỗ trợ Log, thử trên lưu lượng thực và kiểm tra các yêu cầu hợp lệ trước khi chặn.',
+      'Keep the ruleset action and status at Default. Where Log is available, review matches against legitimate traffic before enforcing.',
+    ),
+    'F-04',
+    t('Xem mẫu triển khai', 'Deployment example'),
+  ],
+  [
+    'F-02',
+    t('Giới hạn lượt đăng nhập', 'Limit sign-in requests'),
+    t(
+      'Đo lưu lượng đăng nhập và số lần xác thực thất bại để chọn ngưỡng phù hợp. Kiểm tra người dùng chung địa chỉ IP.',
+      'Measure login volume and failed attempts before choosing a threshold. Check how it affects people behind a shared IP.',
+    ),
+    'rate-limiting',
+    t('So sánh cách đếm', 'Compare counters'),
+  ],
+  [
+    'compare',
+    t('Chọn chính sách bot', 'Select a bot policy'),
+    t(
+      'So sánh chính sách chung cho toàn zone với quy tắc riêng theo đường dẫn. Kiểm tra bot tìm kiếm và dịch vụ giám sát.',
+      'Compare a zone-wide policy with path-specific rules. Check how search crawlers and monitoring clients are handled.',
+    ),
+    'bot-management',
+    t('Cấu hình Bot Management', 'Configure Bot Management'),
+  ],
+] as const;
+---
+
+<header class="field-bar">
+  <button id="field-menu" aria-controls="field-nav" aria-expanded="false" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" aria-hidden="true">
+      <path d="M2 6h20M2 12h20M2 18h20" />
+    </svg>
+  </button>
+  <a class="field-brand" href="/best-practices/">
+    <svg width="48" height="32" viewBox="0 0 48 32" aria-hidden="true">
+      <path fill="#f6821f" d="M0 26a8 8 0 0 1 7-8 6 6 0 0 1 8-6 11 11 0 0 1 22 2l-3 6H13v1h18q3 0 2 5z" />
+      <path fill="#faae40" d="M34 26l2-4q1-2 4-2h4v-1h-5q-3 0-1-5a12 12 0 0 1 10 12z" />
+    </svg>
+    <span>
+      <small>Cloudflare</small>AppSec Field Guide
+    </span>
+  </a>
+  <div class="field-tools">
+    <label class="field-search">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        stroke="currentColor"
+        stroke-width="1.4"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="7" cy="7" r="4.5" />
+        <path d="m10.5 10.5 3.5 3.5" />
+      </svg>
+      <input
+        type="search"
+        id="guide-search"
+        autocomplete="off"
+        aria-label="Search this guide"
+        placeholder="Tìm trường, mẫu, giai đoạn"
+        data-vi="Tìm trường, mẫu, giai đoạn"
+        data-en="Search fields, recipes, stages"
+      />
+      <kbd>⌘K</kbd>
+    </label>
+    <div id="results" role="status" hidden>
+      <b></b> <L text={t('kết quả', 'matches')} /> ·{' '}
+      <button id="clear">
+        <L text={t('Xóa', 'Clear')} />
+      </button>
+    </div>
+    <LanguageSwitcher client:load />
+    <ThemeToggle client:load />
+  </div>
+</header>
+<div class="guide-layout">
+  <aside id="field-nav">
+    <nav aria-label="AppSec">
+      {groups.map((group, i) => (
+        <div>
+          <L class="field-eyebrow" text={group.name} />
+          {group.items.map(({ id, label }, j) => (
+            <a href={'#' + id} class:list={{ 'builder-link': id === 'builder' }}>
+              {i === 0 && j > 0 && j < 4 && <span class="field-index">0{j}</span>}
+              <L text={label} />
+              {id === 'matrix' && (
+                <small>
+                  <L text={t('Tùy chọn', 'Optional')} />
+                </small>
+              )}
+              {['rate-limiting', 'fields'].includes(id) && <small></small>}
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
+    <div class="field-foot">
+      <L text={t('Hướng dẫn độc lập', 'Unofficial field guide')} /> ·{' '}
+      <a href="#sources">
+        <L text={t('Nguồn', 'Sources')} />
+      </a>
+      <a href="/">
+        <L text={t('← Về Starter Hub', '← Starter Hub')} />
+      </a>
+    </div>
+  </aside>
+  <div class="guide-body">
+    <div class="field-intro" id="welcome">
+      <div class="field-hero">
+        <div>
+          <L
+            class="field-eyebrow"
+            text={t('Bảo mật ứng dụng · Cẩm nang Enterprise', 'Application security · Enterprise field guide')}
+          />
+          <h1>
+            <L text={t('Bắt đầu từ', 'Start with the')} />{' '}
+            <em>
+              <L text={t('bảo mật nền tảng.', 'security baseline.')} />
+            </em>
+          </h1>
+          <div class="field-meta">
+            <span>
+              <L text={t('Cập nhật', 'Last updated')} />{' '}
+              <time datetime="2026-12-23">
+                <L text={t('23/12/2026', '23 Dec 2026')} />
+              </time>
+            </span>
+            <button id="guide-copy">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <rect x="7" y="7" width="10" height="10" rx="2" />
+                <path d="M13 5V3H3v10h2" />
+              </svg>
+              <L text={t('Chép Markdown', 'Copy as Markdown')} />
+            </button>
+            <button id="guide-view">
+              <L text={t('Xem Markdown', 'View as Markdown')} />{' '}
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M3 13L13 3H4M13 3v9" />
+              </svg>
+            </button>
+          </div>
+          <details class="field-contents">
+            <summary>
+              <L text={t('Trong trang này', 'On this page')} />
+              <small>
+                {contents.length} <L text={t('mục', 'links')} />
+              </small>
+            </summary>
+            {contents.map(({ id, label }) => (
+              <a href={'#' + id}>
+                <L text={label} />
+              </a>
+            ))}
+          </details>
+          <L
+            as="p"
+            class="field-lead"
+            text={t(
+              'Bật Managed Rules, bảo vệ đăng nhập và chọn cách xử lý bot. Dùng ba giai đoạn triển khai để quyết định khi nào cần điều chỉnh hoặc bổ sung quy tắc.',
+              'Enable managed rules, protect sign-in and choose a bot policy. Follow the three stages to tune or add controls.',
+            )}
+          />
+          <div class="field-actions">
+            <a href="#start">
+              <L text={t('Bắt đầu với ba bước', 'Start with three controls')} /> <span>→</span>
+            </a>
+            <a href="#browse">
+              <L text={t('Xem tất cả', 'Browse all')} /> {scenarios.length + limits.length}{' '}
+              <L text={t('mẫu', 'recipes')} />
+            </a>
+          </div>
+          <div class="field-notice">
+            <strong>
+              <L text={t('Hướng dẫn độc lập', 'Unofficial field guide')} />
+            </strong>
+            <L
+              as="p"
+              text={t(
+                'Hãy thử với lưu lượng của ứng dụng trước khi chặn. Cùng một quy tắc có thể ảnh hưởng khác nhau đến từng dịch vụ.',
+                'Test these examples against your own traffic. The same rule can interrupt legitimate requests on a different service.',
+              )}
+            />
+            <a href="#checklist">
+              <L text={t('Kiểm tra trước khi triển khai', 'Pre-deployment checks')} />
+            </a>
+          </div>
+        </div>
+        <div class="field-jump">
+          <L class="field-eyebrow" text={t('Truy cập nhanh', 'Jump to a task')} />
+          <L as="h2" text={t('Bạn đang làm gì?', 'What are you working on?')} />
+          {tasks.map(([id, name, hint]) => (
+            <a href={'#' + id}>
+              <strong>
+                <L text={name} />
+              </strong>
+              <small>
+                <L text={hint} />
+              </small>
+            </a>
+          ))}
+        </div>
+      </div>
+      <section id="start">
+        <div class="section-head">
+          <L as="h2" text={t('Bắt đầu', 'Start here')} />
+          <L class="field-eyebrow" text={t('Ba bước theo thứ tự', 'Three moves, in order')} />
+        </div>
+        <p>
+          <L text={t('Sau khi bật proxy cho tên miền, kiểm tra', 'After enabling the proxy, check your')} />{' '}
+          <a href={link('origin')}>
+            <L text={t('máy chủ gốc', 'origin')} />
+          </a>{' '}
+          <L text={t('và', 'and')} /> <a href={link('tls')}>TLS</a>.{' '}
+          <L
+            text={t(
+              'Xác nhận tính năng có trong gói rồi thực hiện lần lượt ba bước.',
+              'Confirm plan availability before working through these steps.',
+            )}
+          />
+        </p>
+        <ol>
+          {steps.map(([id, name, body, more, label], i) => (
+            <li>
+              <span class="field-index">0{i + 1}</span>
+              <div>
+                <L as="h3" text={name} />
+                <L as="p" text={body} />
+                <div class="doclinks">
+                  <a href={'#' + id}>
+                    <L text={t('Xem hướng dẫn', 'Open the steps')} /> →
+                  </a>
+                  <a href={'#' + more}>
+                    <L text={label} />
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <slot name="overview" />
+    </div>
+    <slot />
+  </div>
+  <div class="field-toc">
+    <L class="field-eyebrow" text={t('Trong trang này', 'On this page')} />
+    {contents.map(({ id, label }) => (
+      <a href={'#' + id}>
+        <L text={label} />
+      </a>
+    ))}
+    <L class="field-eyebrow" text={t('Đọc quy tắc', 'How to read a rule')} />
+    <dl>
+      {[
+        ['field', t('giá trị yêu cầu', 'examines a request')],
+        ['operator', t('so sánh', 'compares')],
+        ['value', t('giá trị mẫu', 'is the literal')],
+        ['fn()', t('biến đổi', 'transforms')],
+      ].map(([key, hint]) => (
+        <div>
+          <dt>{key}</dt>
+          <dd>
+            <L text={hint as ReturnType<typeof t>} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <a href="#fields">
+      <L text={t('Tra cứu trường', 'Field reference')} /> →
+    </a>
+  </div>
+</div>
+<dialog id="field-markdown">
+  <form method="dialog">
+    <strong>AppSec Best Practices · Markdown</strong>
+    <button aria-label="Close">×</button>
+  </form>
+  <pre></pre>
+</dialog>

@@ -1,0 +1,850 @@
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/ibm-plex-sans/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+.field-page {
+  --paper: #f3f4f4;
+  --type: #0f1319;
+  --body: #2a323c;
+  --muted: #5a6673;
+  --edge: #d5d9db;
+  --strong: #b3bbc0;
+  --sheet: white;
+  --orange: #f6821f;
+  --accent: #8a4400;
+  --wash: #fff1e3;
+  --mono: 'IBM Plex Mono', monospace;
+  --display: 'Bricolage Grotesque Variable', 'IBM Plex Sans Variable', sans-serif;
+  --lift: 0 1px 2px #0f131910, 0 2px 8px #0f13190a;
+  background: var(--paper);
+  min-height: 100dvh;
+}
+.dark .field-page {
+  --paper: #0e1116;
+  --type: #e9ecef;
+  --body: #ccd3d9;
+  --muted: #9aa5b1;
+  --edge: #2a323c;
+  --strong: #3f4954;
+  --sheet: #151a21;
+  --accent: #ffc08a;
+  --wash: #2a1b0d;
+}
+.field-page .appsec {
+  --ink: var(--accent);
+  --panel: var(--sheet);
+  --tint: var(--wash);
+  --line: var(--edge);
+  --cf-text: var(--type);
+  --cf-text-muted: var(--muted);
+  --cf-bg-elevated: var(--sheet);
+  --cf-border: var(--edge);
+  font:
+    400 16px/1.65 'IBM Plex Sans Variable',
+    system-ui,
+    sans-serif;
+  color: var(--type);
+  font-feature-settings: 'kern' 1;
+  text-rendering: optimizeLegibility;
+  & code,
+  & pre,
+  & kbd {
+    font-family: var(--mono);
+  }
+  & :is(h1, h2, h3) {
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--type);
+    text-wrap: balance;
+  }
+  & h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  }
+  & h3 {
+    font-size: 1.2rem;
+  }
+  & p {
+    color: var(--body);
+  }
+  & section {
+    max-width: 78ch;
+    padding: 21px 0 0;
+    border: 0;
+    border-top: 1px solid var(--edge);
+    margin: 40px 0 0;
+    border-radius: 0;
+    background: none;
+  }
+  & section > .section-head:first-child,
+  & section > h2:first-child {
+    margin-bottom: 18px;
+  }
+  & .section-head {
+    align-items: baseline;
+  }
+  & :is(#builder, #expression, #rate-limiting, #fields, #goal-summary) {
+    max-width: none;
+  }
+  & .guide-layout {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+  }
+  & .guide-body {
+    min-width: 0;
+    padding: clamp(24px, 3.4vw, 44px) clamp(18px, 4vw, 52px) 96px;
+  }
+  & .field-eyebrow,
+  & .field-index,
+  & .field-brand small,
+  & .field-contents summary,
+  & #field-nav small {
+    font: 400 11px/1.5 var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  & .field-eyebrow {
+    display: block;
+  }
+  & .field-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 60px;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--paper);
+    border-bottom: 1px solid var(--edge);
+  }
+  & .field-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 15px/1.1 var(--display);
+    color: var(--type);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  & .field-brand > span {
+    border-left: 1px solid var(--strong);
+    padding-left: 12px;
+  }
+  & .field-brand small {
+    font-size: 10px;
+    display: block;
+    line-height: 1.1;
+    letter-spacing: 0.18em;
+  }
+  & .field-tools {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 0;
+  }
+  & .field-tools .btn,
+  & #field-menu,
+  & .field-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: none;
+  }
+  & #field-menu {
+    display: none;
+  }
+  & .field-tools .btn :is(svg, span + span) {
+    display: none;
+  }
+  & .field-tools button {
+    text-decoration: none;
+  }
+  & .field-search {
+    width: 264px;
+    padding: 0 9px;
+    gap: 6px;
+    cursor: text;
+  }
+  & .field-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background: none;
+    outline: none;
+    color: var(--type);
+    font: inherit;
+  }
+  & .field-search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  & .field-search:focus-within {
+    outline: 2px solid var(--orange);
+  }
+  & .field-search kbd {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 11px;
+    padding: 0 4px;
+    border: 1px solid var(--edge);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+  }
+  & #results {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    background: var(--sheet);
+    padding: 5px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: var(--lift);
+  }
+  & #field-nav,
+  & .field-toc {
+    position: sticky;
+    top: 60px;
+    max-height: calc(100dvh - 60px);
+    height: calc(100dvh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  & #field-nav {
+    border-right: 1px solid var(--edge);
+    padding: 24px 16px 40px;
+    font-size: 14px;
+  }
+  & #field-nav nav {
+    display: grid;
+    gap: 26px;
+    overflow: visible;
+  }
+  & #field-nav nav > div:not(:has(a:not([hidden]))) {
+    display: none;
+  }
+  & #field-nav nav a {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    align-items: center;
+    color: var(--body);
+    text-decoration: none;
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 8px 10px;
+    margin: 1px 0;
+    border-radius: 4px;
+    border: 0;
+    border-left: 2px solid transparent;
+    box-shadow: none;
+    white-space: normal;
+  }
+  & #field-nav .field-eyebrow {
+    margin-bottom: 8px;
+  }
+  & #field-nav nav a:hover,
+  & #field-nav nav a[aria-current] {
+    background: var(--sheet);
+  }
+  & #field-nav nav a[aria-current] {
+    font-weight: 700;
+    color: var(--type);
+    border-left-color: var(--orange);
+  }
+  & #field-nav nav a[href='#matrix'] {
+    border: 1px dashed var(--strong);
+    border-left: 2px solid transparent;
+    margin-top: 6px;
+  }
+  & #field-nav small {
+    margin-left: auto;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  & .field-foot {
+    border-top: 1px solid var(--edge);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 16px;
+    margin-top: 28px;
+  }
+  & .field-foot a:last-child {
+    display: block;
+    margin-top: 10px;
+  }
+  & .field-toc {
+    display: none;
+    padding: 32px 20px;
+    border-left: 1px solid var(--edge);
+    font-size: 13px;
+  }
+  & .field-toc > a,
+  & .field-contents a {
+    display: block;
+    border-left: 1px solid var(--edge);
+    color: var(--muted);
+    padding-left: 10px;
+    font-weight: 400;
+    margin-top: 5px;
+  }
+  & .field-toc > a[aria-current] {
+    border-left-color: var(--orange);
+    color: var(--type);
+    font-weight: 600;
+  }
+  & .field-toc .field-eyebrow {
+    margin-bottom: 10px;
+  }
+  & .field-toc a + .field-eyebrow {
+    margin-top: 28px;
+  }
+  & .field-toc dl {
+    margin: 10px 0 32px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  & .field-toc dl div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  & .field-toc dt {
+    font: 11px var(--mono);
+    padding: 4px 6px;
+    background: var(--sheet);
+    color: var(--type);
+    border: 1px solid var(--strong);
+    border-radius: 3px;
+  }
+  & .field-toc dl div:nth-child(2) dt {
+    color: var(--accent);
+    background: none;
+    border-color: transparent;
+  }
+  & .field-toc dl div:nth-child(3) dt {
+    background: none;
+    border-style: dashed;
+  }
+  & .field-toc dl div:last-child dt {
+    border-style: dotted;
+  }
+  & .field-toc > a:last-child {
+    border: 0;
+    text-decoration: underline;
+    color: var(--type);
+    padding: 0;
+  }
+  & .field-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: clamp(28px, 4vw, 56px);
+    padding: clamp(28px, 4vw, 52px) 0 clamp(32px, 4vw, 48px);
+    border-bottom: 1px solid var(--edge);
+    align-items: start;
+    isolation: isolate;
+  }
+  & .field-hero::before {
+    content: '';
+    position: absolute;
+    inset: -30px 0 auto;
+    height: 360px;
+    z-index: -1;
+    background: radial-gradient(55% 70% at 18% 10%, #f6821f24, transparent 72%);
+    pointer-events: none;
+  }
+  & .field-hero .field-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.085em;
+  }
+  & .field-hero h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    margin: 12px 0 20px;
+  }
+  & .field-hero em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  & .field-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  & .field-meta svg {
+    flex-shrink: 0;
+  }
+  & .field-meta time {
+    color: var(--type);
+  }
+  & .field-meta button {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    color: var(--body);
+    font-weight: 400;
+    min-height: 28px;
+  }
+  & .field-meta :is(svg, button span[aria-hidden]) {
+    color: var(--accent);
+  }
+  & .field-lead {
+    font-size: 17px;
+    max-width: 52ch;
+    margin: 0;
+  }
+  & .field-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  & .field-actions a {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    background: var(--sheet);
+    color: var(--type);
+    padding: 10px 19px;
+    font-size: 14px;
+    min-height: 46px;
+    font-weight: 700;
+    border: 1px solid var(--strong);
+    border-radius: 40px;
+  }
+  & .field-actions a:first-child {
+    background: var(--type);
+    color: var(--paper);
+    border-color: var(--type);
+  }
+  & .field-actions a:first-child > span:last-child {
+    color: var(--orange);
+    padding-left: 4px;
+  }
+  & .field-notice {
+    border-left: 3px solid var(--orange);
+    padding-left: 16px;
+    margin-top: 22px;
+    color: var(--body);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  & .field-notice strong {
+    font: 600 12px var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  & .field-notice p {
+    margin: 4px 0 6px;
+  }
+  & .field-notice a,
+  & .field-intro p a {
+    color: var(--type);
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-color: var(--strong);
+    text-underline-offset: 4px;
+  }
+  & .field-jump,
+  & .field-contents,
+  & #start li {
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    background: var(--sheet);
+    box-shadow: var(--lift);
+    padding: 18px;
+  }
+  & .field-jump h2 {
+    font-size: 23px;
+    margin: 12px 0;
+  }
+  & .field-jump a {
+    display: grid;
+    gap: 2px;
+    color: var(--type);
+    text-decoration: none;
+    padding: 10px 0;
+  }
+  & .field-jump a + a {
+    border-top: 1px solid var(--edge);
+  }
+  & .field-jump a:hover strong {
+    text-decoration: underline;
+    color: var(--accent);
+  }
+  & .field-jump small {
+    font-weight: 400;
+    font-size: 13.5px;
+  }
+  & .field-contents {
+    padding: 12px 14px;
+  }
+  & .field-contents summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  & .field-contents summary small {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  & .field-contents summary:after {
+    font: 14px var(--mono);
+  }
+  & .field-contents a {
+    font-size: 14px;
+  }
+  & #start ol {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  & #start li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+  }
+  & #start h3,
+  & .field-compare h3 {
+    margin: 0 0 10px;
+  }
+  & #start li .field-index {
+    padding: 8px;
+    border: 1px solid var(--edge);
+    height: fit-content;
+    text-align: center;
+    border-radius: 6px;
+    color: var(--accent);
+  }
+  & #start li p,
+  & .field-compare {
+    font-size: 14px;
+  }
+  & .rate-example {
+    max-width: 78ch;
+    background: var(--sheet);
+    padding: 18px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    box-shadow: var(--lift);
+    margin: 20px 0;
+  }
+  & .rate-example h3 {
+    margin-top: 12px;
+  }
+  & .rate-example button[aria-pressed='true'] {
+    background: var(--type);
+    color: var(--paper);
+  }
+  & .rate-meters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  & .rate-meters label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 14px;
+  }
+  & .rate-meters meter {
+    width: 100%;
+    height: 18px;
+  }
+  & .rate-example .notice {
+    margin: 12px 0;
+  }
+  & .field-table {
+    overflow-x: auto;
+    border: 1px solid var(--edge);
+    border-radius: 5px;
+    background: var(--sheet);
+    margin: 16px 0;
+  }
+  & .field-table table {
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    border-collapse: collapse;
+    min-width: 450px;
+    overflow-wrap: normal;
+  }
+  & .field-table :is(th, td) {
+    padding: 12px;
+    border-bottom: 1px solid var(--edge);
+    vertical-align: top;
+  }
+  & .field-table thead {
+    background: var(--paper);
+    font-size: 12px;
+  }
+  & .field-table td {
+    color: var(--body);
+  }
+  & .field-table td.addon {
+    background: var(--wash);
+    color: var(--ink);
+  }
+  & #compare,
+  & #compare-settings {
+    max-width: 75ch;
+  }
+  & .field-compare h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  & .field-compare {
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+  }
+  & .field-compare > div {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  & .field-compare > div + div {
+    border-left: 1px solid var(--edge);
+  }
+  & .field-compare > div > a {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  & .field-compare p {
+    text-wrap: pretty;
+    margin: 0 0 1em;
+  }
+  & .filter-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  & .progress-link {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  & #browse .pci-shortcut {
+    margin-top: 0;
+  }
+  & #field-markdown {
+    background: var(--sheet);
+    color: var(--type);
+    margin: auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: min(92vw, 780px);
+    max-height: 80dvh;
+  }
+  & #field-markdown::backdrop {
+    background: #080c1570;
+  }
+  & #field-markdown form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  & #field-markdown button {
+    font-size: 24px;
+  }
+  & #field-markdown pre {
+    white-space: pre-wrap;
+    font-size: 14px;
+  }
+  & footer {
+    margin-top: 40px;
+  }
+}
+@media (min-width: 1240px) {
+  .field-page .appsec {
+    & .guide-layout {
+      grid-template-columns: 252px minmax(0, 1fr) 268px;
+    }
+    & .field-toc {
+      display: block;
+    }
+    & .field-contents {
+      display: none;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .field-page .appsec {
+    & .guide-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & #field-menu {
+      display: flex;
+    }
+    & #field-nav {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: min(84vw, 320px);
+      background: var(--sheet);
+      visibility: hidden;
+      z-index: 55;
+    }
+    & #field-nav.open {
+      visibility: visible;
+      box-shadow: 0 0 0 100vmax #08101955;
+    }
+    & #field-nav nav a {
+      min-height: 44px;
+    }
+    & .field-bar {
+      gap: 8px;
+      padding: 0 12px;
+    }
+    & .field-tools {
+      gap: 6px;
+    }
+    & .field-tools .btn,
+    & #field-menu,
+    & .field-search {
+      width: 42px;
+      min-width: 42px;
+      height: 44px;
+    }
+    & .field-search {
+      position: relative;
+    }
+    & .field-search svg {
+      width: 18px;
+    }
+    & .field-search input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    & .field-search kbd {
+      display: none;
+    }
+    & .field-search:focus-within,
+    & .field-search:has(input:not(:placeholder-shown)) {
+      position: fixed;
+      top: 7px;
+      left: 12px;
+      right: 112px;
+      z-index: 3;
+      width: auto;
+    }
+    & .field-search:focus-within input,
+    & .field-search input:not(:placeholder-shown) {
+      position: static;
+      opacity: 1;
+      cursor: text;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .field-page .appsec .field-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .field-page .appsec {
+    & .guide-body {
+      padding-inline: 16px;
+    }
+    & .field-hero h1 {
+      font-size: clamp(2.2rem, 9vw, 2.5rem);
+    }
+    & .field-brand {
+      gap: 7px;
+      font-size: 13px;
+    }
+    & .field-brand > span {
+      padding-left: 8px;
+    }
+    & .field-brand svg {
+      width: 39px;
+    }
+    & .field-brand small {
+      font-size: 9px;
+    }
+    & .field-meta > span {
+      flex-basis: 100%;
+    }
+    & .field-meta {
+      font-size: 12px;
+      gap: 0 10px;
+    }
+    & .filter-fields,
+    & .field-compare {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .field-compare > div + div {
+      border-left: none;
+      border-top: 1px solid var(--edge);
+    }
+    & .field-contents summary small {
+      font-size: 11px;
+    }
+    & #start li {
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+    & .field-table table {
+      font-size: 13px;
+    }
+  }
+}
+@media (max-width: 400px) {
+  .field-page .appsec {
+    & .field-bar {
+      padding-inline: 8px;
+      gap: 6px;
+    }
+    & .field-tools {
+      gap: 4px;
+    }
+    & .field-tools .btn {
+      width: 35px;
+      min-width: 35px;
+    }
+    & .field-brand svg {
+      width: 32px;
+    }
+  }
+}
+@media (max-width: 355px) {
+  .field-page .appsec .field-brand svg {
+    display: none;
+  }
+}
