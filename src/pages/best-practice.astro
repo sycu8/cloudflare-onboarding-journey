@@ -1,0 +1,529 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
+import L from '../components/ui/LangText.astro';
+import { title, intro, phases, stages, checklist, t, link, reference, docs } from '../data/appsec/guide';
+import { scenarios } from '../data/appsec/scenarios';
+import { limits } from '../data/appsec/limits';
+import { fields, actions, syntax } from '../data/appsec/reference';
+import { corrections, setup, signals, feeds, community, snapshot } from '../data/appsec/review';
+import '../styles/appsec.css';
+
+const controls = [
+  { id: 'overview', label: t('Thứ tự xử lý', 'Request flow') },
+  { id: 'setup', label: t('Cấu hình và gói dịch vụ', 'Setup and plans') },
+  ...stages.map((s) => ({ id: s.id, label: s.name })),
+  { id: 'rate-limiting', label: t('Giới hạn tốc độ', 'Rate limiting') },
+  { id: 'agentic-waf-rules', label: t('ARTEX và nguồn dữ liệu', 'ARTEX and feeds') },
+  { id: 'fields', label: t('Tra cứu trường', 'Field reference') },
+  { id: 'language', label: t('Cú pháp và hành động', 'Syntax and actions') },
+  { id: 'checklist', label: t('Kiểm tra triển khai', 'Rollout checklist') },
+  { id: 'review', label: t('Điểm cần đính chính', 'Reference corrections') },
+];
+const copy = t('Sao chép', 'Copy');
+const checkCount = checklist.flat().length;
+const rulesCount = scenarios.length + limits.length;
+const counterIndex = [...new Set(limits.flatMap((r) => r.keys))].map((key) => ({
+  key,
+  recipes: limits.filter((r) => r.keys.includes(key)),
+}));
+const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
+---
+
+<BaseLayout title={title} description={intro} canonicalPath="/best-practice">
+  <Breadcrumbs
+    items={[
+      { href: '/resources', label: t('Tài nguyên', 'Resources') },
+      { href: '/best-practice', label: title },
+    ]}
+  />
+  <div class="appsec">
+    <header class="guide-head">
+      <div>
+        <div class="guide-meta">
+          <span class="dot"></span> Application security <span> / </span> 23.12.2026
+        </div>
+        <h1>AppSec Best Practices</h1>
+        <L as="p" text={intro} />
+      </div>
+      <a class="progress-link" href="#checklist">
+        <span>
+          <L text={controls[9].label} /> <b data-progress>0 / {checkCount}</b>
+        </span>
+        <progress value="0" max={checkCount} aria-label="Rollout"></progress>
+      </a>
+    </header>
+    <div class="guide-layout">
+      <aside>
+        <label for="guide-search">
+          <L text={t('Tìm trong hướng dẫn', 'Search this guide')} />
+        </label>
+        <div class="guide-search">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input id="guide-search" type="search" placeholder="JWT, A-11, ip.src…" autocomplete="off" />
+        </div>
+        <div id="results" aria-live="polite" hidden>
+          <b></b> <L text={t('kết quả', 'matches')} /> ·{' '}
+          <button id="clear">
+            <L text={t('Xóa', 'Clear')} />
+          </button>
+        </div>
+        <nav aria-label="AppSec">
+          {controls.map((c, i) => (
+            <a href={'#' + c.id}>
+              <L text={c.label} />
+              <small>
+                {[2, 3, 4].includes(i)
+                  ? stages[i - 2].days
+                  : i === 5
+                    ? limits.length
+                    : i === 7
+                      ? fields.length
+                      : i === 10
+                        ? corrections.length
+                        : ''}
+              </small>
+            </a>
+          ))}
+        </nav>
+      </aside>
+      <div class="guide-body">
+        <section id="overview" data-group>
+          <div class="section-head">
+            <L as="h2" text={controls[0].label} />
+            <a href={link('phases')}>
+              <L text={sourceLabel} />
+            </a>
+          </div>
+          <div data-row>
+            <L
+              as="p"
+              text={t(
+                'Trong mỗi pha, quy tắc tài khoản chạy trước quy tắc zone. Block hoặc Challenge kết thúc lượt đánh giá hiện tại.',
+                'Within a phase, account rules precede zone rules. Block or Challenge ends the current evaluation.',
+              )}
+            />
+            <ol class="flow">
+              {phases.map(([name, code, hint], i) => (
+                <li>
+                  <span>0{i + 1}</span>
+                  <strong>{name}</strong>
+                  <L text={hint} />
+                  <code>{code}</code>
+                </li>
+              ))}
+            </ol>
+            <L
+              as="p"
+              text={t(
+                'Sơ đồ rút gọn. ddos_l7 là bước cấu hình. API Shield có thể xử lý trước Managed Rules. Chuyển hướng hoặc cache có thể trả lời ngay tại biên.',
+                'This is a partial view. ddos_l7 configures protection. API Shield can act before Managed Rules. Redirects and cache hits can serve requests at the edge.',
+              )}
+            />
+            <a href={link('order')}>
+              Cloudflare · <L text={t('Thứ tự tính năng bảo mật', 'Security feature order')} /> →
+            </a>
+          </div>
+          <div class="section-head">
+            <L as="h2" text={t('Lộ trình tham khảo', 'Suggested rollout')} />
+            <span>
+              {rulesCount} <L text={t('tình huống', 'scenarios')} /> + {signals.length} ARTEX
+            </span>
+          </div>
+          <div class="stage-grid">
+            {stages.map((s, i) => (
+              <a data-row href={'#' + s.id}>
+                <small>
+                  <L text={t('Ngày', 'Days')} /> {s.days}
+                </small>
+                <strong>
+                  <L text={s.name} /> →
+                </strong>
+                <L text={s.goal} />
+              </a>
+            ))}
+          </div>
+          <div data-row class="notice">
+            <strong>A-11 · API Shield JWT</strong>
+            <L
+              text={t(
+                'Hành động chạy khi chính sách sai. Kiểm tra chiều điều kiện trước khi chặn.',
+                'Actions run when the policy is false. Check the condition before enabling Block.',
+              )}
+            />{' '}
+            <a href="#review">
+              <L text={controls[10].label} /> →
+            </a>
+          </div>
+        </section>
+        <section id="setup" data-group>
+          <L as="h2" text={controls[1].label} />
+          <div data-row>
+            <L
+              as="p"
+              text={t(
+                'Các ví dụ giả định Enterprise, tùy hợp đồng. Thử trong Log nếu có, hoặc trên hostname thử nghiệm. Thay host, danh sách, ID và ngưỡng. VN chỉ là ví dụ, mỗi chính sách địa lý là một phương án riêng.',
+                'Examples assume Enterprise, subject to contract. Start in Log where available or use a staging hostname. Replace hosts, lists, IDs and thresholds. VN is illustrative. Choose one regional policy at a time.',
+              )}
+            />
+            <div class="doclinks">
+              <a href={docs + 'waf/change-log/scheduled-changes/'}>WAF changelog →</a>
+              <a href="https://blog.cloudflare.com/zero-wire/">Zero Wire →</a>
+              <a href={docs + 'changelog/rss/waf.xml'}>WAF RSS →</a>
+            </div>
+          </div>
+          {setup.map((item) => (
+            <details data-row>
+              <summary>{item.name}</summary>
+              <L as="p" text={item} />
+              <a href={link(item.source)}>
+                <L text={sourceLabel} />
+              </a>
+            </details>
+          ))}
+        </section>
+        {stages.map((s, i) => (
+          <section id={s.id} data-group>
+            <div class="section-head">
+              <L as="h2" text={s.name} />
+              <a href={'#checks-' + s.id}>
+                <L text={t('Kiểm tra', 'Checklist')} /> ↓
+              </a>
+            </div>
+            <L as="p" text={s.goal} />
+            {scenarios
+              .filter((r) => r.id.startsWith(['F-', 'E-', 'A-'][i]))
+              .map((r) => (
+                <details data-row id={r.id}>
+                  <summary>
+                    <code>{r.id}</code>
+                    <L text={r.title} />
+                    <small>{r.action === 'Review' ? <L text={t('Rà soát', 'Review')} /> : r.action}</small>
+                  </summary>
+                  <L as="p" text={r.detail} />
+                  {r.id === 'A-11' && (
+                    <div class="notice">
+                      <L
+                        text={t(
+                          'JWT hợp lệ → đạt chính sách. JWT sai hoặc thiếu → Log hoặc Block. Loại trừ endpoint cấp và gia hạn token khi cần.',
+                          'Valid JWT → policy met. Missing or invalid JWT → Log or Block. Exclude token issuance and refresh endpoints where required.',
+                        )}
+                      />
+                    </div>
+                  )}
+                  {r.expression && (
+                    <div class="sample">
+                      <pre><code>{r.expression}</code></pre>
+                      <button data-copy>
+                        <L text={copy} />
+                      </button>
+                    </div>
+                  )}
+                  <div class="doclinks">
+                    <a href={link(r.source)}>
+                      <L text={sourceLabel} />
+                    </a>
+                    <a href={'#' + r.id}>#{r.id}</a>
+                  </div>
+                </details>
+              ))}
+          </section>
+        ))}
+        <section id="rate-limiting" data-group>
+          <div class="section-head">
+            <L as="h2" text={controls[5].label} />
+            <a href={link('params')}>
+              <L text={sourceLabel} />
+            </a>
+          </div>
+          <div data-row>
+            <L
+              as="p"
+              text={t(
+                'Security → Security rules → Create rule → Rate limiting rules. Chọn phạm vi, khóa đếm và điều kiện tăng bộ đếm riêng. Đo lưu lượng cao điểm trước khi đặt ngưỡng, thời gian và hành động.',
+                'Security → Security rules → Create rule → Rate limiting rules. Choose a match, counter keys and an increment condition separately. Measure peak traffic before setting thresholds, duration and action.',
+              )}
+            />
+            <L
+              as="p"
+              text={t(
+                'Mẫu JSON cho Enterprise đang tắt, dùng Log. Advanced cần Advanced Rate Limiting. Mỗi bộ đếm có phạm vi địa lý và có thể trễ. Hạn mức chính xác phải đặt ở ứng dụng.',
+                'These Enterprise JSON examples are disabled and use Log. Advanced requires Advanced Rate Limiting. Counters are regional and can lag. Enforce strict quotas in your application.',
+              )}
+            />
+            <L
+              as="p"
+              text={t(
+                'API cần cf.colo.id trong characteristics. Không ghép IP với IP hỗ trợ NAT. Xác thực định danh tại origin. Xử lý riêng giá trị thiếu, trống, trùng và body bị cắt. Dấu vân tay TLS có thể dùng chung.',
+                'Include cf.colo.id in API characteristics. Choose IP or NAT-aware IP. Authenticate identifiers at origin. Cover missing, blank, duplicate and truncated inputs separately. TLS fingerprints can be shared.',
+              )}
+            />
+            <L
+              as="p"
+              text={t(
+                'Điều kiện đếm tùy chỉnh phải lặp lại phạm vi cần thiết. requests_to_origin bật sẽ bỏ qua cache hit khi đếm. Mã và tiêu đề phản hồi chỉ dùng lúc đếm.',
+                'Repeat the intended scope in a custom counting expression. Setting requests_to_origin to true excludes cache hits from counting. Use response status and headers only in the counting condition.',
+              )}
+            />
+            <div class="notice">
+              <strong>100 + 200 + 150 = 450</strong>
+              <L
+                text={t(
+                  'Ba phản hồi vượt ngân sách 400 điểm. Hành động áp dụng từ yêu cầu tiếp theo. Nếu thiếu tiêu đề điểm hợp lệ, bộ đếm không tăng.',
+                  'Three responses exceed a 400-point budget. The next request can trigger mitigation. A missing or invalid score header leaves the counter unchanged.',
+                )}
+              />
+            </div>
+            <L
+              as="p"
+              text={t(
+                'IP hỗ trợ NAT và bộ đếm theo phản hồi có từ Business. Khóa theo header, cookie, đường dẫn, nội dung hoặc điểm chi phí cần Advanced. JWT cần cấu hình xác thực và JA3/JA4 cần Bot Management. Với API, tránh thử thách HTML. Kiểm tra phản hồi 429 và cách máy khách thử lại.',
+                'NAT-aware IP and response counting start at Business. Header, cookie, path, body and cost counters need Advanced. JWT requires validation setup and JA3/JA4 require Bot Management. Avoid HTML challenges on APIs. Test 429 handling and client retries.',
+              )}
+            />
+            <div class="doclinks">
+              <a href={link('rate')}>Plans →</a>
+              <a href={link('cost')}>Request rate →</a>
+              <a href={link('jwt')}>JWT →</a>
+              <a href={docs + 'waf/rate-limiting-rules/troubleshooting/'}>Troubleshooting →</a>
+            </div>
+          </div>
+          <details data-row>
+            <summary>
+              <L text={t('Tra cứu theo khóa đếm', 'Find examples by counter key')} />
+            </summary>
+            {counterIndex.map(({ key, recipes }) => (
+              <div class="field">
+                <code>{key}</code>
+                <div class="doclinks">
+                  {recipes.map((r) => (
+                    <a href={'#' + r.id}>{r.id}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </details>
+          {limits.map((r) => (
+            <details data-row id={r.id}>
+              <summary>
+                <code>{r.id}</code>
+                <L text={r.title} />
+                <small>
+                  {r.settings.score_per_period ?? r.settings.requests_per_period}
+                  {r.cost ? ' pts' : ''} / {r.settings.period}s
+                </small>
+              </summary>
+              <p>
+                {r.plan} · <code>{r.keys.join(' + ')}</code>
+              </p>
+              <div class="sample">
+                <pre><code>{r.json}</code></pre>
+                <button data-copy>
+                  <L text={copy} /> JSON
+                </button>
+              </div>
+              <div class="doclinks">
+                <a href={link(r.cost ? 'cost' : 'params')}>
+                  <L text={sourceLabel} />
+                </a>
+                <a href={'#' + r.id}>#{r.id}</a>
+              </div>
+            </details>
+          ))}
+        </section>
+        <section id="agentic-waf-rules" data-group>
+          <L as="h2" text={controls[6].label} />
+          <div data-row>
+            <L
+              as="p"
+              text={t(
+                'Các tín hiệu từ cộng đồng cần kiểm chứng tại chỗ. Cloudflare không quản lý bộ quy tắc này. Thử từng tín hiệu trên phạm vi nhỏ.',
+                'These community indicators need local validation. Cloudflare does not manage this collection. Trial one signal at a time on a narrow scope.',
+              )}
+            />
+            <L
+              as="p"
+              text={t(
+                'Bản cộng đồng đề xuất Block cho AG-01–03 và Managed Challenge cho AG-04–05. AG-06 và AG-09 đề xuất Block khi chọn dùng. AG-07–08 chỉ Log. Kiểm tra quyền truy cập body, danh sách IP và khả năng dùng Log trước khi thử.',
+                'The community defaults suggest Block for AG-01–03 and Managed Challenge for AG-04–05. Optional AG-06 and AG-09 suggest Block, while AG-07–08 log only. Check body, IP list and Log availability before testing.',
+              )}
+            />
+            <a href={community + 'blob/' + snapshot + '/waf/cloudflare/expressions.md'}>
+              ThreatDefence · d925409 →
+            </a>
+          </div>
+          {signals.map((r) => (
+            <details data-row id={r.name.slice(0, 5)}>
+              <summary>{r.name}</summary>
+              <L as="p" text={r} />
+              <a href={link(r.source)}>
+                <L text={sourceLabel} />
+              </a>
+            </details>
+          ))}
+          <div data-row id="feeds">
+            <L as="h3" text={t('Kiểm tra nguồn chỉ báo', 'Indicator review')} />
+            <L
+              as="p"
+              text={t(
+                'Kiểm tra điều khoản, thời điểm cập nhật, dữ liệu trùng, cảnh báo nhầm và ngày hết hạn. Tách IP vào WAF khỏi tên miền và URL đi ra ở Gateway. Không tự động chặn theo User-Agent hoặc danh sách bot.',
+                'Review licensing, freshness, duplicates, false positives and expiry. Separate inbound WAF IPs from outbound Gateway domains and URLs. Avoid automatic denial based on user agents or bot directories.',
+              )}
+            />
+            <L
+              as="p"
+              text={t(
+                'Trang tham khảo kiểm tra một số nguồn mỗi ngày. Theo lịch của từng nhà cung cấp khi vận hành. Trang này không tải chỉ báo trực tiếp.',
+                'The reference monitors selected feeds daily. Follow each provider’s cadence for operations. This page does not import live indicators.',
+              )}
+            />
+            <div class="doclinks">
+              {feeds.map(([name, url]) => (
+                <a href={url}>{name} →</a>
+              ))}
+              <a href={link('lists')}>WAF Lists →</a>
+              <a href={link('gateway')}>Gateway →</a>
+              <a href={reference + 'api/threat-feed-status'}>Feed status →</a>
+            </div>
+          </div>
+        </section>
+        <section id="fields" data-group>
+          <div class="section-head">
+            <L as="h2" text={controls[7].label} />
+            <a href={link('fields')}>
+              {fields.length} <L text={t('trường', 'fields')} /> →
+            </a>
+          </div>
+          <L
+            as="p"
+            text={t(
+              'Kiểm tra gói và pha hỗ trợ trước khi dùng. Chọn tên trường để xem tài liệu.',
+              'Check plan and phase availability. Select a field to open its documentation.',
+            )}
+          />
+          {fields.map((f) => (
+            <div class="field" data-row id={'field-' + f.name}>
+              <a href={f.href}>
+                <code>{f.name}</code> →
+              </a>
+              <small>
+                {f.type} · {f.plan}
+              </small>
+              <L text={f} />
+            </div>
+          ))}
+        </section>
+        <section id="language" data-group>
+          <L as="h2" text={controls[8].label} />
+          <L
+            as="p"
+            text={t(
+              'Dùng toán tử viết thường. Đặt ngoặc trong Expression Editor hoặc API. Ví dụ cf.waf.score le 20 gồm trường, toán tử và giá trị.',
+              'Use lowercase operators. Group with parentheses in the Expression Editor or API. In cf.waf.score le 20 the parts are a field, operator and value.',
+            )}
+          />
+          {syntax.map(([name, vi, en], i) => (
+            <div data-row class="field">
+              <a href={link(i < 7 ? 'operators' : 'functions')}>
+                <code>{name}</code> →
+              </a>
+              <L text={t(vi, en)} />
+            </div>
+          ))}
+          {actions.map(([name, vi, en], i) => (
+            <div data-row class="field">
+              <a href={link('actions')}>
+                <code>{name}</code> →
+              </a>
+              <small>
+                <L text={i < 4 ? t('Dừng', 'Terminates') : t('Tùy phạm vi', 'Non-terminating')} />
+              </small>
+              <L text={t(vi, en)} />
+            </div>
+          ))}
+        </section>
+        <section id="checklist" data-group>
+          <div class="section-head">
+            <L as="h2" text={controls[9].label} />
+            <b data-progress>0 / {checkCount}</b>
+          </div>
+          <L
+            as="p"
+            text={t(
+              'Lưu trên trình duyệt này khi có thể. Chỉ đánh dấu những bước đã kiểm tra.',
+              'Saved in this browser when available. Mark only verified steps.',
+            )}
+          />
+          {checklist.map((list, i) => (
+            <div data-subgroup id={'checks-' + stages[i].id}>
+              <L as="h3" text={stages[i].name} />
+              {list.map((c) => (
+                <div data-row class="task">
+                  <label>
+                    <input type="checkbox" value={c.id} />
+                    <L text={c} />
+                  </label>
+                  <a href={link(c.source)} aria-label={'Cloudflare · ' + c.id}>
+                    →
+                  </a>
+                </div>
+              ))}
+            </div>
+          ))}
+          <button id="reset">
+            <L text={t('Đặt lại tiến độ', 'Reset progress')} />
+          </button>
+        </section>
+        <section id="review" data-group>
+          <L as="h2" text={controls[10].label} />
+          {corrections.map((c) => (
+            <article data-row>
+              <a href={link(c.source)}>{c.name} →</a>
+              <L as="p" text={c} />
+            </article>
+          ))}
+        </section>
+        <footer>
+          <L
+            text={t('Hướng dẫn độc lập. Tình huống phỏng theo', 'Independent guide. Scenario index adapted from')}
+          />{' '}
+          <a href={reference}>Pongpisit · AppSec Field Guide →</a>
+          <div class="doclinks">
+            {[
+              'foundation',
+              'enterprise',
+              'advanced',
+              'add-ons',
+              'bot-waf-setup',
+              'rate-limiting',
+              'agentic-waf-rules',
+              'threat-intelligence',
+              'reference/fields',
+              'reference/operators',
+              'reference/actions',
+              'reference/phases',
+              'checklist',
+              'browse',
+            ].map((path) => (
+              <a href={reference + path + '/'}>{path.split('/').pop()} →</a>
+            ))}
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  import '../lib/appsec';
+</script>

@@ -190,6 +190,16 @@ const featuredBlog = blogPosts.slice(0, 4);
     </a>
   </section>
 
+  <section class="card mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h2 class="text-lg font-semibold">AppSec Best Practices</h2>
+      <LangText as="p" class="text-muted mt-1 text-sm" text={{ vi: 'Thực hành WAF, giới hạn tốc độ, bảo vệ API và rà soát trước khi chặn.', en: 'Test WAF rules, rate limits and API policies before enforcing them.' }} />
+    </div>
+    <a class="btn btn-primary shrink-0" href="/best-practice">
+      <LangText text={{ vi: 'Mở hướng dẫn', en: 'Open guide', km: 'បើកការណែនាំ' }} />
+    </a>
+  </section>
+
   <section id="content-delivery" class="card mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <LangText as="h2" class="text-lg font-semibold" text={{ vi: 'Content delivery & tăng tốc web', en: 'Content delivery & web performance', km: 'Content delivery & web performance' }} />

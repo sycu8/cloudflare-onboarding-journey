@@ -28,6 +28,7 @@ export const mobileNavPrimary: NavItem[] = [
 
 /** Mobile drawer — collapsed under "Thêm" */
 export const mobileNavMore: NavItem[] = [
+  { href: '/best-practice', label: { vi: 'AppSec Best Practices', en: 'AppSec Best Practices', km: 'AppSec Best Practices' } },
   { href: '/workshop', label: { vi: 'Hội thảo', en: 'Workshop', km: 'សិក្ខាសាលា' } },
   { href: '/enterprise', label: { vi: 'Enterprise', en: 'Enterprise', km: 'Enterprise' } },
   { href: '/content-roadmap', label: { vi: 'Lộ trình nội dung', en: 'Content Roadmap', km: 'ផ្លូវមាតិកា' } },
