@@ -37,9 +37,23 @@ const counterIndex = [...new Set(limits.flatMap((r) => r.keys))].map((key) => ({
   recipes: limits.filter((r) => r.keys.includes(key)),
 }));
 const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
+const shareAlt = 'Cloudflare AppSec Best Practices · WAF Builder, CVE, Zero Wire';
 ---
 
-<BaseLayout fieldGuide title={title} description={intro} canonicalPath="/best-practices/">
+<BaseLayout
+  fieldGuide
+  title={title}
+  description={intro}
+  canonicalPath="/best-practices/"
+  ogImage="/images/og-appsec-best-practices.jpg"
+>
+  <Fragment slot="head">
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+  </Fragment>
   <div class="appsec">
     <AppSecGuide>
       <Fragment slot="overview">
