@@ -1,0 +1,51 @@
+---
+import L from '../ui/LangText.astro';
+import { t } from '../../data/appsec/guide';
+import { pciChecks } from '../../data/appsec/pci';
+---
+
+<div id="pci-checklist">
+  <details>
+    <summary>
+      <L text={t('Checklist PCI DSS v4.0.1', 'PCI DSS v4.0.1 checklist')} />
+      <small data-pci-progress role="status">
+        0 / {pciChecks.length}
+      </small>
+    </summary>
+    <progress value="0" max={pciChecks.length} aria-label="PCI DSS v4.0.1"></progress>
+    <L
+      as="p"
+      text={t(
+        '15 mục rà soát cho 12 nhóm yêu cầu, gồm 3 mục chi tiết về web. Xác định phạm vi và biểu mẫu đánh giá phù hợp trước khi đánh dấu. Đây là bản tóm tắt, không thay thế đánh giá PCI DSS hay SAQ.',
+        '15 review prompts across 12 requirement groups, including 3 detailed web checks. Determine scope and the applicable assessment form first. This summary cannot replace a PCI DSS assessment or SAQ.',
+      )}
+    />
+    <L
+      as="p"
+      class="goal-scope"
+      text={t(
+        'Đánh dấu khi đã rà soát bằng chứng. Tiến độ lưu riêng trong trình duyệt khi có thể. Bộ lọc mẫu không thay đổi danh sách này.',
+        'Tick each item after reviewing evidence. Progress is saved separately in this browser when possible. Example filters leave this list unchanged.',
+      )}
+    />
+    <div class="doclinks">
+      <a href="https://www.pcisecuritystandards.org/document_library/">PCI SSC · PCI DSS v4.0.1 →</a>
+      <a href="https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a">
+        PCI SSC · SAQ A →
+      </a>
+    </div>
+    {pciChecks.map(({ id, text }) => (
+      <div class:list={['pci-task', { 'pci-detail': id.includes('.') }]}>
+        <label>
+          <input type="checkbox" value={id} />
+          <span>
+            <strong>{id}</strong> <L text={text} />
+          </span>
+        </label>
+      </div>
+    ))}
+    <button type="button" id="pci-reset">
+      <L text={t('Đặt lại tiến độ PCI DSS', 'Reset PCI DSS progress')} />
+    </button>
+  </details>
+</div>
