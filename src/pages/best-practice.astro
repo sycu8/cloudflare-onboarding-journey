@@ -3,10 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import L from '../components/ui/LangText.astro';
 import { title, intro, phases, stages, checklist, t, link, reference, docs } from '../data/appsec/guide';
+import { frameworks, recipeGoals } from '../data/appsec/goals';
 import { scenarios } from '../data/appsec/scenarios';
 import { limits } from '../data/appsec/limits';
 import { fields, actions, syntax } from '../data/appsec/reference';
 import { corrections, setup, signals, feeds, community, snapshot } from '../data/appsec/review';
+import AppSecPci from '../components/interactive/AppSecPci.astro';
 import AppSecBuilder from '../components/interactive/AppSecBuilder.astro';
 import { plans, recipePlan, fieldPlan, requirement } from '../data/appsec/plans';
 import '../styles/appsec.css';
@@ -24,6 +26,7 @@ const controls = [
 ];
 const copy = t('Sao chép', 'Copy');
 const checkCount = checklist.flat().length;
+const tags = Object.fromEntries([...scenarios, ...limits].map(({ id }) => [id, recipeGoals(id)]));
 const rulesCount = scenarios.length + limits.length;
 const counterIndex = [...new Set(limits.flatMap((r) => r.keys))].map((key) => ({
   key,
@@ -76,6 +79,27 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             )}
           />
         </div>
+        <label for="guide-goal">
+          <L text={t('Mục tiêu bảo mật', 'Security objective')} />
+        </label>
+        <select id="guide-goal">
+          <option value="" data-vi="Tất cả mục tiêu" data-en="All objectives">
+            Tất cả mục tiêu
+          </option>
+          {frameworks.map((framework) => (
+            <optgroup label={framework.name}>
+              <option value={framework.id}>{framework.shortName}</option>
+              {framework.goals.map(({ id, code, label }) => (
+                <option value={id} data-vi={code + ' · ' + label.vi} data-en={code + ' · ' + label.en}>
+                  {code} · {label.vi}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <a href="#pci-checklist" class="pci-shortcut">
+          <L text={t('Checklist PCI DSS', 'PCI DSS checklist')} /> ↓
+        </a>
         <label for="guide-search">
           <L text={t('Tìm trong hướng dẫn', 'Search this guide')} />
         </label>
@@ -123,6 +147,74 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
         </nav>
       </aside>
       <div class="guide-body">
+        <section id="goal-summary" hidden>
+          {frameworks.map((framework) => (
+            <div data-framework={framework.id} hidden>
+              <div class="section-head">
+                <h2>{framework.name}</h2>
+                <a href={framework.link}>{framework.source} →</a>
+              </div>
+              <L as="p" text={framework.note} />
+              {framework.id === 'pci' && <AppSecPci />}
+              <div class="goal-options">
+                {framework.goals.map((item) => (
+                  <button type="button" data-choose={item.id} aria-pressed="false">
+                    {item.code} · <L text={item.label} />
+                  </button>
+                ))}
+              </div>
+              {framework.goals.map((item) => (
+                <div data-note={item.id} class="notice" hidden>
+                  <strong>
+                    {item.code} · <L text={item.label} />
+                  </strong>
+                  <L as="p" text={item.note} />
+                  {item.link !== framework.link && (
+                    <a href={item.link}>
+                      {framework.source} · {item.code} →
+                    </a>
+                  )}
+                  {!item.recipes.length && (
+                    <L
+                      as="p"
+                      text={t(
+                        'Hướng dẫn chưa có mẫu trực tiếp cho mục này.',
+                        'This guide has no direct example for this objective.',
+                      )}
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+          <div class="section-head">
+            <strong role="status">
+              <L text={t('Tình huống liên quan', 'Related scenarios')} /> · <b id="goal-count"></b>
+            </strong>
+            <button type="button" id="clear-goal">
+              <L text={t('Bỏ lọc mục tiêu', 'Clear objective')} />
+            </button>
+          </div>
+          <div id="goal-excluded" hidden>
+            <L
+              text={t(
+                'Gói hoặc từ khóa đang ẩn các mẫu liên quan.',
+                'Plan or search filters hide all related examples.',
+              )}
+            />
+            <button type="button" id="clear-constraints">
+              <L text={t('Xem mọi mẫu liên quan', 'Show all related examples')} />
+            </button>
+          </div>
+          <L
+            as="p"
+            class="goal-scope"
+            text={t(
+              'Các ví dụ chỉ hỗ trợ rà soát. Số mẫu không thể hiện mức độ tuân thủ hay mức độ an toàn của ứng dụng.',
+              'Examples support review only. Counts do not measure compliance or application security.',
+            )}
+          />
+        </section>
         <AppSecBuilder />
         <section id="overview" data-group>
           <div class="section-head">
@@ -231,10 +323,13 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
             {scenarios
               .filter((r) => r.id.startsWith(['F-', 'E-', 'A-'][i]))
               .map((r) => (
-                <details data-row data-recipe data-plan={recipePlan(r.id)} id={r.id}>
+                <details data-row data-recipe data-goals={tags[r.id].keys} data-plan={recipePlan(r.id)} id={r.id}>
                   <summary>
                     <code>{r.id}</code>
-                    <L text={r.title} />
+                    <span>
+                      <L text={r.title} />
+                      {tags[r.id].labels && <span class="goal-tag">{tags[r.id].labels}</span>}
+                    </span>
                     <small>{r.action === 'Review' ? <L text={t('Rà soát', 'Review')} /> : r.action}</small>
                   </summary>
                   <small class="tier">{requirement(r.id)}</small>
@@ -280,13 +375,6 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
               text={t(
                 'Security → Security rules → Create rule → Rate limiting rules. Chọn phạm vi, khóa đếm và điều kiện tăng bộ đếm riêng. Đo lưu lượng cao điểm trước khi đặt ngưỡng, thời gian và hành động.',
                 'Security → Security rules → Create rule → Rate limiting rules. Choose a match, counter keys and an increment condition separately. Measure peak traffic before setting thresholds, duration and action.',
-              )}
-            />
-            <L
-              as="p"
-              text={t(
-                'Mẫu JSON cho Enterprise đang tắt, dùng Log. Advanced cần Advanced Rate Limiting. Mỗi bộ đếm có phạm vi địa lý và có thể trễ. Hạn mức chính xác phải đặt ở ứng dụng.',
-                'These Enterprise JSON examples are disabled and use Log. Advanced requires Advanced Rate Limiting. Counters are regional and can lag. Enforce strict quotas in your application.',
               )}
             />
             <L
@@ -350,11 +438,21 @@ const sourceLabel = t('Tài liệu Cloudflare →', 'Cloudflare docs →');
               </div>
             ))}
           </details>
+          <L
+            as="p"
+            text={t(
+              'Mẫu JSON cho Enterprise đang tắt, dùng Log. Advanced cần Advanced Rate Limiting. Mỗi bộ đếm có phạm vi địa lý và có thể trễ. Hạn mức chính xác phải đặt ở ứng dụng.',
+              'These Enterprise JSON examples are disabled and use Log. Advanced requires Advanced Rate Limiting. Counters are regional and can lag. Enforce strict quotas in your application.',
+            )}
+          />
           {limits.map((r) => (
-            <details data-row data-recipe data-plan={recipePlan(r.id)} id={r.id}>
+            <details data-row data-recipe data-goals={tags[r.id].keys} data-plan={recipePlan(r.id)} id={r.id}>
               <summary>
                 <code>{r.id}</code>
-                <L text={r.title} />
+                <span>
+                  <L text={r.title} />
+                  {tags[r.id].labels && <span class="goal-tag">{tags[r.id].labels}</span>}
+                </span>
                 <small>
                   {r.settings.score_per_period ?? r.settings.requests_per_period}
                   {r.cost ? ' pts' : ''} / {r.settings.period}s
