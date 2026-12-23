@@ -14,6 +14,7 @@ type Props = {
   description: { vi: string; en: string; km?: string };
   canonicalPath?: string;
   showProgressBar?: boolean;
+  fieldGuide?: boolean;
   /** Override default OG image for this page */
   ogImage?: string;
   noindex?: boolean;
@@ -26,6 +27,7 @@ const {
   description,
   canonicalPath,
   showProgressBar = false,
+  fieldGuide = false,
   ogImage,
   noindex = false,
   ogType = 'website',
@@ -175,14 +177,14 @@ const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
     {enableWebMcp ? <script is:inline src="/scripts/webmcp-bootstrap.js"></script> : null}
   </head>
   <body>
-    <div class="min-h-dvh bg-hero">
-      <Navbar />
+    <div class={fieldGuide ? "field-page" : "min-h-dvh bg-hero"}>
+      {!fieldGuide && <Navbar />}
       {showProgressBar ? <ProgressBar client:load /> : null}
-      <main class="container py-10">
+      <main class={fieldGuide ? undefined : "container py-10"}>
         <slot />
       </main>
       <BackToTop client:load />
-      <Footer />
+      {!fieldGuide && <Footer />}
     </div>
 
     <script>
@@ -208,7 +210,7 @@ const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
 
         function init() {
           var main = document.querySelector('main');
-          if (!main) return;
+          if (!main || main.closest('.field-page')) return;
 
           var used = new Set();
           document.querySelectorAll('[id]').forEach(function (el) {

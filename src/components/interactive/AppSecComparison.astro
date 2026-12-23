@@ -1,0 +1,333 @@
+---
+import L from '../ui/LangText.astro';
+import { t, link, stages, docs } from '../../data/appsec/guide';
+import { setup } from '../../data/appsec/review';
+const matrix = [
+  [
+    'Admin',
+    t('Mạng văn phòng', 'Office network'),
+    t('Danh sách IP', 'IP lists'),
+    t('Đường dẫn và mạng', 'Route and network'),
+  ],
+  ['TLS & origin', 'Full (strict)', t('Rà soát từng zone', 'Audit by zone'), 'mTLS'],
+  [
+    'HTTP DDoS',
+    t('Kiểm tra mặc định', 'Check defaults'),
+    t('Xem ngoại lệ', 'Review overrides'),
+    t('Kiểm tra lại', 'Revalidate'),
+  ],
+  [
+    'Managed Rules',
+    'Default / Default',
+    t('Thử Log nếu có', 'Trial Log if available'),
+    t('Rà soát ghi đè', 'Audit overrides'),
+  ],
+  [
+    'OWASP CRS',
+    'PL1 · Medium',
+    t('Điều chỉnh ngưỡng', 'Tune threshold'),
+    t('Xem quy tắc góp điểm', 'Inspect contributing rules'),
+  ],
+  [
+    'Attack score',
+    t('Quan sát nếu có', 'Observe if available'),
+    t('Thử ngưỡng tổng', 'Trial overall score'),
+    t('Ngưỡng theo loại', 'Per-vector scores'),
+  ],
+  [
+    'Leaked credentials',
+    t('Phát hiện', 'Detect'),
+    t('Bảo vệ đăng nhập', 'Protect sign-in'),
+    t('Vị trí tùy chỉnh', 'Custom locations'),
+  ],
+  ['Rate limiting', 'IP', t('Đếm theo phản hồi', 'Count by response'), '+ Advanced Rate Limiting'],
+  ['Bots', 'SBFM', t('Ngoại lệ hẹp', 'Narrow exceptions'), '+ Bot Management'],
+  [
+    'Account WAF',
+    t('Theo zone', 'Per zone'),
+    t('Dùng chung chính sách', 'Shared policy'),
+    t('Rà soát nhiều zone', 'Multi-zone review'),
+  ],
+  ['Logpush / SIEM', 'Security Events', 'firewall_events', 'http_requests'],
+  ['API', t('Đường dẫn', 'Paths'), 'OpenAPI', '+ API Shield · JWT'],
+  [t('Tệp tải lên', 'File uploads'), '—', '—', '+ Malicious uploads'],
+  [
+    t('Script trình duyệt', 'Browser scripts'),
+    t('Kiểm kê', 'Inventory'),
+    t('Giám sát', 'Monitor'),
+    '+ Client-Side Security Advanced',
+  ],
+];
+const settings = [
+  {
+    id: 'sbfm',
+    title: 'Super Bot Fight Mode',
+    source: 'sbfm' as const,
+    left: t('Tắt', 'Off'),
+    right: t('Thử trên web', 'Browser trial'),
+    rows: [
+      ['Definitely automated', 'Allow', 'Managed Challenge'],
+      ['Likely automated', 'Allow', 'Allow'],
+      ['Verified bots', 'Allow', 'Allow'],
+      ['Static resource protection', 'Off', 'Off'],
+      ['JavaScript Detections', 'Off', 'Off'],
+      ['Optimize for WordPress', 'Off', 'Off'],
+    ],
+  },
+  {
+    id: 'managed-ruleset',
+    title: 'Cloudflare Managed Ruleset',
+    source: 'managed' as const,
+    left: t('Vận hành', 'Production'),
+    right: t('Quan sát', 'Observe first'),
+    rows: [
+      ['Ruleset action', 'Default', 'Log'],
+      ['Ruleset status', 'Default', 'Default'],
+    ],
+  },
+  {
+    id: 'owasp-crs',
+    title: 'Cloudflare OWASP Core Ruleset',
+    source: 'owasp' as const,
+    left: t('Ví dụ chặn', 'Enforcement example'),
+    right: t('Quan sát', 'Observe first'),
+    rows: [
+      ['Paranoia level', 'PL1', 'PL1'],
+      ['Score threshold', 'Medium (40+)', 'Medium (40+)'],
+      ['Action', 'Block', 'Log'],
+    ],
+  },
+];
+---
+
+<section id="releases">
+  <L as="h2" text={t('Cập nhật Managed Rules và phạm vi CVE', 'Managed rule releases and CVE coverage')} />
+  <L as="p" text={setup[0]} />
+  <L as="h3" id="cve-fixes" text={t('Cách kiểm tra một CVE', 'Check coverage for a CVE')} />
+  <L
+    as="p"
+    text={t(
+      'Tra mã CVE trong lịch thay đổi WAF, tìm ID quy tắc và đối chiếu với hành động thực tế tại zone. Kiểm tra phiên bản phần mềm và áp dụng bản vá của nhà cung cấp ngay cả khi WAF đã giảm thiểu rủi ro.',
+      'Look up the CVE in the WAF changelog. Compare the rule ID with its effective action on the affected zone. Check the software version and apply the vendor patch even when WAF mitigation is available.',
+    )}
+  />
+  <div class="doclinks">
+    <a href={link('release')}>WAF changelog →</a>
+    <a href={link('events')}>Security Events →</a>
+  </div>
+</section>
+<section id="assumptions">
+  <L as="h2" text={t('So sánh các giai đoạn', 'Stage assumptions')} />
+  <div class="field-table" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <L text={t('Giai đoạn', 'Stage')} />
+          </th>
+          <th>
+            <L text={t('Ngày', 'Days')} />
+          </th>
+          <th>
+            <L text={t('Điều kiện', 'Prerequisite')} />
+          </th>
+          <th>
+            <L text={t('Trước khi chuyển bước', 'Exit check')} />
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {stages.map((s, i) => (
+          <tr>
+            <th scope="row">
+              <a href={'#' + s.id}>
+                0{i + 1} · <L text={s.name} />
+              </a>
+            </th>
+            <td>{s.days}</td>
+            <td>
+              <L
+                text={
+                  [
+                    t('Zone đã bật proxy', 'Proxied zone'),
+                    t('Xác nhận quyền Enterprise', 'Enterprise entitlements'),
+                    t('Xác nhận từng tiện ích', 'Check each add-on'),
+                  ][i]
+                }
+              />
+            </td>
+            <td>
+              <L
+                text={
+                  [
+                    t('Kiểm tra hành động thực tế', 'Verify effective actions'),
+                    t('Ghi nhận ngưỡng đã thử', 'Document tested thresholds'),
+                    t('Kiểm thử API và luồng đăng nhập', 'Test API and sign-in flows'),
+                  ][i]
+                }
+              />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="matrix">
+  <L as="h2" text={t('Tính năng và quyền sử dụng', 'Capability and entitlement')} />
+  <L
+    as="p"
+    text={t(
+      'Các cột thể hiện giai đoạn triển khai gợi ý. Dấu + chỉ tiện ích cần xác nhận trong hợp đồng. Kiểm tra gói tối thiểu trên từng mẫu.',
+      'Columns describe a suggested rollout. A plus marks an add-on to verify in your contract. Check the minimum plan on each example.',
+    )}
+  />
+  <div class="field-table" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <L text={t('Biện pháp', 'Control')} />
+          </th>
+          {stages.map((s, i) => (
+            <th>
+              0{i + 1} · <L text={s.name} />
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {matrix.map(([title, ...row]) => (
+          <tr>
+            <th scope="row">{typeof title === 'string' ? title : <L text={title} />}</th>
+            {row.map((cell) => (
+              <td class:list={{ addon: typeof cell === 'string' && cell.startsWith('+') }}>
+                {typeof cell === 'string' ? cell : <L text={cell} />}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="compare">
+  <L as="h2" text={t('SBFM và Bot Management', 'SBFM vs. Bot Management')} />
+  <div class="field-compare">
+    <div>
+      <h3>Super Bot Fight Mode (SBFM)</h3>
+      <L
+        as="p"
+        text={t(
+          'Dùng khi phần lớn website có chung chính sách bot. Chọn hành động theo nhóm cho cả zone và kiểm tra ngoại lệ của dịch vụ giám sát.',
+          'Choose a zone-wide policy when most of your site needs the same treatment. Set actions by bot category and review exceptions for monitoring tools.',
+        )}
+      />
+      <p>
+        <a href={docs + 'bots/plans/pro/'}>Pro</a> · Definitely automated, Verified bots.{' '}
+        <a href={docs + 'bots/plans/biz-and-ent/'}>Business / Enterprise</a> ·{' '}
+        <L
+          text={t(
+            'Thêm Likely automated khi chưa dùng Bot Management.',
+            'Adds Likely automated without Bot Management.',
+          )}
+        />
+      </p>
+      <a href="#sbfm">
+        <L text={t('Cấu hình SBFM', 'Set up SBFM')} /> →
+      </a>
+    </div>
+    <div>
+      <h3>Bot Management (BotM)</h3>
+      <L
+        as="p"
+        text={t(
+          'Dùng khi từng hostname hoặc đường dẫn cần hành động riêng. Có thể thử thách trình duyệt tại trang thanh toán mà vẫn giữ API đối tác hoạt động.',
+          'Use separate actions by hostname, route or score. For instance, challenge browser traffic during checkout while keeping partner APIs accessible.',
+        )}
+      />
+      <p>
+        <a href={docs + 'bots/plans/bm-subscription/'}>Enterprise</a> ·{' '}
+        <L
+          text={t(
+            'Tiện ích này thay SBFM và cung cấp điểm bot để dùng trong WAF Custom Rules.',
+            'This add-on replaces SBFM and supplies bot scores for WAF custom rules.',
+          )}
+        />
+      </p>
+      <a href="#bot-management">
+        <L text={t('Cấu hình Bot Management', 'Set up Bot Management')} /> →
+      </a>
+    </div>
+  </div>
+  <L
+    as="p"
+    text={t(
+      'Gói Free dùng Bot Fight Mode với công tắc bật hoặc tắt. Hành động Skip không áp dụng cho Bot Fight Mode.',
+      'Free uses a separate Bot Fight Mode toggle. Custom rules cannot skip Bot Fight Mode.',
+    )}
+  />
+</section>
+<section id="compare-settings">
+  <L as="h2" text={t('So sánh cấu hình Bot và WAF', 'Bot and WAF settings')} />
+  {settings.map((setting, i) => (
+    <div id={setting.id}>
+      <h3>
+        <a href={link(setting.source)}>{setting.title} →</a>
+      </h3>
+      {i === 0 ? (
+        <div class="notice">
+          <L
+            text={t(
+              'Chỉ thử thách trên web dùng trình duyệt sau khi kiểm tra API và webhook. Với Cloudflare Tunnel, giữ Definitely automated ở Allow.',
+              'Trial challenges only for browser traffic after reviewing APIs and webhooks. With Cloudflare Tunnel, leave Definitely automated on Allow.',
+            )}
+          />
+        </div>
+      ) : (
+        <L
+          as="p"
+          text={t(
+            'Chỉ thử Log khi gói hỗ trợ. Kiểm tra lưu lượng hợp lệ trước khi chuyển sang hành động thực thi.',
+            'Use Log only where available. Review legitimate traffic before enforcement.',
+          )}
+        />
+      )}
+      <div class="field-table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <L text={t('Trường cấu hình', 'Dashboard field')} />
+              </th>
+              <th>
+                <L text={setting.left} />
+              </th>
+              <th>
+                <L text={setting.right} />
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {setting.rows.map(([key, left, right]) => (
+              <tr>
+                <th scope="row">{key}</th>
+                <td>{left}</td>
+                <td>{left === right ? right : <strong>{right}</strong>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {i === 0 && (
+        <div id="bot-management">
+          <h3>Bot Management</h3>
+          <L as="p" text={setup[3]} />
+          <a href="#A-02">
+            <L text={t('Xem mẫu đăng nhập', 'Sign-in example')} /> →
+          </a>
+        </div>
+      )}
+    </div>
+  ))}
+</section>

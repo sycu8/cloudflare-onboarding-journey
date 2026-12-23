@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('AppSec covers all scenarios, links and positive API Shield policies', async ({ page }) => {
-  await page.goto('/best-practice/#A-11');
+  await page.goto('/best-practices/#A-11');
   await expect(page.locator('#A-11')).toHaveAttribute('open', '');
   await expect(page.locator('#A-11 pre')).toHaveText('is_jwt_valid("<TOKEN_CONFIGURATION_ID>")');
   expect(await page.locator('.flow code').allTextContents()).toEqual([
@@ -36,7 +36,7 @@ test('AppSec covers all scenarios, links and positive API Shield policies', asyn
 test('AppSec search, clipboard and local progress on mobile', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto('/best-practice/');
+  await page.goto('/best-practices/');
   await page.locator('#guide-search').fill('rl-32');
   await page.locator('#RL-32 summary').click();
   await page.locator('#RL-32 button').click();
@@ -61,7 +61,7 @@ test('AppSec search, clipboard and local progress on mobile', async ({ page, con
 });
 
 test('plan filters stack with search, survive navigation and respect explicit deep links', async ({ page }) => {
-  await page.goto('/best-practice/?plan=Free');
+  await page.goto('/best-practices/?plan=Free');
   const plan = page.locator('#guide-plan');
   await expect(plan).toHaveValue('Free');
   await expect(page.locator('#F-11')).toBeVisible();
@@ -89,7 +89,7 @@ test('plan filters stack with search, survive navigation and respect explicit de
   await plan.selectOption('Enterprise');
   await expect(page.locator('[data-recipe]:visible')).toHaveCount(86);
   await expect(page.locator('#rule-preset option:enabled')).toHaveCount(8);
-  await page.goto('/best-practice/?plan=Free#A-11');
+  await page.goto('/best-practices/?plan=Free#A-11');
   await expect(page.locator('#A-11 pre')).toBeVisible();
   await expect(plan).toHaveValue('');
 });
@@ -99,7 +99,7 @@ test('builder validates scope, generates plan-appropriate expressions and clears
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/best-practice/?plan=Free#builder');
+  await page.goto('/best-practices/?plan=Free#builder');
   const preset = page.locator('#rule-preset');
   const result = page.locator('#rule-expression');
   const copy = page.locator('#rule-preview button');
@@ -151,7 +151,7 @@ test('builder validates scope, generates plan-appropriate expressions and clears
 });
 
 test('accepted corrections stay in the guide and the applicable controls', async ({ page }) => {
-  await page.goto('/best-practice/#review');
+  await page.goto('/best-practices/#review');
   for (const text of [
     'acts when its policy is false',
     'configuration phase',
@@ -168,7 +168,7 @@ test('accepted corrections stay in the guide and the applicable controls', async
 });
 
 test('simulator distinguishes matching samples, route boundaries, methods and score ranges', async ({ page }) => {
-  await page.goto('/best-practice/?plan=Enterprise#simulator');
+  await page.goto('/best-practices/?plan=Enterprise#simulator');
   const result = page.locator('#sim-result');
   const state = (value: string) => expect(result).toHaveAttribute('data-state', value);
   const preset = page.locator('#rule-preset');
@@ -246,7 +246,7 @@ test('exports disabled rules for an existing or new zone entry point with no sta
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/best-practice/#export');
+  await page.goto('/best-practices/#export');
   const code = page.locator('#export-code');
   const target = page.locator('#export-target');
   const format = page.locator('#export-format');

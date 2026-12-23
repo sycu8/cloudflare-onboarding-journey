@@ -1,0 +1,152 @@
+---
+import L from '../ui/LangText.astro';
+import { t, docs } from '../../data/appsec/guide';
+import { supportedFields } from '../../data/appsec/expression';
+---
+
+<section id="expression" data-group>
+  <div class="section-head">
+    <L as="h2" text={t('Thử biểu thức WAF', 'Test WAF expressions')} />
+    <a href={docs + 'ruleset-engine/rules-language/operators/'}>Rules language →</a>
+  </div>
+  <div data-row>
+    <L
+      as="p"
+      text={t(
+        'Dán biểu thức theo thứ tự trong cùng một bộ Custom Rules. Dữ liệu chỉ dùng trong tab này. Dùng thông tin giả lập và bỏ mọi bí mật.',
+        'Paste expressions in order from one custom ruleset. Inputs stay in this tab. Use synthetic values and omit secrets.',
+      )}
+    />
+    <details class="syntax-note">
+      <summary>
+        <L text={t('Cú pháp và giới hạn mô phỏng', 'Supported syntax and limits')} />
+      </summary>
+      <p>
+        <code>
+          and · or · xor · not · ( ) · eq · ne · in · contains · lower · upper · starts_with · ends_with · lt · le ·
+          gt · ge
+        </code>
+      </p>
+      <L
+        as="p"
+        text={t(
+          'Dùng chuỗi trong dấu ngoặc kép, so sánh số nguyên, IPv4 hoặc tập CIDR. Với ip.src in $list, chọn thủ công trạng thái thuộc danh sách. Không hỗ trợ IPv6, regex, mảng và cú pháp ngoài danh sách.',
+          'Use double-quoted strings, integer comparisons, IPv4 or CIDR sets. For ip.src in $list, supply membership manually. IPv6, regex, arrays and other syntax are unsupported.',
+        )}
+      />
+      <code>{supportedFields.join(' · ')}</code>
+      <L
+        as="p"
+        text={t(
+          'Tối đa 8 quy tắc, mỗi biểu thức tối đa 4.096 ký tự. Điểm, quốc gia và danh sách do bạn đặt. Mô phỏng không kiểm tra quyền theo gói, các pha khác hay trạng thái vượt thử thách.',
+          'Up to 8 rules of 4,096 characters each. You supply scores, country and list membership. The model ignores entitlements, other phases and challenge clearance.',
+        )}
+      />
+    </details>
+    <div class="section-head review-head">
+      <strong>
+        <L text={t('Thứ tự xử lý', 'Evaluation order')} /> · <span id="policy-count"></span>
+      </strong>
+      <button type="button" id="policy-demo">
+        <L text={t('Nạp ví dụ xung đột', 'Load conflict example')} />
+      </button>
+    </div>
+    <div class="policy-example" id="policy-example">
+      <L
+        text={t(
+          'Ví dụ giả lập · Thử đổi thứ tự hai quy tắc hoặc thay bằng biểu thức của bạn.',
+          'Sample rules · Swap the order or replace these expressions with your own.',
+        )}
+      />
+      <button type="button" id="policy-start">
+        <L text={t('Bắt đầu với ô trống', 'Start with a blank rule')} />
+      </button>
+    </div>
+    <div id="policy-rows"></div>
+    <template id="policy-template">
+      <div class="policy-row">
+        <div class="policy-toolbar">
+          <strong class="policy-number"></strong>
+          <label class="policy-on">
+            <input type="checkbox" checked />
+            <L text={t('Bật', 'On')} />
+          </label>
+          <select class="policy-action">
+            <option value="block">Block</option>
+            <option value="managed_challenge">Managed Challenge</option>
+            <option value="log">Log</option>
+            <option value="skip" data-vi="Skip · bỏ qua các quy tắc còn lại" data-en="Skip · remaining rules">
+              Skip
+            </option>
+          </select>
+          <div class="policy-controls">
+            <button type="button" data-move="-1">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 14V2m-5 5 5-5 5 5" />
+              </svg>
+            </button>
+            <button type="button" data-move="1">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 2v12m-5-5 5 5 5-5" />
+              </svg>
+            </button>
+            <button type="button" class="policy-delete">
+              <L text={t('Xóa', 'Remove')} />
+            </button>
+          </div>
+        </div>
+        <textarea
+          rows="3"
+          class="policy-source"
+          autocapitalize="off"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder='http.request.uri.path eq "/account/profile"'
+        ></textarea>
+        <div class="policy-error" role="alert" hidden></div>
+      </div>
+    </template>
+    <div class="tool-actions review-buttons">
+      <button id="policy-add" type="button">
+        <L text={t('+ Thêm quy tắc', '+ Add rule')} />
+      </button>
+      <button id="policy-builder" type="button">
+        <L text={t('+ Lấy từ trình tạo', '+ Add from builder')} />
+      </button>
+    </div>
+    <div id="policy-message" role="status"></div>
+    <div class="section-head">
+      <L as="h3" text={t('Yêu cầu giả lập', 'Sample request')} />
+      <button id="policy-reset" type="button">
+        <L text={t('Đặt lại dữ liệu thử', 'Reset sample')} />
+      </button>
+    </div>
+    <div class="builder-grid" id="policy-inputs"></div>
+    <div id="policy-trace" aria-live="polite"></div>
+    <div class="section-head">
+      <L as="h3" id="conflicts" text={t('Kiểm tra xung đột', 'Check for conflicts')} />
+      <a href={docs + 'ruleset-engine/rules-language/actions/'}>Actions →</a>
+    </div>
+    <L
+      as="p"
+      text={t(
+        'So sánh từng cặp quy tắc đang bật, độc lập với các quy tắc khác. Block và Managed Challenge dừng xử lý. Skip ở đây bỏ qua phần còn lại của bộ này. Log cho phép xét tiếp.',
+        'Each pair of active rules is checked independently. Block and Managed Challenge stop evaluation. Here Skip skips the rest of this ruleset. Log continues.',
+      )}
+    />
+    <div class="review-links">
+      <a href="#expression">
+        ↑ <L text={t('Chỉnh quy tắc', 'Edit rules')} />
+      </a>
+    </div>
+    <div id="policy-pairs" aria-live="polite"></div>
+    <L
+      as="p"
+      class="model-note"
+      text={t(
+        'Các trường được mô phỏng độc lập. Kết quả chỉ áp dụng trong mô hình này. Với contains, ends_with, lower, upper hoặc tổ hợp quá lớn, công cụ chỉ báo phần giao tìm được hoặc chưa đủ dữ liệu.',
+        'Fields are simulated independently. Findings apply within this model. For contains, ends_with, lower, upper or large combinations, results show a demonstrated overlap or an inconclusive check.',
+      )}
+    />
+  </div>
+</section>

@@ -1,3 +1,4 @@
+import { initReview } from './appsecReview';
 import { plans, supports, type Plan } from '../data/appsec/plans';
 import { initBuilder } from './appsecBuilder';
 const root = document.querySelector<HTMLElement>('.appsec')!;
@@ -13,7 +14,8 @@ if (plans.includes(selectedPlan as Plan)) plan.value = selectedPlan!;
 goal.value = params.get('goal') ?? '';
 if (goal.selectedIndex < 0) goal.value = '';
 function labelFilters() {
-  for (const option of all('aside option[data-vi]')) {
+  search.placeholder = (vi() ? search.dataset.vi : search.dataset.en) ?? '';
+  for (const option of all('#browse option[data-vi]')) {
     option.textContent = (vi() ? option.dataset.vi : option.dataset.en) ?? '';
   }
 }
@@ -23,6 +25,7 @@ new MutationObserver(labelFilters).observe(document.documentElement, {
 });
 labelFilters();
 initBuilder(plan);
+initReview(find('#expression'), vi);
 const normalize = (s: string) =>
   s
     .toLowerCase()
@@ -60,6 +63,7 @@ function showObjective(count: number) {
   find('#goal-excluded').hidden = count > 0 || !recipes.some(hasGoal);
 }
 function filter() {
+  find('#welcome').hidden = !!goal.value || !!search.value.trim();
   const words = normalize(search.value.trim()).split(/\s+/);
   let count = 0;
   for (const { el, index } of rows) {
@@ -79,10 +83,11 @@ function filter() {
       goal.value ? !el.hidden : hasPlan(el),
     ).length;
     link.hidden = goal.value
-      ? find('#' + id).hidden
+      ? !!find('#' + id).closest('[hidden]')
       : !!plan.value && ['foundation', 'enterprise', 'advanced'].includes(id) && !total;
     if (id === 'fields') find('#field-count').textContent = String(total);
-    if (id === 'fields' || id === 'rate-limiting') link.querySelector('small')!.textContent = String(total);
+    if (id === 'fields' || id === 'rate-limiting')
+      link.querySelector('small')!.textContent = goal.value || plan.value ? String(total) : '';
   }
   showObjective(count);
   find('#scenario-count').textContent = String(recipes.filter(hasPlan).length);
@@ -165,7 +170,7 @@ function reveal() {
   // Retain a compatible objective even when the explicit target needs a higher plan.
   if (
     goal.value &&
-    target.closest('[data-group]') &&
+    (target.closest('[data-group]') || target.closest('#welcome')) &&
     !hasGoal(target) &&
     !Array.from(target.querySelectorAll<HTMLElement>('[data-recipe]')).some(hasGoal)
   ) {
@@ -190,6 +195,7 @@ function reveal() {
 root.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
   if (!a) return;
+  if (a.closest('.field-contents')) a.closest('details')!.open = false;
   clear();
   if (a.hash === location.hash) reveal();
 });
@@ -198,8 +204,10 @@ filter();
 if (location.hash) reveal();
 function highlight() {
   const current =
-    sections.filter((s) => !s.hidden && s.getBoundingClientRect().top < 160).at(-1) ??
-    sections.find((s) => !s.hidden);
+    sections
+      .filter((s) => !s.closest('[hidden]') && s.getBoundingClientRect().top < 160)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+      .at(-1) ?? sections.find((s) => !s.closest('[hidden]'));
   links.forEach((a, i) => {
     if (sections[i] === current) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');

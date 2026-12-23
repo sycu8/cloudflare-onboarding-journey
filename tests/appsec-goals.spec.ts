@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { goals } from '../src/data/appsec/goals';
 
 test('security objectives map to real examples, with explicit gaps and no duplicate counts', async ({ page }) => {
-  await page.goto('/best-practice/?goal=owasp');
+  await page.goto('/best-practices/?goal=owasp');
   const objective = page.locator('#guide-goal');
   const visible = page.locator('[data-recipe]:visible');
   await expect(page.locator('[data-choose]:visible')).toHaveCount(10);
@@ -36,7 +36,7 @@ test('objective, plan and search compose on mobile and distinguish filtered resu
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 820 });
-  await page.goto('/best-practice/?plan=Free&goal=api4');
+  await page.goto('/best-practices/?plan=Free&goal=api4');
   await expect(page.locator('#goal-excluded')).toBeVisible();
   await page.locator('#clear-constraints').click();
   await page.locator('#guide-search').fill('RL-32');
@@ -58,25 +58,25 @@ test('objective, plan and search compose on mobile and distinguish filtered resu
 });
 
 test('explicit anchors preserve compatible objectives and reveal excluded destinations', async ({ page }) => {
-  await page.goto('/best-practice/?plan=Free&goal=api2#A-11');
+  await page.goto('/best-practices/?plan=Free&goal=api2#A-11');
   await expect(page.locator('#A-11 pre')).toBeVisible();
   await expect(page.locator('#guide-goal')).toHaveValue('api2');
   await expect(page.locator('#guide-plan')).toHaveValue('');
   await page.locator('.progress-link').click();
   await expect(page.locator('#checklist')).toBeVisible();
   await expect(page.locator('#guide-goal')).toHaveValue('');
-  await page.goto('/best-practice/?plan=Free&goal=pci#A-11');
-  await expect(page).toHaveURL(/best-practice\/#A-11$/);
+  await page.goto('/best-practices/?plan=Free&goal=pci#A-11');
+  await expect(page).toHaveURL(/best-practices\/#A-11$/);
   await expect(page.locator('#A-11 pre')).toBeVisible();
   await expect(page.locator('#guide-goal')).toHaveValue('');
-  await page.goto('/best-practice/?goal=unknown');
+  await page.goto('/best-practices/?goal=unknown');
   await expect(page.locator('#guide-goal')).toHaveValue('');
   await expect(page.locator('[data-recipe]:visible')).toHaveCount(86);
 });
 
 test('PCI review covers twelve groups with three web checks, separate from rollout progress', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 820 });
-  await page.goto('/best-practice/#checklist');
+  await page.goto('/best-practices/#checklist');
   await page.locator('.task input').first().check();
   await page.locator('.pci-shortcut').click();
   await expect(page.locator('#guide-goal')).toHaveValue('pci');
@@ -118,7 +118,7 @@ test('PCI review covers twelve groups with three web checks, separate from rollo
 });
 
 test('OWASP Web 2025 and API 2023 have distinct filters, sources and permalinks', async ({ page }) => {
-  await page.goto('/best-practice/?goal=web');
+  await page.goto('/best-practices/?goal=web');
   await expect(page.locator('[data-choose]:visible')).toHaveCount(10);
   await expect(page.locator('#pci-checklist')).toBeHidden();
   await page.locator('[data-choose="a05"]').click();
