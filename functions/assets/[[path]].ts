@@ -1,9 +1,10 @@
-import { assetMime, R2_STATIC_PREFIX } from '../../src/lib/assets';
+import { assetMime, R2_STATIC_PREFIX, staticAssetManifest } from '../../src/lib/assets';
 
 const CACHE_IMMUTABLE = 'public, max-age=31536000, immutable';
 
 export const onRequestGet: PagesFunction<{
   RESOURCES_BUCKET?: R2Bucket;
+  ASSETS: Fetcher;
 }> = async ({ env, params, request }) => {
   const path = params.path;
   if (!path || path.includes('..')) {
@@ -12,6 +13,12 @@ export const onRequestGet: PagesFunction<{
 
   const bucket = env.RESOURCES_BUCKET;
   if (!bucket) {
+    // Pages also ships these public images at the site root. Never rewrite arbitrary R2 keys.
+    const filename = Array.isArray(path) ? path.join('/') : path;
+    if (staticAssetManifest.some((file) => file === filename)) {
+      const asset = new URL('/' + filename, request.url);
+      return env.ASSETS.fetch(new Request(asset, request));
+    }
     return new Response('Asset storage not configured', { status: 503 });
   }
 
@@ -38,3 +45,5 @@ export const onRequestGet: PagesFunction<{
 
   return new Response(object.body, { headers });
 };
+
+export const onRequestHead = onRequestGet;
