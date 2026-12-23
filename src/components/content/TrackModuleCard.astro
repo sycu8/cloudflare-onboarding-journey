@@ -1,6 +1,7 @@
 ---
 import LangText from '../ui/LangText.astro';
 import LessonKindBadge from './LessonKindBadge.astro';
+import AppSecGuideLink from './AppSecGuideLink.astro';
 import type { TrackModule, TrackModuleRole } from '../../data/tracks';
 import type { FlowItem } from '../../data/trackFlow';
 
@@ -41,6 +42,11 @@ const byKey = new Map(flow.map((item) => [item.key, item]));
 
   <LangText as="h3" class="mt-3 text-lg font-semibold" text={module.title} />
   <LangText as="p" class="text-muted mt-2 text-sm" text={module.description} />
+  {module.id === 'as-3' && (
+    <p class="text-muted mt-3 text-sm">
+      <LangText text={{ vi: 'Tài liệu thực hành', en: 'Practice guide' }} /> · <AppSecGuideLink />
+    </p>
+  )}
 
   <ol class="mt-4 divide-y divide-[var(--cf-border)]">
     {items.map((item) => {

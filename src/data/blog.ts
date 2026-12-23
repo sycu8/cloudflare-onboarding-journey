@@ -1,4 +1,5 @@
 import type { LocalizedString } from '../i18n/types';
+import type { ReferenceDiagram } from './referenceDiagrams';
 import { postCdnCache } from './blogPosts/cdn-cache';
 import { postWafBeginner } from './blogPosts/waf-beginner';
 import { postWorkersIntro } from './blogPosts/workers-intro';
@@ -204,13 +205,32 @@ export function blogPostPath(slug: string): string {
   return `/blog/${slug}/`;
 }
 
+function articleText(post: BlogPost): LocalizedString[] {
+  return [
+    post.title,
+    post.description,
+    ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs]),
+    ...post.faq.flatMap((f) => [f.question, f.answer]),
+  ];
+}
+
+/** A related post slug or a link in the bibliography alone does not make this a WAF article. */
+export function mentionsWaf(post: BlogPost, diagrams: ReferenceDiagram[]): boolean {
+  const waf = /\bwafs?\b|\bweb application firewalls?\b|tường lửa ứng dụng web/i;
+  const text = [...articleText(post), post.excerpt];
+  for (const image of [...(post.images ?? []), ...post.sections.map((section) => section.image)]) {
+    if (image?.caption) text.push(image.caption);
+    if (image?.alt) text.push(image.alt);
+  }
+  for (const diagram of diagrams) {
+    if (diagram.concepts.some((term) => waf.test(term))) return true;
+    text.push(diagram.title, diagram.summary);
+  }
+  return text.some((part) => Object.values(part ?? {}).some((value) => waf.test(value)));
+}
+
 /** Approximate word count for a language (space-separated tokens). */
 export function countBlogWords(post: BlogPost, lang: 'vi' | 'en'): number {
-  const parts: string[] = [
-    post.title?.[lang] ?? '',
-    post.description?.[lang] ?? '',
-    ...post.sections.flatMap((s) => [s.heading?.[lang] ?? '', ...s.paragraphs.map((p) => p?.[lang] ?? '')]),
-    ...post.faq.flatMap((f) => [f.question?.[lang] ?? '', f.answer?.[lang] ?? '']),
-  ];
+  const parts = articleText(post).map((part) => part?.[lang] ?? '');
   return parts.join(' ').trim().split(/\s+/).filter(Boolean).length;
 }
