@@ -48,3 +48,31 @@ test('mobile field guide menu, search shortcut and comparison tables fit the vie
   await expect(page.locator('#matrix h2')).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+for (const width of [390, 1440]) {
+  test('guide inherits onboarding typography at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const typography = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((node) => {
+          const { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight } = getComputedStyle(node);
+          return { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight };
+        });
+
+    await page.goto('/');
+    const title = await typography('main h1');
+    const heading = await typography('main h2');
+    const lead = await typography('.card-hero-glow p');
+    await page.goto('/best-practices/');
+    expect(await typography('#welcome h1')).toEqual(title);
+    expect(await typography('#compare h2')).toEqual(heading);
+    expect(await typography('.field-lead')).toEqual(lead);
+    for (const selector of ['.field-brand', '#field-nav a', '.field-eyebrow', '#matrix td', '#guide-search']) {
+      await expect(page.locator(selector).first()).toHaveCSS('font-family', lead.fontFamily);
+    }
+    await expect(page.locator('.policy-source').first()).toHaveCSS('font-family', /monospace/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

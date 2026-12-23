@@ -4,8 +4,6 @@
   --line: var(--cf-border);
   --panel: var(--cf-bg-elevated);
   color: var(--cf-text);
-  font-size: 0.925rem;
-  line-height: 1.62;
   overflow-wrap: anywhere;
   & [hidden] {
     display: none !important;
@@ -26,22 +24,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  & h1 {
-    font-size: clamp(2rem, 4.4vw, 3.25rem);
-    font-weight: 730;
-    letter-spacing: -0.05em;
-    line-height: 1.13;
-    margin: 0.6rem 0;
-  }
-  & h2 {
-    font-size: 1.34rem;
-    line-height: 1.35;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-  }
   & h3 {
-    font-size: 1.06rem;
-    font-weight: 650;
     margin: 1.25rem 0 0.4rem;
   }
   & p {
@@ -118,7 +101,8 @@
     height: 2.2rem;
     border: 1px solid var(--cf-accent);
     border-radius: 50%;
-    font: 650 0.83rem monospace;
+    font-size: 0.83rem;
+    font-weight: 600;
     background: var(--tint);
     color: var(--ink);
   }
@@ -208,7 +192,8 @@
   & summary:after {
     content: '+';
     margin-left: auto;
-    font: 500 1.2rem monospace;
+    font-size: 1.2rem;
+    font-weight: 500;
     color: var(--ink);
   }
   & details[open] > summary:after {
@@ -340,9 +325,6 @@ html.dark .appsec {
     & summary:after {
       grid-column: 3;
       grid-row: 1;
-    }
-    & h2 {
-      font-size: 1.18rem;
     }
   }
 }
@@ -656,9 +638,9 @@ html.dark .appsec {
     resize: vertical;
     min-height: 5rem;
     margin-top: 0.65rem;
-    font:
-      0.85rem/1.6 ui-monospace,
-      monospace;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    line-height: 1.6;
   }
   & .policy-source:focus-visible {
     outline: 2px solid var(--cf-accent);
