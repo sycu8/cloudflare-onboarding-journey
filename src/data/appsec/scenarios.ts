@@ -352,8 +352,8 @@ export const scenarios = [
     'schema',
     'Hợp đồng OpenAPI',
     'OpenAPI contract',
-    'Đưa endpoint vào danh sách quản lý. Kiểm tra phiên bản schema và thử trước khi chặn lỗi.',
-    'Save endpoints, check supported schema versions and test violations before blocking.',
+    'Lưu endpoint và kiểm tra phiên bản schema. Free, Pro và Business chỉ có Block nên hãy thử trên staging. Enterprise có thể bắt đầu với Log.',
+    'Save endpoints and check schema versions. Free, Pro and Business support only Block, so test on staging. Enterprise can start with Log.',
   ),
   scenario(
     'A-11',
@@ -406,10 +406,10 @@ export const scenarios = [
   scenario(
     'A-16',
     'mtls',
-    'CA của đối tác',
+    'Xác thực chứng chỉ đối tác',
     'Partner certificate issuer',
-    'Thay SKI và kiểm tra cả trạng thái thu hồi. Gắn quyền cho từng đối tác tại ứng dụng.',
-    'Replace the issuer SKI and test revocation. Authorize each partner in the application.',
+    'Mọi gói dùng được CA do Cloudflare quản lý. Tải CA riêng lên cần Enterprise. Thay SKI, kiểm tra thu hồi và phân quyền từng đối tác tại ứng dụng.',
+    'All plans support a Cloudflare-managed CA. Uploading a custom CA requires Enterprise. Replace the issuer SKI, test revocation and authorize each partner in the app.',
     api +
       ' and ' +
       path +

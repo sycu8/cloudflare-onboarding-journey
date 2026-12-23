@@ -65,6 +65,8 @@ test('plan filters stack with search, survive navigation and respect explicit de
   const plan = page.locator('#guide-plan');
   await expect(plan).toHaveValue('Free');
   await expect(page.locator('#F-11')).toBeVisible();
+  await expect(page.locator('#A-10')).toContainText('only Block');
+  await expect(page.locator('#A-16')).toContainText('Uploading a custom CA requires Enterprise');
   await expect(page.locator('#F-04')).toBeHidden();
   await expect(page.locator('#E-04')).toBeHidden();
   await expect(page.locator('#A-11')).toBeHidden();
