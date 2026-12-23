@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -25,7 +25,7 @@ import { mirrorRow, parseMaxRounds, processTargets, summaryEmail, writeApproved 
 import { healStep } from './lib/blog-review/heal.mjs';
 import { noteWithAttempts, parseAttempts, precheckDecision, selectRunQueue } from './lib/blog-review/queue.mjs';
 import { shouldNudgePublish } from './blog-nudge.mjs';
-import { assignPublishSlots, cadenceDecision, capForRun, countThisWeek, mergePublishRecords, recordShipped, weekday } from './lib/blog-review/cadence.mjs';
+import { assignPublishSlots, cadenceDecision, capForRun, countThisWeek, mergePublishRecords, recordShipped, todayInVietnam, weekday } from './lib/blog-review/cadence.mjs';
 import { acceptCandidates, isNearDuplicate, isOfficialDocsUrl } from './lib/blog-review/planner.mjs';
 import { afterMainPushRejected, prCreateBlocked, publishBranchName } from './blog-publish-ref.mjs';
 import { blogKeywordText } from '../src/lib/search/localeText.ts';
@@ -715,13 +715,28 @@ assert.equal(countThisWeek(depth1, '2026-12-08'), 1, 'one shallow commit must no
 assert.notEqual(cadenceDecision({ today: '2026-12-08', records: depth1 }).reason, 'skip: weekly cap');
 assert.equal(capForRun({ explicit: true, force: false, today: '2026-12-08', records: shippedToday }).reason, 'skip: weekly cap');
 assert.equal(capForRun({ explicit: true, force: true, today: '2026-12-08', records: shippedToday }).reason, 'force');
-const nudgeCli = spawnSync(process.execPath, ['--experimental-strip-types', 'scripts/blog-nudge.mjs'], {
-  cwd: root,
-  encoding: 'utf8',
-  env: { PATH: process.env.PATH || '', HOME: process.env.HOME || '' },
-});
-assert.equal(/ReferenceError/.test(`${nudgeCli.stdout}${nudgeCli.stderr}`), false, nudgeCli.stderr);
-assert.equal(nudgeCli.status, 0, nudgeCli.stderr);
-assert.match(nudgeCli.stdout, /skip: weekly cap/);
+// Exercise the real CLI with a full week, independently of the live publication log.
+// Keep credentials and the real gh executable out of this offline test.
+const nudgeRoot = mkdtempSync(path.join(tmpdir(), 'blog-nudge-'));
+try {
+  mkdirSync(path.join(nudgeRoot, 'scripts/lib/blog-review'), { recursive: true });
+  mkdirSync(path.join(nudgeRoot, 'src/data/blogPosts'), { recursive: true });
+  for (const file of ['scripts/blog-nudge.mjs', 'scripts/lib/blog-review/cadence.mjs']) {
+    copyFileSync(path.join(root, file), path.join(nudgeRoot, file));
+  }
+  const on = todayInVietnam();
+  writeFileSync(path.join(nudgeRoot, 'src/data/blogCadence.json'), JSON.stringify({
+    published: [{ slug: 'first', on }, { slug: 'second', on }],
+  }));
+  const nudgeCli = spawnSync(process.execPath, ['scripts/blog-nudge.mjs'], {
+    cwd: nudgeRoot,
+    encoding: 'utf8',
+    env: { PATH: nudgeRoot, HOME: nudgeRoot },
+  });
+  assert.equal(nudgeCli.status, 0, nudgeCli.stderr);
+  assert.match(nudgeCli.stdout, /skip: weekly cap/);
+} finally {
+  rmSync(nudgeRoot, { recursive: true, force: true });
+}
 
 console.log('test-blog-review: all assertions passed');

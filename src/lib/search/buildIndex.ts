@@ -42,6 +42,15 @@ export function buildSearchDocuments(): SearchDocument[] {
       category: 'Hub',
     },
     {
+      href: '/best-practice',
+      title: { vi: 'AppSec Best Practices', en: 'AppSec Best Practices' },
+      description: {
+        vi: 'Bảo mật ứng dụng, WAF, Rate Limiting, API Shield, Bot Management, JWT và kiểm tra triển khai.',
+        en: 'Application security, WAF, rate limiting, API Shield, Bot Management, JWT and rollout checklist.',
+      },
+      category: 'Learning',
+    },
+    {
       href: '/start-here/',
       title: { vi: 'Bắt đầu tại đây', en: 'Start here', km: 'ចាប់ផ្តើមនៅទីនេះ' },
       description: {
