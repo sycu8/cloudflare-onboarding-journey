@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { createHash } from 'node:crypto';
 import Navbar from '../components/chrome/Navbar.astro';
 import Footer from '../components/chrome/Footer.astro';
 import ProgressBar from '../components/ui/ProgressBar';
@@ -15,8 +16,8 @@ type Props = {
   canonicalPath?: string;
   showProgressBar?: boolean;
   fieldGuide?: boolean;
-  /** Override default OG image for this page */
-  ogImage?: string;
+  /** Optional art-directed 1200 × 630 JPEG in place of the generated card. */
+  ogImage?: { src: string; alt: string };
   noindex?: boolean;
   /** Open Graph type — use `article` for blog posts */
   ogType?: 'website' | 'article';
@@ -51,7 +52,14 @@ const titleVi = formatTitle(safeTitle.vi, siteName);
 const titleEn = formatTitle(safeTitle.en, siteName);
 const titleKm = formatTitle(safeTitle.km ?? safeTitle.en, siteName);
 const descKm = safeDescription.km ?? safeDescription.en;
-const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
+// Version the template and title because /images/* is cached as immutable.
+const cardId = createHash('sha256')
+  .update(JSON.stringify(['v1', canonical.pathname, safeTitle.vi]))
+  .digest('hex')
+  .slice(0, 20);
+const card = ogImage ??
+  (!noindex && import.meta.env.PROD ? { src: `/images/share/${cardId}.jpg`, alt: safeTitle.vi } : undefined);
+const imageUrl = new URL(card?.src ?? siteSeo.defaultImage, siteOrigin).href;
 ---
 
 <html
@@ -141,11 +149,20 @@ const imageUrl = new URL(ogImage ?? siteSeo.defaultImage, siteOrigin).href;
     <meta property="og:description" content={safeDescription.vi} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={imageUrl} />
+    {card && (
+      <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={card.alt} />
+      </>
+    )}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titleVi} />
     <meta name="twitter:description" content={safeDescription.vi} />
     <meta name="twitter:image" content={imageUrl} />
+    {card && <meta name="twitter:image:alt" content={card.alt} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
 

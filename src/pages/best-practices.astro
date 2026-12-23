@@ -45,15 +45,8 @@ const shareAlt = 'Cloudflare AppSec Best Practices · WAF Builder, CVE, Zero Wir
   title={title}
   description={intro}
   canonicalPath="/best-practices/"
-  ogImage="/images/og-appsec-best-practices.jpg"
+  ogImage={{ src: '/images/og-appsec-best-practices.jpg', alt: shareAlt }}
 >
-  <Fragment slot="head">
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={shareAlt} />
-    <meta name="twitter:image:alt" content={shareAlt} />
-  </Fragment>
   <div class="appsec">
     <AppSecGuide>
       <Fragment slot="overview">
