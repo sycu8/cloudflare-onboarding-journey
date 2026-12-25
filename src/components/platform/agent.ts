@@ -188,3 +188,60 @@ export function runAgent(prompt: string, previous?: number) {
         );
   return { intent, road, tools, record, answer, draft };
 }
+
+/** Explain the observed decision. Only fixture fields are shown to the reader. */
+export function explainTurn(result: ReturnType<typeof runAgent>, decision?: Decision) {
+  if (result.intent === 'restricted') {
+    return t(
+      'Trợ lý chỉ được đọc bản tin công khai. Bước kiểm tra quyền dừng yêu cầu trước khi gọi công cụ, nên không có hồ sơ nào được mở.',
+      'The agent can only read public bulletins. The permission check stops this request before any tool runs, so no private record opens.',
+    );
+  }
+  if (!result.tools.length) {
+    return t(
+      'Để tra cứu, trợ lý cần biết bạn muốn làm gì và chọn được một tuyến đường. Thử nhập “Đường số 7 mở chưa?”, sau đó hỏi “Nguồn ở đâu?”.',
+      'The agent needs a clear task and a single road. Try “Is Road 7 open?” and then ask “Source?”.',
+    );
+  }
+  const road = result.road;
+  if (!result.record) {
+    return t(
+      `Công cụ đã tra đường số ${road} và trả về unknown. Khi chưa có bản tin, cả hai câu “đang mở” và “đang đóng” đều là phỏng đoán. Trợ lý dừng ở đây để tránh gửi nhầm thông tin.`,
+      `The lookup for Road ${road} returned unknown. Without a bulletin, both “open” and “closed” would be guesses, so the agent stops before drafting a handoff.`,
+    );
+  }
+  const { source, asOf, status } = result.record;
+  if (decision === 'sent') {
+    return t(
+      `Bạn đã duyệt bản nháp dựa trên ${source}. Trợ lý tăng số tin trong hộp thư mô phỏng đúng một lần và đóng yêu cầu duyệt. Không có tin nào rời khỏi trang.`,
+      `You approved the draft based on ${source}. The agent incremented the simulated inbox once and closed the approval. No message left this page.`,
+    );
+  }
+  if (decision === 'rejected') {
+    return t(
+      'Bạn đã từ chối bản nháp. Hộp thư giữ nguyên số tin. Trợ lý vẫn nhớ tuyến đường vừa hỏi nên bạn có thể kiểm tra lại nguồn.',
+      'You rejected the draft. The inbox count is unchanged. The agent remembers the last road, so you can still ask for its source.',
+    );
+  }
+  if (result.draft) {
+    return t(
+      `Trợ lý dùng bản tin ${source} để soạn bản nháp. Quyền đọc bản tin chỉ cho phép chuẩn bị nội dung. Hãy đối chiếu mốc ${asOf} trước khi quyết định gửi cho ca sau.`,
+      `The agent used ${source} to prepare the draft. Reading the bulletin does not authorize sending it. Check the ${asOf} timestamp before approving a handoff.`,
+    );
+  }
+  if (result.intent === 'source') {
+    return t(
+      `Trợ lý tra lại đường số ${road} và tìm được bản tin ${source}. Mốc ${asOf} cho biết lúc cập nhật bản tin. Muốn biết tình trạng hiện tại cần có thông tin mới hơn.`,
+      `The agent checked Road ${road} and found bulletin ${source}. The timestamp ${asOf} identifies when that record was updated. You need fresh evidence to establish the current status.`,
+    );
+  }
+  return status === 'closed'
+    ? t(
+        `Bản tin ${source} xác nhận đường số ${road} đang đóng lúc ${asOf} và chưa nêu giờ mở lại. Vì vậy trợ lý không tự thêm thời gian dự kiến. Thử hỏi “Còn đường số 8?” để so sánh với trường hợp thiếu bản tin.`,
+        `Bulletin ${source} confirms Road ${road} was closed at ${asOf} and gives no reopening time. The agent leaves the estimate out. Ask about Road 8 to see what happens when no record exists.`,
+      )
+    : t(
+        `Bản tin ${source} ghi nhận đường số ${road} đã mở lúc ${asOf}. Trợ lý giữ lại số đường trong phiên này. Thử nhập “Soạn bàn giao” để dùng lại đúng bản tin.`,
+        `Bulletin ${source} lists Road ${road} as open at ${asOf}. The agent remembers this road for the session. Try “Draft a handoff” to reuse that record.`,
+      );
+}

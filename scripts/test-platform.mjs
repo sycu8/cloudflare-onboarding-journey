@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { sectorKeys } from '../src/data/platform.ts';
-import { examples, runAgent } from '../src/components/platform/agent.ts';
+import { examples, explainTurn, runAgent } from '../src/components/platform/agent.ts';
 import { design, keys, parseConfig, query } from '../src/components/platform/architecture.ts';
 
 for (const lang of ['vi', 'en']) {
@@ -9,6 +9,11 @@ for (const lang of ['vi', 'en']) {
   assert.equal(unknown.record, null);
   assert.equal(draft.draft, true);
   assert.deepEqual(denied.tools, []);
+  assert.match(explainTurn(lookup)[lang], /08:30/);
+  assert.match(explainTurn(unknown)[lang], /unknown/);
+  assert.match(explainTurn(draft)[lang], /demo-07/);
+  assert.notEqual(explainTurn(draft, 'rejected')[lang], explainTurn(draft, 'sent')[lang]);
+  assert.notEqual(explainTurn(denied)[lang], explainTurn(unknown)[lang]);
 }
 assert.equal(runAgent('Đường 9 mở chưa?').record.status, 'open');
 assert.equal(runAgent('Nguồn ở đâu?', 9).record.source, 'demo-09');
