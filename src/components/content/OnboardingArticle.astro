@@ -7,11 +7,13 @@ type Props = {
   sourceUrl: string;
 };
 const { html, sourceUrl } = Astro.props;
+// Imported articles sit under the lesson title. Preserve their existing fragment identifiers.
+const nestHeadings = (markup: string) => markup.replace(/<(\/?)h([1-5])(?=[\s>])/gi, (_, slash, level) => '<' + slash + 'h' + (Number(level) + 1));
 ---
 
 <section class="onboarding-article mb-8">
-  <div class="lang-vi prose-learn onboarding-md" set:html={html.vi} />
-  <div class="lang-en prose-learn onboarding-md" set:html={html.en} />
+  <div class="lang-vi prose-learn onboarding-md" set:html={nestHeadings(html.vi ?? '')} />
+  <div class="lang-en prose-learn onboarding-md" set:html={nestHeadings(html.en ?? '')} />
   <p class="text-muted mt-6 text-xs leading-relaxed">
     <span class="lang-vi">
       Nguồn cộng đồng — không phải tài liệu chính thức của Cloudflare:{' '}

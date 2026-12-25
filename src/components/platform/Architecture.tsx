@@ -1,3 +1,5 @@
+import Migration from './MigrationPanel';
+import { migration } from './migration';
 import { Fragment, useEffect, useState } from 'react';
 import { builderPath, guides, sectorKeys, sectorPath, sectors, type Sector, type docs } from '../../data/platform';
 import { design, keys, options, parseConfig, preset, query, type Config } from './architecture';
@@ -48,14 +50,16 @@ export default function Architecture({ industry }: { industry?: Sector }) {
   function toggle(key: (typeof keys)[number]) {
     const add = !enabled.includes(key);
     const next = add ? [...enabled, key] : enabled.filter((k) => k !== key);
-    change({ sector, enabled: next });
+    change({ ...config, enabled: next });
   }
-  const checklist = [...new Set(nodes.map((n) => n.check[lang]))];
+  const plan = migration(config, lang);
+  const checklist = [...new Set(nodes.map((n) => n.check[lang])), ...(plan?.checks ?? [])];
   function exportDesign() {
     const report = [
       '# ' + s.label[lang] + ' · Cloudflare',
       s.story[lang],
       s.insight[lang],
+      ...(plan?.report ?? []),
       ...lanes.flatMap((l) => [
         '',
         '## ' + l.title[lang],
@@ -99,7 +103,7 @@ export default function Architecture({ industry }: { industry?: Sector }) {
               {label}
             </a>
           ) : (
-            <button key={k} aria-pressed={sector === k} onClick={() => change(preset(k))}>
+            <button key={k} aria-pressed={sector === k} onClick={() => change({ ...config, ...preset(k) })}>
               {label}
             </button>
           );
@@ -143,6 +147,7 @@ export default function Architecture({ industry }: { industry?: Sector }) {
           </p>
         </div>
       )}
+      {!industry && <Migration config={config} change={change} lang={lang} />}
       <div className="lab-box map-box">
         <div className="lab-row">
           <span className="lab-kicker">

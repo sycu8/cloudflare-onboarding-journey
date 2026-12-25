@@ -1,4 +1,7 @@
 .field-page .lab {
+  & .field-index {
+    flex-shrink: 0;
+  }
   --hot: #c45507;
   --dots: color-mix(in srgb, var(--strong) 50%, transparent);
   font-size: 15px;
@@ -649,6 +652,121 @@
     }
     & .lane {
       break-inside: avoid;
+    }
+  }
+}
+
+.field-page .lab {
+  & .os-desk h2 {
+    margin: 18px 0 8px;
+  }
+  & .os-desk details {
+    margin-top: 20px;
+  }
+  & .os-desk summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  & .os-desk details li {
+    padding-top: 10px;
+  }
+  & .os-desk code,
+  & .migration a,
+  & [data-os] a {
+    color: var(--accent);
+  }
+  & .migration {
+    margin: 18px 0;
+  }
+  & .migration p {
+    margin: 10px 0;
+  }
+  & .os-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  & .os-grid > div {
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  & .os-grid p {
+    font-size: 14px;
+    margin: 10px 0;
+  }
+  & .os-grid strong {
+    font-size: 13px;
+    color: var(--accent);
+  }
+  & :is(.os-desk, .migration) .lab-note {
+    margin: 16px 0;
+  }
+  & .cloud-path {
+    display: flex;
+    gap: 22px;
+    padding: 0;
+    list-style: none;
+    margin: 18px 0;
+  }
+  & .cloud-path li {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+    border: 1px solid var(--strong);
+    background: var(--sheet);
+    border-radius: 10px;
+    padding: 14px 6px;
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  & .cloud-path li.edge {
+    background: var(--wash);
+    border-color: var(--orange);
+    color: var(--accent);
+  }
+  & .cloud-path li.denied {
+    border: 2px dashed var(--orange);
+  }
+  & .cloud-path small {
+    font: 11px monospace;
+    color: var(--muted);
+  }
+  & .cloud-path li + li:before {
+    content: '→';
+    position: absolute;
+    left: -23px;
+    width: 22px;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    & .os-grid {
+      grid-template-columns: 1fr;
+    }
+    & .cloud-path {
+      flex-direction: column;
+      gap: 18px;
+    }
+    & .cloud-path li {
+      flex-direction: row;
+      justify-content: start;
+      padding: 10px;
+      gap: 9px;
+    }
+    & .cloud-path small {
+      margin-left: auto;
+    }
+    & .cloud-path li + li:before {
+      content: '↓';
+      left: 10px;
+      top: -19px;
     }
   }
 }

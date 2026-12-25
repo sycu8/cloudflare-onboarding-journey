@@ -11,6 +11,15 @@ export const guides = {
       'Ask about a road, inspect the source the agent finds and decide whether to send a shift handoff.',
     ),
   },
+  os: {
+    name: t('Cloudflare OS Playground', 'Cloudflare OS Playground'),
+    title: t('Ba agent cùng trực một ca', 'Three agents, one shift'),
+    href: '/cloudflare-os-playground/',
+    description: t(
+      'Thử giao việc cho ba agent, kiểm tra nguồn tin và duyệt bản bàn giao ngay trên trình duyệt.',
+      'Run a browser simulation where three agents gather evidence, verify it and prepare a handoff for your approval.',
+    ),
+  },
   platform: {
     name: t('Unified Platform', 'Unified Platform'),
     title: t('Một nền tảng, ba bài toán', 'One platform, three workloads'),

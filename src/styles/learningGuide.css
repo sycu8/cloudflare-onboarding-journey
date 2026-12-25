@@ -1,0 +1,276 @@
+.field-page .appsec.course {
+  overflow-wrap: anywhere;
+  --cf-surface: var(--sheet);
+  --cf-text: var(--type);
+  & .field-bar .lab-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    color: var(--muted);
+    background: var(--sheet);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  & .guide-body {
+    padding: 30px clamp(20px, 3vw, 48px) 66px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  & .guide-layout {
+    grid-template-columns: 290px minmax(0, 1fr) 218px;
+  }
+  & .course-all,
+  & .course-crumb {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  & .course-crumb {
+    margin: 0 0 16px;
+  }
+  & .course-name {
+    display: block;
+    color: var(--type);
+    font-weight: 650;
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 12px 0;
+  }
+  & #field-nav nav.track-toc {
+    display: block;
+  }
+  & #field-nav nav.track-toc > .track-toc-panel {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  & #field-nav .track-toc-toggle {
+    display: none;
+  }
+  & #field-nav .track-toc ol > li > a {
+    padding: 8px 0;
+    font-size: 11px;
+  }
+  & #field-nav .track-toc ul a {
+    display: block;
+    padding: 0 4px;
+    border: 0;
+    margin: 0;
+    line-height: 1.35;
+  }
+  & .track-toc-current {
+    border-radius: 0 7px 7px 0;
+    background: var(--wash);
+    box-shadow: inset 3px 0 var(--orange);
+  }
+  & .track-toc-current > div {
+    padding-left: 9px;
+  }
+  & .track-toc li li > div {
+    padding-block: 7px;
+  }
+  & .track-toc li li:hover {
+    background: var(--sheet);
+  }
+  & .track-toc input[type='checkbox'] {
+    cursor: pointer;
+  }
+  & .lesson-filter {
+    display: block;
+    font-size: 13px;
+    font-weight: 550;
+  }
+  & .lesson-filter input {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 5px 0 10px;
+    border: 1px solid var(--strong);
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-weight: 400;
+    background: var(--sheet);
+    color: var(--type);
+  }
+  & .field-foot a {
+    display: block;
+    margin-top: 8px;
+  }
+  & #reading > header {
+    position: relative;
+    isolation: isolate;
+    padding: 12px 0 24px;
+    border-bottom: 1px solid var(--edge);
+  }
+  & #reading > header:before {
+    content: '';
+    position: absolute;
+    inset: -24px 0 0;
+    z-index: -1;
+    background: radial-gradient(68% 90% at 12% 0, #f6821f21, transparent);
+    pointer-events: none;
+  }
+  & #reading h1 {
+    font-size: clamp(1.95rem, 3.1vw, 3.3rem);
+    letter-spacing: -0.042em;
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--type);
+  }
+  & #reading > header > p:first-child {
+    color: var(--accent);
+    letter-spacing: 0.055em;
+  }
+  & #reading > :is(article, section, div).card,
+  & #reading .card {
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    box-shadow: var(--lift);
+    border-radius: 14px;
+  }
+  & #reading .card:hover {
+    transform: none;
+  }
+  & #reading p {
+    line-height: 1.7;
+  }
+  & #reading .text-muted {
+    color: var(--muted);
+  }
+  & #reading :is(h1, h2, h3, [id]) {
+    scroll-margin-top: 88px;
+  }
+  & #reading :is(h2, h3) {
+    line-height: 1.35;
+    letter-spacing: -0.018em;
+  }
+  & #reading .card h2 {
+    font-size: 1.18rem;
+  }
+  & #reading .card h3 {
+    font-size: 1rem;
+  }
+  & #reading :is(pre, table) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  & #reading table {
+    display: block;
+  }
+  & #reading :is(img, video, iframe) {
+    max-width: 100%;
+  }
+  & #reading .grid > * {
+    min-width: 0;
+  }
+  & #reading .link {
+    color: var(--accent);
+    text-decoration-color: var(--strong);
+  }
+  & .field-contents {
+    margin-bottom: 15px;
+    font-size: 14px;
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  & .field-contents summary {
+    cursor: pointer;
+  }
+  & [data-chapters] a {
+    display: block;
+    border-left: 2px solid var(--edge);
+    padding: 6px 0 6px 11px;
+    color: var(--muted);
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  & [data-chapters] a:is(:hover, [aria-current]) {
+    color: var(--type);
+    border-color: var(--orange);
+    font-weight: 600;
+  }
+  & .field-toc nav {
+    margin-bottom: 25px;
+  }
+  & .field-toc > a:last-child {
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 2px solid var(--edge);
+    padding-left: 11px;
+  }
+  & .field-index {
+    flex-shrink: 0;
+  }
+  & .field-toc > a:hover {
+    color: var(--accent);
+  }
+  & :is(a, button, summary, input):focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 1340px) {
+  .field-page .appsec.course {
+    & .guide-layout {
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+    & .field-toc {
+      display: none;
+    }
+    & .field-contents:not([hidden]) {
+      display: block;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .field-page .appsec.course {
+    & .guide-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .guide-body {
+      padding: 20px 16px 60px;
+    }
+    & #field-nav .course-name {
+      margin-top: 8px;
+    }
+    & .lesson-filter input {
+      font-size: 16px;
+    }
+    & #reading h1 {
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+    }
+  }
+}
+@media (max-width: 640px) {
+  .field-page .appsec.course {
+    & .lab-search span,
+    & .field-brand svg {
+      display: none;
+    }
+    & .field-brand > span {
+      border: 0;
+      padding: 0;
+    }
+    & .field-bar .lab-search {
+      padding: 10px;
+    }
+    & #reading .card {
+      padding: 16px;
+    }
+    & #reading :is(a.btn, button.btn) {
+      white-space: normal;
+      max-width: 100%;
+      height: auto;
+    }
+  }
+}

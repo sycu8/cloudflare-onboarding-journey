@@ -1,12 +1,11 @@
 ---
+import LearningGuide from '../../components/content/LearningGuide.astro';
 import PracticeLinks from '../../components/platform/PracticeLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import CTASection from '../../components/content/CTASection.astro';
 import ResourceCard from '../../components/content/ResourceCard.astro';
 import TrackModuleCard from '../../components/content/TrackModuleCard.astro';
-import TrackContextBanner from '../../components/content/TrackContextBanner.astro';
 import TrackSwitcher from '../../components/content/TrackSwitcher.astro';
 import TrackOptionalReading from '../../components/content/TrackOptionalReading.astro';
 import CloudflareResourceGrid from '../../components/interactive/CloudflareResourceGrid';
@@ -101,6 +100,8 @@ const courseLd = courseJsonLd(Astro.site ?? siteSeo.origin, `/tracks/${track.slu
 ---
 
 <BaseLayout
+  fieldGuide
+  guideFooter
   title={track.headline}
   description={track.promise}
   canonicalPath={`/tracks/${track.slug}`}
@@ -110,18 +111,10 @@ const courseLd = courseJsonLd(Astro.site ?? siteSeo.origin, `/tracks/${track.slu
     <script type="application/ld+json" set:html={JSON.stringify(courseLd)} />
   </Fragment>
 
-  <Breadcrumbs
-    items={[
-      { href: `/tracks/${track.slug}`, label: track.title },
-    ]}
-  />
-
-  <TrackContextBanner track={track} />
-
-  <div class="track-layout">
-  <TrackToc client:load trackSlug={track.slug} items={tocItems} currentKey="" />
-  <div class="min-w-0">
-
+  <LearningGuide track={track}>
+    <Fragment slot="contents">
+    <TrackToc client:load trackSlug={track.slug} items={tocItems} currentKey="" />
+    </Fragment>
   <header class="mb-8">
     <LangText as="h1" class="text-2xl font-semibold md:text-3xl" text={track.title} />
     <LangText as="p" class="text-muted mt-2 max-w-3xl text-base" text={track.headline} />
@@ -530,8 +523,7 @@ const courseLd = courseJsonLd(Astro.site ?? siteSeo.origin, `/tracks/${track.slu
   />
 
   <TrackSwitcher current={track} />
-  </div>
-  </div>
+  </LearningGuide>
   <script is:inline>
     (function () {
       var root = document.querySelector('.track-optional-reading');

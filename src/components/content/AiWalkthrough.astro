@@ -7,6 +7,7 @@ const lesson = aiPractice[id];
 const os = id === 'asa-5-l2';
 ---
 {(id.startsWith('asa-4-') || id.startsWith('asa-5-')) && <AiArchitecture mode={id.startsWith('asa-4-') ? 'agent' : 'os'} />}
+{id.startsWith('asa-5-') && <a class="btn btn-primary mb-5" href="/cloudflare-os-playground/">Cloudflare OS Playground →</a>}
 {id.startsWith('asa-4-') && <a class="btn btn-primary mb-5" href="/agent-playground/">AI Agent Playground →</a>}
 {id.startsWith('asa-5-') && <a class="btn btn-primary mb-5" href="/architecture-builder/?sector=saas&with=private,staff,ai"><LangText text={{vi:'Thử thiết kế ứng dụng nội bộ',en:'Design a staff application'}} /> →</a>}
 {lesson && <section class="card mb-6 [overflow-wrap:anywhere]" id="walkthrough">
