@@ -6,7 +6,7 @@ Học Cloudflare bằng tiếng Việt qua các tình huống thực tế. Bạn
 
 **[Bắt đầu trong 30 phút](https://onboarding.orangecloud.vn/start-here/)** &nbsp; · &nbsp; [Chọn lộ trình](https://onboarding.orangecloud.vn/tracks/) &nbsp; · &nbsp; [So sánh các gói](https://onboarding.orangecloud.vn/plans/#full-comparison)
 
-[![Cloudflare Starter Hub · 5 lộ trình học và 118 tính năng của bốn gói website](.github/assets/social-preview.jpg)](https://onboarding.orangecloud.vn/)
+[![Cloudflare Starter Hub · 5 lộ trình học và các bài thực hành tương tác](.github/assets/social-preview.jpg)](https://onboarding.orangecloud.vn/)
 
 ## Tính năng mới
 

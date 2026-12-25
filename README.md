@@ -6,7 +6,7 @@ An independent, Vietnamese-first guide to Cloudflare with English and Khmer lang
 
 **[Start the 30-minute newsroom tour](https://onboarding.orangecloud.vn/start-here/)** &nbsp; · &nbsp; [Choose a track](https://onboarding.orangecloud.vn/tracks/) &nbsp; · &nbsp; [Compare plans](https://onboarding.orangecloud.vn/plans/#full-comparison)
 
-[![Cloudflare Starter Hub · 5 learning tracks and 118 website plan features](.github/assets/social-preview.jpg)](https://onboarding.orangecloud.vn/)
+[![Cloudflare Starter Hub · 5 learning tracks and interactive labs](.github/assets/social-preview.jpg)](https://onboarding.orangecloud.vn/)
 
 ## What's new
 
