@@ -1,4 +1,5 @@
 .field-page {
+  --field-bar-height: 60px;
   --paper: #f3f4f4;
   --type: #0f1319;
   --body: #2a323c;
@@ -103,7 +104,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 60px;
+    height: var(--field-bar-height);
     padding: 0 24px;
     position: sticky;
     top: 0;
@@ -215,9 +216,9 @@
   & #field-nav,
   & .field-toc {
     position: sticky;
-    top: 60px;
-    max-height: calc(100dvh - 60px);
-    height: calc(100dvh - 60px);
+    top: var(--field-bar-height);
+    max-height: calc(100dvh - var(--field-bar-height));
+    height: calc(100dvh - var(--field-bar-height));
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -669,7 +670,7 @@
     }
     & #field-nav {
       position: fixed;
-      top: 60px;
+      top: var(--field-bar-height);
       left: 0;
       width: min(84vw, 320px);
       background: var(--sheet);

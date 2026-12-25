@@ -36,13 +36,35 @@ for (const path of [
   });
 }
 
+test('plan filters share a row and the headings stay below the navigation on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/plans/#full-comparison');
+  const panel = page.locator('#full-comparison');
+  const search = panel.locator('input[type="search"]');
+  const category = panel.locator('select');
+  const top = (el: typeof search) => el.evaluate((node) => node.getBoundingClientRect().top);
+  await expect(search).toBeVisible();
+  await expect(panel.getByText(/^\d+ (dòng|rows)$/)).toHaveCount(0);
+  await expect.poll(async () => Math.abs(await top(search) - await top(category))).toBeLessThan(1);
+  await panel.locator('tbody tr').nth(30).evaluate((row) =>
+    row.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  );
+  const barBottom = await page.locator('.field-bar').evaluate((bar) => bar.getBoundingClientRect().bottom);
+  const header = panel.locator('thead');
+  expect(await top(panel.locator('table'))).toBeLessThan(0);
+  await expect.poll(() => top(header)).toBeCloseTo(barBottom, 0);
+  await page.setViewportSize({ width: 375, height: 850 });
+  expect(await top(category)).toBeGreaterThan(await top(search));
+  await expect(header).toHaveCSS('position', 'absolute');
+});
+
 test('the plan filter, expandable notes and column labels work on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 850 });
   await page.goto('/plans/');
   const panel = page.locator('astro-island:not([ssr])').filter({ has: page.locator('.feature-matrix') });
   const filter = panel.locator('input[type="search"]');
   const rows = panel.locator('tbody tr:has(th)');
-  await expect(page.locator('#full-comparison h2 .lang-vi')).toHaveText('bảng so sánh tính năng các gói của Cloudflare');
+  await expect(page.locator('#full-comparison h2 .lang-vi')).toHaveText('Bảng so sánh tính năng các gói của Cloudflare');
   const views = panel.locator('button.btn');
   await expect(views).toHaveText(['Business vs Enterprise', 'Tất cả dòng']);
   const total = await rows.count();
