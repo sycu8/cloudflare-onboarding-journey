@@ -2,7 +2,7 @@ import { blogIntro, blogPosts } from '../../data/blog';
 import { cf101TerminologySections } from '../../data/cf101Terminology';
 import { getAllFlatTrackLessons } from '../../data/trackLessons';
 import { glossary } from '../../data/glossary';
-import { newsroomExamples } from '../../data/newsroom';
+import { chapterPath, newsroomExamples } from '../../data/newsroom';
 import { mobileNavMore, primaryNavItems } from '../../data/navigation';
 import { productPages } from '../../data/productPages';
 import { resources } from '../../data/resources';
@@ -165,7 +165,7 @@ export function buildSearchDocuments(): SearchDocument[] {
     out.push(
       doc(
         `newsroom-${example.id}`,
-        `/start-here/#${example.id}`,
+        chapterPath(example.id),
         example.title,
         example.explanation,
         'Learning',

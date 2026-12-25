@@ -1,7 +1,7 @@
 import type { LocalizedString } from '../i18n/types';
 
 type NewsroomExample = {
-  id: string;
+  id: keyof typeof import('./newsroomChapters').chapters;
   title: Required<LocalizedString>;
   explanation: Required<LocalizedString>;
   question: Required<LocalizedString>;
@@ -162,3 +162,5 @@ export const newsroomExamples: NewsroomExample[] = [
     docs: 'https://developers.cloudflare.com/data-localization/regional-services/',
   },
 ];
+
+export const chapterPath = (id: NewsroomExample['id']) => `/start-here/${id}/`;

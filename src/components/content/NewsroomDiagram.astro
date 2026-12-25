@@ -1,0 +1,125 @@
+---
+import LangText from '../ui/LangText.astro';
+import { tr, type SymbolName, type chapters } from '../../data/newsroomChapters';
+
+type Props = { routes: (typeof chapters)[keyof typeof chapters]['routes'] };
+const { routes } = Astro.props;
+const icons: Record<SymbolName, string> = {
+  reader: 'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-1a8 6 0 0 1 16 0v1',
+  shield: 'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6',
+  store: 'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0 M3 6v12a9 4 0 0 0 18 0V6 M3 12a9 4 0 0 0 18 0',
+  page: 'M5 2h9l5 5v15H5Z M14 2v6h5 M9 12h6 M9 16h5',
+  stop: 'M8 2h8l6 6v8l-6 6H8l-6-6V8Z M7 12h10',
+  code: 'M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 3l-4 18',
+  key: 'M14 3a7 7 0 0 0-6 10L2 19v3h5v-3h3v-2l1-1A7 7 0 1 0 14 3 M16 8h.1',
+  globe: 'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20',
+  bot: 'M4 7h16v13H4Z M12 3v4 M10 3h4 M8 12v1 M16 12v1 M10 17h4 M2 12h2 M20 12h2',
+  server: 'M3 3h18v7H3Z M3 14h18v7H3Z M7 6.5h1 M7 17.5h1',
+};
+---
+<fieldset class="diagram card">
+  <legend class="sr-only">
+    <LangText text={tr('Chọn tình huống', 'Choose a scenario', 'ជ្រើសស្ថានភាព')} />
+  </legend>
+  <LangText as="p" class="mb-3 text-sm font-medium" text={tr(
+    'Chọn một tình huống để xem đường đi của yêu cầu.',
+    'Choose a scenario to trace the request.',
+    'ជ្រើសស្ថានភាពដើម្បីមើលផ្លូវរបស់សំណើ។',
+  )} />
+  {routes.map((route, index) => (
+    <label class="choice">
+      <input type="radio" name="route" value={index} checked={index === 0} aria-controls="request-path" />
+      <LangText text={route.choice} />
+    </label>
+  ))}
+  <div id="request-path" aria-live="polite" aria-atomic="true">
+    {routes.map(route => (
+      <div class="path">
+        <ol role="list">
+          {route.steps.map((step, i) => (
+            <li class:list={{ stopped: step.icon === 'stop' }}>
+              {i > 0 && (
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M1 12h21m-6-6 6 6-6 6" />
+                </svg>
+              )}
+              <svg class="symbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                <path d={icons[step.icon]} />
+              </svg>
+              <LangText text={step.label} />
+            </li>
+          ))}
+        </ol>
+        <LangText as="p" class="border-t border-[var(--cf-border)] pt-4 text-sm leading-relaxed" text={route.outcome} />
+      </div>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  .diagram {
+    min-inline-size: 0;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    background: linear-gradient(150deg, var(--cf-glow-orange), transparent 55%), var(--cf-surface);
+  }
+  .choice {
+    display: inline-flex;
+    gap: .55rem;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: .15rem .3rem .15rem 0;
+    padding: .5rem .9rem;
+    font-size: .9rem;
+    border-radius: .75rem;
+    border: 1px solid var(--cf-border);
+    background: var(--cf-bg-elevated);
+    cursor: pointer;
+  }
+  input { accent-color: #c2410c; flex-shrink: 0; }
+  .choice:has(:checked) { border-color: var(--cf-accent); box-shadow: inset 0 0 0 1px var(--cf-accent); }
+  .choice:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+  .choice:hover { border-color: var(--cf-accent); }
+  .diagram:has(input[value="0"]:checked) .path:last-child,
+  .diagram:has(input[value="1"]:checked) .path:first-child { display: none; }
+  ol { display: flex; gap: 2.25rem; margin: 1.4rem 0; }
+  li {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: .6rem;
+    background: var(--cf-bg-elevated);
+    border: 1px solid var(--cf-border);
+    border-radius: .85rem;
+    padding: 1rem .5rem;
+    font-size: .875rem;
+    font-weight: 600;
+  }
+  .symbol { width: 1.6rem; height: 1.6rem; flex-shrink: 0; color: #c2410c; }
+  :global(html.dark) .symbol { color: var(--cf-accent); }
+  .stopped { border-color: #e86569; }
+  .stopped .symbol { color: #dc454c; }
+  .arrow {
+    width: 1.4rem;
+    height: 1.4rem;
+    position: absolute;
+    top: 50%;
+    left: calc(-1.125rem - 1px);
+    transform: translate(-50%, -50%);
+    color: var(--cf-text-muted);
+  }
+  @media (max-width: 760px) {
+    .choice { display: flex; margin: .5rem 0; }
+    ol { flex-direction: column; gap: 1.6rem; }
+    li { flex-direction: row; justify-content: start; text-align: left; padding: .7rem .9rem; }
+    .arrow { width: 1.1rem; height: 1.1rem; left: 50%; top: calc(-.8rem - 1px); transform: translate(-50%, -50%) rotate(90deg); }
+  }
+  @media print {
+    .diagram .path { display: block !important; }
+  }
+</style>

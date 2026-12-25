@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
 import ReferenceDiagramFigure from '../components/content/ReferenceDiagramFigure.astro';
-import { newsroomExamples } from '../data/newsroom';
+import { chapterPath, newsroomExamples } from '../data/newsroom';
 import { getDiagramsForHubPage, REF_ARCH_DIAGRAMS_URL } from '../data/referenceDiagrams';
 
 const startDiagrams = getDiagramsForHubPage('/start-here');
@@ -61,6 +61,14 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
             <LangText as="p" class="mt-2" text={example.answer} />
             <a href={example.docs} class="link mt-2 inline-block">{example.reference} ↗</a>
           </details>
+          <a class="link mt-4 inline-flex items-center gap-2 text-sm font-semibold" href={chapterPath(example.id)}>
+            <LangText text={{
+              vi: `Chương ${index + 1} · Khám phá sơ đồ`,
+              en: `Chapter ${index + 1} · Explore the diagram`,
+              km: `ជំពូក ${index + 1} · មើលដ្យាក្រាម`,
+            }} />
+            <span aria-hidden="true">→</span>
+          </a>
         </li>
       ))}
     </ol>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LangText from '../../components/ui/LangText.astro';
+import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
+import NewsroomDiagram from '../../components/content/NewsroomDiagram.astro';
+import { chapterPath, newsroomExamples } from '../../data/newsroom';
+import { chapters, tr } from '../../data/newsroomChapters';
+
+export function getStaticPaths() {
+  return newsroomExamples.map(({ id }, index) => ({ params: { chapter: id }, props: { index } }));
+}
+
+type Props = { index: number };
+const { index } = Astro.props;
+const example = newsroomExamples[index];
+const chapter = chapters[example.id];
+const previous = newsroomExamples[index - 1];
+const next = newsroomExamples[index + 1];
+const overview = tr('Sáu tình huống tại tòa soạn', 'Six newsroom examples', 'ឧទាហរណ៍ប្រាំមួយពីបន្ទប់ព័ត៌មាន');
+const chapterLabel = tr('Chương', 'Chapter', 'ជំពូក');
+const path = chapterPath(example.id);
+---
+
+<BaseLayout title={chapter.topic} description={example.explanation} canonicalPath={path} showProgressBar>
+  <article class="mx-auto max-w-4xl [overflow-wrap:anywhere]">
+    <Breadcrumbs items={[{ href: '/start-here/#newsroom', label: overview }, { href: path, label: chapter.topic }]} />
+    <header class="mb-6">
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <span class="badge gap-1"><LangText text={chapterLabel} /> {index + 1} / {newsroomExamples.length}</span>
+        <LangText class="text-muted font-medium" text={chapter.topic} />
+      </div>
+      <LangText as="h1" class="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-4xl" text={example.title} />
+      <LangText as="p" class="text-muted mt-4 max-w-3xl leading-relaxed" text={example.explanation} />
+    </header>
+
+    <NewsroomDiagram routes={chapter.routes} />
+
+    <div class="my-8 max-w-3xl space-y-3 leading-relaxed">
+      <LangText as="h2" class="text-xl font-semibold" text={tr('Vì sao đường đi thay đổi?', 'Why does the path change?', 'ហេតុអ្វីផ្លូវផ្លាស់ប្តូរ?')} />
+      <LangText as="p" text={chapter.principle} />
+      <LangText as="h2" class="pt-3 text-xl font-semibold" text={example.question} />
+      <LangText as="p" text={example.answer} />
+    </div>
+
+    <aside class="card">
+      <LangText as="h2" class="text-lg font-semibold" text={tr('Thử suy luận', 'Try it yourself', 'សាកល្បងដោយខ្លួនឯង')} />
+      <LangText as="p" class="mt-2 leading-relaxed" text={chapter.exercise} />
+      <details class="mt-4 border-t border-[var(--cf-border)] pt-4">
+        <summary class="cursor-pointer font-semibold hover:underline">
+          <LangText text={tr('Xem lời giải', 'See the reasoning', 'មើលការពន្យល់')} />
+        </summary>
+        <LangText as="p" class="mt-3 leading-relaxed" text={chapter.reasoning} />
+      </details>
+    </aside>
+
+    <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <LangText class="font-semibold" text={tr('Tài liệu kỹ thuật', 'Technical references', 'ឯកសារបច្ចេកទេស')} />
+      <a class="link" href={example.docs}>{example.reference} ↗</a>
+      <a class="link" href={`https://developers.cloudflare.com/${chapter.more[1]}`}>{chapter.more[0]} ↗</a>
+    </div>
+
+    <nav class="mt-8 grid gap-4 border-t border-[var(--cf-border)] pt-6 sm:grid-cols-2">
+      <a class="card group" rel="prev" href={previous ? chapterPath(previous.id) : '/start-here/#newsroom'}>
+        <span class="text-muted text-sm">← <LangText text={tr('Quay lại', 'Back', 'ត្រឡប់ក្រោយ')} /></span>
+        <LangText as="p" class="mt-1 font-semibold group-hover:underline" text={previous?.title ?? overview} />
+      </a>
+      <a class="card group sm:text-right" rel="next" href={next ? chapterPath(next.id) : '/start-here/#newsroom'}>
+        <span class="text-muted text-sm"><LangText text={next ? tr('Chương tiếp theo', 'Next chapter', 'ជំពូកបន្ទាប់') : tr('Ôn lại', 'Review', 'រំឭកឡើងវិញ')} /> →</span>
+        <LangText as="p" class="mt-1 font-semibold group-hover:underline" text={next?.title ?? overview} />
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
