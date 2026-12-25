@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getStoredLanguage } from '../../i18n/storage';
+import type { Language, LocalizedString } from '../../i18n/types';
 
 const KEY = 'cfhub_selected_path';
 
 type Option = {
   id: string;
-  label: { vi: string; en: string };
+  label: LocalizedString;
   href: string;
 };
 
@@ -13,40 +14,40 @@ const OPTIONS: Option[] = [
   {
     id: 'faster-safer-site',
     label: {
-      vi: 'Website/app của tôi cần nhanh hơn hoặc an toàn hơn',
-      en: 'My website/app needs to be faster or safer',
+      vi: 'Tăng tốc và bảo vệ website',
+      en: 'Speed up and secure my site',
     },
     href: '/tracks/application-services',
   },
   {
     id: 'secure-api',
-    label: { vi: 'API của tôi cần được bảo vệ', en: 'My API needs protection' , km: 'My API needs protection' },
+    label: { vi: 'Bảo vệ API', en: 'My API needs protection' , km: 'My API needs protection' },
     href: '/use-cases/secure-api',
   },
   {
     id: 'build-app',
-    label: { vi: 'Tôi muốn build và deploy app', en: 'I want to build and deploy an app' , km: 'I want to build and deploy an app' },
+    label: { vi: 'Triển khai ứng dụng', en: 'I want to build and deploy an app' , km: 'I want to build and deploy an app' },
     href: '/tracks/developer-platform',
   },
   {
     id: 'replace-vpn',
-    label: { vi: 'Tôi muốn thay thế VPN', en: 'I want to replace VPN' , km: 'I want to replace VPN' },
+    label: { vi: 'Thay thế VPN', en: 'I want to replace VPN' , km: 'I want to replace VPN' },
     href: '/use-cases/replace-vpn',
   },
   {
     id: 'secure-remote-users',
-    label: { vi: 'Tôi muốn bảo vệ remote users', en: 'I want to secure remote users' , km: 'I want to secure remote users' },
+    label: { vi: 'Bảo vệ truy cập từ xa', en: 'I want to secure remote users' , km: 'I want to secure remote users' },
     href: '/use-cases/secure-remote-users',
   },
   {
     id: 'not-sure',
-    label: { vi: 'Tôi chưa chắc nên bắt đầu từ đâu', en: 'I am not sure where to start' , km: 'I am not sure where to start' },
+    label: { vi: 'Tôi chưa biết bắt đầu từ đâu', en: 'I am not sure where to start' , km: 'I am not sure where to start' },
     href: '/checklists/beginner-cloudflare-checklist',
   },
 ];
 
 export default function PathSelector() {
-  const [lang, setLang] = useState<'vi' | 'en'>('vi');
+  const [lang, setLang] = useState<Language>('vi');
 
   useEffect(() => {
     setLang(getStoredLanguage());
@@ -60,7 +61,7 @@ export default function PathSelector() {
         }
       : {
           title: 'Chọn điểm bắt đầu',
-          hint: 'Chọn 1 lựa chọn. Site sẽ ghi nhớ trên trình duyệt này.',
+          hint: 'Chọn việc bạn muốn làm. Trình duyệt sẽ ghi nhớ lựa chọn này.',
         };
   }, [lang]);
 
@@ -80,7 +81,7 @@ export default function PathSelector() {
           <button
             key={o.id}
             type="button"
-            className="btn btn-secondary w-full justify-between rounded-2xl px-4 py-4 text-left"
+            className="btn btn-secondary w-full justify-between rounded-2xl text-left"
             onClick={() => onPick(o)}
           >
             <span className="lang-vi">{o.label.vi}</span>

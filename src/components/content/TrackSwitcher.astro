@@ -8,7 +8,7 @@ const { current } = Astro.props;
 const others = getOtherTracks(current.slug);
 ---
 
-<section class="card mb-6" aria-labelledby="track-switcher-heading">
+<section class="card my-6" aria-labelledby="track-switcher-heading">
   <LangText
     id="track-switcher-heading"
     as="h2"
@@ -27,12 +27,12 @@ const others = getOtherTracks(current.slug);
   <div class="mt-4 grid gap-3 sm:grid-cols-2">
     {others.map((t) => (
       <a
-        class="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)]/50 p-4 transition hover:border-[var(--cf-accent)]"
+        class="flex flex-col rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-elevated)]/50 p-4 transition hover:border-[var(--cf-accent)]"
         href={`/tracks/${t.slug}`}
       >
         <LangText as="h3" class="font-semibold" text={t.title} />
         <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={t.headline} />
-        <span class="link mt-3 inline-block text-sm">
+        <span class="link mt-auto pt-3 text-sm">
           <LangText text={{ vi: 'Vào lộ trình này →', en: 'Enter this path →' }} />
         </span>
       </a>

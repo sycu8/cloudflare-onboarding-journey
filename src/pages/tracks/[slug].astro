@@ -253,7 +253,7 @@ const courseLd = courseJsonLd(Astro.site ?? siteSeo.origin, `/tracks/${track.slu
 
   <section class="mb-8">
     <LangText as="h2" class="mb-4 text-xl font-semibold" text={{ vi: 'Kiến thức và lab', en: 'Knowledge and labs', km: 'Knowledge and labs' }} />
-    <div class="space-y-6">
+    <div class="space-y-4">
       {track.modules.map((mod) => (
         <TrackModuleCard module={mod} flow={flow} />
       ))}

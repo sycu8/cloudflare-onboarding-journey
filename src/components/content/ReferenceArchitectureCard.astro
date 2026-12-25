@@ -10,7 +10,7 @@ const typeLabel = referenceDocTypeLabels[item.docType];
 const diagram = getDiagramForRefArchItem(item.slug);
 ---
 
-<article class="card flex h-full flex-col overflow-hidden p-0">
+<article class="card reference-card flex h-full flex-col overflow-hidden p-0">
   {diagram ? (
     <a
       href={diagram.pageUrl}
@@ -27,7 +27,7 @@ const diagram = getDiagramForRefArchItem(item.slug);
       />
     </a>
   ) : null}
-  <div class="flex flex-1 flex-col p-6">
+  <div class="flex flex-1 flex-col p-4">
   <div class="flex flex-wrap items-center gap-2">
     <span class="badge badge-accent"><LangText text={typeLabel} /></span>
     {item.featured ? (
@@ -53,18 +53,18 @@ const diagram = getDiagramForRefArchItem(item.slug);
   </div>
   <LangText as="h3" class="mt-3 text-lg font-semibold leading-snug" text={item.title} />
   <LangText as="p" class="text-muted mt-2 flex-1 text-sm leading-relaxed" text={item.summary} />
-  <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+  <div class="card-actions mt-4">
     <a
-      class="btn btn-secondary flex-1 justify-center"
+      class="btn btn-secondary"
       href={item.officialPath}
       target="_blank"
       rel="noopener noreferrer"
     >
-      <LangText text={{ vi: 'Đọc trên Cloudflare', en: 'Read on Cloudflare', km: 'Read on Cloudflare' }} />
+      <LangText text={{ vi: 'Đọc tài liệu', en: 'Read docs', km: 'អានឯកសារ' }} />
       <span aria-hidden="true">↗</span>
     </a>
     {item.relatedTrack !== 'cross-cutting' ? (
-      <a class="btn btn-ghost flex-1 justify-center" href={`/tracks/${item.relatedTrack}`}>
+      <a class="btn btn-ghost" href={`/tracks/${item.relatedTrack}`}>
         <LangText text={{ vi: 'Xem lộ trình', en: 'View track', km: 'View track' }} />
       </a>
     ) : null}

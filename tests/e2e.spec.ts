@@ -55,7 +55,7 @@ test.describe('Cloudflare Starter Hub E2E', () => {
   test('path selector navigates', async ({ page }) => {
     await page.goto(`${BASE}/choose-your-path`);
     await waitForIslands(page);
-    await page.getByRole('button', { name: /faster or safer|nhanh hơn hoặc an toàn/i }).click();
+    await page.getByRole('button', { name: /Speed up and secure my site|Tăng tốc và bảo vệ website/i }).click();
     await expect(page).toHaveURL(/application-services/);
   });
 

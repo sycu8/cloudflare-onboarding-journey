@@ -37,17 +37,17 @@ const { eyebrow, badge, title, subtitle, primaryCta, secondaryCta, extraCtas = [
       text={title}
     />
     <LangText as="p" class="text-muted mt-4 max-w-2xl text-pretty text-base md:text-lg" text={subtitle} />
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <a class="btn btn-primary w-full justify-center sm:w-auto" href={primaryCta.href}>
+    <div class="mt-6 grid gap-3 sm:auto-cols-fr sm:grid-flow-col">
+      <a class="btn btn-primary" href={primaryCta.href}>
         <LangText text={primaryCta.label} />
       </a>
       {secondaryCta ? (
-        <a class="btn btn-secondary w-full justify-center sm:w-auto" href={secondaryCta.href}>
+        <a class="btn btn-secondary" href={secondaryCta.href}>
           <LangText text={secondaryCta.label} />
         </a>
       ) : null}
       {extraCtas.map((cta) => (
-        <a class="btn btn-secondary w-full justify-center sm:w-auto" href={cta.href}>
+        <a class="btn btn-secondary" href={cta.href}>
           <LangText text={cta.label} />
         </a>
       ))}
