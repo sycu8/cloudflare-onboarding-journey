@@ -6,15 +6,20 @@ Học Cloudflare bằng tiếng Việt qua các tình huống thực tế. Bạn
 
 **[Bắt đầu trong 30 phút](https://onboarding.orangecloud.vn/start-here/)** &nbsp; · &nbsp; [Chọn lộ trình](https://onboarding.orangecloud.vn/tracks/) &nbsp; · &nbsp; [So sánh các gói](https://onboarding.orangecloud.vn/plans/#full-comparison)
 
-[![Mô phỏng 1.000 lượt tải ảnh. Bộ nhớ đệm đáp ứng 800 lượt, máy chủ gốc nhận 200 lượt còn lại. Nhấn để mở bài thực hành.](.github/assets/cache-lab.svg)](https://onboarding.orangecloud.vn/architecture-compare/)
-
-**Thử tính** · Trong [bài mô phỏng tải máy chủ](https://onboarding.orangecloud.vn/architecture-compare/), nếu tỷ lệ yêu cầu được phục vụ từ bộ nhớ đệm giảm từ 80% xuống 60%, máy chủ gốc phải xử lý thêm bao nhiêu lượt tải ảnh?
+[![Cloudflare Starter Hub · 5 lộ trình học và 118 tính năng của bốn gói website](.github/assets/social-preview.jpg)](https://onboarding.orangecloud.vn/)
 
 ## Tính năng mới
 
 - **[So sánh bốn gói website](https://onboarding.orangecloud.vn/plans/#full-comparison)** · Nhấn vào tên bất kỳ trong 118 tính năng để đọc giải thích ngắn bằng tiếng Việt hoặc tiếng Anh. Bạn có thể lọc theo nhóm hoặc chỉ xem điểm khác nhau giữa Business và Enterprise. Tên từng gói nằm trên một dòng. Trên điện thoại, mỗi giá trị đều đi kèm tên gói.
 - **[Tiến độ của tôi](https://onboarding.orangecloud.vn/progress/)** · Học tiếp từ bài đang dở, đánh dấu từng bài đã hoàn thành và nhận huy hiệu khi học xong một lộ trình. Tiến độ được lưu trên trình duyệt bạn đang dùng.
 - **[Trang chủ](https://onboarding.orangecloud.vn/)** · Ba nút đưa bạn đến bài viết gỡ lỗi, bài học đầu tiên và [12 câu hỏi tự kiểm tra](https://onboarding.orangecloud.vn/quiz/beginner-readiness/) có giải thích đáp án.
+- **[Học trên điện thoại](https://onboarding.orangecloud.vn/tracks/)** · Các thẻ bài học tự điều chỉnh theo chiều rộng màn hình. Nút mở bài và chuyển bài nằm cùng vị trí trên các thẻ trong mỗi hàng.
+
+## Khi nào số yêu cầu đến máy chủ gốc tăng gấp đôi?
+
+Trong [bài mô phỏng](https://onboarding.orangecloud.vn/architecture-compare/), giữ nguyên 1.000 lượt tải ảnh và giảm tỷ lệ cache hit từ 80% xuống 60%. Số yêu cầu đến máy chủ gốc tăng từ 200 lên 400. Bạn thử tăng tỷ lệ cache hit lên 90% xem còn bao nhiêu yêu cầu đến máy chủ nhé.
+
+[![Mô phỏng 1.000 lượt tải ảnh. Bộ nhớ đệm đáp ứng 800 lượt, máy chủ gốc nhận 200 lượt còn lại. Nhấn để mở bài thực hành.](.github/assets/cache-lab.svg)](https://onboarding.orangecloud.vn/architecture-compare/)
 
 ## Năm lộ trình học
 

@@ -6,15 +6,20 @@ An independent, Vietnamese-first guide to Cloudflare with English and Khmer lang
 
 **[Start the 30-minute newsroom tour](https://onboarding.orangecloud.vn/start-here/)** &nbsp; · &nbsp; [Choose a track](https://onboarding.orangecloud.vn/tracks/) &nbsp; · &nbsp; [Compare plans](https://onboarding.orangecloud.vn/plans/#full-comparison)
 
-[![Cache simulation. At an 80% hit rate, 800 of 1,000 image requests are served from cache and 200 reach the origin. Open the interactive lab.](.github/assets/cache-lab.svg)](https://onboarding.orangecloud.vn/architecture-compare/)
-
-**Try it** · [Open the origin traffic simulator](https://onboarding.orangecloud.vn/architecture-compare/) and lower the cache hit rate from 80% to 60%. How many more requests reach the image server?
+[![Cloudflare Starter Hub · 5 learning tracks and 118 website plan features](.github/assets/social-preview.jpg)](https://onboarding.orangecloud.vn/)
 
 ## What's new
 
 - **[Plan comparison](https://onboarding.orangecloud.vn/plans/#full-comparison)** · Select any of 118 feature names for a short explanation in Vietnamese or English. Filter by category or show only differences between Business and Enterprise. The four plan names stay on one line, and small screens repeat the plan labels beside each value.
 - **[My progress](https://onboarding.orangecloud.vn/progress/)** · Pick up where you left off, mark lessons and labs complete, and earn a badge for each finished track. Progress stays in the current browser.
 - **[Field Guide](https://onboarding.orangecloud.vn/)** · Use the three shortcuts on the homepage to troubleshoot a problem, start a lesson or [take the 12-question quiz](https://onboarding.orangecloud.vn/quiz/beginner-readiness/).
+- **[Mobile layouts](https://onboarding.orangecloud.vn/tracks/)** · Lesson cards adapt to the screen width, with actions aligned across each row and more room for long titles.
+
+## Why did traffic to the origin double?
+
+Keep the [simulator](https://onboarding.orangecloud.vn/architecture-compare/) at 1,000 image requests and lower the cache hit rate from 80% to 60%. The origin now handles 400 requests instead of 200. Try raising the hit rate to 90%. How many requests still reach the origin?
+
+[![Cache simulation. At an 80% hit rate, 800 of 1,000 image requests are served from cache and 200 reach the origin. Open the interactive lab.](.github/assets/cache-lab.svg)](https://onboarding.orangecloud.vn/architecture-compare/)
 
 ## Five learning tracks
 
