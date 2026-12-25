@@ -382,6 +382,23 @@
   color: white;
 }
 
+/* Five cards share six columns. The last pair leaves one column on each side. */
+.field-page .appsec.course #reading .grid:has(> :nth-child(5):last-child):has(> .card, > li > .card) {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+
+    & > * {
+      grid-column: span 2;
+    }
+    &:not(:has(> .hidden, > [hidden])) > :nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+  }
+}
+
 .field-page .appsec.course.hub {
   @media (max-width: 639px) {
     & .hub-hero .flex:has(> .btn-primary) {
@@ -426,9 +443,6 @@
     border-radius: 14px;
     padding: clamp(14px, 2vw, 28px);
     margin-top: 22px;
-  }
-  & #reading [class~='xl:grid-cols-5'] {
-    grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
   }
   & #reading a.card:hover {
     border-color: var(--orange);
