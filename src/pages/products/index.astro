@@ -1,14 +1,14 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import { productPages, productCategoryOrder } from '../../data/productPages';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Sản phẩm Cloudflare — giải thích cho người mới', en: 'Cloudflare products — explained for beginners', km: 'Cloudflare products — explained for beginners' }}
   description={{
-    vi: 'Trang con cho từng sản phẩm và thuật ngữ: giải thích dễ hiểu, sơ đồ trực quan từ Cloudflare Docs.',
+    vi: 'Tìm hiểu từng sản phẩm Cloudflare qua công việc mà sản phẩm đó đảm nhận khi bạn mở một trang web.',
     en: 'Sub-pages for each product and glossary term: plain-language explanations and visual diagrams from Cloudflare Docs.',
   }}
   canonicalPath="/products"
@@ -27,7 +27,7 @@ import { productPages, productCategoryOrder } from '../../data/productPages';
       as="p"
       class="text-muted mt-2 max-w-3xl text-sm md:text-base"
       text={{
-        vi: `${productPages.length} trang giải thích cho người mới — từ DNS, Workers, WAF đến Zero Trust. Mỗi trang có sơ đồ minh họa từ tài liệu chính thức Cloudflare khi có.`,
+        vi: `Khi bạn mở một trang web, ai tìm địa chỉ IP, ai kiểm tra yêu cầu, còn ai trả ảnh? Thử bắt đầu với DNS, WAF và CDN trong số ${productPages.length} mục dưới đây.`,
         en: `${productPages.length} beginner-friendly pages — from DNS, Workers, and WAF to Zero Trust. Each includes official Cloudflare diagrams when available.`,
       }}
     />
@@ -59,4 +59,4 @@ import { productPages, productCategoryOrder } from '../../data/productPages';
       );
     })
   }
-</BaseLayout>
+</HubLayout>

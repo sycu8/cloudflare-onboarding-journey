@@ -1,0 +1,301 @@
+@keyframes trace-packet {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+.field-page .network-lab {
+  container-type: inline-size;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  & .net-head,
+  & .net-filters,
+  & .net-options,
+  & .net-check,
+  & .pref-list li,
+  & button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  & .net-head,
+  & .net-filters {
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  & .net-label {
+    color: var(--accent);
+    font-weight: 650;
+  }
+  & button {
+    background: var(--sheet);
+    color: var(--type);
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    padding: 8px 14px;
+    min-height: 42px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    justify-content: center;
+  }
+  & button:hover,
+  & button[aria-pressed='true'] {
+    background: var(--wash);
+    border-color: var(--orange);
+    color: var(--accent);
+  }
+  & button[aria-pressed='true'] {
+    box-shadow: inset 0 -2px var(--orange);
+  }
+  & .net-reset {
+    background: none;
+    border-color: transparent;
+    color: var(--muted);
+    padding-inline: 5px;
+  }
+  & .net-reset svg {
+    width: 17px;
+  }
+  & .fabric {
+    display: grid;
+    grid-template-columns: minmax(76px, 0.72fr) minmax(26px, 1fr) minmax(148px, 1.55fr);
+    padding: 12px 4%;
+    background: radial-gradient(var(--edge) 0.8px, transparent 0.9px) 0 0/14px 14px var(--paper);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+  }
+  & .fabric-client,
+  & .pop {
+    background: var(--sheet);
+    border: 1px solid var(--strong);
+    border-radius: 10px;
+    box-shadow: var(--lift);
+    font-size: 14px;
+  }
+  & .fabric-client {
+    align-self: center;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 14px 4px;
+  }
+  & .fabric-client svg,
+  & .via svg {
+    color: var(--accent);
+  }
+  & .fabric-routes {
+    position: relative;
+  }
+  & .fabric-routes svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
+  }
+  & .fabric-routes svg path {
+    fill: none;
+    stroke: var(--strong);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  & .fabric-routes svg .flow {
+    stroke: var(--orange);
+    stroke-width: 3;
+    stroke-dasharray: 8 5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .flow {
+      animation: trace-packet 1.2s linear 3;
+    }
+  }
+  & .fabric-routes svg .gone {
+    stroke-dasharray: 2 6;
+    opacity: 0.6;
+  }
+  & .fabric-sites {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+  }
+  & .pop {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    margin-block: 6px;
+  }
+  & .pop[data-active='true'],
+  & .request-row .via {
+    background: var(--wash);
+    border-color: var(--orange);
+    color: var(--accent);
+  }
+  & .pop[data-down='true'] {
+    color: var(--muted);
+    border-style: dashed;
+  }
+  & .pop-state {
+    font-size: 18px;
+  }
+  & code {
+    display: block;
+    background: transparent;
+    padding: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  & small {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  & .fabric-client small {
+    margin: auto;
+  }
+  & .net-result {
+    border-left: 3px solid var(--orange);
+    padding: 12px 18px;
+    background: var(--wash);
+    margin: 16px 0;
+    border-radius: 0 10px 10px 0;
+  }
+  & .net-result p {
+    margin: 4px 0 0;
+  }
+  & .net-link,
+  & .minor a {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & h2 {
+    margin: 28px 0 10px;
+  }
+  & .minor {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  & .pref-list {
+    list-style: none;
+    margin: 14px 0;
+    padding: 0;
+  }
+  & .pref-list li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--edge);
+  }
+  & .pref-list li > span {
+    font: 13px monospace;
+    color: var(--muted);
+  }
+  & .pref-list button {
+    margin-left: auto;
+  }
+  & .model-settings,
+  & .compare-rows,
+  & .case-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  & .model-settings label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    font-size: 14px;
+  }
+  & .model-settings b {
+    color: var(--accent);
+  }
+  & input {
+    accent-color: var(--orange);
+    cursor: pointer;
+  }
+  & input[type='range'] {
+    grid-column: 1/-1;
+    align-self: end;
+    width: 100%;
+    height: 24px;
+  }
+  & input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+  }
+  & .compare-row,
+  & .case-notes > div {
+    border-radius: 12px;
+    border: 1px solid var(--edge);
+    padding: 15px;
+    background: var(--sheet);
+  }
+  & .compare-row h3,
+  & .case-notes h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+  & .request-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1.5fr auto 1.1fr;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    text-align: center;
+  }
+  & .request-row > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    gap: 4px;
+    padding: 10px 3px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+  }
+  & .request-row b {
+    font-size: 15px;
+  }
+  & .origin-load {
+    height: 8px;
+    background: var(--edge);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+  & .origin-load i {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+  }
+  @container (max-width:570px) {
+    & .fabric {
+      padding: 5px 8px;
+    }
+    & .pop {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 6px;
+      padding: 6px;
+    }
+    & .pop small {
+      grid-column: 2;
+      margin: 0;
+    }
+    & .pop-state {
+      grid-row: 1/3;
+    }
+    & button {
+      padding-inline: 9px;
+    }
+    & .compare-row {
+      padding: 10px 5px;
+    }
+  }
+}

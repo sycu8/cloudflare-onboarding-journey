@@ -1,13 +1,13 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HubLayout from '../../../layouts/HubLayout.astro';
 import UseCaseTrackHub from '../../../components/content/UseCaseTrackHub.astro';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Tình huống — Operational Excellence', en: 'Use cases — Operational Excellence' }}
   description={{ vi: 'Tình huống thực tế cho observability, sự cố phản hồi, bản phát hành safety, resilience và performance/cost.', en: 'Practical scenarios for observability, incident response, release safety, resilience, and performance/cost.' }}
   canonicalPath="/use-cases/operational-excellence"
   showProgressBar
 >
   <UseCaseTrackHub track="operational-excellence" />
-</BaseLayout>
+</HubLayout>

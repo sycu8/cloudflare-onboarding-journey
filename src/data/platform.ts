@@ -2,6 +2,24 @@ export const t = (vi: string, en: string) => ({ vi, en });
 export type Text = ReturnType<typeof t>;
 
 export const guides = {
+  anycast: {
+    name: t('Mạng Anycast', 'Anycast network'),
+    title: t('Một IP, nhiều đường đi', 'One IP, many routes'),
+    href: '/anycast/',
+    description: t(
+      'Đổi nhà mạng hoặc rút một tuyến để xem yêu cầu mới đến điểm nào trên mạng Cloudflare.',
+      'Switch providers or withdraw a route to see which Cloudflare location receives a new request.',
+    ),
+  },
+  compare: {
+    name: t('So sánh kiến trúc', 'Compare architectures'),
+    title: t('Bao nhiêu yêu cầu đến máy chủ gốc?', 'How many requests reach the origin?'),
+    href: '/architecture-compare/',
+    description: t(
+      'Đặt hai kiến trúc cạnh nhau và thay đổi tỷ lệ xử lý tại biên để xem phần việc còn lại ở máy chủ gốc.',
+      'Compare two paths and vary the share handled at the edge to see what reaches the origin.',
+    ),
+  },
   agent: {
     name: t('AI Agent Playground', 'AI Agent Playground'),
     title: t('Thử làm việc cùng AI Agent', 'Try an AI agent'),

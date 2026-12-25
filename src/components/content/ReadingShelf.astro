@@ -43,47 +43,48 @@ const { title, href, groups } = readingList(path);
   </div>
 </div>
 <script>
-  const shelf = document.querySelector<HTMLElement>('.reading-shelf')!;
-  const label = shelf.querySelector('label')!;
-  const input = shelf.querySelector('input')!;
-  const clear = shelf.querySelector('button')!;
-  const normalize = (s: string) =>
-    s
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/đ/g, 'd');
-  const groups = Array.from(shelf.querySelectorAll('details')).map((group) => ({
-    group,
-    initial: group.open,
-    links: Array.from(group.querySelectorAll('a')).map((link) => ({
-      link,
-      keywords: normalize(
-        [link.textContent, group.querySelector('summary')?.textContent, link.pathname].join(' '),
-      ),
-    })),
-  }));
-  function filter() {
-    const query = normalize(input.value.trim());
-    let total = 0;
-    for (const { group, initial, links } of groups) {
-      let count = 0;
-      for (const { link, keywords } of links) {
-        link.hidden = !keywords.includes(query);
-        if (!link.hidden) count++;
+  for (const shelf of document.querySelectorAll<HTMLElement>('.reading-shelf')) {
+    const label = shelf.querySelector('label')!;
+    const input = shelf.querySelector('input')!;
+    const clear = shelf.querySelector('button')!;
+    const normalize = (s: string) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/đ/g, 'd');
+    const groups = Array.from(shelf.querySelectorAll('details')).map((group) => ({
+      group,
+      initial: group.open,
+      links: Array.from(group.querySelectorAll('a')).map((link) => ({
+        link,
+        keywords: normalize(
+          [link.textContent, group.querySelector('summary')?.textContent, link.pathname].join(' '),
+        ),
+      })),
+    }));
+    function filter() {
+      const query = normalize(input.value.trim());
+      let total = 0;
+      for (const { group, initial, links } of groups) {
+        let count = 0;
+        for (const { link, keywords } of links) {
+          link.hidden = !keywords.includes(query);
+          if (!link.hidden) count++;
+        }
+        group.hidden = count === 0;
+        group.open = query ? !!count : initial;
+        group.querySelector('small')!.textContent = String(count);
+        total += count;
       }
-      group.hidden = count === 0;
-      group.open = query ? !!count : initial;
-      group.querySelector('small')!.textContent = String(count);
-      total += count;
+      clear.hidden = total > 0;
     }
-    clear.hidden = total > 0;
+    label.hidden = false;
+    input.addEventListener('input', filter);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      filter();
+      input.focus();
+    });
   }
-  label.hidden = false;
-  input.addEventListener('input', filter);
-  clear.addEventListener('click', () => {
-    input.value = '';
-    filter();
-    input.focus();
-  });
 </script>

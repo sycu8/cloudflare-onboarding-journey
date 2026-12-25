@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import RoleWeekPlan from '../../components/roadmap/RoleWeekPlan.astro';
@@ -21,7 +21,7 @@ const roleId = roadmap.roleId as RoleId;
 const firstStepId = roadmap.steps[0]?.id ?? '';
 ---
 
-<BaseLayout
+<HubLayout
   title={{
     vi: `Roadmap ${roadmap.roleNameVi}`,
     en: `${roadmap.roleNameEn ?? roadmap.roleNameVi} roadmap`,
@@ -93,4 +93,4 @@ const firstStepId = roadmap.steps[0]?.id ?? '';
   </aside>
 
   <RoleWeekBinder client:load roleId={roleId} />
-</BaseLayout>
+</HubLayout>

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
@@ -13,7 +13,7 @@ import { roleRoadmaps } from '../data/roleRoadmaps';
 const totalTopics = getTotalTopicCount();
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Content Roadmap: Học Cloudflare từ nền tảng Internet', en: 'Content Roadmap: Learn Cloudflare from Internet foundations', km: 'Content Roadmap: Learn Cloudflare from Internet foundations' }}
   description={{
     vi: 'Lộ trình học từ Internet, DNS, CDN, TLS, WAF, Zero Trust đến Cloudflare Workers cho người mới bắt đầu.',
@@ -170,4 +170,4 @@ const totalTopics = getTotalTopicCount();
   />
 
   <RoadmapTopicBinder client:load />
-</BaseLayout>
+</HubLayout>

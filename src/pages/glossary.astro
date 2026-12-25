@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import GlossarySearch from '../components/interactive/GlossarySearch';
 import { glossary } from '../data/glossary';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Glossary Cloudflare cho người mới', en: 'Cloudflare glossary for beginners', km: 'Cloudflare glossary for beginners' }}
   description={{
     vi: 'Tra cứu thuật ngữ Cloudflare cho người mới: DNS, proxy, WAF, Workers, D1, R2, Zero Trust, Tunnel — lọc theo track và phân trang.',
@@ -27,4 +27,4 @@ import { glossary } from '../data/glossary';
   </header>
 
   <GlossarySearch client:load terms={glossary} />
-</BaseLayout>
+</HubLayout>

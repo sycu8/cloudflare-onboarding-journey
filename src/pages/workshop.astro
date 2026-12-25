@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import WorkshopSection from '../components/interactive/WorkshopSection';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Tham gia beginner Cloudflare workshop', en: 'Join a beginner Cloudflare workshop' }}
   description={{
     vi: 'Sự kiện cộng đồng Cloudflare (PeerPoint) và đăng ký workshop qua hub.',
@@ -29,4 +29,4 @@ import WorkshopSection from '../components/interactive/WorkshopSection';
   </header>
 
   <WorkshopSection client:load />
-</BaseLayout>
+</HubLayout>

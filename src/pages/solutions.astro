@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import {
@@ -9,7 +9,7 @@ import {
 } from '../data/solutionProposals';
 ---
 
-<BaseLayout
+<HubLayout
   title={{
     vi: 'Bộ giải pháp Cloudflare — Proposal tóm tắt',
     en: 'Cloudflare solution bundles — Proposal summaries',
@@ -65,4 +65,4 @@ import {
   <aside class="card mt-10 border-dashed p-4 text-xs leading-relaxed" style="border-color: var(--cf-border)">
     <LangText as="p" class="text-muted" text={solutionsDisclaimer} />
   </aside>
-</BaseLayout>
+</HubLayout>

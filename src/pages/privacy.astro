@@ -1,10 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Quyền riêng tư', en: 'Privacy', km: 'Privacy' }}
   description={{ vi: 'Thông tin thu thập và cách sử dụng dữ liệu trên Cloudflare Starter Hub.', en: 'What we collect and how data is used on Cloudflare Starter Hub.', km: 'What we collect and how data is used on Cloudflare Starter Hub.' }}
   canonicalPath="/privacy"
@@ -61,4 +61,4 @@ import LangText from '../components/ui/LangText.astro';
       </p>
     </section>
   </div>
-</BaseLayout>
+</HubLayout>

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { route, compare, siteKeys, cities } from '../src/components/platform/networkModel.ts';
 import { sectorKeys } from '../src/data/platform.ts';
 import { examples, explainTurn, runAgent } from '../src/components/platform/agent.ts';
 import { design, keys, parseConfig, query } from '../src/components/platform/architecture.ts';
@@ -111,3 +112,26 @@ assert.deepEqual(
   ['connect', 'asset', 'cache', 'reply'],
 );
 console.log('✓ Unified Platform · 10 browser-only request paths');
+
+for (const city of cities) {
+  for (const isp of ['a', 'b']) {
+    for (let mask = 0; mask < 2 ** siteKeys.length; mask++) {
+      const removed = siteKeys.filter((_, i) => mask & (1 << i));
+      const { chosen, preference } = route(city, isp, removed);
+      assert.deepEqual(new Set(preference), new Set(siteKeys));
+      assert.equal(chosen, preference.filter((id) => !removed.includes(id))[0]);
+    }
+  }
+}
+assert.equal(route('hanoi', 'a', []).chosen, 'sgn');
+assert.equal(route('hanoi', 'b', []).chosen, 'sin');
+assert.equal(route('hanoi', 'a', ['sgn', 'sin']).chosen, 'fra');
+for (const total of [100, 1000, 10000]) {
+  for (let percent = 0; percent <= 100; percent++) {
+    const { before, handled, after } = compare(total, percent, true);
+    assert.equal(before, total);
+    assert.equal(after + handled, total);
+    assert.equal(after, total / 100 * (100 - percent));
+    assert.equal(compare(total, percent, false).after, total);
+  }
+}

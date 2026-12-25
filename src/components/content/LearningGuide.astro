@@ -7,19 +7,20 @@ import '../../styles/appsecGuide.css';
 import '../../styles/learningGuide.css';
 interface Props {
   track?: Track;
+  hub?: boolean;
 }
-const { track } = Astro.props;
+const { track, hub = false } = Astro.props;
 const ordered = TRACK_DISPLAY_ORDER.map((slug) => tracks.find((t) => t.slug === slug)!);
 const here = { vi: 'Trong trang này', en: 'On this page', km: 'នៅលើទំព័រនេះ' };
 const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប់មេរៀន' };
 ---
 
 <div
-  class:list={['appsec course', Astro.slots.has('library') && 'reader']}
+  class:list={['appsec course', hub && 'hub', Astro.slots.has('library') && 'reader']}
   data-track-context={track?.slug}
   data-progress-key={ACTIVE_TRACK_STORAGE_KEY}
 >
-  <FieldBar name="Field Guide" />
+  <FieldBar name="Field Guide" quickSearch={hub} />
   <div class="guide-layout">
     <aside id="field-nav">
       {Astro.slots.has('library') ? (
@@ -82,6 +83,8 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
       <L class="field-eyebrow" text={here} />
       <nav data-chapters></nav>
       <L class="field-eyebrow" text={{ vi: 'Thực hành', en: 'Practice', km: 'អនុវត្ត' }} />
+      <a href="/anycast/"><L text={{ vi: 'Mô phỏng Anycast', en: 'Anycast simulator' }} /></a>
+      <a href="/architecture-compare/"><L text={{ vi: 'So sánh kiến trúc', en: 'Compare architectures' }} /></a>
       <a href="/agent-playground/">AI Agent Playground</a>
       <a href="/cloudflare-os-playground/">Cloudflare OS Playground</a>
       <a href="/architecture-builder/">

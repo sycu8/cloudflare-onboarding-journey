@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import StatusDashboard from '../components/interactive/StatusDashboard';
@@ -13,7 +13,7 @@ import {
 } from '../data/systemStatus';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Trạng thái hệ thống Cloudflare', en: 'Cloudflare system status', km: 'Cloudflare system status' }}
   description={{
     vi: 'System status và sự cố Cloudflare — live từ new.cloudflarestatus.com, lọc theo lộ trình hub.',
@@ -115,4 +115,4 @@ import {
       </a>
     </div>
   </section>
-</BaseLayout>
+</HubLayout>

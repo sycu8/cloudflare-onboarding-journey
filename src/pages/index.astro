@@ -1,6 +1,7 @@
 ---
+import Anycast from '../components/platform/Anycast';
 import PracticeLinks from '../components/platform/PracticeLinks.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import HeroSection from '../components/content/HeroSection.astro';
 import ConceptCard from '../components/content/ConceptCard.astro';
 import ConnectivityCloudFigure from '../components/content/ConnectivityCloudFigure.astro';
@@ -26,7 +27,7 @@ const oeCount = getUseCasesByTrack('operational-excellence').length;
 const featuredBlogPosts = blogPosts.slice(0, 3);
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Bắt đầu học Cloudflare từ con số 0', en: 'Start learning Cloudflare from zero', km: 'ចាប់ផ្តើមរៀន Cloudflare ពីដើម' }}
   description={{
     vi: 'Tìm hiểu Cloudflare qua sáu tình huống ở một tòa soạn, chọn một trong năm lộ trình và tự kiểm tra bằng bài thực hành.',
@@ -39,6 +40,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
     <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   </Fragment>
 
+  <div class="hub-hero">
   <HeroSection
     eyebrow={{ vi: 'Cloudflare Starter Hub', en: 'Cloudflare Starter Hub', km: 'Cloudflare Starter Hub' }}
     badge={{ vi: 'Người mới', en: 'Beginners', km: 'អ្នកចាប់ផ្តើម' }}
@@ -52,7 +54,13 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
     secondaryCta={{ href: '/blog/', label: { vi: 'Đọc blog', en: 'Read the Blog', km: 'អានប្លុក' } }}
     extraCtas={[{ href: '/first-week', label: { vi: 'Lộ trình 7 ngày', en: '7-day path', km: 'ផ្លូវ 7 ថ្ងៃ' } }]}
   />
-
+  </div>
+  <section class="hub-demo">
+    <LangText as="h2" text={{vi:'Cùng một IP, vì sao đường đi lại khác?',en:'One IP address, different routes. Why?'}} />
+    <LangText as="p" class="text-muted mt-2 mb-4" text={{vi:'Bạn đang ở Hà Nội. Thử chuyển từ mạng A sang mạng B và xem điểm nào trên mạng Cloudflare nhận yêu cầu. Các tuyến dưới đây là ví dụ giả định.',en:'Imagine switching from Wi-Fi to cellular in Hanoi. Change providers to see which Cloudflare location receives the request. Routes are illustrative.'}} />
+    <Anycast client:load compact />
+    <a class="link mt-3 inline-block" href="/architecture-compare/"><LangText text={{vi:'So sánh tải máy chủ trước và sau khi dùng Cloudflare',en:'Compare origin traffic before and after Cloudflare'}} /> →</a>
+  </section>
   <section class="mt-10">
     <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{ vi: 'Năm hướng học Cloudflare', en: 'Five ways to explore Cloudflare', km: 'ផ្លូវទាំងប្រាំសម្រាប់រៀនអំពី Cloudflare' }} />
     <div class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
@@ -351,4 +359,4 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
   </section>
 
   <SiteFaq />
-</BaseLayout>
+</HubLayout>

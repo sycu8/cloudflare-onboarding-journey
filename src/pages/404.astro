@@ -1,10 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import LangText from '../components/ui/LangText.astro';
 import NonAffiliationNote from '../components/chrome/NonAffiliationNote.astro';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Không tìm thấy trang', en: 'Page not found', km: 'រកមិនឃើញទំព័រ' }}
   description={{
     vi: 'Đường dẫn này không có trên OrangeCloud Onboarding.',
@@ -36,4 +36,4 @@ import NonAffiliationNote from '../components/chrome/NonAffiliationNote.astro';
       <NonAffiliationNote />
     </div>
   </div>
-</BaseLayout>
+</HubLayout>

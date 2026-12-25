@@ -35,7 +35,7 @@ const title = sector
             <L class="field-eyebrow" text={t('Thực hành', 'Practice')} />
             {Object.entries(guides).map(([id, item], i) => (
               <a href={item.href} aria-current={page === id ? 'page' : undefined}>
-                <span class="field-index">0{i + 1}</span>
+                <span class="field-index">{String(i + 1).padStart(2, '0')}</span>
                 <L text={item.name} />
               </a>
             ))}
@@ -71,7 +71,7 @@ const title = sector
             {(['vi', 'en', 'km'] as const).map((lang) => {
               const text = guide.title[lang === 'vi' ? 'vi' : 'en'];
               const split = text.split(' ');
-              const lead = split.splice(0, split.length - { agent: 2, os:2, platform: 3, builder: 3 }[page]);
+              const lead = split.splice(0, split.length - { anycast: 3, compare: 3, agent: 2, os: 2, platform: 3, builder: 3 }[page]);
               return (
                 <span class={'lang-' + lang}>
                   {lead.join(' ')} <em>{split.join(' ')}</em>

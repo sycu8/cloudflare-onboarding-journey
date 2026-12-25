@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import SolutionProposalView from '../../components/content/SolutionProposalView.astro';
 import LangText from '../../components/ui/LangText.astro';
@@ -14,7 +14,7 @@ const proposal = getSolutionBySlug(slug!);
 if (!proposal) throw new Error('Solution not found');
 ---
 
-<BaseLayout
+<HubLayout
   title={proposal.title}
   description={proposal.executiveSummary}
   canonicalPath={`/solutions/${proposal.slug}`}
@@ -33,4 +33,4 @@ if (!proposal) throw new Error('Solution not found');
   <aside class="card mt-10 border-dashed p-4 text-xs leading-relaxed" style="border-color: var(--cf-border)">
     <LangText as="p" class="text-muted" text={solutionsDisclaimer} />
   </aside>
-</BaseLayout>
+</HubLayout>

@@ -2,7 +2,8 @@
 import L from '../ui/LangText.astro';
 import LanguageSwitcher from '../ui/LanguageSwitcher';
 import ThemeToggle from '../ui/ThemeToggle';
-const { name } = Astro.props;
+import SiteSearch from '../interactive/SiteSearch';
+const { name, quickSearch = false } = Astro.props;
 const t = (vi: string, en: string) => ({ vi, en });
 ---
 
@@ -23,7 +24,7 @@ const t = (vi: string, en: string) => ({ vi, en });
     </span>
   </a>
   <div class="field-tools">
-    <a class="lab-search" href="/search/" aria-label="Search">
+    {quickSearch ? <SiteSearch client:load guide /> : <a class="lab-search" href="/search/" aria-label="Search">
       <svg
         width="17"
         height="17"
@@ -37,7 +38,7 @@ const t = (vi: string, en: string) => ({ vi, en });
         <path d="m13 13 5 5" />
       </svg>
       <L text={t('Tìm bài học', 'Search lessons')} />
-    </a>
+    </a>}
     <LanguageSwitcher client:load />
     <ThemeToggle client:load />
   </div>

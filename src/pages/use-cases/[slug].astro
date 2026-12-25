@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import CTASection from '../../components/content/CTASection.astro';
@@ -23,7 +23,7 @@ const diagramSectionTitle =
     : { vi: 'Sơ đồ tham chiếu (Cloudflare Docs)', en: 'Reference diagrams (Cloudflare Docs)', km: 'Reference diagrams (Cloudflare Docs)' };
 ---
 
-<BaseLayout title={uc.title} description={uc.problem} canonicalPath={`/use-cases/${uc.slug}`} showProgressBar>
+<HubLayout title={uc.title} description={uc.problem} canonicalPath={`/use-cases/${uc.slug}`} showProgressBar>
   <Breadcrumbs
     items={[
       { href: '/use-cases/', label: { vi: 'Tình huống thực tế', en: 'Use cases' , km: 'Use cases' } },
@@ -163,4 +163,4 @@ const diagramSectionTitle =
     description={{ vi: 'Tiếp tục hành trình học của bạn.', en: 'Continue your learning journey.', km: 'Continue your learning journey.' }}
     cta={uc.nextCta}
   />
-</BaseLayout>
+</HubLayout>

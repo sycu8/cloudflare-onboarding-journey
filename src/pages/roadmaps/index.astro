@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import RoleRoadmapCard from '../../components/roadmap/RoleRoadmapCard.astro';
 import { roleRoadmaps } from '../../data/roleRoadmaps';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Roadmap theo vai trò', en: 'Role-based roadmaps', km: 'Role-based roadmaps' }}
   description={{
     vi: 'Lộ trình học Cloudflare cho Sales, Solution Engineer, Developer, IT Admin, Founder và Student.',
@@ -46,4 +46,4 @@ import { roleRoadmaps } from '../../data/roleRoadmaps';
       <RoleRoadmapCard roadmap={roadmap} />
     ))}
   </div>
-</BaseLayout>
+</HubLayout>
