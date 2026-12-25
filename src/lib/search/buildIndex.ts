@@ -1,3 +1,4 @@
+import { guides, sectorKeys, sectors, sectorPath } from '../../data/platform';
 import { blogIntro, blogPosts } from '../../data/blog';
 import { cf101TerminologySections } from '../../data/cf101Terminology';
 import { getAllFlatTrackLessons } from '../../data/trackLessons';
@@ -165,6 +166,15 @@ export function buildSearchDocuments(): SearchDocument[] {
 
   for (const page of staticPages) {
     out.push(doc(page.href, page.href, page.title, page.description, page.category));
+  }
+
+  for (const [id,guide] of Object.entries(guides)) {
+    out.push(doc('platform-'+id,guide.href,guide.name,guide.description,'Learning',guide.title.vi+' '+guide.title.en));
+  }
+  for (const k of sectorKeys) {
+    if (k === 'banking') continue;
+    const s = sectors[k];
+    out.push(doc('platform-'+k,sectorPath(k),s.title,s.story,'Learning',s.label.vi+' '+s.label.en));
   }
 
   for (const example of newsroomExamples) {

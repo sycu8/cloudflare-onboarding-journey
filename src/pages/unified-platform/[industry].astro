@@ -1,0 +1,15 @@
+---
+import Guide from '../../components/platform/Guide.astro';
+import Architecture from '../../components/platform/Architecture';
+import { sectorKeys } from '../../data/platform';
+export function getStaticPaths() {
+  return sectorKeys
+    .filter((k) => k !== 'banking')
+    .map((industry) => ({ params: { industry }, props: { industry } }));
+}
+const { industry } = Astro.props;
+---
+
+<Guide page="platform" sector={industry}>
+  <Architecture industry={industry} client:load />
+</Guide>

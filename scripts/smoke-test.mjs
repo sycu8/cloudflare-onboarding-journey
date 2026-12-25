@@ -17,6 +17,7 @@ function runNodeScript(name) {
 
 runNodeScript('test-retired-ai-models.mjs');
 runNodeScript('test-generate-grounding.mjs');
+runNodeScript('test-platform.mjs');
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const IS_LOCAL_PREVIEW = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(BASE);
@@ -60,6 +61,11 @@ async function siteFetch(url, options = {}, attempt = 1) {
 const ROUTES = [
   '/',
   '/start-here',
+  '/agent-playground/',
+  '/unified-platform/',
+  '/unified-platform/commerce/',
+  '/unified-platform/saas/',
+  '/architecture-builder/',
   '/content-roadmap',
   '/cheatsheets/ai-protection-portfolio',
   '/roadmaps',

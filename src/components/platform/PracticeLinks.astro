@@ -1,0 +1,23 @@
+---
+import L from '../ui/LangText.astro';
+import { guides, t } from '../../data/platform';
+---
+
+<section class="my-8" aria-label="Platform Lab">
+  <L
+    as="h2"
+    class="text-xl font-semibold"
+    text={t('Thực hành trên nền tảng Cloudflare', 'Cloudflare Platform Lab')}
+  />
+  <div class="mt-4 grid gap-3 md:grid-cols-3">
+    {Object.values(guides).map((item, i) => (
+      <a class="card block hover:border-orange-500" href={item.href}>
+        <small class="font-mono text-muted">0{i + 1} / 03</small>
+        <div class="mt-2 font-semibold">
+          <L text={item.name} /> ↗
+        </div>
+        <L as="p" class="text-muted mt-2 text-sm leading-relaxed" text={item.description} />
+      </a>
+    ))}
+  </div>
+</section>
