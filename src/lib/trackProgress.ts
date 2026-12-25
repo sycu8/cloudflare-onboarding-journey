@@ -4,12 +4,12 @@ export const TRACK_PROGRESS_EVENT = 'cfhub-track-progress';
 export type TrackProgressMap = Record<string, boolean>;
 
 export function loadTrackProgress(): TrackProgressMap {
-  if (typeof localStorage === 'undefined') return {};
   try {
+    if (typeof localStorage === 'undefined') return {};
     const raw = localStorage.getItem(TRACK_PROGRESS_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as TrackProgressMap;
-    if (!parsed || typeof parsed !== 'object') return {};
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
     return parsed;
   } catch {
     return {};

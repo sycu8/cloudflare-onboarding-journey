@@ -41,3 +41,90 @@ for (const [path, count] of [
     }
   });
 }
+
+test('card padding, keyboard activation and the scenario button have distinct destinations', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('[data-track-card="ai-security-adoption"]');
+  await expect(cards).toHaveCount(3);
+  await cards.first().click({ position: { x: 10, y: 10 } });
+  await expect(page).toHaveURL(/\/tracks\/ai-security-adoption\/$/);
+  await page.goto('/tracks/');
+  const link = cards.first().locator('.track-main');
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/tracks\/ai-security-adoption\/$/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/use-cases/');
+  await cards.first().locator('a.btn').click();
+  await expect(page).toHaveURL(/\/use-cases\/ai-security-adoption\/$/);
+});
+
+test('progress follows the track table of contents in other tabs and after returning', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/');
+  const meters = page.locator('[data-track-card="ai-security-adoption"] progress');
+  const lesson = await context.newPage();
+  await lesson.goto('/tracks/ai-security-adoption/asa-5-l1/');
+  const current = lesson.locator('astro-island:not([ssr]) .track-toc-current input');
+  await current.check();
+  const total = await lesson.locator('.track-toc input[type="checkbox"]').count();
+  const percent = Math.round(100 / total) + '%';
+  for (const meter of await meters.all()) {
+    await expect(meter).toHaveJSProperty('value', 1);
+    await expect(meter).toHaveJSProperty('max', total);
+  }
+  await expect(page.locator('[data-track-card="ai-security-adoption"] .track-meter strong').first()).toHaveText(
+    percent,
+  );
+  await expect(page.locator('[data-track-card="cloudflare-one"] progress').first()).toHaveJSProperty('value', 0);
+  await page.reload();
+  await expect(meters.first()).toHaveJSProperty('value', 1);
+  await current.uncheck();
+  await expect(meters.first()).toHaveJSProperty('value', 0);
+  await lesson.close();
+});
+
+test('only current items count, including official labs, and storage failures leave navigation usable', async ({
+  page,
+}) => {
+  await page.goto('/tracks/');
+  const card = page.locator('[data-track-card="developer-platform"]');
+  const keys = (await card.locator('.track-meter').getAttribute('data-lesson-keys'))!.split(' ');
+  expect(keys.some((key) => key.startsWith('official:'))).toBe(true);
+  await page.evaluate((keys) => {
+    localStorage.setItem(
+      'cfhub_track_progress',
+      JSON.stringify(Object.fromEntries([...keys, 'retired-item'].map((k) => [k, true]))),
+    );
+    window.dispatchEvent(new Event('cfhub-track-progress'));
+  }, keys);
+  await expect(card.locator('.track-meter strong')).toHaveText('100%');
+  await page.evaluate(() => {
+    localStorage.setItem('cfhub_track_progress', '{');
+    window.dispatchEvent(new Event('pageshow'));
+  });
+  await expect(card.locator('progress')).toHaveJSProperty('value', 0);
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('storage disabled');
+      },
+    }),
+  );
+  await page.reload();
+  await expect(card.locator('.track-main')).toHaveAttribute('href', '/tracks/developer-platform/');
+  await expect(card.locator('progress')).toHaveJSProperty('value', 0);
+});
+
+test('hover gives feedback and respects reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.track-card').first();
+  const icon = card.locator('.track-icon');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await card.hover();
+  await expect(icon).not.toHaveCSS('transform', 'none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(icon).toHaveCSS('transform', 'none');
+});
