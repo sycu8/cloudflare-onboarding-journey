@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { examples, runAgent, type Decision } from './agent';
+import { examples, explainTurn, runAgent, type Decision } from './agent';
 import { Icon, Sources, useLang } from './common';
 import { t } from '../../data/platform';
 
@@ -20,29 +20,16 @@ export default function Agent() {
   const vi = lang === 'vi';
   const [turns, setTurns] = useState<Turn[]>([]);
   const [question, edit] = useState('');
-  const [tip, explain] = useState('');
-  const [busy, loading] = useState(false);
-  const [failed, error] = useState(false);
   const [inbox, send] = useState(0);
   const history = useRef<HTMLDivElement>(null);
-  const task = useRef<AbortController | null>(null);
   const last = turns.at(-1);
   const result = last?.result;
   const waiting = !!result?.draft && !last?.decision;
   useEffect(() => {
     if (history.current) history.current.scrollTop = history.current.scrollHeight;
   }, [turns, lang]);
-  useEffect(() => () => task.current?.abort(), []);
-  function clearTip() {
-    task.current?.abort();
-    task.current = null;
-    loading(false);
-    explain('');
-    error(false);
-  }
   function ask(text: string) {
     if (waiting || !text.trim()) return;
-    clearTip();
     setTurns([...turns.slice(-9), { prompt: text.trim(), result: runAgent(text.trim(), result?.road) }]);
     edit('');
   }
@@ -50,42 +37,6 @@ export default function Agent() {
     if (!waiting || !last) return;
     setTurns([...turns.slice(0, -1), { ...last, decision }]);
     if (decision === 'sent') send(inbox + 1);
-  }
-  async function coach() {
-    if (!result || busy) return;
-    const controller = new AbortController();
-    task.current = controller;
-    const timer = setTimeout(() => controller.abort(), 18000);
-    loading(true);
-    error(false);
-    explain('');
-    // Send only fixed lesson text. Never include a visitor message or chat history.
-    const topic = result.draft
-      ? 'human approval before sending an agent draft'
-      : result.record
-        ? 'verifying the source of a tool result'
-        : 'refusing an unsupported action or missing evidence';
-    try {
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          lang,
-          prompt: 'Cloudflare Agents SDK. Give one brief teaching example about ' + topic + '.',
-        }),
-        signal: controller.signal,
-      });
-      if (!res.ok) throw Error();
-      const { result: data } = await res.json();
-      const text = typeof data === 'string' ? data : (data?.response ?? data?.choices?.[0]?.message?.content);
-      if (typeof text !== 'string' || !text.trim()) throw Error();
-      if (task.current === controller) explain(text);
-    } catch {
-      if (task.current === controller) error(true);
-    } finally {
-      clearTimeout(timer);
-      if (task.current === controller) loading(false);
-    }
   }
   return (
     <>
@@ -100,7 +51,6 @@ export default function Agent() {
               className="quiet"
               onClick={() => {
                 setTurns([]);
-                clearTip();
                 edit('');
                 send(0);
               }}
@@ -240,6 +190,14 @@ export default function Agent() {
           </div>
         </div>
       </div>
+      {last && (
+        <div className="lab-note mt-5" data-explanation="">
+          <h3>{vi ? 'Vì sao trợ lý xử lý như vậy?' : 'Why did the agent do that?'}</h3>
+          <p role="status" className="mt-2">
+            {explainTurn(last.result, last.decision)[lang]}
+          </p>
+        </div>
+      )}
       <div className="case-notes">
         <div>
           <h3>{vi ? 'Thử hỏi tiếp mà không nhắc lại tên đường' : 'Try a follow-up without a road number'}</h3>
@@ -260,32 +218,6 @@ export default function Agent() {
             {vi ? 'Xem sơ đồ và mã mẫu' : 'Explore the architecture and example code'} →
           </a>
         </div>
-        {last && (
-          <div className="lab-note">
-            <h3>Workers AI</h3>
-            <p>
-              {vi
-                ? 'Bạn có thể yêu cầu mô hình giải thích thêm về bước vừa thử. Chỉ chủ đề bài học được gửi đi. Hãy đối chiếu phần giải thích với tài liệu bên dưới.'
-                : 'Ask the model to explain this step. Only a fixed lesson topic is sent. Check the explanation against the references below.'}
-            </p>
-            <button className="quiet" disabled={busy} onClick={coach}>
-              {busy
-                ? vi
-                  ? 'Đang xử lý…'
-                  : 'Working…'
-                : vi
-                  ? 'Nhờ Workers AI giải thích'
-                  : 'Ask Workers AI to explain'}
-            </button>
-            <p role="status" style={{ whiteSpace: 'pre-wrap' }}>
-              {failed
-                ? vi
-                  ? 'Chưa lấy được câu trả lời từ Workers AI. Bạn vẫn có thể tiếp tục thử các công cụ ở trên.'
-                  : 'Workers AI is unavailable. You can keep using the tools above.'
-                : tip}
-            </p>
-          </div>
-        )}
       </div>
       <Sources names={['Agents SDK', 'Workers AI', 'Durable Objects', 'Cloudflare Access']} />
     </>

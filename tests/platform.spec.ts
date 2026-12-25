@@ -35,25 +35,31 @@ test('agent uses only the sample bulletins, remembers context and requires a hum
   await expect(page.locator('.inbox strong')).toHaveText('0');
 });
 
-test('AI explanations are optional and never include messages from visitors', async ({ page }) => {
-  const payloads: string[] = [];
+test('explanations follow the decision locally without sending visitor text', async ({ page }) => {
+  const requests: string[] = [];
   await page.route('**/api/generate', (route) => {
-    payloads.push(route.request().postData()!);
-    return route.fulfill({
-      status: payloads.length === 1 ? 503 : 200,
-      json: { result: { response: 'Test explanation' } },
-    });
+    requests.push(route.request().url());
+    return route.abort();
   });
   await page.goto('/agent-playground/');
-  await page.locator('.conversation input').fill('Đường 7 PrivateTestMarker');
-  await page.locator('.conversation input').press('Enter');
-  const trigger = page.locator('.lab-note button');
-  await trigger.click();
-  await expect(page.locator('.lab-note [role=status]')).toContainText('Chưa lấy');
-  await trigger.click();
-  await expect(page.locator('.lab-note [role=status]')).toHaveText('Test explanation');
-  expect(payloads).toHaveLength(2);
-  expect(payloads.join('')).not.toContain('PrivateTestMarker');
+  const note = page.locator('[data-explanation] [role=status]');
+  const examples = page.locator('.prompts button');
+  await examples.first().click();
+  await expect(note).toContainText('08:30');
+  await examples.nth(1).click();
+  await expect(note).toContainText('unknown');
+  await examples.last().click();
+  await expect(note).toContainText('trước khi gọi công cụ');
+  await examples.nth(2).click();
+  await expect(note).toContainText('bản nháp');
+  await page.locator('.approval .quiet').click();
+  await expect(note).toContainText('từ chối');
+  await page.locator('.lang-switcher-btn').click();
+  await page.getByRole('menuitemradio', { name: /English/ }).click();
+  await expect(note).toContainText('rejected');
+  await page.locator('.conversation .quiet').first().click();
+  await expect(note).toHaveCount(0);
+  expect(requests).toEqual([]);
 });
 
 for (const [slug, stop] of [
