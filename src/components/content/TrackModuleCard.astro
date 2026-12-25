@@ -23,7 +23,7 @@ const items = flow.filter((item) => item.moduleId === module.id);
 const byKey = new Map(flow.map((item) => [item.key, item]));
 ---
 
-<article class="card" id={module.id}>
+<article class="card track-module" id={module.id}>
   <div class="flex flex-wrap items-center gap-2">
     {module.role ? (
       <span class="badge badge-accent">
@@ -48,13 +48,13 @@ const byKey = new Map(flow.map((item) => [item.key, item]));
     </p>
   )}
 
-  <ol class="mt-4 divide-y divide-[var(--cf-border)]">
+  <ol class="module-lessons mt-4">
     {items.map((item) => {
       const prereqs = item.prerequisiteIds
         .map((id) => byKey.get(id))
         .filter((entry): entry is FlowItem => !!entry);
       return (
-        <li class="py-3 first:pt-0 last:pb-0">
+        <li class="min-w-0 border-t border-[var(--cf-border)] pt-3">
           <div class="flex flex-wrap items-center gap-2">
             <LessonKindBadge kind={item.kind} />
             {item.duration ? (
@@ -63,7 +63,7 @@ const byKey = new Map(flow.map((item) => [item.key, item]));
               </span>
             ) : null}
           </div>
-          <a href={item.href} class="group mt-2 inline-block">
+          <a href={item.href} class="group mt-2 block">
             <LangText as="h4" class="font-medium group-hover:text-[var(--cf-accent)]" text={item.title} />
           </a>
           {item.summary ? (

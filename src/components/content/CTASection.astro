@@ -9,17 +9,15 @@ type Props = {
 const { title, description, cta } = Astro.props;
 ---
 
-<section class="card mt-10 overflow-hidden">
-  <div class="grid gap-6 md:grid-cols-3 md:items-center">
-    <div class="md:col-span-2">
+<section class="card @container mt-8">
+  <div class="grid items-center gap-4 @min-[36rem]:grid-cols-[minmax(0,1fr)_minmax(9rem,max-content)]">
+    <div>
       <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={title} />
       <LangText as="p" class="text-muted mt-2 text-sm" text={description} />
     </div>
-    <div class="md:justify-self-end">
-      <a class="btn btn-primary w-full md:w-auto" href={cta.href}>
-        <LangText text={cta.label} />
-      </a>
-    </div>
+    <a class="btn btn-primary w-full @min-[36rem]:max-w-[20rem]" href={cta.href}>
+      <LangText text={cta.label} />
+    </a>
   </div>
 </section>
 

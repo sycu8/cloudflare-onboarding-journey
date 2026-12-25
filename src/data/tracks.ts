@@ -1801,7 +1801,7 @@ export const tracks: Track[] = [
     modules: aiJourney,
     recommendedSequence: { vi: ['Xác định nhu cầu', 'Kiểm soát dữ liệu', 'Giới hạn quyền', 'Xây AI Agent', 'Thử Cloudflare OS'], en: ['Map needs', 'Protect data', 'Scope permissions', 'Build an agent', 'Pilot Cloudflare OS'] },
     relatedUseCases: [{ href: '/use-cases/govern-enterprise-ai/', label: { vi: 'Quản lý việc dùng AI', en: 'Govern enterprise AI' } }, { href: '/use-cases/build-ai-applications/', label: { vi: 'Xây ứng dụng AI', en: 'Build AI apps' } }],
-    cta: { href: '/cheatsheets/ai-protection-portfolio', label: { vi: 'Tra cứu cách bảo vệ dữ liệu khi dùng AI', en: 'AI protection reference' } },
+    cta: { href: '/cheatsheets/ai-protection-portfolio', label: { vi: 'Bảo vệ dữ liệu khi dùng AI', en: 'AI protection reference' } },
   },
   {
     slug: 'operational-excellence',

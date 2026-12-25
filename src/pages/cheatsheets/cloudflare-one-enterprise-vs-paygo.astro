@@ -89,12 +89,9 @@ import {
     {
       cloudflareOnePlanTierCards.map((tier) => (
         <article class="card flex h-full flex-col p-4">
-          <div class="flex items-baseline justify-between gap-2">
+          <div class="flex flex-col items-start gap-2">
             <LangText as="h2" class="text-lg font-semibold" text={tier.officialName} />
-            <span class="badge-accent text-xs">
-              <span class="lang-vi">{tier.pricingHint.vi}</span>
-              <span class="lang-en">{tier.pricingHint.en}</span>
-            </span>
+            <LangText class="rounded-md bg-[var(--wash)] px-2 py-1 text-xs text-[var(--accent)]" text={tier.pricingHint} />
           </div>
           <LangText as="p" class="text-muted mt-1 text-xs font-medium" text={tier.tagline} />
           <LangText as="p" class="text-muted mt-3 flex-1 text-sm leading-relaxed" text={tier.typicalBuyer} />

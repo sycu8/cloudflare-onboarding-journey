@@ -3,7 +3,7 @@ type Props = { as?: 'div' | 'section' | 'ol'; class?: string };
 const { as: Grid = 'div', class: className } = Astro.props;
 ---
 
-<Grid class:list={['grid gap-4', className]}>
+<Grid class:list={['track-grid grid gap-4', className]}>
   <slot />
 </Grid>
 

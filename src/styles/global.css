@@ -229,11 +229,37 @@ html.dark .card-hero-glow::before {
   opacity: 0.85;
 }
 
+/* Balance translated headings without truncating long names and identifiers. */
+main :where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+  min-inline-size: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 /* Buttons */
 .btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium
+  min-height: 2.75rem;
+  max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium
     transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cf-accent)]
     focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--cf-ring-offset)];
+}
+
+.btn:where(:not(.text-left, .text-right)) {
+  text-align: center;
+}
+
+.btn > :is(svg, [aria-hidden="true"]) {
+  flex-shrink: 0;
+}
+
+/* Give paired actions equal widths and stack them when the card gets narrow. */
+.card-actions {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 
 .btn:disabled {

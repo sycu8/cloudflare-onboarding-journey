@@ -5,7 +5,7 @@ export const tutorialChrome = {
   notesBefore: { vi: 'Lưu ý trước khi làm', en: 'Notes before you start', km: 'ចំណាំមុនពេលចាប់ផ្តើម' },
   notesKind: { vi: 'Lưu ý', en: 'Note', km: 'ចំណាំ' },
   quickContext: { vi: 'Giải thích nhanh', en: 'Quick context', km: 'បរិបទរហ័ស' },
-  openSourceSection: { vi: 'Xem phần này trong tài liệu gốc ↗', en: 'Open source section ↗', km: 'បើកផ្នែក docs ផ្លូវការ ↗' },
+  openSourceSection: { vi: 'Xem tài liệu gốc ↗', en: 'View original ↗', km: 'បើកផ្នែក docs ផ្លូវការ ↗' },
   relatedLinks: {
     vi: 'Liên kết liên quan (tài liệu Cloudflare)',
     en: 'Related links (Cloudflare docs)',

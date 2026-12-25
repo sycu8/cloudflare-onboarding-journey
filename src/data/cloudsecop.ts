@@ -746,7 +746,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'lol-html-streaming-rewriter',
     title: {
-      vi: 'lol-html: streaming HTML rewriter trên Workers — 3 môi trường chính thức patterns',
+      vi: '3 cách xử lý HTML trên Workers với lol-html',
       en: 'lol-html streaming HTML rewriter on Workers',
     },
     excerpt: {

@@ -155,6 +155,14 @@
   & #reading :is(img, video, iframe) {
     max-width: 100%;
   }
+  & #reading .lesson-nav .btn {
+    border-radius: 1rem;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+  & #reading .lesson-nav .btn:only-child {
+    grid-column: 1 / -1;
+  }
   & #reading .grid > * {
     min-width: 0;
   }
@@ -335,11 +343,6 @@
     white-space: pre;
     overflow: auto;
   }
-  & #reading a.btn {
-    white-space: normal;
-    max-width: 100%;
-    height: auto;
-  }
   & #reading .grid:has(> [data-skip-contents]) {
     grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
   }
@@ -362,12 +365,54 @@
   }
 }
 
+/* Sidebars and nested reading panels can leave much less room than the viewport. */
+.field-page .appsec.course #reading {
+  & .grid:is(.lg\:grid-cols-3, .lg\:grid-cols-4, .xl\:grid-cols-3, .md\:grid-cols-3):has(> article.card, > li > article.card, > a.card):not(:has(> [data-skip-contents])) {
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  }
+  & .card.reference-card {
+    padding: 0;
+  }
+  & .card-actions .btn {
+    padding-inline: 0.75rem;
+  }
+  & .track-card,
+  & .track-optional-reading .card:not(.reference-card),
+  & .track-module {
+    padding: clamp(1rem, 1.5vw, 1.25rem);
+  }
+  & .track-module .module-lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(21.5rem, 100%), 1fr));
+    gap: 1rem 1.5rem;
+  }
+  & .track-module .module-lessons > li:only-child {
+    grid-column: 1 / -1;
+  }
+  & .track-module h4 {
+    line-height: 1.45;
+  }
+}
+.field-page .appsec.course[data-track-context] #reading {
+  & > .card:not(figure, .track-start),
+  & .grid > article.card:not(.reference-card, [data-skip-contents]) {
+    padding: clamp(1rem, 1.5vw, 1.25rem);
+  }
+  & > .card.mb-6,
+  & > .card.mb-8 {
+    margin-bottom: 1.25rem;
+  }
+  & .track-optional-reading .grid {
+    gap: 1rem;
+  }
+}
+
 .field-page .appsec.course #reading .lab-track-head :is(h1, p, a.link) {
   color: white;
 }
 
 /* Five cards share six columns. The last pair leaves one column on each side. */
-.field-page .appsec.course #reading .grid:has(> :nth-child(5):last-child):has(> .card, > li > .card) {
+.field-page .appsec.course #reading .track-grid {
   grid-template-columns: minmax(0, 1fr);
 
   @media (min-width: 768px) {
@@ -385,7 +430,7 @@
 
 .field-page .appsec.course.hub {
   @media (max-width: 639px) {
-    & .hub-hero .flex:has(> .btn-primary) {
+    & .hub-hero .grid:has(> .btn-primary) {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
@@ -471,7 +516,7 @@
 
   & .track-meter {
     margin-top: auto;
-    padding-top: 18px;
+    padding-top: 14px;
     color: var(--muted);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;

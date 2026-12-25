@@ -27,6 +27,8 @@ const aiCount = getUseCasesByTrack('ai-security-adoption').length;
 const oeCount = getUseCasesByTrack('operational-excellence').length;
 const featuredBlogPosts = blogPosts.slice(0, 3);
 
+const openTrack = { vi: 'Vào lộ trình', en: 'Open track', km: 'ចូលមេរៀន' };
+
 // Keep shared links to these sections stable when the visible titles change.
 const homeActions = [
   {
@@ -171,53 +173,53 @@ const homeActions = [
     <TrackCardGrid class="mt-4">
       <PathCard
         track="application-services"
-        title={{ vi: 'Tôi có website, ứng dụng hoặc API', en: 'I have a website, application, or API', km: 'ខ្ញុំមាន website, application ឬ API' }}
+        title={{ vi: 'Bảo vệ website và API', en: 'I have a website, application, or API', km: 'ខ្ញុំមាន website, application ឬ API' }}
         description={{
           vi: 'Học DNS, CDN, SSL/TLS, WAF, DDoS, kiểm soát bot, bảo mật API và hiệu năng.',
           en: 'Learn DNS, CDN, SSL/TLS, WAF, DDoS, Bot protection, API security, and performance.',
           km: 'រៀន DNS, CDN, SSL/TLS, WAF, DDoS, Bot protection, API security និង performance។',
         }}
-        cta={{ section: 'tracks', label: { vi: 'Bắt đầu với Application Services', en: 'Start Application Services', km: 'ចាប់ផ្តើម Application Services' } }}
+        cta={{ section: 'tracks', label: openTrack }}
       />
       <PathCard
         track="developer-platform"
-        title={{ vi: 'Tôi muốn xây dựng và triển khai ứng dụng', en: 'I want to build and deploy an app', km: 'ខ្ញុំចង់សាង និង deploy app' }}
+        title={{ vi: 'Triển khai ứng dụng', en: 'I want to build and deploy an app', km: 'ខ្ញុំចង់សាង និង deploy app' }}
         description={{
           vi: 'Học Pages, Workers, R2, D1, KV, AI Gateway và Workers AI.',
           en: 'Learn Pages, Workers, R2, D1, KV, AI Gateway, and Workers AI.',
           km: 'រៀន Pages, Workers, R2, D1, KV, AI Gateway និង Workers AI។',
         }}
-        cta={{ section: 'tracks', label: { vi: 'Bắt đầu với Developer Platform', en: 'Start Developer Platform', km: 'ចាប់ផ្តើម Developer Platform' } }}
+        cta={{ section: 'tracks', label: openTrack }}
       />
       <PathCard
         track="cloudflare-one"
-        title={{ vi: 'Tôi muốn bảo vệ người dùng và nhân viên', en: 'I want to secure users and workforce', km: 'ខ្ញុំចង់ការពារអ្នកប្រើប្រាស់ និង workforce' }}
+        title={{ vi: 'Bảo vệ người dùng', en: 'I want to secure users and workforce', km: 'ខ្ញុំចង់ការពារអ្នកប្រើប្រាស់ និង workforce' }}
         description={{
           vi: 'Khám phá lộ trình Zero Trust từng bước: danh tính, thiết bị, ZTNA, Gateway, DLP, AI và Cloudflare WAN.',
           en: 'Explore a follow-along Zero Trust path: identity, devices, ZTNA, Gateway, DLP, AI, and Cloudflare WAN.',
           km: 'ស្វែងរកផ្លូវ Zero Trust follow-along៖ identity, ឧបករណ៍, ZTNA, Gateway, DLP, AI និង Cloudflare WAN។',
         }}
-        cta={{ section: 'tracks', label: { vi: 'Bắt đầu với Cloudflare One', en: 'Start Cloudflare One', km: 'ចាប់ផ្តើម Cloudflare One' } }}
+        cta={{ section: 'tracks', label: openTrack }}
       />
       <PathCard
         track="ai-security-adoption"
-        title={{ vi: 'Tôi muốn áp dụng AI an toàn', en: 'I want to adopt AI safely', km: 'ខ្ញុំចង់ប្រើ AI ដោយសុវត្ថិភាព' }}
+        title={{ vi: 'Dùng AI an toàn', en: 'I want to adopt AI safely', km: 'ខ្ញុំចង់ប្រើ AI ដោយសុវត្ថិភាព' }}
         description={{
           vi: 'Học CASB, Shadow AI, SWG, RBI, AI Gateway, WAF và bảo mật RAG/agent.',
           en: 'Learn CASB, Shadow AI, SWG, RBI, AI Gateway, WAF, and RAG/agent security.',
           km: 'រៀន CASB, Shadow AI, SWG, RBI, AI Gateway, WAF និងសុវត្ថិភាព RAG/agent។',
         }}
-        cta={{ section: 'tracks', label: { vi: 'Bắt đầu AI Security', en: 'Start AI Security', km: 'ចាប់ផ្តើម AI Security' } }}
+        cta={{ section: 'tracks', label: openTrack }}
       />
       <PathCard
         track="operational-excellence"
-        title={{ vi: 'Tôi vận hành tác vụ môi trường chính thức', en: 'I operate production workloads', km: 'ខ្ញុំប្រតិបត្តិការ workload production' }}
+        title={{ vi: 'Vận hành hệ thống', en: 'I operate production workloads', km: 'ខ្ញុំប្រតិបត្តិការ workload production' }}
         description={{
           vi: 'Học quan sát hệ thống, phản hồi sự cố, phát hành an toàn, khả năng phục hồi, hiệu năng và chi phí.',
           en: 'Learn observability, incident response, release safety, resilience, performance, and cost.',
           km: 'រៀន observability, incident response, release safety, resilience, performance និង cost។',
         }}
-        cta={{ section: 'tracks', label: { vi: 'Bắt đầu Operational Excellence', en: 'Start Operational Excellence', km: 'ចាប់ផ្តើម Operational Excellence' } }}
+        cta={{ section: 'tracks', label: openTrack }}
       />
     </TrackCardGrid>
   </section>
