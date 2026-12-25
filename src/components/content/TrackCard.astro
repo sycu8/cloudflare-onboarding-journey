@@ -1,4 +1,5 @@
 ---
+import TrackBadge from '../ui/TrackBadge.astro';
 import type { Track } from '../../data/tracks';
 import { getTrackFlow } from '../../data/trackFlow';
 
@@ -11,6 +12,7 @@ const keys = getTrackFlow(track).map((item) => item.key);
   <a class="track-main flex flex-1 flex-col" href={`/tracks/${track}/`}>
     <slot />
     <div class="track-meter" data-lesson-keys={keys.join(' ')}>
+      <TrackBadge />
       <div class="flex flex-wrap items-baseline justify-between gap-x-2">
         <span>
           <span class="lang-vi">Tiến độ</span>

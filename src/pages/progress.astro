@@ -1,0 +1,20 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import LearningOverview from '../components/content/LearningOverview.astro';
+import L from '../components/ui/LangText.astro';
+
+const title = { vi: 'Tiến độ của tôi', en: 'My progress', km: 'វឌ្ឍនភាពរបស់ខ្ញុំ' };
+const description = {
+  vi: 'Tiến độ được lưu trong trình duyệt này. Nếu đổi thiết bị hoặc xóa dữ liệu trang web, bạn sẽ không thấy các bài đã đánh dấu.',
+  en: 'Progress is saved in this browser. Your checkmarks won’t appear on another device or after you clear site data.',
+  km: 'វឌ្ឍនភាពត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ អ្នកនឹងមិនឃើញវានៅលើឧបករណ៍ផ្សេង ឬក្រោយពេលលុបទិន្នន័យគេហទំព័រទេ។',
+};
+---
+
+<HubLayout title={title} description={description} canonicalPath="/progress" noindex>
+  <header>
+    <L as="h1" class="font-semibold" text={title} />
+    <L as="p" class="text-muted mt-3 text-sm" text={description} />
+  </header>
+  <LearningOverview dashboard />
+</HubLayout>

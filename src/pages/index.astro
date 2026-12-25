@@ -1,4 +1,5 @@
 ---
+import LearningOverview from '../components/content/LearningOverview.astro';
 import TrackCardGrid from '../components/content/TrackCardGrid.astro';
 import Anycast from '../components/platform/Anycast';
 import PracticeLinks from '../components/platform/PracticeLinks.astro';
@@ -56,6 +57,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
     extraCtas={[{ href: '/first-week', label: { vi: 'Lộ trình 7 ngày', en: '7-day path', km: 'ផ្លូវ 7 ថ្ងៃ' } }]}
   />
   </div>
+  <LearningOverview />
   <section class="hub-demo">
     <LangText as="h2" text={{vi:'Cùng một IP, vì sao đường đi lại khác?',en:'One IP address, different routes. Why?'}} />
     <LangText as="p" class="text-muted mt-2 mb-4" text={{vi:'Bạn đang ở Hà Nội. Thử chuyển từ mạng A sang mạng B và xem điểm nào trên mạng Cloudflare nhận yêu cầu. Các tuyến dưới đây là ví dụ giả định.',en:'Imagine switching from Wi-Fi to cellular in Hanoi. Change providers to see which Cloudflare location receives the request. Routes are illustrative.'}} />
