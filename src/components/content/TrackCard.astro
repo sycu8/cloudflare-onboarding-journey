@@ -1,0 +1,28 @@
+---
+import type { Track } from '../../data/tracks';
+import { getTrackFlow } from '../../data/trackFlow';
+
+type Props = { track: Track['slug']; as?: 'li' | 'div' };
+const { track, as: Tag = 'div' } = Astro.props;
+const keys = getTrackFlow(track).map((item) => item.key);
+---
+
+<Tag class="card track-card flex h-full flex-col" data-track-card={track}>
+  <a class="track-main flex flex-1 flex-col" href={`/tracks/${track}/`}>
+    <slot />
+    <div class="track-meter" data-lesson-keys={keys.join(' ')}>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+        <span>
+          <span class="lang-vi">Tiến độ</span>
+          <span class="lang-en">Progress</span>
+          <span class="lang-km">វឌ្ឍនភាព</span>
+          <span data-completed>0</span>/{keys.length}
+        </span>
+        <strong>0%</strong>
+      </div>
+      <progress aria-hidden="true" value="0" max={keys.length}></progress>
+    </div>
+    <slot name="action" />
+  </a>
+  <slot name="scenario" />
+</Tag>

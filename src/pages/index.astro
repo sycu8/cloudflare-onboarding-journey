@@ -1,4 +1,5 @@
 ---
+import TrackCardGrid from '../components/content/TrackCardGrid.astro';
 import Anycast from '../components/platform/Anycast';
 import PracticeLinks from '../components/platform/PracticeLinks.astro';
 import HubLayout from '../layouts/HubLayout.astro';
@@ -63,7 +64,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
   </section>
   <section class="mt-10">
     <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{ vi: 'Năm hướng học Cloudflare', en: 'Five ways to explore Cloudflare', km: 'ផ្លូវទាំងប្រាំសម្រាប់រៀនអំពី Cloudflare' }} />
-    <div class="mt-4 grid gap-4">
+    <TrackCardGrid class="mt-4">
       <ConceptCard
         track="application-services"
         title={{ vi: 'Bảo vệ ứng dụng', en: 'Protect applications', km: 'ការពារកម្មវិធី' }}
@@ -109,7 +110,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
           km: 'សង្កេតការណ៍ ឆ្លើយតបឧប្បត្តិហេតុ ចេញផ្សាយដោយសុវត្ថិភាព និងកែលម្អភាពអាចទុកចិត្តបានជាបន្តបន្ទាប់។',
         }}
       />
-    </div>
+    </TrackCardGrid>
     <ConnectivityCloudFigure />
   </section>
   <PracticeLinks />
@@ -129,7 +130,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       </a>
     </div>
     <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{ vi: 'Chọn điểm bắt đầu', en: 'Pick your starting point', km: 'ជ្រើសរើសចំណុចចាប់ផ្តើម' }} />
-    <div class="mt-4 grid gap-4">
+    <TrackCardGrid class="mt-4">
       <PathCard
         track="application-services"
         title={{ vi: 'Tôi có website, ứng dụng hoặc API', en: 'I have a website, application, or API', km: 'ខ្ញុំមាន website, application ឬ API' }}
@@ -180,7 +181,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         }}
         cta={{ section: 'tracks', label: { vi: 'Bắt đầu Operational Excellence', en: 'Start Operational Excellence', km: 'ចាប់ផ្តើម Operational Excellence' } }}
       />
-    </div>
+    </TrackCardGrid>
   </section>
 
   <section class="mt-10">
@@ -201,7 +202,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         <LangText text={{ vi: 'Xem tất cả', en: 'Browse all', km: 'មើលទាំងអស់' }} />
       </a>
     </div>
-    <div class="grid gap-4">
+    <TrackCardGrid>
       <PathCard
         track="application-services"
         title={{ vi: 'Application Services', en: 'Application Services', km: 'Application Services' }}
@@ -253,7 +254,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         description={{ vi: 'Vận hành tác vụ an toàn, ổn định và hiệu quả.', en: 'Operate workloads safely, reliably, and efficiently.', km: 'ប្រតិបត្តិការ workload ដោយសុវត្ថិភាព និរធនភាព និងប្រសិទ្ធភាព។' }}
         cta={{ section: 'use-cases', label: { vi: `${oeCount} tình huống`, en: `${oeCount} scenarios`, km: `${oeCount} ករណី` } }}
       />
-    </div>
+    </TrackCardGrid>
   </section>
 
   <DeploymentExamplesHighlight />

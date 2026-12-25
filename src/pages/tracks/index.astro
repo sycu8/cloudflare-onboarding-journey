@@ -1,4 +1,6 @@
 ---
+import TrackCardGrid from '../../components/content/TrackCardGrid.astro';
+import TrackCard from '../../components/content/TrackCard.astro';
 import TrackIcon from '../../components/ui/TrackIcon.astro';
 import LearningGuide from '../../components/content/LearningGuide.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -79,7 +81,7 @@ const courseLd = courseJsonLd(
     </ul>
   </section>
 
-  <ol class="grid gap-4">
+  <TrackCardGrid as="ol">
     {ordered.map((track, index) => {
       const meta = trackIndexMeta[track.slug];
       const flow = getTrackFlow(track.slug);
@@ -89,7 +91,7 @@ const courseLd = courseJsonLd(
       const officialLabs = flow.filter((item) => item.kind === 'lab-official').length;
       const minutes = sumFlowMinutes(flow);
       return (
-        <li class="card flex flex-col">
+        <TrackCard as="li" track={track.slug}>
           <div class="flex flex-wrap items-center gap-2">
             <TrackIcon track={track.slug} />
             <span class="badge">
@@ -144,13 +146,13 @@ const courseLd = courseJsonLd(
               <li class="badge text-xs">{concept}</li>
             ))}
           </ul>
-          <a class="btn btn-primary mt-4" href={`/tracks/${track.slug}`}>
+          <span slot="action" class="btn btn-primary mt-4">
             <LangText text={{ vi: 'Vào lộ trình này', en: 'Enter this path', km: 'Enter this path' }} />
-          </a>
-        </li>
+          </span>
+        </TrackCard>
       );
     })}
-  </ol>
+  </TrackCardGrid>
 
   <p class="text-muted mt-8 text-center text-sm">
     <LangText
