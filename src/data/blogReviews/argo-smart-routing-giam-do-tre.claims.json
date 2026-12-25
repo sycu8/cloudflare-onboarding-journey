@@ -1,0 +1,68 @@
+{
+  "slug": "argo-smart-routing-giam-do-tre",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Argo detects network issues as they occur.",
+      "sourceUrl": "https://developers.cloudflare.com/argo-smart-routing/",
+      "quote": "detects real-time network issues"
+    },
+    {
+      "id": "C2",
+      "location": "s0.p1",
+      "text": "Argo routes around congestion.",
+      "sourceUrl": "https://developers.cloudflare.com/argo-smart-routing/",
+      "quote": "routes your web traffic across the most efficient network path, avoiding congestion"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p2",
+      "text": "Smart Shield includes an Argo option.",
+      "sourceUrl": "https://developers.cloudflare.com/smart-shield/",
+      "quote": "Argo Smart Routing — routes traffic"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Only proxied traffic can use Smart Shield.",
+      "sourceUrl": "https://developers.cloudflare.com/smart-shield/get-started/",
+      "quote": "Smart Shield operates within Cloudflare's reverse proxy"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p2",
+      "text": "Routing may affect the location in Cf-Ray.",
+      "sourceUrl": "https://developers.cloudflare.com/fundamentals/reference/http-headers/",
+      "quote": "routed through Argo Smart Routing or Argo Tiered Caching"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p2",
+      "text": "The available packages include Smart Shield with Argo.",
+      "sourceUrl": "https://developers.cloudflare.com/smart-shield/get-started/",
+      "quote": "purchase Smart Shield and Smart Shield + Argo packages"
+    },
+    {
+      "id": "C7",
+      "location": "faq3.a",
+      "text": "The available packages include Smart Shield with Argo.",
+      "sourceUrl": "https://developers.cloudflare.com/smart-shield/get-started/",
+      "quote": "purchase Smart Shield and Smart Shield + Argo packages"
+    },
+    {
+      "id": "C8",
+      "location": "s3.p1",
+      "text": "Argo analytics includes origin TTFB.",
+      "sourceUrl": "https://developers.cloudflare.com/argo-smart-routing/analytics/",
+      "quote": "time-to-first-byte (TTFB) from your origin"
+    },
+    {
+      "id": "C9",
+      "location": "faq2.a",
+      "text": "Private origins do not support Argo Smart Routing.",
+      "sourceUrl": "https://developers.cloudflare.com/dns/private-origins/",
+      "quote": "Argo Smart Routing is not supported for private origins"
+    }
+  ]
+}

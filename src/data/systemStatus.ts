@@ -10,7 +10,7 @@ export const CLOUDFLARE_STATUS_API_INCIDENTS = 'https://new.cloudflarestatus.com
 export const STATUS_LAST_REVIEWED = '2026-06-02';
 
 export const statusIntro: LocalizedString = {
-  vi: 'Tổng hợp trạng thái hệ thống và sự cố Cloudflare — nguồn chính thức new.cloudflarestatus.com. Trang hub tải dữ liệu live qua API công khai; luôn mở trang status gốc khi vận hành production hoặc báo cáo sự cố.',
+  vi: 'Tổng hợp trạng thái hệ thống và sự cố Cloudflare — nguồn chính thức new.cloudflarestatus.com. Trang hub tải dữ liệu live qua API công khai; luôn mở trang status gốc khi vận hành môi trường chính thức hoặc báo cáo sự cố.',
   en: 'Cloudflare system status and incidents — official source new.cloudflarestatus.com. This hub page loads live data from the public API; always open the official status page for production operations or incident reporting.',
 };
 

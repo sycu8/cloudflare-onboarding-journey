@@ -2,39 +2,39 @@
   "slug": "hyperdrive-ket-noi-postgres-nhanh-hon",
   "claims": [
     {
-      "id": "C0",
-      "location": "s0.p0",
-      "text": "Hyperdrive accelerates access to your existing databases from Cloudflare Workers, making even single‑region databases feel globally distributed.",
-      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/get-started/",
-      "quote": "Hyperdrive accelerates access to your existing databases from Cloudflare Workers, making even single-region databases feel globally distributed."
-    },
-    {
       "id": "C1",
-      "location": "s0.p1",
-      "text": "Hyperdrive reduces seven round‑trips to your database before you can even send a query: the TCP handshake (1x), TLS negotiation (3x), and database authentication (3x).",
-      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/get-started/",
-      "quote": "By maintaining a connection pool to your database within Cloudflare's network, Hyperdrive reduces seven round-trips to your database before you can even send a query: the TCP handshake (1x), TLS negotiation (3x), and database authentication (3x)."
+      "location": "s0.p0",
+      "text": "Hyperdrive reuses database connections.",
+      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/",
+      "quote": "maintains a pool of connections to your database"
     },
     {
       "id": "C2",
-      "location": "s1.p0",
-      "text": "Hyperdrive is included in both the Free and Paid Workers plans.",
-      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/platform/pricing/",
-      "quote": "Hyperdrive is included in both the Free and Paid Workers plans."
+      "location": "s0.p1",
+      "text": "Connection pooling can avoid setup round trips.",
+      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/get-started/",
+      "quote": "reduces seven round-trips"
     },
     {
       "id": "C3",
-      "location": "description",
-      "text": "Hyperdrive accelerates access to your existing databases from Cloudflare Workers, making even single‑region databases feel globally distributed.",
-      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/get-started/",
-      "quote": "Hyperdrive accelerates access to your existing databases from Cloudflare Workers, making even single-region databases feel globally distributed."
+      "location": "s0.p2",
+      "text": "Writes do not invalidate cached query results.",
+      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/concepts/query-caching/",
+      "quote": "does not purge or invalidate cached read query results"
     },
     {
       "id": "C4",
+      "location": "s1.p0",
+      "text": "Both Workers plans include Hyperdrive.",
+      "sourceUrl": "https://developers.cloudflare.com/hyperdrive/platform/pricing/",
+      "quote": "Hyperdrive is included in both the Free and Paid Workers plans"
+    },
+    {
+      "id": "C5",
       "location": "s2.p0",
-      "text": "Log in to the Cloudflare Dashboard and navigate to the Hyperdrive section.",
+      "text": "The Cloudflare CLI manages Hyperdrive configurations.",
       "sourceUrl": "https://developers.cloudflare.com/hyperdrive/reference/cli-commands/",
-      "quote": "Docs Directory API SDKs Changelog Search Ctrl K Log in Dashboard Home / Hyperdrive / Reference / CLI commands CLI commands Last updated Dec 8, 2026 Copy as Markdown View as Markdown Agent setup The following Cloudflare CLI ( cf ) commands create and manage Hyperdrive configurations in your Cloudflare account."
+      "quote": "create and manage Hyperdrive configurations"
     }
   ]
 }

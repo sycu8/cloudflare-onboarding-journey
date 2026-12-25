@@ -36,7 +36,7 @@ export function buildSearchDocuments(): SearchDocument[] {
       href: '/',
       title: { vi: 'Trang chủ', en: 'Home', km: 'ទំព័រដើម' },
       description: {
-        vi: 'Bắt đầu học Cloudflare từ con số 0 — lộ trình, checklist, quiz.',
+        vi: 'Bắt đầu học Cloudflare từ con số 0 — lộ trình, danh sách kiểm tra, bài kiểm tra.',
         en: 'Start learning Cloudflare from zero — tracks, checklist, quiz.',
         km: 'ចាប់ផ្តើមរៀន Cloudflare ពីសូន្យ — tracks, checklist, quiz.',
       },
@@ -58,6 +58,12 @@ export function buildSearchDocuments(): SearchDocument[] {
         vi: 'Tra cứu CVE, bản tin Cloudflare Radar, phạm vi bảo vệ WAF và Rule ID.',
         en: 'Search CVEs, Cloudflare Radar briefings, WAF coverage and rule IDs.',
       },
+      category: 'Learning',
+    },
+    {
+      href: '/start-here/assessment/',
+      title: { vi: 'Tự kiểm tra sau sáu chương', en: 'Six-chapter assessment', km: 'តេស្តទាំងប្រាំមួយជំពូក' },
+      description: { vi: 'Làm sáu câu hỏi về tòa soạn và xem lại tiến độ thực hành.', en: 'Check your answers and lab progress.', km: 'ពិនិត្យចម្លើយ និងវឌ្ឍនភាពលំហាត់។' },
       category: 'Learning',
     },
     {
@@ -114,7 +120,7 @@ export function buildSearchDocuments(): SearchDocument[] {
       href: '/search/',
       title: { vi: 'Tìm kiếm', en: 'Search', km: 'ស្វែងរក' },
       description: {
-        vi: 'Tìm trang, thuật ngữ và nội dung học trên hub.',
+        vi: 'Tìm trang, thuật ngữ và nội dung học trên trang này.',
         en: 'Find pages, terms, and learning content on the hub.',
         km: 'ស្វែងរកទំព័រ, ពាក្យ, និងមាតិកាសិក្សានៅលើ hub។',
       },

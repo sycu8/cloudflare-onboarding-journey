@@ -1,0 +1,75 @@
+{
+  "slug": "developer-platform-xay-ung-dung-khong-can-quan-ly-server",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Workers is a serverless application platform.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/",
+      "quote": "serverless platform for building"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Workers can serve static files.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/static-assets/",
+      "quote": "static assets (HTML, CSS, images and other files)"
+    },
+    {
+      "id": "C3",
+      "location": "s2.p0",
+      "text": "Workers can serve static files.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/static-assets/",
+      "quote": "static assets (HTML, CSS, images and other files)"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p0",
+      "text": "D1 handles relational data using SQLite SQL semantics.",
+      "sourceUrl": "https://developers.cloudflare.com/d1/",
+      "quote": "SQLite's SQL semantics"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p1",
+      "text": "D1 handles relational data using SQLite SQL semantics.",
+      "sourceUrl": "https://developers.cloudflare.com/d1/",
+      "quote": "SQLite's SQL semantics"
+    },
+    {
+      "id": "C6",
+      "location": "s1.p0",
+      "text": "KV is a distributed key-value store.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/",
+      "quote": "global, low-latency, key-value data storage"
+    },
+    {
+      "id": "C7",
+      "location": "s1.p0",
+      "text": "R2 stores objects.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/",
+      "quote": "Object storage for all your data"
+    },
+    {
+      "id": "C8",
+      "location": "s1.p2",
+      "text": "R2 stores objects.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/",
+      "quote": "Object storage for all your data"
+    },
+    {
+      "id": "C9",
+      "location": "faq1.a",
+      "text": "Pages supports static and full-stack deployments.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/",
+      "quote": "Deploy static and full-stack applications"
+    },
+    {
+      "id": "C10",
+      "location": "s2.p0",
+      "text": "Workers AI runs inference on managed GPUs.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/",
+      "quote": "powered by serverless GPUs"
+    }
+  ]
+}

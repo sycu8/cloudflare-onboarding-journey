@@ -1,4 +1,5 @@
 ---
+import NewsroomStudy from '../components/content/NewsroomStudy.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
@@ -46,6 +47,7 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
       en: 'The edge is where requests enter Cloudflare’s network. The newsroom can use that same network to apply security rules, store copies of content and run application code. Some requests finish at the edge. Others travel farther. Try answering each question before opening it.',
       km: 'គែមបណ្តាញជាកន្លែងដែលសំណើចូលទៅក្នុងបណ្តាញ Cloudflare។ ក្រុមព័ត៌មានអាចប្រើបណ្តាញដដែលដើម្បីអនុវត្តច្បាប់សុវត្ថិភាព រក្សាច្បាប់ចម្លងមាតិកា និងដំណើរការកូដកម្មវិធី។ សំណើខ្លះបញ្ចប់នៅគែម ឯសំណើខ្លះត្រូវបន្តទៅមុខទៀត។ សាកល្បងឆ្លើយមុននឹងបើកមើលចម្លើយ។',
     }} />
+    <NewsroomStudy />
     <ol class="mt-5 grid items-start gap-4 lg:grid-cols-2">
       {newsroomExamples.map((example, index) => (
         <li class="card min-w-0 scroll-mt-24 [overflow-wrap:anywhere]" id={example.id}>
@@ -141,7 +143,7 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
       as="p"
       class="text-muted mt-2 text-sm"
       text={{
-        vi: 'Nếu bạn muốn kế hoạch cụ thể từng ngày — checklist, sai lầm thường gặp và cập nhật sản phẩm 2026.',
+        vi: 'Nếu bạn muốn kế hoạch cụ thể từng ngày — danh sách kiểm tra, sai lầm thường gặp và cập nhật sản phẩm 2026.',
         en: 'If you want a day-by-day plan — checklists, common mistakes, and a 2026 product snapshot.',
       }}
     />
@@ -187,7 +189,7 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
       as="p"
       class="text-muted mt-2 text-sm"
       text={{
-        vi: 'Cloudflare có chỉ mục tài nguyên tập trung — docs, blog, community, case studies. Hub này tổ chức lại theo lộ trình beginner.',
+        vi: 'Cloudflare có chỉ mục tài nguyên tập trung — tài liệu, blog, community, case studies. Hub này tổ chức lại theo lộ trình beginner.',
         en: 'Cloudflare maintains a central resource index — docs, blog, community, case studies. This hub reorganizes them for a beginner journey.',
       }}
     />

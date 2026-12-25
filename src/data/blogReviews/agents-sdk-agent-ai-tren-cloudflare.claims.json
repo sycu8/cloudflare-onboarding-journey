@@ -1,0 +1,54 @@
+{
+  "slug": "agents-sdk-agent-ai-tren-cloudflare",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s1.p0",
+      "text": "Cloudflare hosts each agent in a Durable Object.",
+      "sourceUrl": "https://developers.cloudflare.com/agents/",
+      "quote": "Each agent is a Durable Object"
+    },
+    {
+      "id": "C2",
+      "location": "faq0.a",
+      "text": "Cloudflare hosts each agent in a Durable Object.",
+      "sourceUrl": "https://developers.cloudflare.com/agents/",
+      "quote": "Each agent is a Durable Object"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "An agent has an identity and local SQL storage.",
+      "sourceUrl": "https://developers.cloudflare.com/agents/",
+      "quote": "durable identity, local SQL storage"
+    },
+    {
+      "id": "C4",
+      "location": "s0.p1",
+      "text": "Agents can decide which tool to request.",
+      "sourceUrl": "https://developers.cloudflare.com/agents/concepts/what-are-agents/",
+      "quote": "making decisions about tool usage"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p0",
+      "text": "Workflows coordinates steps and retries failures.",
+      "sourceUrl": "https://developers.cloudflare.com/workflows/",
+      "quote": "chain together multiple steps, automatically retry failed tasks"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p0",
+      "text": "A workflow can wait for an external event.",
+      "sourceUrl": "https://developers.cloudflare.com/workflows/build/workers-api/",
+      "quote": "step.waitForEvent(name"
+    },
+    {
+      "id": "C7",
+      "location": "faq1.a",
+      "text": "Workers AI executes models.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/",
+      "quote": "Run machine learning models, powered by serverless GPUs"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "bot-management-phan-biet-nguoi-va-bot",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "Cloudflare provides controls for automated traffic.",
+      "sourceUrl": "https://developers.cloudflare.com/bots/",
+      "quote": "Identify and mitigate automated traffic"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p1",
+      "text": "Turnstile validation runs on the server.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "validate Turnstile tokens on your server"
+    },
+    {
+      "id": "C3",
+      "location": "s2.p0",
+      "text": "Bot scores range from 1 to 99.",
+      "sourceUrl": "https://developers.cloudflare.com/bots/concepts/bot-score/",
+      "quote": "A bot score is a score from 1 to 99"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p1",
+      "text": "Bot classification combines detection methods.",
+      "sourceUrl": "https://developers.cloudflare.com/bots/concepts/bot-detection-engines/",
+      "quote": "multiple detection engines"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p1",
+      "text": "Bot Management for Enterprise is an add-on.",
+      "sourceUrl": "https://developers.cloudflare.com/bots/get-started/bot-management/",
+      "quote": "Bot Management for Enterprise is a paid add-on"
+    },
+    {
+      "id": "C6",
+      "location": "faq1.a",
+      "text": "Cloudflare verifies known bots and agents.",
+      "sourceUrl": "https://developers.cloudflare.com/bots/concepts/bot/verified-bots/",
+      "quote": "transparent about who it is and what it does"
+    }
+  ]
+}

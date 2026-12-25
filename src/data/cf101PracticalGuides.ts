@@ -23,17 +23,17 @@ export const basicConfigurationSections: PracticalGuideSection[] = [
     },
     docsPath: '/dns/manage-dns-records/',
     bullets: [
-      { text: { vi: 'Thêm bản ghi A/AAAA trỏ origin; bật Proxy (orange cloud) cho web traffic.', en: 'Add A/AAAA to origin; enable Proxy (orange cloud) for web traffic.' } },
-      { text: { vi: 'Khi proxy bật: dig/traceroute trả IP Cloudflare, origin IP được che.', en: 'With proxy on: lookups show Cloudflare IPs; origin is hidden.' } },
-      { text: { vi: 'Tắt proxy (gray cloud) → origin IP lộ — chỉ dùng khi cần DNS-only (mail, verify).', en: 'Gray cloud exposes origin IP — use for DNS-only cases (mail, verification).' } },
-      { text: { vi: 'Cloudflare terminate session phía user, mở session mới tới origin.', en: 'Cloudflare terminates the client session and opens a new one to origin.' } },
+      { text: { vi: 'Thêm bản ghi A/AAAA trỏ máy chủ gốc; bật Proxy (orange cloud) cho web lưu lượng.', en: 'Add A/AAAA to origin; enable Proxy (orange cloud) for web traffic.' } },
+      { text: { vi: 'Khi proxy bật: dig/traceroute trả IP Cloudflare, máy chủ gốc IP được che.', en: 'With proxy on: lookups show Cloudflare IPs; origin is hidden.' } },
+      { text: { vi: 'Tắt proxy (gray cloud) → máy chủ gốc IP lộ — chỉ dùng khi cần DNS-only (mail, verify).', en: 'Gray cloud exposes origin IP — use for DNS-only cases (mail, verification).' } },
+      { text: { vi: 'Cloudflare terminate phiên phía người dùng, mở phiên mới tới máy chủ gốc.', en: 'Cloudflare terminates the client session and opens a new one to origin.' } },
     ],
   },
   {
     id: 'ssl',
     title: { vi: 'Cấu hình TLS (SSL)', en: 'TLS (SSL) configuration' },
     summary: {
-      vi: 'Mã hóa user ↔ Cloudflare ↔ origin. Universal Certificate cover apex + một cấp subdomain (*.example.com).',
+      vi: 'Mã hóa người dùng ↔ Cloudflare ↔ máy chủ gốc. Universal Certificate cover apex + một cấp subdomain (*.example.com).',
       en: 'Encrypts user ↔ Cloudflare ↔ origin. Universal cert covers apex + one subdomain level.',
     },
     docsPath: '/ssl/edge-certificates/universal-ssl/',
@@ -61,7 +61,7 @@ export const basicConfigurationSections: PracticalGuideSection[] = [
       },
       {
         text: {
-          vi: 'Pro và Business: Cloudflare Managed Ruleset không bật sẵn và cần Pro trở lên. Vào Security → Settings, lọc Web application exploits, rồi bật Cloudflare managed ruleset. OWASP Core là tùy chọn và cũng cần Pro trở lên. Xem deployment settings rồi Save. Save không bật mọi rule. Sau khi bật, chỉ một phần rule chạy. Không override mọi rule sang Block.',
+          vi: 'Pro và Business: Cloudflare Managed Ruleset không bật sẵn và cần Pro trở lên. Vào Security → Settings, lọc Web ứng dụng exploits, rồi bật Cloudflare managed ruleset. OWASP Core là tùy chọn và cũng cần Pro trở lên. Xem deployment settings rồi Save. Save không bật mọi rule. Sau khi bật, chỉ một phần rule chạy. Không override mọi rule sang Block.',
           en: 'Pro and Business: the Cloudflare Managed Ruleset is not already on, and it needs Pro or above. Go to Security → Settings, filter by Web application exploits, then turn on Cloudflare managed ruleset. OWASP Core is optional and also needs Pro or above. Review the deployment settings, then Save. Save does not enable every rule. After you turn it on, only a subset of rules runs. Do not override every rule to Block.',
         },
       },
@@ -85,7 +85,7 @@ export const basicConfigurationSections: PracticalGuideSection[] = [
       },
       {
         text: {
-          vi: 'WAF chỉ thấy HTTP khi hostname đang proxied (đám mây cam). Không bật WAF trong cài đặt WordPress.',
+          vi: 'WAF chỉ thấy HTTP khi tên máy đang proxied (đám mây cam). Không bật WAF trong cài đặt WordPress.',
           en: 'WAF only sees HTTP when the hostname is proxied (orange cloud). Do not enable WAF inside WordPress settings.',
         },
       },
@@ -111,7 +111,7 @@ export const basicConfigurationSections: PracticalGuideSection[] = [
     id: 'cache-lab',
     title: { vi: 'Cache tuning (lab)', en: 'Cache tuning (lab)' },
     summary: {
-      vi: 'Cache Rules kiểm soát TTL, cache key, stale content — không cần sửa code origin.',
+      vi: 'Cache Rules kiểm soát TTL, cache key, stale content — không cần sửa code máy chủ gốc.',
       en: 'Cache Rules control TTL, cache keys, stale content — no origin code changes.',
     },
     docsPath: '/cache/how-to/cache-rules/',
@@ -126,14 +126,14 @@ export const basicConfigurationSections: PracticalGuideSection[] = [
     id: 'lb-lab',
     title: { vi: 'Load Balancer (lab)', en: 'Load Balancer (lab)' },
     summary: {
-      vi: 'Phân phối traffic qua nhiều origin, health monitor, failover.',
+      vi: 'Phân phối lưu lượng qua nhiều máy chủ gốc, health monitor, failover.',
       en: 'Distribute traffic across origins with health monitors and failover.',
     },
     docsPath: '/load-balancing/',
     bullets: [
-      { text: { vi: 'Tạo Load Balancer hostname (lb.example.com) + Origin Pool (nhiều IP).', en: 'Create LB hostname + origin pool with multiple endpoints.' } },
-      { text: { vi: 'Monitor kiểm tra health — pool tự loại origin down.', en: 'Monitors check health — pool removes failed origins.' } },
-      { text: { vi: 'Session Affinity (cookie + client IP) giữ user trên cùng origin.', en: 'Session Affinity (cookie + client IP) sticks users to one origin.' } },
+      { text: { vi: 'Tạo Load Balancer tên máy (lb.example.com) + Origin Pool (nhiều IP).', en: 'Create LB hostname + origin pool with multiple endpoints.' } },
+      { text: { vi: 'Monitor kiểm tra health — pool tự loại máy chủ gốc down.', en: 'Monitors check health — pool removes failed origins.' } },
+      { text: { vi: 'Session Affinity (cookie + client IP) giữ người dùng trên cùng máy chủ gốc.', en: 'Session Affinity (cookie + client IP) sticks users to one origin.' } },
     ],
   },
   {
@@ -145,7 +145,7 @@ export const basicConfigurationSections: PracticalGuideSection[] = [
     },
     docsPath: '/rules/transform/',
     bullets: [
-      { text: { vi: 'Transform rule: thêm X-Frame-Options: SAMEORIGIN cho mọi response.', en: 'Transform rule: add X-Frame-Options: SAMEORIGIN to all responses.' } },
+      { text: { vi: 'Transform rule: thêm X-Frame-Options: SAMEORIGIN cho mọi phản hồi.', en: 'Transform rule: add X-Frame-Options: SAMEORIGIN to all responses.' } },
       { text: { vi: 'Managed Transforms → “Add security headers” nhanh hơn rule thủ công.', en: 'Managed Transforms → “Add security headers” faster than manual rules.' } },
       { text: { vi: 'Xác minh bằng curl -I hoặc DevTools Network.', en: 'Verify with curl -I or DevTools Network.' } },
     ],
@@ -171,7 +171,7 @@ export const wafBestPractices: WafBestPractice[] = [
   },
   {
     id: 'bad-file-types',
-    title: { vi: 'Chặn file type nguy hiểm', en: 'Block dangerous file types' },
+    title: { vi: 'Chặn tệp type nguy hiểm', en: 'Block dangerous file types' },
     summary: {
       vi: 'Chặn URL chứa extension nguy hiểm (.sql, .bak, .env) có thể lộ database/config.',
       en: 'Block URLs with risky extensions (.sql, .bak, .env) that may leak data.',
@@ -179,9 +179,9 @@ export const wafBestPractices: WafBestPractice[] = [
   },
   {
     id: 'sensitive-files',
-    title: { vi: 'Chặn truy cập file nhạy cảm', en: 'Block sensitive file access' },
+    title: { vi: 'Chặn truy cập tệp nhạy cảm', en: 'Block sensitive file access' },
     summary: {
-      vi: 'Bảo vệ password files, secrets, backup paths khỏi bot và scanner.',
+      vi: 'Bảo vệ password tệp, secrets, backup paths khỏi bot và scanner.',
       en: 'Protect password files, secrets, and backup paths from bots and scanners.',
     },
   },
@@ -222,7 +222,7 @@ export const wafBestPractices: WafBestPractice[] = [
     id: 'hotlinking',
     title: { vi: 'Chặn image hotlinking', en: 'Stop image hotlinking' },
     summary: {
-      vi: 'Referer khác domain + path ảnh (.jpg, .png, .webp) → block hoặc dùng Hotlink Protection.',
+      vi: 'Referer khác tên miền + đường dẫn ảnh (.jpg, .png, .webp) → block hoặc dùng Hotlink Protection.',
       en: 'Foreign referer on image paths → block, or enable Hotlink Protection.',
     },
   },
@@ -246,7 +246,7 @@ export const wafBestPractices: WafBestPractice[] = [
     id: 'managed-ruleset',
     title: { vi: 'Ưu tiên Managed Ruleset', en: 'Prefer Managed Ruleset' },
     summary: {
-      vi: 'Cloudflare tự chặn traffic xấu (kể cả free plan) — không cần rule threat score thủ công.',
+      vi: 'Cloudflare tự chặn lưu lượng xấu (kể cả free plan) — không cần rule threat score thủ công.',
       en: 'Cloudflare blocks bad traffic automatically (including free plan) — skip manual threat-score rules.',
     },
   },

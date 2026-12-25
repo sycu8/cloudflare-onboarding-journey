@@ -35,7 +35,7 @@ export const CLOUDFLARE_ONE_PLANS_SOURCE_NOTE: LocalizedString = {
 };
 
 export const cloudflareOnePlansPageIntro: LocalizedString = {
-  vi: 'Cloudflare One (Zero Trust / SASE) có ba lớp billing trên trang chính thức: Free (≤50 user), Pay-as-you-go ($7/user/tháng, tự phục vụ), và Contract Plan (Enterprise — giá tùy chỉnh theo user/năm). Trang này tập trung so sánh Pay-as-you-go với Enterprise khi team vượt free tier hoặc cần DLP/CASB/email/SASE network đầy đủ. Lưu ý: Pay-as-you-go có SLA uptime nền tảng 100% nhưng không có SLA phản hồi hay xử lý support case — khách hàng có thể phải chờ rất lâu khi gặp sự cố.',
+  vi: 'Cloudflare One (Zero Trust / SASE) có ba lớp billing trên trang chính thức: Free (≤50 người dùng), Pay-as-you-go ($7/user/tháng, tự phục vụ), và Contract Plan (Enterprise — giá tùy chỉnh theo user/năm). Trang này tập trung so sánh Pay-as-you-go với Enterprise khi team vượt hạn mức miễn phí hoặc cần DLP/CASB/email/SASE network đầy đủ. Lưu ý: Pay-as-you-go có SLA uptime nền tảng 100% nhưng không có SLA phản hồi hay xử lý support case — khách hàng có thể phải chờ rất lâu khi gặp sự cố.',
   en: 'Cloudflare One (Zero Trust / SASE) has three billing tiers on the official page: Free (≤50 users), Pay-as-you-go ($7/user/month, self-serve), and Contract (Enterprise — custom annual pricing per user). This page focuses on Pay-as-you-go vs Enterprise when you outgrow Free or need full DLP/CASB/email/SASE networking. Note: Pay-as-you-go includes 100% platform uptime SLA but no support case response or resolution SLA — customers may wait a long time during incidents.',
 };
 
@@ -81,7 +81,7 @@ export const cloudflareOnePlanTierCards: {
     officialName: { vi: 'Free Plan', en: 'Free Plan' },
     tagline: { vi: 'POC & team nhỏ', en: 'POC & small teams' },
     typicalBuyer: {
-      vi: 'Team dưới 50 user hoặc proof-of-concept Enterprise trước khi cam kết hợp đồng.',
+      vi: 'Team dưới 50 người dùng hoặc proof-of-concept Enterprise trước khi cam kết hợp đồng.',
       en: 'Teams under 50 users or an Enterprise proof-of-concept before contract commitment.',
     },
     pricingHint: { vi: '$0', en: '$0' },
@@ -91,7 +91,7 @@ export const cloudflareOnePlanTierCards: {
     officialName: { vi: 'Pay-as-you-go', en: 'Pay-as-you-go' },
     tagline: { vi: 'SSE self-serve sau 50 user', en: 'Self-serve SSE beyond 50 users' },
     typicalBuyer: {
-      vi: 'Team >50 user cần ZTNA + SWG + DLP predefined, SLA uptime 100%, log 30 ngày — chấp nhận không có SLA phản hồi/xử lý support case (có thể chờ lâu).',
+      vi: 'Team >50 người dùng cần ZTNA + SWG + DLP predefined, SLA uptime 100%, log 30 ngày — chấp nhận không có SLA phản hồi/xử lý support case (có thể chờ lâu).',
       en: 'Teams over 50 users needing ZTNA + SWG + predefined DLP, 100% uptime SLA, and 30-day logs — accepting no support case response or resolution SLA (may wait a long time).',
     },
     pricingHint: { vi: '$7/user/tháng', en: '$7/user/month' },
@@ -105,7 +105,7 @@ export const cloudflareOnePlanTierCards: {
       en: 'Organizations deploying custom DLP, expanded CASB, email security, RBI, Logpush/SIEM, Magic WAN — needing contracts and Professional Services.',
     },
     pricingHint: {
-      vi: 'Giá tùy chỉnh / user / năm',
+      vi: 'Giá tùy chỉnh / người dùng / năm',
       en: 'Custom price / user / year',
     },
   },
@@ -119,7 +119,7 @@ export const cloudflareOneDecisionGuide: {
     title: { vi: 'Chọn Pay-as-you-go khi…', en: 'Choose Pay-as-you-go when…' },
     bullets: [
       {
-        vi: 'Bạn vượt 50 user trên Free nhưng vẫn self-serve được — chấp nhận chat/ticket không có SLA phản hồi hay xử lý case (có thể chờ rất lâu).',
+        vi: 'Bạn vượt 50 người dùng trên Free nhưng vẫn self-serve được — chấp nhận chat/ticket không có SLA phản hồi hay xử lý case (có thể chờ rất lâu).',
         en: 'You exceed 50 Free users but can stay self-serve — accepting chat/ticket with no case response or resolution SLA (may wait a long time).',
       },
       {
@@ -140,7 +140,7 @@ export const cloudflareOneDecisionGuide: {
         en: 'You need full-featured DLP (custom profiles), unlimited out-of-band CASB, email security, or RBI under contract.',
       },
       {
-        vi: 'Sự cố production cần phản hồi/xử lý theo severity — Pay-as-you-go không cam kết thời gian; Enterprise có SLA case trong hợp đồng.',
+        vi: 'Sự cố môi trường chính thức cần phản hồi/xử lý theo severity — Pay-as-you-go không cam kết thời gian; Enterprise có SLA case trong hợp đồng.',
         en: 'Production incidents need severity-based response and resolution — Pay-as-you-go has no time commitments; Enterprise includes case SLAs in contract.',
       },
       {

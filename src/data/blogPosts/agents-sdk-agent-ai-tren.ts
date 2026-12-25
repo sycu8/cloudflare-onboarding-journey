@@ -6,40 +6,40 @@ export const postAgentsSdkAgentAiTrenCloudflare: BlogPost = {
   date: '2026-09-02',
   topic: 'ai',
   level: 'intermediate',
-  readingMinutes: 9,
+  readingMinutes: 3,
   title: {
-    vi: 'AI Agents trên Cloudflare: hơn một lần gọi chatbot',
+    vi: 'Trợ lý AI nhớ cuộc trò chuyện và gọi công cụ ra sao?',
     en: 'AI Agents on Cloudflare: more than one chatbot call',
   },
   description: {
-    vi: 'Giải thích agent AI cần trí nhớ và công cụ, Agents SDK, Durable Objects và Workflows ở mức khái niệm — viết lại từ blog.cloudflare.com cho người học trung cấp.',
+    vi: 'Muốn trả lời câu sau, trợ lý phải nhớ đúng đơn hàng, kiểm tra người hỏi có quyền sửa và chờ xác nhận trước khi ghi thay đổi.',
     en: 'Explain why AI agents need memory and tools, the Agents SDK, and Durable Objects / Workflows at a concept level — rewritten from blog.cloudflare.com for intermediate learners.',
   },
   excerpt: {
-    vi: 'Chatbot một lần hỏi–đáp khác agent: agent nhớ ngữ cảnh, gọi API, chạy nhiều bước. Cloudflare gom Workers AI, Durable Objects và SDK để bạn build trên edge.',
+    vi: 'Khách hỏi “Đơn của tôi đến đâu rồi?” rồi nhắn tiếp “Đổi địa chỉ được không?”.',
     en: 'A one-shot Q&A chatbot differs from an agent: agents remember context, call APIs, and run multi-step flows. Cloudflare combines Workers AI, Durable Objects, and an SDK to build at the edge.',
   },
   keywords: {
-    vi: 'Cloudflare Agents SDK, AI agent edge, Durable Objects agent, Workers AI agent, học AI trung cấp',
+    vi: 'Cloudflare Agents SDK, trợ lý AI, Durable Objects, Workers AI, phân quyền công cụ',
     en: 'Cloudflare Agents SDK, edge AI agent, Durable Objects agent, Workers AI agent, intermediate AI learning',
   },
   sections: [
     {
       heading: {
-        vi: 'Agent khác chatbot “một câu một đáp” thế nào?',
+        vi: 'Một câu hỏi tiếp theo cần thêm thông tin gì?',
         en: 'How is an agent different from a one-shot chatbot?',
       },
       paragraphs: [
         {
-          vi: 'Chatbot đơn giản: người dùng gửi prompt → mô hình trả lời → hết phiên. Agent: cùng một “nhân vật” có thể nhớ vài lượt trước, quyết định gọi công cụ (tìm kiếm nội bộ, tạo ticket, đọc D1), và lặp “suy nghĩ → hành động → quan sát” cho đến khi hoàn thành nhiệm vụ.',
+          vi: 'Khách hỏi “Đơn của tôi đến đâu rồi?” rồi nhắn tiếp “Đổi địa chỉ được không?”. Muốn trả lời câu sau, trợ lý phải nhớ đúng đơn hàng, kiểm tra người hỏi có quyền sửa và chờ xác nhận trước khi ghi thay đổi.',
           en: 'A simple chatbot: user sends a prompt → model replies → session ends. An agent: the same “persona” may remember prior turns, decide to call tools (internal search, create a ticket, read D1), and loop “think → act → observe” until the task is done.',
         },
         {
-          vi: 'Các bài trên blog.cloudflare.com về agents nhấn mạnh inference (Workers AI) chỉ là một phần. Bạn cần state (trạng thái hội thoại), orchestration (điều phối bước), và guardrails (giới hạn tool) — giống nhân viên hỗ trợ thật cần sổ tay và quy trình, không chỉ miệng nói hay.',
+          vi: 'Mô hình có thể nhận ra khách muốn đổi địa chỉ. Để biết có còn đổi được hay không, ứng dụng cần hỏi hệ thống quản lý đơn hàng. Đây là lúc trợ lý cần một công cụ tra cứu.',
           en: 'Cloudflare Blog posts on agents stress that inference (Workers AI) is only one piece. You need state (conversation status), orchestration (step coordination), and guardrails (tool limits) — like a real support agent needs a playbook and process, not only eloquence.',
         },
         {
-          vi: 'Trên hub, lộ trình AI Security & Adoption đặt agents sau Workers AI và AI Gateway: trước hết gọi được mô hình an toàn, sau đó mới mở rộng thành agent có tool — tránh “agent tự do” gọi API nhạy cảm không kiểm soát.',
+          vi: 'Hãy bắt đầu với quyền đọc. Nếu khách chỉ hỏi về tình trạng giao hàng, trợ lý không cần quyền sửa địa chỉ hay hủy đơn.',
           en: 'On this hub, the AI Security & Adoption track places agents after Workers AI and AI Gateway: first call models safely, then expand into tool-using agents — avoiding an “autonomous” agent hitting sensitive APIs without control.',
         },
       ],
@@ -47,52 +47,52 @@ export const postAgentsSdkAgentAiTrenCloudflare: BlogPost = {
     },
     {
       heading: {
-        vi: 'Agents SDK và Durable Objects: trí nhớ gắn với một “phiên”',
+        vi: 'Giữ đúng ngữ cảnh khi khách nhắn lại',
         en: 'Agents SDK and Durable Objects: memory tied to a session',
       },
       paragraphs: [
         {
-          vi: 'Workers stateless — mỗi request có thể là máy khác. Agent cần chỗ lưu hội thoại và biến nội bộ ổn định. Durable Objects (DO) cung cấp một instance có tên (ví dụ theo `userId` hoặc `roomId`) chạy liên tục logic và lưu state trong cùng object đó.',
+          vi: 'Hai tin nhắn có thể do hai phiên Worker khác nhau xử lý. Với Agents SDK, bạn có thể gắn mỗi cuộc trò chuyện với một Durable Object và lưu mã đơn hàng đã xác minh ở đó.',
           en: 'Workers are stateless — each request may land on a different machine. Agents need a stable place for conversation and internal variables. Durable Objects (DO) provide a named instance (e.g. by `userId` or `roomId`) that runs logic and holds state in one place.',
         },
         {
-          vi: 'Agents SDK của Cloudflare bọc pattern phổ biến: class Agent kế thừa, hook `onRequest`, tích hợp Workers AI binding, định nghĩa tool mà mô hình được phép gọi. Bạn ít phải tự viết vòng lặp ReAct từ đầu — tập trung vào business rule và dữ liệu được phép đọc.',
+          vi: 'Khi có tin nhắn mới, máy chủ kiểm tra quyền của người gửi trước khi mở lại cuộc trò chuyện. Dữ liệu cần dùng lâu dài phải được ghi vào bộ lưu trữ vì bộ nhớ tạm có thể mất khi đối tượng ngừng chạy.',
           en: 'Cloudflare’s Agents SDK wraps common patterns: extend an Agent class, hook `onRequest`, wire Workers AI bindings, define tools the model may call. You write less of a raw ReAct loop — and focus on business rules and allowed data.',
         },
         {
-          vi: 'Hình dung: DO là “căn phòng” cho một cuộc chat; Workers AI là “bộ não” trong phòng; tool là “điện thoại nội bộ” chỉ gọi số đã whitelist. Không whitelist thì agent không được bấm số đó — dù mô hình muốn.',
+          vi: 'Hãy thử mở hai tài khoản ở hai cửa sổ. Nếu khách thứ hai hỏi “Đơn vừa rồi thì sao?”, trợ lý phải hỏi lại thay vì lấy mã đơn từ cửa sổ thứ nhất.',
           en: 'Picture it: the DO is a “room” for one chat; Workers AI is the “brain” in the room; tools are an “internal phone” that only dials whitelisted numbers. No whitelist — the agent cannot dial, even if the model wants to.',
         },
       ],
     },
     {
       heading: {
-        vi: 'Workflows và chuỗi bước dài: khi agent cần “quy trình”',
+        vi: 'Khi việc đổi địa chỉ cần người duyệt',
         en: 'Workflows and long chains: when agents need a “process”',
       },
       paragraphs: [
         {
-          vi: 'Một số tác vụ agent kéo dài phút hoặc giờ: duyệt tài liệu lớn, chờ phê duyệt người, retry API bên thứ ba. Workflows (khái niệm trên Developer Platform) giúp mô tả chuỗi bước durable — tách khỏi một HTTP request duy nhất — thay vì giữ connection mở hoặc mất state khi Worker timeout.',
+          vi: 'Đơn đã giao cho đơn vị vận chuyển có thể cần nhân viên xác nhận. Với Workflows, ứng dụng có thể ghi nhận đề nghị, chờ quyết định rồi thực hiện bước tiếp theo mà khách không phải giữ trang đang mở.',
           en: 'Some agent tasks last minutes or hours: reviewing large docs, waiting for human approval, retrying third-party APIs. Workflows (a Developer Platform concept) describe durable step chains — separate from a single HTTP request — instead of holding a connection open or losing state on Worker timeout.',
         },
         {
-          vi: 'Bạn không cần học Workflows ngày đầu. Thứ tự hợp lý: (1) gọi Workers AI từ Worker, (2) thêm AI Gateway để log và rate limit, (3) chuyển hội thoại vào Agent + DO, (4) khi flow phức tạp, xem Workflows. Blog.cloudflare.com thường publish tính năng theo lớp — hub giúp bạn không nhảy cóc.',
+          vi: 'Nếu dịch vụ vận chuyển phản hồi chậm, một lần thử lại có thể gửi yêu cầu đổi địa chỉ lần thứ hai. Dùng cùng một mã thao tác để hệ thống nhận ra yêu cầu đã xử lý.',
           en: 'You do not need Workflows on day one. A sensible order: (1) call Workers AI from a Worker, (2) add AI Gateway for logging and rate limits, (3) move conversation into Agent + DO, (4) when flows get complex, explore Workflows. blog.cloudflare.com often ships features in layers — the hub helps you avoid skipping steps.',
         },
       ],
     },
     {
       heading: {
-        vi: 'Bảo mật agent: tool scope, log và WAF cho endpoint public',
+        vi: 'Ai có quyền thay đổi đơn hàng?',
         en: 'Securing agents: tool scope, logs, and WAF for public endpoints',
       },
       paragraphs: [
         {
-          vi: 'Mỗi tool nên có mô tả rõ, tham số tối thiểu, và authorization kiểm tra identity trước khi đọc D1/KV. Log prompt và tool call qua AI Gateway (ẩn PII khi cần). Endpoint agent public (`/api/chat`) nên có WAF, rate limiting và — nếu có form — Turnstile cho hành vi bot.',
+          vi: 'Tách công cụ tra cứu khỏi công cụ cập nhật. Ngay trước khi ghi, máy chủ kiểm tra lại chủ đơn, trạng thái giao hàng và địa chỉ khách đã xác nhận. Chỉ lưu thông tin cần thiết để tra soát.',
           en: 'Each tool needs a clear description, minimal parameters, and authorization that checks identity before reading D1/KV. Log prompts and tool calls through AI Gateway (redact PII when needed). Public agent endpoints (`/api/chat`) deserve WAF, rate limiting, and — for forms — Turnstile against bots.',
         },
         {
-          vi: 'Câu hỏi tự kiểm tra trước khi ship: “Agent có thể gọi tool nào mà user hiện tại không được phép?” Nếu không chắc, thu hẹp tool list và thêm test. Đọc bài Workers AI và AI Gateway trên hub, rồi mở tag agents trên blog.cloudflare.com cho ví dụ SDK mới nhất.',
+          vi: 'Thử tình huống khách yêu cầu đổi địa chỉ của một đơn thuộc tài khoản khác. Kết quả đúng là hệ thống từ chối thao tác, giữ nguyên đơn và không tiết lộ địa chỉ hiện tại.',
           en: 'Pre-ship self-check: “Which tools can this agent call that the current user should not access?” If unsure, narrow the tool list and add tests. Read Workers AI and AI Gateway posts on this hub, then open the agents tag on blog.cloudflare.com for the latest SDK examples.',
         },
       ],
@@ -101,44 +101,41 @@ export const postAgentsSdkAgentAiTrenCloudflare: BlogPost = {
   faq: [
     {
       question: {
-        vi: 'Agents SDK có bắt buộc Durable Objects không?',
+        vi: 'Vì sao Agents SDK dùng Durable Objects?',
         en: 'Does the Agents SDK require Durable Objects?',
       },
       answer: {
-        vi: 'Pattern agent có state trên Cloudflare thường dùng Durable Objects để nhất quán phiên. Bạn có thể thử logic đơn giản stateless trước, nhưng hội thoại nhiều lượt thường cần DO.',
+        vi: 'Mỗi phiên bản của trợ lý có một nơi xử lý và lưu trạng thái riêng. Nhờ vậy, ứng dụng có thể tìm lại đúng cuộc trò chuyện khi khách quay về.',
         en: 'Stateful agent patterns on Cloudflare typically use Durable Objects for session consistency. You can prototype simple stateless logic first, but multi-turn chat usually needs DO.',
       },
     },
     {
       question: {
-        vi: 'Agent có thay thế Workers AI không?',
+        vi: 'Workers AI đảm nhiệm phần nào?',
         en: 'Do agents replace Workers AI?',
       },
       answer: {
-        vi: 'Không. Workers AI cung cấp inference. Agents SDK điều phối nhiều lần gọi mô hình, nhớ context và gọi tool. Chúng bổ sung nhau.',
+        vi: 'Workers AI chạy mô hình để xử lý câu hỏi. Mã ứng dụng và Agents SDK quản lý cuộc trò chuyện, các công cụ được phép gọi và kết quả trả về.',
         en: 'No. Workers AI provides inference. The Agents SDK orchestrates multiple model calls, memory, and tools. They complement each other.',
       },
     },
     {
       question: {
-        vi: 'AI Gateway có cần cho agent không?',
+        vi: 'Khi nào nên thêm AI Gateway?',
         en: 'Do you need AI Gateway for agents?',
       },
       answer: {
-        vi: 'Không bắt buộc cho prototype, nhưng production nên có: log, cache, rate limit và chính sách nhà cung cấp mô hình. Hub khuyên Gateway trước khi mở agent ra internet.',
+        vi: 'Khi cần theo dõi thời gian chờ, lỗi hoặc chi phí gọi mô hình, bạn có thể đưa các lượt gọi qua AI Gateway. Hãy xem lại chế độ ghi nhật ký trước khi dùng dữ liệu đơn hàng thật.',
         en: 'Not mandatory for a prototype, but production should use it: logs, cache, rate limits, and provider policies. The hub recommends Gateway before exposing agents to the internet.',
       },
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Agents topics',
-      href: 'https://blog.cloudflare.com/tag/agents/',
-    },
-    {
-      title: 'Powering the agents: Workers AI large models (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/workers-ai-large-models/',
-    },
+    { title: 'Agents · Build Agents on Cloudflare', href: 'https://developers.cloudflare.com/agents/' },
+    { title: 'Agents · What are agents?', href: 'https://developers.cloudflare.com/agents/concepts/what-are-agents/' },
+    { title: 'Workflows · Cloudflare Workflows', href: 'https://developers.cloudflare.com/workflows/' },
+    { title: 'Workflows · Workers API', href: 'https://developers.cloudflare.com/workflows/build/workers-api/' },
+    { title: 'Workers AI · Cloudflare Workers AI', href: 'https://developers.cloudflare.com/workers-ai/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['agents', 'workers-ai', 'durable-objects'],
@@ -149,10 +146,10 @@ export const postAgentsSdkAgentAiTrenCloudflare: BlogPost = {
   ],
   hubLinks: [
     { href: '/products/agents/', label: { vi: 'Agents (trang sản phẩm)', en: 'Agents (product page)' } },
-    { href: '/products/workers-ai/', label: { vi: 'Workers AI — inference cho agent', en: 'Workers AI — inference for agents' } },
-    { href: '/products/ai-gateway/', label: { vi: 'AI Gateway — log và kiểm soát', en: 'AI Gateway — logging and control' } },
+    { href: '/products/workers-ai/', label: { vi: 'Chạy mô hình với Workers AI', en: 'Workers AI — inference for agents' } },
+    { href: '/products/ai-gateway/', label: { vi: 'Theo dõi lượt gọi với AI Gateway', en: 'AI Gateway — logging and control' } },
     { href: '/tracks/ai-security-adoption/', label: { vi: 'Lộ trình AI Security & Adoption', en: 'AI Security & Adoption track' } },
-    { href: '/use-cases/govern-enterprise-ai/', label: { vi: 'Use case: quản trị AI', en: 'Use case: govern AI' } },
+    { href: '/use-cases/govern-enterprise-ai/', label: { vi: 'Quản lý việc dùng AI trong doanh nghiệp', en: 'Use case: govern AI' } },
   ],
   diagramSlugs: ['ai-composable', 'ai-multivendor-observability-control'],
 };

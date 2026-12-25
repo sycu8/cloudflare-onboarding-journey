@@ -11,19 +11,19 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
   level: 'entry',
   readingMinutes: 2,
   title: {
-    vi: 'Tùy chọn nâng cao cho người mới',
+    vi: 'Phòng chờ giúp gì trong giờ mở bán?',
     en: 'Advanced options An introduction for beginners',
   },
   description: {
-    vi: 'Khách hàng Advanced Waiting Room có thể chỉ định nhiều kết hợp hostname và path cho cùng một zone.',
+    vi: 'Waiting Room điều tiết lượng khách được vào ứng dụng. Muốn đặt ngưỡng phù hợp, hãy đo xem hệ thống có thể phục vụ bao nhiêu người cùng lúc.',
     en: 'Advanced Waiting Room customers can also specify multiple hostname and path combinations for the same zone.',
   },
   excerpt: {
-    vi: 'Hãy viết ra điều bạn muốn request hoặc response thay đổi, thử trên một hostname để kiểm tra, rồi so kết quả với ghi chú của bạn.',
+    vi: 'Hàng nghìn khách cùng vào trang bán vé trong vài phút đầu.',
     en: 'Write down what you want the request or the response to do, try it on a test hostname, and compare the result with your notes.',
   },
   keywords: {
-    vi: 'waiting room, cloudflare, bảo vệ traffic, stampede, flash sale',
+    vi: 'waiting room, cloudflare, bảo vệ lưu lượng, stampede, flash sale',
     en: 'waiting room, cloudflare, traffic protection, stampede, flash sale',
   },
   sections: [
@@ -34,11 +34,11 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Khách hàng Advanced Waiting Room có thể chỉ định nhiều kết hợp hostname và path cho cùng một zone.',
+          vi: 'Hàng nghìn khách cùng vào trang bán vé trong vài phút đầu. Waiting Room điều tiết lượng khách được vào ứng dụng. Muốn đặt ngưỡng phù hợp, hãy đo xem hệ thống có thể phục vụ bao nhiêu người cùng lúc.',
           en: 'Advanced Waiting Room customers can also specify multiple hostname and path combinations for the same zone.',
         },
         {
-          vi: 'Bạn có thể thêm các hostname bổ sung trong cùng một phòng chờ, miễn là chúng thuộc cùng một zone.',
+          vi: 'Bạn có thể thêm các tên máy bổ sung trong cùng một phòng chờ, miễn là chúng thuộc cùng một zone.',
           en: 'Additional hostnames can be added to the same waiting room as long as they belong to the same zone, simplifying management.',
         },
       ],
@@ -50,7 +50,7 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
       },
       paragraphs: [
         {
-          vi: '• Khi cấu hình **Path** cho phòng chờ, chú ý tới các sub‑path tiềm năng để không vô tình đưa quá nhiều lưu lượng vào hàng đợi.',
+          vi: '• Khi cấu hình **Path** cho phòng chờ, chú ý tới các sub‑đường dẫn tiềm năng để không vô tình đưa quá nhiều lưu lượng vào hàng đợi.',
           en: '• When configuring the **Path** for a waiting room, pay attention to potential sub‑paths so you don’t unintentionally queue excess traffic.',
         },
         {
@@ -74,15 +74,15 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Bạn có thể mở rộng phạm vi bảo vệ bằng cách thêm nhiều hostname và path vào cùng một phòng chờ. Điều này giúp giảm số lượng phòng chờ cần quản lý và duy trì một trải nghiệm nhất quán cho người dùng.',
+          vi: 'Bạn có thể mở rộng phạm vi bảo vệ bằng cách thêm nhiều tên máy và đường dẫn vào cùng một phòng chờ. Điều này giúp giảm số lượng phòng chờ cần quản lý và duy trì một trải nghiệm nhất quán cho người dùng.',
           en: 'You can broaden protection by adding multiple hostnames and paths to a single waiting room. This reduces the number of rooms you need to manage while keeping a consistent user experience.',
         },
         {
-          vi: 'Khi thêm các hostname, hãy chắc chắn rằng chúng thuộc cùng một zone để tránh lỗi cấu hình.',
+          vi: 'Khi thêm các tên máy, hãy chắc chắn rằng chúng thuộc cùng một zone để tránh lỗi cấu hình.',
           en: 'When adding hostnames, make sure they belong to the same zone to avoid configuration errors.',
         },
         {
-          vi: 'Lưu ý rằng phòng chờ sẽ được kích hoạt cho **tất cả các sub‑path** của path đã chỉ định, vì vậy hãy cân nhắc phạm vi để không vô tình đưa các tài nguyên không cần thiết vào hàng đợi.',
+          vi: 'Lưu ý rằng phòng chờ sẽ được kích hoạt cho **tất cả các sub‑đường dẫn** của đường dẫn đã chỉ định, vì vậy hãy cân nhắc phạm vi để không vô tình đưa các tài nguyên không cần thiết vào hàng đợi.',
           en: 'Remember that the waiting room is enabled for **all sub‑paths** of the specified path, so consider the scope to avoid unintentionally queuing resources that don’t need it.',
         },
       ],
@@ -106,7 +106,7 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
           en: 'Keep this habit whenever you edit a live page: make a note, try it, compare, and only then let visitors see it.',
         },
         {
-          vi: 'Dùng một hostname dành cho việc kiểm tra.',
+          vi: 'Dùng một tên máy dành cho việc kiểm tra.',
           en: 'Use a hostname that is meant for tests.',
         },
         {
@@ -130,11 +130,11 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Nếu bạn mới bắt đầu, hãy đọc phần "Tùy chọn nâng cao" để hiểu cách cấu hình nhiều hostname và path. Sau đó, áp dụng các thực tiễn tốt nhất ở trên để tối ưu hoá trải nghiệm người dùng và bảo vệ nguồn gốc của bạn.',
+          vi: 'Nếu bạn mới bắt đầu, hãy đọc phần "Tùy chọn nâng cao" để hiểu cách cấu hình nhiều tên máy và đường dẫn. Sau đó, áp dụng các thực tiễn tốt nhất ở trên để tối ưu hoá trải nghiệm người dùng và bảo vệ nguồn gốc của bạn.',
           en: 'If you are new, start with the "Advanced options" section to learn how to configure multiple hostnames and paths. Then apply the best practices above to optimise user experience and protect your origin.',
         },
         {
-          vi: 'Sau khi cấu hình xong, hãy kiểm tra lại bằng cách truy cập các hostname và path đã thêm để xác nhận rằng chúng đều được đưa vào hàng đợi đúng cách.',
+          vi: 'Sau khi cấu hình xong, hãy kiểm tra lại bằng cách truy cập các tên máy và đường dẫn đã thêm để xác nhận rằng chúng đều được đưa vào hàng đợi đúng cách.',
           en: 'After configuration, verify by visiting each added hostname and path to confirm they are correctly queued.',
         },
         {
@@ -177,22 +177,10 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/plans/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/get-started/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/reference/best-practices/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/reference/configuration-settings/',
-    },
+    { title: 'Waiting Room · Cloudflare Waiting Room', href: 'https://developers.cloudflare.com/waiting-room/' },
+    { title: 'Waiting Room · Plans', href: 'https://developers.cloudflare.com/waiting-room/plans/' },
+    { title: 'Waiting Room · Best practices', href: 'https://developers.cloudflare.com/waiting-room/reference/best-practices/' },
+    { title: 'Waiting Room · Configuration settings', href: 'https://developers.cloudflare.com/waiting-room/reference/configuration-settings/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: [

@@ -121,7 +121,7 @@ export function validateScope(host: string, path: string, subtree = false) {
     /^\d+$/.test(host.split('.').at(-1)!)
   )
     return t(
-      'Nhập hostname đầy đủ, không gồm giao thức, cổng hoặc đường dẫn.',
+      'Nhập tên máy đầy đủ, không gồm giao thức, cổng hoặc đường dẫn.',
       'Use a full hostname without a scheme, port or path.',
     );
   if (

@@ -5,7 +5,7 @@ export const labChrome = {
   labsIndex: { vi: 'Developer Labs', en: 'Developer Labs', km: 'Developer Labs' },
   startWorkers: { vi: 'Bắt đầu từ Workers', en: 'Start with Workers', km: 'ចាប់ផ្តើមពី Workers' },
   startLab1: { vi: 'Bắt đầu lab 1', en: 'Start lab 1', km: 'ចាប់ផ្តើម lab 1' },
-  openOnHub: { vi: 'Mở lab trên hub', en: 'Open labs on this hub', km: 'បើក lab នៅលើ hub នេះ' },
+  openOnHub: { vi: 'Mở lab trên trang này', en: 'Open labs on this hub', km: 'បើក lab នៅលើ hub នេះ' },
   fitsPath: { vi: 'Ghép với lộ trình hub', en: 'Fits this hub path', km: 'សមនឹងផ្លូវ hub នេះ' },
   prerequisites: { vi: 'Cần trước', en: 'Prerequisites', km: 'តម្រូវការជាមុន' },
   objectives: { vi: 'Bạn sẽ làm được', en: 'Learning objectives', km: 'គោលបំណងសិក្សា' },
@@ -33,7 +33,7 @@ export const labChrome = {
     km: 'Developer Labs · Developer Platform',
   },
   indexDesc: {
-    vi: '23 bài lab guided từ labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — đọc và làm ngay trên hub.',
+    vi: '23 bài thực hành guided từ labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — đọc và làm ngay trên trang này.',
     en: '23 guided labs from labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — follow them on this hub.',
     km: 'Lab guided 23 ពី labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — អាន និងធ្វើនៅលើ hub នេះ។',
   },

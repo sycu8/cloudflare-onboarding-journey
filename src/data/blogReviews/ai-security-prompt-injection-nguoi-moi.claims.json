@@ -1,0 +1,47 @@
+{
+  "slug": "ai-security-prompt-injection-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "AI Security for Apps detects attempted prompt injection.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/detections/ai-security-for-apps/prompt-injection/",
+      "quote": "when a prompt injection attempt is detected"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "AI Security for Apps detects attempted prompt injection.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/detections/ai-security-for-apps/prompt-injection/",
+      "quote": "when a prompt injection attempt is detected"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p2",
+      "text": "LLM applications have input-specific risks.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/detections/ai-security-for-apps/",
+      "quote": "threats specific to how LLMs process input"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p1",
+      "text": "Gateway Guardrails inspects traffic to model providers.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/features/guardrails/",
+      "quote": "checks traffic between your application and your model providers"
+    },
+    {
+      "id": "C5",
+      "location": "faq1.a",
+      "text": "Gateway Guardrails inspects traffic to model providers.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/features/guardrails/",
+      "quote": "checks traffic between your application and your model providers"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p1",
+      "text": "Input and output may appear in gateway logs.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+      "quote": "Each log can include the prompt, response"
+    }
+  ]
+}

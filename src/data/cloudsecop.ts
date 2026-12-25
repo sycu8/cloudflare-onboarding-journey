@@ -40,7 +40,7 @@ export const cloudsecopSeries: CloudsecopSeries[] = [
       en: 'Cloudflare Developer Platform Handbook',
     },
     description: {
-      vi: '20 bài từ Workers runtime tới migration AWS — viết từ kinh nghiệm vận hành blog production trên stack Cloudflare.',
+      vi: '20 bài từ Workers runtime tới migration AWS — viết từ kinh nghiệm vận hành blog môi trường chính thức trên stack Cloudflare.',
       en: '20 posts from Workers runtime to AWS migration — written from running a production blog on Cloudflare.',
     },
     href: 'https://cloudsecop.net/series/cloudflare-developer/',
@@ -51,7 +51,7 @@ export const cloudsecopSeries: CloudsecopSeries[] = [
     id: 'cloudflare-one-handbook',
     title: { vi: 'Cloudflare One Handbook', en: 'Cloudflare One Handbook' },
     description: {
-      vi: '20 bài Zero Trust / SASE: Access, Gateway, Tunnel, WARP, DLP, CASB, Email Security — context triển khai doanh nghiệp.',
+      vi: '20 bài Zero Trust / SASE: Access, Gateway, Tunnel, WARP, DLP, CASB, Email Security — ngữ cảnh triển khai doanh nghiệp.',
       en: '20 Zero Trust / SASE posts: Access, Gateway, Tunnel, WARP, DLP, CASB, Email Security — enterprise deployment context.',
     },
     href: 'https://cloudsecop.net/series/cloudflare-one/',
@@ -66,11 +66,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'cloudflare-developer-platform-la-gi',
     title: {
-      vi: 'Cloudflare developer platform là gì, và vì sao khác Lambda',
+      vi: 'Cloudflare lập trình viên platform là gì, và vì sao khác Lambda',
       en: 'What the Cloudflare developer platform is — and why it differs from Lambda',
     },
     excerpt: {
-      vi: 'Mental model đầu tiên: Workers, D1, R2, KV, Queues, DOs, Workers AI, Vectorize — nền tảng edge-native so với Lambda.',
+      vi: 'Mental mô hình đầu tiên: Workers, D1, R2, KV, Queues, DOs, Workers AI, Vectorize — nền tảng edge-native so với Lambda.',
       en: 'First mental model: Workers, D1, R2, KV, Queues, DOs, Workers AI, Vectorize — edge-native vs Lambda.',
     },
     readMinutes: 9,
@@ -98,11 +98,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'mental-model-3-binding',
     title: {
-      vi: 'Mental model 3 tầng binding: Request, Identity, Storage',
+      vi: 'Mental mô hình 3 tầng binding: Request, Identity, Storage',
       en: 'The 3-binding mental model: Request, Identity, Storage',
     },
     excerpt: {
-      vi: 'Khung chọn storage đúng cho mọi Worker — áp dụng trực tiếp lên app production.',
+      vi: 'Khung chọn lưu trữ đúng cho mọi Worker — áp dụng trực tiếp lên ứng dụng môi trường chính thức.',
       en: 'A frame for picking the right storage on every Worker — applied to a live app.',
     },
     readMinutes: 8,
@@ -114,7 +114,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'wrangler-miniflare-dev-loop',
     title: {
-      vi: 'Wrangler và Miniflare dev loop: từ init tới deploy trong 30 phút',
+      vi: 'Wrangler và Miniflare dev loop: từ init tới triển khai trong 30 phút',
       en: 'Wrangler + Miniflare dev loop: init to deploy in 30 minutes',
     },
     excerpt: {
@@ -131,7 +131,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'kv-deep-dive',
     title: { vi: 'KV deep-dive: cache toàn cầu, eventual consistency, vs D1', en: 'KV deep-dive: global cache, consistency, vs D1' },
     excerpt: {
-      vi: '5 pattern đúng, 3 anti-pattern, gotcha consistency khi dùng KV ở production.',
+      vi: '5 pattern đúng, 3 anti-pattern, gotcha consistency khi dùng KV ở môi trường chính thức.',
       en: 'Five good patterns, three anti-patterns, and real consistency gotchas.',
     },
     readMinutes: 6,
@@ -142,9 +142,9 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   },
   {
     slug: 'd1-production-patterns',
-    title: { vi: 'D1 trong production: primary-replica, batch, và 7 gotcha', en: 'D1 in production: primary-replica, batch, 7 gotchas' },
+    title: { vi: 'D1 trong môi trường chính thức: primary-replica, batch, và 7 gotcha', en: 'D1 in production: primary-replica, batch, 7 gotchas' },
     excerpt: {
-      vi: 'Sessions API, 5 query method, migration an toàn — bài học từ vận hành D1 thật.',
+      vi: 'Sessions API, 5 truy vấn method, migration an toàn — bài học từ vận hành D1 thật.',
       en: 'Sessions API, five query methods, safe migrations — lessons from real D1 ops.',
     },
     readMinutes: 6,
@@ -155,7 +155,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   },
   {
     slug: 'r2-object-storage',
-    title: { vi: 'R2 object storage: S3-compat, egress free, và 4 access pattern', en: 'R2: S3-compat, zero egress, four access patterns' },
+    title: { vi: 'R2 kho lưu trữ đối tượng: S3-compat, egress free, và 4 access pattern', en: 'R2: S3-compat, zero egress, four access patterns' },
     excerpt: {
       vi: 'So sánh R2 vs S3, migration, gotcha consistency và lifecycle.',
       en: 'R2 vs S3, migration, consistency and lifecycle gotchas.',
@@ -169,7 +169,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'queues-durable-objects',
     title: {
-      vi: 'Queues và Durable Objects: async messaging và single-writer state',
+      vi: 'Queues và Durable Objects: async messaging và single-writer trạng thái',
       en: 'Queues and Durable Objects: async messaging and single-writer state',
     },
     excerpt: {
@@ -228,7 +228,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'ci-cd-wrangler-github-actions',
     title: { vi: 'CI/CD với Wrangler + GitHub Actions: pipeline, smoke test', en: 'CI/CD with Wrangler + GitHub Actions' },
     excerpt: {
-      vi: 'test → build → deploy → smoke, 19 assertion, rollback 10 giây — full workflow file.',
+      vi: 'test → build → deploy → smoke, 19 assertion, khôi phục cấu hình cũ 10 giây — full workflow tệp.',
       en: 'test → build → deploy → smoke, 19 assertions, 10-second rollback.',
     },
     readMinutes: 9,
@@ -285,7 +285,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'stream-images-media',
     title: {
-      vi: 'Stream và Images: media pipeline ở edge, khi nào dùng product nào',
+      vi: 'Stream và Images: media pipeline tại điểm biên, khi nào dùng product nào',
       en: 'Stream and Images: edge media pipelines',
     },
     excerpt: {
@@ -305,7 +305,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
       en: 'Worker observability: Logs, Tail Workers, Analytics',
     },
     excerpt: {
-      vi: '4 tầng: Workers Logs, Tail, Logpush, Analytics Engine — debug production.',
+      vi: '4 tầng: Workers Logs, Tail, Logpush, Analytics Engine — tìm lỗi môi trường chính thức.',
       en: 'Four layers: Workers Logs, Tail, Logpush, Analytics Engine — production debugging.',
     },
     readMinutes: 9,
@@ -333,11 +333,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'cost-model-production',
     title: {
-      vi: 'Cost model Cloudflare Developer Platform: tier, so sánh AWS',
+      vi: 'Cost mô hình Cloudflare Developer Platform: tier, so sánh AWS',
       en: 'Cloudflare Developer Platform cost model vs AWS',
     },
     excerpt: {
-      vi: 'Pricing từng primitive, breakpoint, 3 scenario: blog, SaaS 10k user, 100M req/tháng.',
+      vi: 'Pricing từng primitive, breakpoint, 3 scenario: blog, SaaS 10k người dùng, 100M req/tháng.',
       en: 'Per-primitive pricing, breakpoints, blog / 10k-user SaaS / 100M req scenarios.',
     },
     readMinutes: 11,
@@ -353,7 +353,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
       en: 'Migrating AWS/Vercel to Cloudflare: a real playbook',
     },
     excerpt: {
-      vi: 'Mapping primitive, 3 chiến lược, cutover, rollback, 10 pitfall từ migration thật.',
+      vi: 'Mapping primitive, 3 chiến lược, cutover, khôi phục cấu hình cũ, 10 pitfall từ migration thật.',
       en: 'Primitive mapping, three strategies, cutover, rollback, ten real pitfalls.',
     },
     readMinutes: 10,
@@ -367,7 +367,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'cloudflare-one-la-gi',
     title: { vi: 'Cloudflare One là gì, và vì sao SASE quan trọng', en: 'What Cloudflare One is — and why SASE matters' },
     excerpt: {
-      vi: '6 nhóm capability, so sánh Zscaler/Netskope, mental model trước triển khai.',
+      vi: '6 nhóm capability, so sánh Zscaler/Netskope, mental mô hình trước triển khai.',
       en: 'Six capability groups, vs Zscaler/Netskope, mental model before deployment.',
     },
     readMinutes: 25,
@@ -395,11 +395,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'mental-model-client-identity-policy-resource',
     title: {
-      vi: 'Mental model 4 tầng: Client, Identity, Policy, Resource',
+      vi: 'Mental mô hình 4 tầng: Client, Identity, Policy, Resource',
       en: 'Four-layer mental model: Client, Identity, Policy, Resource',
     },
     excerpt: {
-      vi: 'Mọi request Zero Trust đi qua 4 tầng — framework triển khai và truy nguyên.',
+      vi: 'Mọi yêu cầu Zero Trust đi qua 4 tầng — framework triển khai và truy nguyên.',
       en: 'Every Zero Trust request crosses four layers — deploy and troubleshoot framework.',
     },
     readMinutes: 17,
@@ -412,7 +412,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'cloudflare-access-ztna-co-ban',
     title: { vi: 'Cloudflare Access: ZTNA cơ bản trong 30 phút', en: 'Cloudflare Access: ZTNA basics in 30 minutes' },
     excerpt: {
-      vi: '5 bước: app, IdP, policy, Tunnel, test — thay VPN cho app nội bộ.',
+      vi: '5 bước: ứng dụng, IdP, chính sách, Tunnel, test — thay VPN cho ứng dụng nội bộ.',
       en: 'Five steps: app, IdP, policy, Tunnel, test — VPN replacement for internal apps.',
     },
     readMinutes: 16,
@@ -425,7 +425,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'identity-provider-integration',
     title: { vi: 'Integrate IdP: Okta, Entra ID, Google Workspace, SAML generic', en: 'Integrating IdPs with Access' },
     excerpt: {
-      vi: 'OIDC vs SAML, group claim, multi-IdP, checklist trước production.',
+      vi: 'OIDC vs SAML, group claim, multi-IdP, danh sách kiểm tra trước môi trường chính thức.',
       en: 'OIDC vs SAML, group claims, multi-IdP, pre-production checklist.',
     },
     readMinutes: 17,
@@ -437,7 +437,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'service-tokens-mtls-cho-non-human',
     title: {
-      vi: 'Service tokens và mTLS: authentication cho CI/CD, bot, device',
+      vi: 'Service tokens và mTLS: authentication cho CI/CD, bot, thiết bị',
       en: 'Service tokens and mTLS for non-human clients',
     },
     excerpt: {
@@ -478,9 +478,9 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   },
   {
     slug: 'warp-client-va-device-enrollment',
-    title: { vi: 'WARP client và device enrollment flow', en: 'WARP client and device enrollment' },
+    title: { vi: 'WARP client và thiết bị enrollment flow', en: 'WARP client and device enrollment' },
     excerpt: {
-      vi: 'Split tunnel, posture, MDM deploy, truy nguyên 6 trường hợp thường gặp.',
+      vi: 'Split tunnel, posture, MDM triển khai, truy nguyên 6 trường hợp thường gặp.',
       en: 'Split tunnel, posture, MDM rollout, six common troubleshooting cases.',
     },
     readMinutes: 14,
@@ -491,7 +491,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   },
   {
     slug: 'magic-wan-va-bgp-over-gre',
-    title: { vi: 'Cloudflare WAN (Magic WAN): kết nối site và cloud qua Cloudflare backbone', en: 'Cloudflare WAN (Magic WAN): site and cloud connectivity' },
+    title: { vi: 'Cloudflare WAN (Magic WAN): kết nối website và cloud qua Cloudflare backbone', en: 'Cloudflare WAN (Magic WAN): site and cloud connectivity' },
     excerpt: {
       vi: 'IPsec, GRE, CNI, BGP — thay SD-WAN/MPLS, Cloudflare Network Firewall (Magic Firewall).',
       en: 'IPsec, GRE, CNI, BGP — SD-WAN/MPLS replacement, Cloudflare Network Firewall (Magic Firewall).',
@@ -533,9 +533,9 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   },
   {
     slug: 'network-policy-l4-non-http',
-    title: { vi: 'Network policy L4: chặn non-HTTP, DoH bypass và app rule', en: 'L4 network policies and DoH bypass' },
+    title: { vi: 'Network chính sách L4: chặn non-HTTP, DoH bypass và ứng dụng rule', en: 'L4 network policies and DoH bypass' },
     excerpt: {
-      vi: 'Chặn SSH/RDP/SMTP, DoH bypass, app rule SaaS — playbook siết chặt.',
+      vi: 'Chặn SSH/RDP/SMTP, DoH bypass, ứng dụng rule SaaS — playbook siết chặt.',
       en: 'Block SSH/RDP/SMTP, DoH bypass, SaaS app rules — tightening playbook.',
     },
     readMinutes: 15,
@@ -561,7 +561,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'dex-digital-experience-monitoring',
     title: { vi: 'DEX: Digital Experience Monitoring và proactive SLO', en: 'DEX and proactive SLOs' },
     excerpt: {
-      vi: 'Chẩn đoán DNS/TCP/TLS/TTFB khi control plane UP nhưng user chậm.',
+      vi: 'Chẩn đoán DNS/TCP/TLS/TTFB khi control plane UP nhưng người dùng chậm.',
       en: 'DNS/TCP/TLS/TTFB diagnosis when the control plane is up but users are slow.',
     },
     readMinutes: 15,
@@ -573,7 +573,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'device-posture-continuous-verification',
     title: {
-      vi: 'Device posture và continuous verification mọi request',
+      vi: 'Device posture và continuous verification mọi yêu cầu',
       en: 'Device posture and continuous verification',
     },
     excerpt: {
@@ -620,7 +620,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   },
   {
     slug: 'dlp-data-loss-prevention-deep-dive',
-    title: { vi: 'DLP: pattern, classification và 55% false positive', en: 'DLP: patterns, classification, false positives' },
+    title: { vi: 'DLP: pattern, classification và 55% trường hợp chặn nhầm', en: 'DLP: patterns, classification, false positives' },
     excerpt: {
       vi: 'Tinh chỉnh FP 55% → 3%, profile CCCD Việt Nam, Gateway vs CASB API.',
       en: 'Tuning FP from 55% to 3%, Vietnam CCCD profile, Gateway vs CASB API.',
@@ -662,11 +662,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'cloudflare-agents-production-patterns',
     title: {
-      vi: 'cloudflare/agents trên Workers + Durable Objects — production patterns',
+      vi: 'cloudflare/agents trên Workers + Durable Objects — môi trường chính thức patterns',
       en: 'cloudflare/agents on Workers + Durable Objects',
     },
     excerpt: {
-      vi: 'Hibernation, tool calling, multi-agent WebSocket, schedule() — ~$0.04/agent/tháng.',
+      vi: 'Hibernation, công cụ calling, multi-agent WebSocket, schedule() — ~$0.04/agent/tháng.',
       en: 'Hibernation, tool calling, multi-agent WebSocket, schedule() — ~$0.04/agent/month.',
     },
     readMinutes: 7,
@@ -746,11 +746,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'lol-html-streaming-rewriter',
     title: {
-      vi: 'lol-html: streaming HTML rewriter trên Workers — 3 production patterns',
+      vi: 'lol-html: streaming HTML rewriter trên Workers — 3 môi trường chính thức patterns',
       en: 'lol-html streaming HTML rewriter on Workers',
     },
     excerpt: {
-      vi: 'CSP nonce per request, rewrite analytics URL, A/B inject tại edge.',
+      vi: 'CSP nonce per yêu cầu, rewrite analytics URL, A/B inject tại điểm biên.',
       en: 'Per-request CSP nonce, analytics URL rewrite, A/B inject at the edge.',
     },
     readMinutes: 7,
@@ -760,11 +760,11 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'bedrock-workers-oidc-case-study',
     title: {
-      vi: 'Bedrock từ Workers qua OIDC federation — case study production',
+      vi: 'Bedrock từ Workers qua OIDC federation — case study môi trường chính thức',
       en: 'Bedrock from Workers via OIDC federation — production case study',
     },
     excerpt: {
-      vi: 'RS256 JWT → STS AssumeRoleWithWebIdentity → Bedrock — số liệu latency thực.',
+      vi: 'RS256 JWT → STS AssumeRoleWithWebIdentity → Bedrock — số liệu độ trễ thực.',
       en: 'RS256 JWT → STS AssumeRoleWithWebIdentity → Bedrock — real latency numbers.',
     },
     readMinutes: 9,
@@ -792,7 +792,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
       en: 'Cloudflare Access vs AWS IAM Identity Center',
     },
     excerpt: {
-      vi: 'Pattern thực dụng: Okta/Entra SSO cả hai, SCIM, per-app policy.',
+      vi: 'Pattern thực dụng: Okta/Entra SSO cả hai, SCIM, per-app chính sách.',
       en: 'Pragmatic pattern: Okta/Entra SSO to both, SCIM, per-app policies.',
     },
     readMinutes: 8,
@@ -803,7 +803,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
     slug: 'zero-trust-notes',
     title: { vi: 'Ghi chép sau 3 tháng triển khai Zero Trust', en: 'Notes after 3 months of Zero Trust rollout' },
     excerpt: {
-      vi: 'Điều hiệu quả, không như kỳ vọng, bài học vận hành hàng ngàn user.',
+      vi: 'Điều hiệu quả, không như kỳ vọng, bài học vận hành hàng ngàn người dùng.',
       en: 'What worked, what did not, ops lessons at thousands of users.',
     },
     readMinutes: 18,
@@ -841,7 +841,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
   {
     slug: 'flan-vulnerability-scanner',
     title: {
-      vi: 'Flan: vulnerability scanner Cloudflare dùng trong production',
+      vi: 'Flan: vulnerability scanner Cloudflare dùng trong môi trường chính thức',
       en: 'Flan: Cloudflare’s production vulnerability scanner',
     },
     excerpt: {
@@ -870,7 +870,7 @@ export const cloudsecopArticles: CloudsecopArticle[] = [
       en: 'eBPF metrics — Cloudflare’s ebpf_exporter pattern',
     },
     excerpt: {
-      vi: 'Kernel metrics qua Prometheus không sidecar — so sánh CloudWatch/Datadog.',
+      vi: 'Kernel chỉ số qua Prometheus không sidecar — so sánh CloudWatch/Datadog.',
       en: 'Kernel metrics via Prometheus without sidecars — vs CloudWatch/Datadog.',
     },
     readMinutes: 8,

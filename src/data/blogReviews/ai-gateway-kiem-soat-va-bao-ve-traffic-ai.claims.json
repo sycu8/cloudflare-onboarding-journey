@@ -1,0 +1,47 @@
+{
+  "slug": "ai-gateway-kiem-soat-va-bao-ve-traffic-ai",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "Newly created gateways require authentication.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/changelog/",
+      "quote": "New AI Gateways now require authentication"
+    },
+    {
+      "id": "C2",
+      "location": "s0.p0",
+      "text": "Existing unauthenticated gateways can continue in that state.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/configuration/authentication/",
+      "quote": "Existing gateways with authentication turned off can continue without it"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p2",
+      "text": "AI Gateway logs help troubleshoot requests.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+      "quote": "monitor requests and troubleshoot application issues"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p0",
+      "text": "AI Gateway logs help troubleshoot requests.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+      "quote": "monitor requests and troubleshoot application issues"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p0",
+      "text": "Responses can be cached if caching is enabled.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/features/caching/",
+      "quote": "AI Gateway can cache responses"
+    },
+    {
+      "id": "C6",
+      "location": "faq1.a",
+      "text": "AI Gateway provides application observability and control.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/",
+      "quote": "Observe and control your AI applications"
+    }
+  ]
+}

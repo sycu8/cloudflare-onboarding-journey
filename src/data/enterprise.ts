@@ -27,7 +27,7 @@ export const enterpriseWhyUpgrade: EnterpriseSection = {
     en: 'Why upgrading to Enterprise matters',
   },
   summary: {
-    vi: 'Business phù hợp nhiều SME; Enterprise trở thành lựa chọn khi downtime, compliance, hoặc quy mô sản phẩm vượt mức “tự phục vụ”. Nâng cấp sớm hơn khi rủi ro vận hành đã lớn hơn chi phí gói.',
+    vi: 'Business phù hợp nhiều SME; Enterprise trở thành lựa chọn khi thời gian gián đoạn, compliance, hoặc quy mô sản phẩm vượt mức “tự phục vụ”. Nâng cấp sớm hơn khi rủi ro vận hành đã lớn hơn chi phí gói.',
     en: 'Business fits many SMEs; Enterprise becomes the right choice when downtime, compliance, or product scope outgrow self-serve plans. Upgrade when operational risk already exceeds plan cost.',
   },
   bullets: [
@@ -40,7 +40,7 @@ export const enterpriseWhyUpgrade: EnterpriseSection = {
       en: 'Higher product entitlements and limits (advanced WAF, expanded Zero Trust, API Shield, Bot Management, and more) per contract.',
     },
     {
-      vi: 'Khung hợp đồng, bảo mật và tuân thủ phù hợp doanh nghiệp lớn / regulated — không chỉ “bấm mua trên dashboard”.',
+      vi: 'Khung hợp đồng, bảo mật và tuân thủ phù hợp doanh nghiệp lớn / regulated — không chỉ “bấm mua trên bảng điều khiển”.',
       en: 'Enterprise contracting, security, and compliance posture — not only clicking buy on the dashboard.',
     },
     {
@@ -74,7 +74,7 @@ export const enterpriseAdvantages: EnterpriseSection = {
       en: 'Contract flexibility: custom packaging for your needs — not locked to a single self-serve SKU.',
     },
     {
-      vi: 'Phù hợp khi bạn cần roadmap chung với Cloudflare (và đối tác) thay vì tự học mọi thứ trên docs.',
+      vi: 'Phù hợp khi bạn cần roadmap chung với Cloudflare (và đối tác) thay vì tự học mọi thứ trên tài liệu.',
       en: 'Fits when you need a shared roadmap with Cloudflare (and partners) instead of learning everything alone from docs.',
     },
   ],
@@ -87,7 +87,7 @@ export const standardSuccessSection: EnterpriseSection = {
     en: 'Standard Success & Support — included with Enterprise',
   },
   summary: {
-    vi: 'Mọi hợp đồng Enterprise bao gồm gói Standard: onboarding modules, hỗ trợ 24/7 chat/email, phone khẩn cấp, hỗ trợ under-attack, và SLA phản hồi case theo severity (P1 urgent ≤2 giờ). Đây là lớp support “có cam kết thời gian” mà Pay-as-you-go không có.',
+    vi: 'Mọi hợp đồng Enterprise bao gồm gói Standard: thiết lập ban đầu modules, hỗ trợ 24/7 chat/email, phone khẩn cấp, hỗ trợ under-attack, và SLA phản hồi case theo severity (P1 urgent ≤2 giờ). Đây là lớp support “có cam kết thời gian” mà Pay-as-you-go không có.',
     en: 'Every Enterprise contract includes Standard: onboarding modules, 24/7 chat/email support, emergency phone, under-attack support, and severity-based case response SLAs (P1 urgent ≤2 hours). This is the time-bound support layer Pay-as-you-go lacks.',
   },
   bullets: [
@@ -130,7 +130,7 @@ export const premiumSuccessSection: EnterpriseSection = {
       en: 'Faster SLAs: P1 ≤1h · P2 ≤2h · P3/P4 ≤24h (vs Standard P1 ≤2h).',
     },
     {
-      vi: 'Named Customer Success Manager và expert-guided setup (webinar hoặc focused session tùy tier).',
+      vi: 'Named Customer Success Manager và expert-guided setup (webinar hoặc focused phiên tùy tier).',
       en: 'Named Customer Success Manager and expert-guided setup (webinar or focused session by tier).',
     },
     {
@@ -177,7 +177,7 @@ export const professionalServicesSection: EnterpriseSection = {
     en: 'Professional Services (PS)',
   },
   summary: {
-    vi: 'Professional Services là dịch vụ triển khai / thiết kế theo dự án: giúp go-live nhanh, đúng kiến trúc, và bàn giao vận hành. Phù hợp khi team nội bộ chưa có kinh nghiệm Cloudflare sâu hoặc deadline gấp.',
+    vi: 'Professional Services là dịch vụ triển khai / thiết kế theo dự án: giúp đưa vào sử dụng nhanh, đúng kiến trúc, và bàn giao vận hành. Phù hợp khi team nội bộ chưa có kinh nghiệm Cloudflare sâu hoặc deadline gấp.',
     en: 'Professional Services are project-based design and deployment engagements: faster go-live, sound architecture, and operational handoff. Ideal when the internal team lacks deep Cloudflare experience or faces a tight deadline.',
   },
   bullets: [
@@ -190,7 +190,7 @@ export const professionalServicesSection: EnterpriseSection = {
       en: 'Knowledge transfer: docs, workshops, and handoff so your team can operate after the project.',
     },
     {
-      vi: 'Giảm rủi ro misconfiguration phổ biến (DNS/proxy, SSL mode, Access policy, cache bypass sai).',
+      vi: 'Giảm rủi ro misconfiguration phổ biến (DNS/proxy, SSL mode, Access chính sách, cache bypass sai).',
       en: 'Lowers common misconfiguration risk (DNS/proxy, SSL mode, Access policies, bad cache bypass).',
     },
     {
@@ -216,11 +216,11 @@ export const partnerVnSection: EnterpriseSection = {
       en: 'Partners help you buy Enterprise and clarify Success / TAM / PS scope before you sign.',
     },
     {
-      vi: 'Hỗ trợ viết Support case, triage sự cố, và phối hợp escalation (ví dụ trợ lý case của đối tác).',
+      vi: 'Hỗ trợ viết Support case, đánh giá mức độ ảnh hưởng sự cố, và phối hợp escalation (ví dụ trợ lý case của đối tác).',
       en: 'Help drafting Support cases, triaging incidents, and coordinating escalation (for example a partner case assistant).',
     },
     {
-      vi: 'Workshop / onboarding gần timezone Việt Nam — hỏi đáp bằng tiếng Việt khi cần.',
+      vi: 'Workshop / thiết lập ban đầu gần timezone Việt Nam — hỏi đáp bằng tiếng Việt khi cần.',
       en: 'Workshops / onboarding near Vietnam timezone — Q&A in Vietnamese when needed.',
     },
     {
@@ -256,7 +256,7 @@ export const indochinaEnterpriseBenefits: IndochinaBenefit[] = [
       en: 'Consulting, implementation, and ongoing support',
     },
     detail: {
-      vi: 'Đối tác đồng hành từ tư vấn chọn gói / kiến trúc, triển khai (DNS, WAF, Zero Trust, …) đến hỗ trợ vận hành sau go-live — gần ngôn ngữ và giờ làm việc của bạn.',
+      vi: 'Đối tác đồng hành từ tư vấn chọn gói / kiến trúc, triển khai (DNS, WAF, Zero Trust, …) đến hỗ trợ vận hành sau đưa vào sử dụng — gần ngôn ngữ và giờ làm việc của bạn.',
       en: 'The partner walks with you from plan / architecture advice, through implementation (DNS, WAF, Zero Trust, and more), to post–go-live ops support — closer to your language and working hours.',
     },
   },

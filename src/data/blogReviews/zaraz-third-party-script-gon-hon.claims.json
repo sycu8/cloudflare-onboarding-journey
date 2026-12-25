@@ -2,74 +2,53 @@
   "slug": "zaraz-third-party-script-gon-hon",
   "claims": [
     {
-      "id": "C2",
-      "location": "s1.p1",
-      "text": "You can add new third‑party tools and load them into your website through the Cloudflare dashboard.",
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "Zaraz manages third-party integrations.",
       "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
-      "quote": "You can add new third-party tools and load them into your website through the Cloudflare dashboard."
+      "quote": "add new third-party tools"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Triggers connect events to tool actions.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
+      "quote": "Events, triggers and actions"
     },
     {
       "id": "C3",
-      "location": "s1.p1",
-      "text": "In the Cloudflare dashboard, go to the Tag Setup page.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
-      "quote": "In the Cloudflare dashboard, go to the Tag Setup page."
+      "location": "faq0.a",
+      "text": "Zaraz is offered across plans.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
+      "quote": "Zaraz is available to all Cloudflare users, across all tiers"
     },
     {
       "id": "C4",
-      "location": "s2.p0",
-      "text": "Zaraz relies on events, triggers and actions to determine when to load the tools you need in your website, and what action they need to perform.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
-      "quote": "Zaraz relies on events, triggers and actions to determine when to load the tools you need in your website, and what action they need to perform."
+      "location": "faq0.a",
+      "text": "The free allowance is measured per account.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
+      "quote": "every Cloudflare account gets 1,000,000 free Zaraz Events"
     },
     {
       "id": "C5",
-      "location": "s3.p0",
-      "text": "Zaraz is available to all Cloudflare users, across all tiers.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
-      "quote": "Zaraz is available to all Cloudflare users, across all tiers."
+      "location": "s2.p0",
+      "text": "Applications can read the current consent status.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/reference/context/",
+      "quote": "current consent status from the Zaraz Consent Manager"
     },
     {
       "id": "C6",
-      "location": "faq0.q",
-      "text": "Zaraz is available to all Cloudflare users, across all tiers.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
-      "quote": "Zaraz is available to all Cloudflare users, across all tiers."
+      "location": "faq1.a",
+      "text": "Zaraz supports automatic HTML injection.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/advanced/load-zaraz-manually/",
+      "quote": "automatically inject itself to HTML pages"
     },
     {
       "id": "C7",
-      "location": "faq1.q",
-      "text": "Before being able to use Zaraz, it is recommended that you proxy your website through Cloudflare.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
-      "quote": "Before being able to use Zaraz, it is recommended that you proxy your website through Cloudflare."
-    },
-    {
-      "id": "C8",
-      "location": "faq2.q",
-      "text": "system.consent Object Key‑value object containing the current consent status from the Zaraz Consent Manager.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/reference/context/",
-      "quote": "system.consent Object Key-value object containing the current consent status from the Zaraz Consent Manager."
-    },
-    {
-      "id": "C1",
-      "location": "description",
-      "text": "You can add a new tool directly in the Cloudflare dashboard.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
-      "quote": "You can add new third-party tools and load them into your website through the Cloudflare dashboard."
-    },
-    {
-      "id": "C9",
-      "location": "s0.p0",
-      "text": "You can add a new tool directly in the Cloudflare dashboard.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/get-started/",
-      "quote": "You can add new third-party tools and load them into your website through the Cloudflare dashboard."
-    },
-    {
-      "id": "C10",
-      "location": "faq0.a",
-      "text": "Yes, Zaraz is available to all Cloudflare users, across all tiers.",
-      "sourceUrl": "https://developers.cloudflare.com/zaraz/pricing-info/",
-      "quote": "Zaraz is available to all Cloudflare users, across all tiers."
+      "location": "faq2.a",
+      "text": "Zaraz provides consent management.",
+      "sourceUrl": "https://developers.cloudflare.com/zaraz/consent-management/",
+      "quote": "Zaraz provides a Consent Management platform"
     }
   ]
 }

@@ -16,7 +16,7 @@ import {
 <BaseLayout
   title={{ vi: 'Trạng thái hệ thống Cloudflare', en: 'Cloudflare system status', km: 'Cloudflare system status' }}
   description={{
-    vi: 'System status và incident Cloudflare — live từ new.cloudflarestatus.com, lọc theo lộ trình hub.',
+    vi: 'System status và sự cố Cloudflare — live từ new.cloudflarestatus.com, lọc theo lộ trình hub.',
     en: 'Cloudflare system status and incidents — live from new.cloudflarestatus.com, filter by hub track.',
   }}
   canonicalPath="/status"
@@ -59,7 +59,7 @@ import {
       </li>
       <li>
         <a class="link" href={CLOUDFLARE_STATUS_RSS_URL} target="_blank" rel="noopener noreferrer">history.rss</a>
-        <span class="lang-vi"> — feed RSS lịch sử incident (Statuspage).</span>
+        <span class="lang-vi"> — feed RSS lịch sử sự cố (Statuspage).</span>
         <span class="lang-en"> — incident history RSS feed (Statuspage).</span>
         <span class="lang-km">— incident history RSS feed (Statuspage).</span>
       </li>
@@ -67,7 +67,7 @@ import {
         <a class="link" href={CLOUDFLARE_STATUS_LEGACY_URL} target="_blank" rel="noopener noreferrer">
           www.cloudflarestatus.com
         </a>
-        <span class="lang-vi"> — domain legacy (có thể redirect); hub ưu tiên URL mới.</span>
+        <span class="lang-vi"> — tên miền legacy (có thể redirect); hub ưu tiên URL mới.</span>
         <span class="lang-en"> — legacy domain (may redirect); this hub prefers the new URL.</span>
         <span class="lang-km">— legacy domain (may redirect); this hub prefers the new URL.</span>
       </li>
@@ -101,7 +101,7 @@ import {
         <span class="lang-km"><strong>Developer changelog</strong> — new features, API changes, and product releases by date.</span>
       </li>
       <li>
-        <span class="lang-vi">Trước go-live: bookmark status + đăng ký email/RSS; sau deploy: đối chiếu 5xx spike với incident active.</span>
+        <span class="lang-vi">Trước đưa vào sử dụng: bookmark status + đăng ký email/RSS; sau triển khai: đối chiếu 5xx spike với sự cố active.</span>
         <span class="lang-en">Before go-live: bookmark status + subscribe via email/RSS; after deploy: correlate 5xx spikes with active incidents.</span>
         <span class="lang-km">Before go-live: bookmark status + subscribe via email/RSS; after deploy: correlate 5xx spikes with active incidents.</span>
       </li>

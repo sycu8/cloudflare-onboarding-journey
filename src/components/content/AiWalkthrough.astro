@@ -1,0 +1,25 @@
+---
+import AiArchitecture from './AiArchitecture.astro';
+import LangText from '../ui/LangText.astro';
+import { aiPractice } from '../../data/aiPractice';
+const { id } = Astro.props;
+const lesson = aiPractice[id];
+const os = id === 'asa-5-l2';
+---
+{(id.startsWith('asa-4-') || id.startsWith('asa-5-')) && <AiArchitecture mode={id.startsWith('asa-4-') ? 'agent' : 'os'} />}
+{lesson && <section class="card mb-6 [overflow-wrap:anywhere]" id="walkthrough">
+  <LangText as="h2" class="text-lg font-semibold" text={{vi:'Cùng làm từng bước',en:'Walk through the example'}} />
+  <ol class="my-4 list-decimal space-y-4 pl-5 leading-relaxed">
+    {lesson.steps.map(step => <li><LangText text={step} /></li>)}
+  </ol>
+  {[lesson.commands, lesson.example].map((code,i) => code && (
+    <div class="my-5">
+      <LangText as="h3" class="font-medium" text={os
+        ? (i ? {vi:'Triển khai thử trên Cloudflare từ thư mục riêng',en:'Cloudflare pilot in a separate directory'} : {vi:'Chạy thử trên máy',en:'Local preview'})
+        : (i ? {vi:'Thêm vào tools trong src/server.ts',en:'Add to tools in src/server.ts'} : {vi:'Tạo dự án thử nghiệm',en:'Create a test project'})} />
+      <pre tabindex="0" class="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm text-slate-100"><code>{code}</code></pre>
+    </div>
+  ))}
+  <LangText as="h3" class="font-semibold" text={{vi:'Cách kiểm tra kết quả', en:'How to verify'}} />
+  <LangText as="p" class="mt-2 leading-relaxed" text={lesson.check} />
+</section>}

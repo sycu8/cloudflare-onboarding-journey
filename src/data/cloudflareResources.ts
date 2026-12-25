@@ -112,6 +112,16 @@ const LESSON_KEYWORDS: Record<string, string[]> = {
   'c1-5-l2': ['egress', 'dedicated egress', 'gateway'],
   'c1-5-l3': ['browser isolation', 'remote browser', 'isolate'],
   'c1-5-l4': ['casb', 'shadow it', 'shadow ai', 'saas posture'],
+  'asa-1-l1': ['shadow it', 'casb', 'ai-wrapper-tenant-control'],
+  'asa-1-l2': ['data loss prevention', 'browser isolation', 'ai-wrapper-tenant-control'],
+  'asa-2-l1': ['ai gateway', 'ai-gateway'],
+  'asa-2-l2': ['ai security', 'prompt injection', 'firewall for ai'],
+  'asa-3-l1': ['retrieval augmented generation', 'vectorize', 'retrieval-augmented-generation'],
+  'asa-3-l2': ['build-a-chat-agent', 'mcp', 'agents sdk'],
+  'asa-4-l1': ['build-a-chat-agent', 'build-a-voice-agent', 'agents sdk'],
+  'asa-4-l2': ['durable objects', 'ai-gateway', 'workflows'],
+  'asa-5-l1': ['cloudflare os', 'dynamic workers', 'durable objects'],
+  'asa-5-l2': ['cloudflare os', 'ai-gateway', 'cloudflare access'],
   'oe-1-l1': ['analytics', 'traffic', 'cache analytics', 'core web vitals'],
   'oe-1-l2': ['observability', 'wrangler tail', 'logs', 'traces'],
   'oe-1-l3': ['logpush', 'security events', 'waf', 'bot management'],
@@ -156,6 +166,7 @@ function scoreResourceForLesson(resource: CloudflareResource, lessonId: string):
   for (const kw of keywords) {
     if (haystack.includes(kw.toLowerCase())) score += kw.length > 8 ? 3 : 2;
   }
+  if (lessonId.startsWith('asa-') && !score) return 0;
   if (resource.contentType === 'Tutorial') score += 1;
   if (resource.contentType === 'Solution guide') score += 1;
   return score;

@@ -1,0 +1,40 @@
+{
+  "slug": "durable-objects-phoi-hop-trang-thai-edge",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Durable Objects combine computation and storage.",
+      "sourceUrl": "https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/",
+      "quote": "uniquely combines compute with storage"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "New Durable Objects should use SQLite-backed storage.",
+      "sourceUrl": "https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/",
+      "quote": "SQLite storage is the recommended storage backend for new Durable Objects"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p0",
+      "text": "SQLite storage is local to an object.",
+      "sourceUrl": "https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/",
+      "quote": "own SQLite database that you can read from and write to synchronously"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p2",
+      "text": "Hibernation maintains WebSocket connections without keeping the object active.",
+      "sourceUrl": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/",
+      "quote": "Clients remain connected while the Durable Object is not in memory"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p2",
+      "text": "Duration charges pause during hibernation.",
+      "sourceUrl": "https://developers.cloudflare.com/durable-objects/best-practices/websockets/",
+      "quote": "charges do not accrue during hibernation"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "workers-ai-chay-mo-hinh-ai-khong-can-tu-quan-ly-gpu",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Workers AI handles GPU infrastructure.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/",
+      "quote": "powered by serverless GPUs"
+    },
+    {
+      "id": "C2",
+      "location": "faq2.a",
+      "text": "Workers AI handles GPU infrastructure.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/",
+      "quote": "powered by serverless GPUs"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p0",
+      "text": "Workers can call a model through an AI binding.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/",
+      "quote": "Workers, a Workers AI binding, and a large language model"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p0",
+      "text": "AI Gateway reports model traffic and cost metrics.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/analytics/",
+      "quote": "metrics on requests, tokens, caching, errors, and cost"
+    },
+    {
+      "id": "C5",
+      "location": "faq1.a",
+      "text": "AI Gateway reports model traffic and cost metrics.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/analytics/",
+      "quote": "metrics on requests, tokens, caching, errors, and cost"
+    }
+  ]
+}

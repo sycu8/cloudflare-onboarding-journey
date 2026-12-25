@@ -30,7 +30,7 @@ const definitions = [
         'pci-6.4.2',
         t('Bảo vệ ứng dụng web', 'Web application protection'),
         t(
-          'Với ứng dụng web công khai, duy trì biện pháp tự động phát hiện và ngăn chặn tấn công. Kiểm tra cập nhật, nhật ký và cách chặn hoặc xử lý ngay cảnh báo. Chỉ ghi log là chưa đủ.',
+          'Với ứng dụng web công khai, duy trì biện pháp tự động phát hiện và ngăn chặn tấn công. Kiểm tra cập nhật, nhật ký và cách chặn hoặc xử lý ngay cảnh báo. Chỉ ghi nhật ký là chưa đủ.',
           'Keep automated attack detection and prevention active for public web applications. Verify updates, audit logs and blocking or immediate alert response. Logging alone is insufficient.',
         ),
         ['F-04', 'F-04B', 'E-01', 'E-02', 'E-03', 'E-07', 'E-09'],
@@ -159,7 +159,7 @@ const definitions = [
         'api9',
         t('Kiểm kê API', 'API inventory'),
         t(
-          'Đối chiếu máy chủ, endpoint và phiên bản đang hoạt động với danh mục API. Ghi rõ người phụ trách và thời điểm ngừng phiên bản cũ. OpenAPI chỉ mô tả các endpoint đã biết.',
+          'Đối chiếu máy chủ, điểm cuối và phiên bản đang hoạt động với danh mục API. Ghi rõ người phụ trách và thời điểm ngừng phiên bản cũ. OpenAPI chỉ mô tả các điểm cuối đã biết.',
           'Reconcile running hosts, endpoints and versions with the API inventory. Record owners and retirement dates. OpenAPI only describes known endpoints.',
         ),
         ['A-10'],

@@ -11,15 +11,15 @@ export const postStreamVideoCdnChoNguoiMoi: BlogPost = {
   level: 'entry',
   readingMinutes: 5,
   title: {
-    vi: 'Giới thiệu nhanh về Cloudflare Stream',
+    vi: 'Từ lúc tải video lên Stream đến khi người xem bấm phát',
     en: 'Quick introduction to Cloudflare Stream',
   },
   description: {
-    vi: 'Cloudflare Stream là một dịch vụ video không máy chủ, cho phép tải lên, lưu trữ, mã hoá và phân phối video trực tiếp bằng một API duy nhất. Bạn không cần phải quản lý CDN, máy chủ mã hoá hay các dịch',
+    vi: 'Việc nhận tệp và chuẩn bị các phiên bản để phát là hai giai đoạn khác nhau. Hãy xem trạng thái xử lý trước khi kiểm tra trình phát.',
     en: 'Cloudflare Stream is a serverless video service that lets you upload, store, encode, and deliver live and on‑demand video with a single API. You don’t have to manage a CDN, encoding servers, or',
   },
   excerpt: {
-    vi: 'Cloudflare Stream cho phép tải lên, mã hoá và phân phối video chỉ bằng một API, không cần cấu hình máy chủ riêng.',
+    vi: 'Video đã tải lên thành công nhưng người xem chưa phát được. Bạn nên kiểm tra gì?',
     en: 'Cloudflare Stream lets you upload, encode and deliver video with a single API, no custom server setup required.',
   },
   keywords: {
@@ -34,7 +34,7 @@ export const postStreamVideoCdnChoNguoiMoi: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Cloudflare Stream là một dịch vụ video không máy chủ, cho phép tải lên, lưu trữ, mã hoá và phân phối video trực tiếp bằng một API duy nhất. Bạn không cần phải quản lý CDN, máy chủ mã hoá hay các dịch vụ lưu trữ phụ trợ. Điều này giúp các nhà phát triển tập trung vào việc xây dựng tính năng cho ứng dụng thay vì vận hành hạ tầng video.',
+          vi: 'Video đã tải lên thành công nhưng người xem chưa phát được. Bạn nên kiểm tra gì? Việc nhận tệp và chuẩn bị các phiên bản để phát là hai giai đoạn khác nhau. Hãy xem trạng thái xử lý trước khi kiểm tra trình phát.',
           en: 'Cloudflare Stream is a serverless video service that lets you upload, store, encode, and deliver live and on‑demand video with a single API. You don’t have to manage a CDN, encoding servers, or separate storage, allowing developers to focus on building features rather than operating video infrastructure.',
         },
       ],
@@ -125,22 +125,11 @@ export const postStreamVideoCdnChoNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/pricing/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/get-started/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/getting-analytics/fetching-bulk-analytics/',
-    },
+    { title: 'Stream · Cloudflare Stream', href: 'https://developers.cloudflare.com/stream/' },
+    { title: 'Stream · Pricing', href: 'https://developers.cloudflare.com/stream/pricing/' },
+    { title: 'Stream · Get started', href: 'https://developers.cloudflare.com/stream/get-started/' },
+    { title: 'Stream · Direct creator uploads', href: 'https://developers.cloudflare.com/stream/uploading-videos/direct-creator-uploads/' },
+    { title: 'Stream · Secure your Stream', href: 'https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: [

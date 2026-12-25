@@ -9,7 +9,7 @@ export type FirstWeekDay = {
 };
 
 export const firstWeekIntro: LocalizedString = {
-  vi: 'Bạn không cần học hết Cloudflare trong một tuần. Lộ trình 7 ngày này giúp bạn có mental model, chọn đúng track và làm một việc nhỏ có kết quả — phù hợp người đi làm hoặc sinh viên mới tiếp cận.',
+  vi: 'Bạn không cần học hết Cloudflare trong một tuần. Lộ trình 7 ngày này giúp bạn có mental mô hình, chọn đúng track và làm một việc nhỏ có kết quả — phù hợp người đi làm hoặc sinh viên mới tiếp cận.',
   en: 'You do not need to learn all of Cloudflare in one week. This 7-day path gives you a mental model, the right track, and one small win — ideal for professionals or students new to the platform.',
 };
 
@@ -18,7 +18,7 @@ export const firstWeekDays: FirstWeekDay[] = [
     day: 1,
     title: { vi: 'Ngày 1 — Cloudflare là gì?', en: 'Day 1 — What is Cloudflare?' },
     goal: {
-      vi: 'Hiểu Cloudflare là lớp giữa user và app/network, không phải “chỉ DNS”.',
+      vi: 'Hiểu Cloudflare là lớp giữa người dùng và app/network, không phải “chỉ DNS”.',
       en: 'Understand Cloudflare as a layer between users and apps/networks — not “just DNS”.',
     },
     tasks: [
@@ -40,8 +40,8 @@ export const firstWeekDays: FirstWeekDay[] = [
     },
     tasks: [
       { vi: 'Làm Choose Your Path (5 phút)', en: 'Complete Choose Your Path (~5 min)' },
-      { vi: 'Đọc phần “ai phù hợp” và mental model của track', en: 'Read “who is this for” and the track mental model' },
-      { vi: 'Bookmark 1 use case liên quan', en: 'Bookmark one related use case' },
+      { vi: 'Đọc phần “ai phù hợp” và mental mô hình của track', en: 'Read “who is this for” and the track mental model' },
+      { vi: 'Bookmark 1 tình huống liên quan', en: 'Bookmark one related use case' },
     ],
     hubLinks: [
       { href: '/choose-your-path', label: { vi: 'Chọn lộ trình', en: 'Choose your path' } },
@@ -52,7 +52,7 @@ export const firstWeekDays: FirstWeekDay[] = [
     day: 3,
     title: { vi: 'Ngày 3 — Học module đầu tiên', en: 'Day 3 — First track module' },
     goal: {
-      vi: 'Hoàn thành module 1 của track — chỉ lý thuyết + ghi chú, chưa cần production.',
+      vi: 'Hoàn thành module 1 của track — chỉ lý thuyết + ghi chú, chưa cần môi trường chính thức.',
       en: 'Finish module 1 of your track — theory and notes only, no production required yet.',
     },
     tasks: [
@@ -70,11 +70,11 @@ export const firstWeekDays: FirstWeekDay[] = [
     day: 4,
     title: { vi: 'Ngày 4 — Tình huống thực tế', en: 'Day 4 — Practical use case' },
     goal: {
-      vi: 'Áp dụng mental model vào một scenario cụ thể (website, API, serverless, VPN).',
+      vi: 'Áp dụng mental mô hình vào một scenario cụ thể (website, API, serverless, VPN).',
       en: 'Apply the mental model to one scenario (website, API, serverless, VPN).',
     },
     tasks: [
-      { vi: 'Đọc 1 use case end-to-end', en: 'Read one use case end-to-end' },
+      { vi: 'Đọc 1 tình huống end-to-end', en: 'Read one use case end-to-end' },
       { vi: 'Liệt kê 3 bước bạn sẽ làm trên project thật', en: 'List 3 steps you would take on a real project' },
       { vi: 'Xem 1 Reference Architecture hoặc repo GitHub gợi ý', en: 'Skim one Reference Architecture doc or suggested GitHub repo' },
     ],
@@ -87,11 +87,11 @@ export const firstWeekDays: FirstWeekDay[] = [
     day: 5,
     title: { vi: 'Ngày 5 — Checklist & kiểm tra', en: 'Day 5 — Checklist & knowledge check' },
     goal: {
-      vi: 'Tự đánh giá gap — biết mình thiếu gì trước khi đụng production.',
+      vi: 'Tự đánh giá gap — biết mình thiếu gì trước khi đụng môi trường chính thức.',
       en: 'Self-assess gaps before touching production.',
     },
     tasks: [
-      { vi: 'Tick ít nhất 50% beginner checklist', en: 'Check at least 50% of the beginner checklist' },
+      { vi: 'Tick ít nhất 50% beginner danh sách kiểm tra', en: 'Check at least 50% of the beginner checklist' },
       { vi: 'Làm bài kiểm tra 12 câu — đọc giải thích câu sai', en: 'Take the 12-question knowledge check — read explanations for misses' },
       { vi: 'Ghi lại 1 chủ đề cần ôn thêm', en: 'Write down one topic to review' },
     ],
@@ -104,20 +104,20 @@ export const firstWeekDays: FirstWeekDay[] = [
     day: 6,
     title: { vi: 'Ngày 6 — Thử tay (sandbox)', en: 'Day 6 — Hands-on (sandbox)' },
     goal: {
-      vi: 'Một thao tác nhỏ trên dashboard hoặc Wrangler — không cần hoàn hảo.',
+      vi: 'Một thao tác nhỏ trên bảng điều khiển hoặc Wrangler — không cần hoàn hảo.',
       en: 'One small action in the dashboard or with Wrangler — perfection not required.',
     },
     tasks: [
       {
-        vi: 'Application Services: thêm site test / xem DNS & SSL overview',
+        vi: 'Application Services: thêm website test / xem DNS & SSL overview',
         en: 'Application Services: add a test site / review DNS & SSL overview',
       },
       {
-        vi: 'Developer Platform: `wrangler init` hoặc deploy demo Pages từ template',
+        vi: 'Developer Platform: `wrangler init` hoặc triển khai demo Pages từ template',
         en: 'Developer Platform: `wrangler init` or deploy a Pages demo from a template',
       },
       {
-        vi: 'Cloudflare One: xem Zero Trust dashboard & Access policy mẫu',
+        vi: 'Cloudflare One: xem Zero Trust dashboard & Access chính sách mẫu',
         en: 'Cloudflare One: explore Zero Trust dashboard & sample Access policy',
       },
       { vi: 'Đăng ký tài khoản free nếu chưa có (không cần thẻ)', en: 'Sign up for a free account if needed (no card required)' },
@@ -131,7 +131,7 @@ export const firstWeekDays: FirstWeekDay[] = [
     day: 7,
     title: { vi: 'Ngày 7 — Kế hoạch 30 ngày tiếp', en: 'Day 7 — Your next 30 days' },
     goal: {
-      vi: 'Chốt 1 mục tiêu production (hoặc lab) và 1 nguồn học chính thức để theo dõi.',
+      vi: 'Chốt 1 mục tiêu môi trường chính thức (hoặc lab) và 1 nguồn học chính thức để theo dõi.',
       en: 'Lock one production (or lab) goal and one official learning source to follow.',
     },
     tasks: [
@@ -160,30 +160,30 @@ export const beginnerMistakes: BeginnerMistake[] = [
   {
     id: 'product-soup',
     mistake: {
-      vi: 'Học lẫn lộn tên sản phẩm (WAF, Cloudflare WAN/Magic WAN, Vectorize…) trước khi có use case',
+      vi: 'Học lẫn lộn tên sản phẩm (WAF, Cloudflare WAN/Magic WAN, Vectorize…) trước khi có tình huống',
       en: 'Memorizing product names (WAF, Cloudflare WAN/Magic WAN, Vectorize…) before having a use case',
     },
     why: {
-      vi: 'Dễ overwhelm và không biết bắt đầu từ đâu trên dashboard.',
+      vi: 'Dễ overwhelm và không biết bắt đầu từ đâu trên bảng điều khiển.',
       en: 'Leads to overwhelm and not knowing where to start in the dashboard.',
     },
     instead: {
-      vi: 'Bắt đầu từ Start Here → chọn track → 1 use case.',
+      vi: 'Bắt đầu từ Start Here → chọn track → 1 tình huống.',
       en: 'Start at Start Here → pick a track → one use case.',
     },
   },
   {
     id: 'flexible-ssl',
     mistake: {
-      vi: 'Dùng SSL/TLS “Flexible” khi origin đã có HTTPS',
+      vi: 'Dùng SSL/TLS “Flexible” khi máy chủ gốc đã có HTTPS',
       en: 'Using SSL/TLS “Flexible” when origin already serves HTTPS',
     },
     why: {
-      vi: 'Có thể gây redirect loop hoặc traffic HTTP nội bộ không mong muốn.',
+      vi: 'Có thể gây redirect loop hoặc lưu lượng HTTP nội bộ không mong muốn.',
       en: 'Can cause redirect loops or unintended HTTP between Cloudflare and origin.',
     },
     instead: {
-      vi: 'Ưu tiên Full (strict) khi origin có cert hợp lệ.',
+      vi: 'Ưu tiên Full (strict) khi máy chủ gốc có cert hợp lệ.',
       en: 'Prefer Full (strict) when origin has a valid certificate.',
     },
     relatedTrack: 'application-services',
@@ -191,7 +191,7 @@ export const beginnerMistakes: BeginnerMistake[] = [
   {
     id: 'cache-login',
     mistake: {
-      vi: 'Cache mạnh trang login/checkout có cookie session',
+      vi: 'Cache mạnh trang login/checkout có cookie phiên',
       en: 'Aggressively caching login/checkout pages with session cookies',
     },
     why: {
@@ -199,7 +199,7 @@ export const beginnerMistakes: BeginnerMistake[] = [
       en: 'User A might see User B’s content — a serious security issue.',
     },
     instead: {
-      vi: 'Cache static assets; bypass cache cho HTML/API động.',
+      vi: 'Cache tệp tĩnh; bypass cache cho HTML/API động.',
       en: 'Cache static assets; bypass cache for dynamic HTML/API.',
     },
     relatedTrack: 'application-services',
@@ -207,11 +207,11 @@ export const beginnerMistakes: BeginnerMistake[] = [
   {
     id: 'kv-as-sql',
     mistake: {
-      vi: 'Dùng KV như database quan hệ',
+      vi: 'Dùng KV như cơ sở dữ liệu quan hệ',
       en: 'Using KV as a relational database',
     },
     why: {
-      vi: 'KV eventual consistency, không có query SQL — không phù hợp giao dịch phức tạp.',
+      vi: 'KV eventual consistency, không có truy vấn SQL — không phù hợp giao dịch phức tạp.',
       en: 'KV is eventually consistent with no SQL — not for complex transactions.',
     },
     instead: {
@@ -227,7 +227,7 @@ export const beginnerMistakes: BeginnerMistake[] = [
       en: 'Treating Zero Trust Access like a “new VPN” with full network access',
     },
     why: {
-      vi: 'Mất lợi ích least-privilege và audit theo từng app.',
+      vi: 'Mất lợi ích least-privilege và audit theo từng ứng dụng.',
       en: 'You lose least-privilege and per-app audit benefits.',
     },
     instead: {
@@ -239,7 +239,7 @@ export const beginnerMistakes: BeginnerMistake[] = [
   {
     id: 'argo-name',
     mistake: {
-      vi: 'Tìm “Argo Tunnel” trong docs mới',
+      vi: 'Tìm “Argo Tunnel” trong tài liệu mới',
       en: 'Searching for “Argo Tunnel” in current docs',
     },
     why: {
@@ -247,7 +247,7 @@ export const beginnerMistakes: BeginnerMistake[] = [
       en: 'Renamed to Cloudflare Tunnel (`cloudflared`) in Zero Trust.',
     },
     instead: {
-      vi: 'Dùng Cloudflare Tunnel / `cloudflared` — xem docs Zero Trust connectivity.',
+      vi: 'Dùng Cloudflare Tunnel / `cloudflared` — xem tài liệu Zero Trust connectivity.',
       en: 'Use Cloudflare Tunnel / `cloudflared` — see Zero Trust connectivity docs.',
     },
     relatedTrack: 'cloudflare-one',
@@ -268,7 +268,7 @@ export const platformSnapshot2026: PlatformSnapshotItem[] = [
     id: 'workers-ai',
     title: { vi: 'Workers AI', en: 'Workers AI' },
     summary: {
-      vi: 'Chạy model inference trên mạng Cloudflare qua binding — không cần GPU riêng cho demo nhỏ.',
+      vi: 'Gọi mô hình từ Worker qua một liên kết với Workers AI. Bạn có thể thử tóm tắt một đoạn văn mà không phải tự quản lý máy chủ GPU.',
       en: 'Run model inference on Cloudflare’s network via bindings — no separate GPU for small demos.',
     },
     docsHref: 'https://developers.cloudflare.com/workers-ai/',
@@ -278,7 +278,7 @@ export const platformSnapshot2026: PlatformSnapshotItem[] = [
     id: 'ai-gateway',
     title: { vi: 'AI Gateway', en: 'AI Gateway' },
     summary: {
-      vi: 'Quản trị request tới OpenAI/Anthropic và Workers AI: cache, log, rate limit, chi phí.',
+      vi: 'Theo dõi lỗi, thời gian chờ và chi phí khi ứng dụng gọi mô hình. Xác định câu trả lời nào có thể lưu để dùng lại.',
       en: 'Govern requests to OpenAI/Anthropic and Workers AI: cache, logs, rate limits, cost.',
     },
     docsHref: 'https://developers.cloudflare.com/ai-gateway/',
@@ -288,7 +288,7 @@ export const platformSnapshot2026: PlatformSnapshotItem[] = [
     id: 'agents-sdk',
     title: { vi: 'Agents SDK', en: 'Agents SDK' },
     summary: {
-      vi: 'Build agent có state (chat, workflow) trên Workers + Durable Objects — không chỉ “gọi API LLM một lần”.',
+      vi: 'Tạo trợ lý có thể nhớ cuộc trò chuyện và gọi công cụ. Workers tiếp nhận yêu cầu, còn Durable Objects giữ trạng thái của từng phiên.',
       en: 'Build stateful agents (chat, workflows) on Workers + Durable Objects — not just one-off LLM calls.',
     },
     docsHref: 'https://developers.cloudflare.com/agents/',
@@ -298,7 +298,7 @@ export const platformSnapshot2026: PlatformSnapshotItem[] = [
     id: 'workflows',
     title: { vi: 'Workflows', en: 'Workflows' },
     summary: {
-      vi: 'Orchestrate job nhiều bước, durable — thay vì nhồi hết logic vào một Worker dài.',
+      vi: 'Tách công việc dài thành từng bước có thể chờ hoặc thử lại, chẳng hạn tạo báo cáo rồi chờ duyệt trước khi gửi.',
       en: 'Orchestrate multi-step durable jobs instead of one long Worker script.',
     },
     docsHref: 'https://developers.cloudflare.com/workflows/',
@@ -338,7 +338,7 @@ export const platformSnapshot2026: PlatformSnapshotItem[] = [
     id: 'turnstile',
     title: { vi: 'Turnstile', en: 'Turnstile' },
     summary: {
-      vi: 'Chống bot cho form public — luôn verify token phía server (Pages Functions/Worker).',
+      vi: 'Chống bot cho biểu mẫu public — luôn verify token phía server (Pages Functions/Worker).',
       en: 'Bot protection for public forms — always verify tokens server-side (Pages Functions/Worker).',
     },
     docsHref: 'https://developers.cloudflare.com/turnstile/',
@@ -347,6 +347,6 @@ export const platformSnapshot2026: PlatformSnapshotItem[] = [
 ];
 
 export const platformSnapshotNote: LocalizedString = {
-  vi: 'Danh sách này cập nhật theo hướng dẫn chính thức đầu 2026. Đối chiếu developers.cloudflare.com và /changelog (Developer Changelog) trước khi triển khai production.',
+  vi: 'Danh sách này cập nhật theo hướng dẫn chính thức đầu 2026. Đối chiếu developers.cloudflare.com và /changelog (Developer Changelog) trước khi triển khai môi trường chính thức.',
   en: 'This list aligns with official guidance as of early 2026. Cross-check developers.cloudflare.com and /changelog (Developer Changelog) before production.',
 };

@@ -1,0 +1,47 @@
+{
+  "slug": "observability-logs-workers-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s1.p0",
+      "text": "Workers Logs collects and stores events for later analysis.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+      "quote": "Workers Logs lets you automatically collect, store, filter, and analyze logging data"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p1",
+      "text": "Wrangler can stream logs from a running Worker.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/",
+      "quote": "View logs using wrangler tail"
+    },
+    {
+      "id": "C3",
+      "location": "s3.p0",
+      "text": "Wrangler can stream logs from a running Worker.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/",
+      "quote": "View logs using wrangler tail"
+    },
+    {
+      "id": "C4",
+      "location": "faq2.a",
+      "text": "Wrangler can stream logs from a running Worker.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/",
+      "quote": "View logs using wrangler tail"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p0",
+      "text": "Tracing helps follow work across a request.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/traces/",
+      "quote": "Tracing gives you end-to-end visibility"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p1",
+      "text": "Worker metrics help quantify request behaviour.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/metrics-and-analytics/",
+      "quote": "Workers metrics and zone-based Workers"
+    }
+  ]
+}

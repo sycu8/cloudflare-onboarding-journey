@@ -6,7 +6,7 @@ export const stage0: ContentRoadmapStage = {
   titleVi: 'Nền tảng Internet & mạng',
   titleEn: 'Internet & Network Foundations',
   descriptionVi:
-    'Nền tảng về Internet và mạng máy tính trước khi đụng Cloudflare — hiểu client/server, IP, giao thức và luồng request cơ bản.',
+    'Nền tảng về Internet và mạng máy tính trước khi đụng Cloudflare — hiểu client/server, IP, giao thức và luồng yêu cầu cơ bản.',
   descriptionEn:
     'Internet and networking foundations before Cloudflare — client/server, IP, protocols, and basic request flow.',
   learnerOutcomeVi:

@@ -1,0 +1,40 @@
+{
+  "slug": "wrangler-deploy-tu-may-tinh-len-edge",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "Wrangler is the developer platform CLI.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/wrangler/",
+      "quote": "Wrangler, the Cloudflare Developer Platform command-line interface"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Use wrangler dev for local development.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/get-started/guide/",
+      "quote": "wrangler dev command in the project directory"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "Workers secrets store encrypted values.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/configuration/secrets/",
+      "quote": "attach encrypted text values"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p1",
+      "text": "Wrangler can stream logs.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/observability/logs/real-time-logs/",
+      "quote": "View logs using wrangler tail"
+    },
+    {
+      "id": "C5",
+      "location": "s0.p2",
+      "text": "Pages supports CLI deployments.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/get-started/direct-upload/",
+      "quote": "create deployments using wrangler pages deploy"
+    }
+  ]
+}

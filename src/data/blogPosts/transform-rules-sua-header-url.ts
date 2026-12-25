@@ -9,18 +9,18 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
   date: '2026-11-16',
   topic: 'cdn',
   level: 'entry',
-  readingMinutes: 4,
+  readingMinutes: 3,
   title: {
-    vi: 'Bước 1 – Xác định mục tiêu và chuẩn bị môi trường kiểm thử',
-    en: 'Step 1 – Define your goal and prepare a testing environment',
+    vi: 'Sửa đường dẫn và trường HTTP bằng Transform Rules',
+    en: 'Cloudflare Transform Rules for URL rewrites and HTTP headers',
   },
   description: {
-    vi: 'Việc này giúp bạn có một tiêu chuẩn để so sánh sau khi rule được áp dụng.',
-    en: 'This gives you a baseline for later comparison. Read the linked official documentation before you change a live site.',
+    vi: 'Hãy xác định cần thay đổi yêu cầu chuyển tới máy chủ hay cần đưa trình duyệt sang địa chỉ mới. Hai trường hợp này sẽ cho kết quả khác nhau trên thanh địa chỉ.',
+    en: 'Trace a URL rewrite from the browser to an older application and check request and response headers with a small staging test.',
   },
   excerpt: {
-    vi: 'Viết ra mục tiêu, thử trên hostname kiểm thử, so sánh kết quả và ghi chú lại để có quy trình làm việc nhất quán.',
-    en: 'Write down your goal, test on a test hostname, compare the result and keep notes so you have a repeatable workflow.',
+    vi: 'Ứng dụng cũ cần một đường dẫn khác nhưng bạn muốn giữ nguyên liên kết khách đang dùng.',
+    en: 'An old app expects a different path. Keep the customer link intact and verify the request that actually reaches your server.',
   },
   keywords: {
     vi: 'transform rules, rewrite URL, header, redirect, Cloudflare CDN, managed transforms',
@@ -34,16 +34,16 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Việc này giúp bạn có một tiêu chuẩn để so sánh sau khi rule được áp dụng.',
-          en: 'This gives you a baseline for later comparison.',
+          vi: 'Khách hàng đã lưu liên kết /gioi-thieu, còn ứng dụng cũ chỉ nhận /about. Nếu muốn khách vẫn thấy /gioi-thieu, bạn có thể viết lại đường dẫn mà Cloudflare chuyển đến máy chủ. Nếu muốn khách lưu địa chỉ mới, hãy cân nhắc chuyển hướng.',
+          en: 'Customers bookmarked /gioi-thieu, but your older application expects /about. A URL rewrite lets the browser keep showing the familiar address while Cloudflare fetches the other path. If the goal is for visitors to bookmark a new address, consider a redirect instead.',
         },
         {
-          vi: 'Luôn tạo một hostname riêng cho môi trường staging.',
+          vi: 'Luôn tạo một tên máy riêng cho môi trường thử nghiệm.',
           en: 'Always create a dedicated hostname for staging, such as “test.example.com”, so live traffic isn’t affected.',
         },
         {
-          vi: 'Bạn có thể dùng Managed Transforms để nhanh chóng thêm các header bảo mật hoặc thông tin vị trí. "They can modify HTTP request headers or response headers" (source: https://developers.cloudflare.com/rules/transform/managed-transforms/reference/, location: paragraph 2).',
-          en: 'You can use Managed Transforms to quickly add security or location headers. "They can modify HTTP request headers or response headers" (source: https://developers.cloudflare.com/rules/transform/managed-transforms/reference/, location: paragraph 2).',
+          vi: 'Một thay đổi khác thường gặp là sửa trường HTTP. Trước khi tạo quy tắc, hãy xác định bên nào cần thấy thay đổi. Máy chủ đọc trường trong yêu cầu đến, còn trình duyệt nhận trường trong phản hồi.',
+          en: 'For an HTTP header change, identify who needs to see the result. The application receives request headers. The browser receives response headers. A rule on the wrong side of that exchange can appear to do nothing even if it matched the right URL.',
         },
       ],
     },
@@ -54,72 +54,44 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Nếu bạn muốn tính giá trị động, sử dụng trường “expression” và các hàm như to_string() hoặc format_date().',
-          en: 'For dynamic values, use the “expression” field and functions like to_string() or format_date().',
+          vi: 'Ví dụ ứng dụng thử nghiệm từng đọc trường X-Demo. Tạo quy tắc xóa trường này khỏi yêu cầu trên đúng tên miền và đường dẫn thử nghiệm. Gửi lại cùng một yêu cầu có X-Demo rồi kiểm tra nhật ký đã lọc ở máy chủ.',
+          en: 'Suppose the staging app once used an X-Demo request header. Scope a request header rule to the test hostname and path, then remove that field. Send the same request with X-Demo again and inspect the sanitized fields recorded at the origin. The browser alone cannot show the change made upstream.',
         },
         {
-          vi: 'Sau khi lưu rule, dùng curl hoặc trình duyệt để gửi yêu cầu tới hostname kiểm thử và quan sát kết quả. Đối chiếu với ghi chú ban đầu; nếu không khớp, hãy chỉnh sửa rule và lặp lại quá trình.',
-          en: 'After saving the rule, use curl or a browser to send a request to the test hostname and observe the result. Compare with your original notes; if it doesn’t match, edit the rule and repeat.',
-        },
-      ],
-    },
-    {
-      heading: {
-        vi: 'Bước 3 – Xác nhận, ghi chú và triển khai vào môi trường production',
-        en: 'Step 3 – Verify, document, and roll out to production',
-      },
-      paragraphs: [
-        {
-          vi: 'Điều này giúp bạn nhanh chóng tái tạo rule nếu cần.',
-          en: 'This makes it easy to recreate the rule later.',
-        },
-        {
-          vi: 'Nếu bạn sử dụng Managed Transforms, nhớ bật chúng trong môi trường staging trước, sau đó chuyển sang production.',
-          en: 'If you’re using Managed Transforms, enable them in staging first, then promote to production.',
-        },
-        {
-          vi: 'Cuối cùng, cập nhật tài liệu nội bộ và chia sẻ với đồng nghiệp để mọi người biết rule mới đã được triển khai và cách kiểm tra lại nếu cần.',
-          en: 'Finally, update internal documentation and share with teammates so everyone knows the new rule is live and how to verify it later.',
-        },
-        {
-          vi: 'Hãy viết ra kết quả bạn muốn thấy trước khi đổi bất cứ điều gì, rồi giữ tờ ghi chú đó bên cạnh.',
-          en: 'Write down the result you want to see before you change anything, and keep that note beside you.',
-        },
-        {
-          vi: 'Nhờ một người khác đọc ghi chú của bạn trước khi khách thật nhìn thấy thay đổi.',
-          en: 'Ask someone else to read your note before real visitors see the change.',
-        },
-        {
-          vi: 'Lưu lại các bước bạn đã làm và câu hỏi bạn chưa trả lời được.',
-          en: 'Save the steps you followed and the question you still cannot answer.',
-        },
-        {
-          vi: 'Thử trên một hostname dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
-          en: 'Try the change on a hostname you use for tests before you look at a site that already has visitors.',
-        },
-        {
-          vi: 'So kết quả với ghi chú. Nếu khác, hoàn tác và đọc lại từng bước.',
-          en: 'Compare the result with your note. If it differs, undo the change and read each step again.',
-        },
-        {
-          vi: 'Mở lại ghi chú vào hôm sau và đọc chậm. Nếu một câu chưa rõ, đừng đoán.',
-          en: 'Open the note again the next day and read it slowly. If a sentence is unclear, do not guess.',
-        },
-        {
-          vi: 'Kiểm tra thêm một đường dẫn nữa sau khi bước đầu đã khớp với ghi chú.',
-          en: 'Check one more path after the first result matches the note you wrote.',
+          vi: 'Bây giờ giả sử máy chủ trả về X-Demo trong phản hồi. Để khách không nhận được trường đó, tạo quy tắc sửa phản hồi. Mở thẻ Network của trình duyệt và kiểm tra phần Response Headers trên đúng yêu cầu.',
+          en: 'Now suppose the origin returns X-Demo in its response. To remove that field before delivery, use a response header rule. Open the Network panel, select the matching request and look under response headers. Compare with the response you saved before the change.',
         },
       ],
     },
     {
       heading: {
-        vi: 'Hướng dẫn cho người đọc',
-        en: 'Reader guidance',
+        vi: 'Kiểm tra cả đường dẫn nằm ngoài quy tắc',
+        en: 'Check a path outside the rule as well',
       },
       paragraphs: [
         {
-          vi: 'Nếu bạn mới bắt đầu, hãy đọc phần "Bước 1" để thiết lập môi trường staging, sau đó tiến tới "Bước 2" để tạo rule và cuối cùng là "Bước 3" để triển khai vào production.',
-          en: 'If you are new, start with "Step 1" to set up a staging environment, then move to "Step 2" to create the rule, and finish with "Step 3" to roll it out to production.',
+          vi: 'Hãy mở /gioi-thieu và một trang khác như /lien-he. Trong nhật ký máy chủ, chỉ yêu cầu đầu tiên được chuyển thành /about. Nếu cả hai đều đổi, hãy thu hẹp điều kiện khớp rồi thử lại.',
+          en: 'Visit /gioi-thieu and a control page such as /lien-he. Only the first request should arrive as /about in the origin logs. If both paths change, narrow the match expression and repeat the test before making any change to the live site.',
+        },
+        {
+          vi: 'Khi thử quy tắc sửa trường HTTP, hãy giữ nguyên đường dẫn và thay đổi từng yếu tố. So sánh kết quả ở máy chủ khi sửa yêu cầu và trong trình duyệt khi sửa phản hồi.',
+          en: 'For header changes, keep the URL fixed while varying one field at a time. Check the request at the server and the response in the browser. Record which side you observed so another engineer can reproduce the result.',
+        },
+        {
+          vi: 'Lưu lại điều kiện, giá trị trước và sau khi đổi, cùng cách tắt quy tắc. Nếu tỷ lệ lỗi tăng sau khi áp dụng, hãy tắt thay đổi vừa làm rồi kiểm tra lại hai liên kết.',
+          en: 'Save the match condition, the observed values before and after the change and the steps to disable the rule. If errors increase on release, turn off the new rule and check both links again.',
+        },
+      ],
+    },
+    {
+      heading: {
+        vi: 'Khi thanh địa chỉ đúng mà trang vẫn sai',
+        en: 'When the address looks right but the page is wrong',
+      },
+      paragraphs: [
+        {
+          vi: 'Một trang trả mã 200 vẫn có thể là trang mặc định của ứng dụng. Hãy tìm một chi tiết riêng của trang giới thiệu như tiêu đề, đối chiếu đường dẫn trong nhật ký rồi kiểm tra lại sau khi tải mới trang.',
+          en: 'A successful HTTP response might still be the default page of the application. Look for an identifying detail such as the heading of the About page. Check the matching origin log entry, then reload and confirm the content as well as the visible address.',
         },
       ],
     },
@@ -131,8 +103,8 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
         en: 'What should I write down before creating a Transform Rule?',
       },
       answer: {
-        vi: 'Điều này tạo tiêu chuẩn so sánh sau khi rule hoạt động.',
-        en: 'This gives you a clear comparison point after the rule runs.',
+        vi: 'Ghi rõ đường dẫn khách nhập, đường dẫn máy chủ phải nhận và một đường dẫn phải giữ nguyên.',
+        en: 'Record the public URL, the expected origin path and one URL that must be left unchanged.',
       },
     },
     {
@@ -141,8 +113,8 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
         en: 'Should I use Managed Transforms or write my own rule?',
       },
       answer: {
-        vi: 'Nếu yêu cầu phức tạp, tự viết rule cho phép tùy biến sâu hơn.',
-        en: 'For complex needs, writing your own rule gives deeper customization.',
+        vi: 'Nếu có sẵn thao tác phù hợp, bạn có thể dùng Managed Transforms. Khi cần giới hạn theo đường dẫn hoặc dùng giá trị riêng, hãy kiểm tra khả năng của quy tắc tùy chỉnh.',
+        en: 'Consider a managed transform if it provides exactly the change you need. Check the custom rule options for a narrower path or a value specific to your application.',
       },
     },
     {
@@ -151,32 +123,17 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
         en: 'How can I test a rule safely?',
       },
       answer: {
-        vi: 'Sử dụng một hostname riêng cho môi trường staging, gửi yêu cầu bằng curl hoặc trình duyệt, và so sánh kết quả với ghi chú. Nếu có sai lệch, chỉnh sửa rule và lặp lại cho đến khi khớp.',
+        vi: 'Sử dụng một tên máy riêng cho môi trường thử nghiệm, gửi yêu cầu bằng curl hoặc trình duyệt, và so sánh kết quả với ghi chú. Nếu có sai lệch, chỉnh sửa rule và lặp lại cho đến khi khớp.',
         en: 'Use a dedicated staging hostname, send requests with curl or a browser, and compare the outcome with your notes. If there’s a mismatch, edit the rule and repeat until it matches.',
       },
     },
   ],
   sources: [
-    {
-      title: 'Add a request header for subrequests from other zones',
-      href: 'https://developers.cloudflare.com/rules/transform/examples/add-request-header-subrequest-other-zone/',
-    },
-    {
-      title: 'Available Managed Transforms',
-      href: 'https://developers.cloudflare.com/rules/transform/managed-transforms/reference/',
-    },
-    {
-      title: 'Format of HTTP request header names and values',
-      href: 'https://developers.cloudflare.com/rules/transform/request-header-modification/reference/header-format/',
-    },
-    {
-      title: 'Available fields and functions',
-      href: 'https://developers.cloudflare.com/rules/transform/request-header-modification/reference/fields-functions/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/rules/transform/',
-    },
+    { title: 'Rules · Transform Rules', href: 'https://developers.cloudflare.com/rules/transform/' },
+    { title: 'Rules · URL Rewrite Rules', href: 'https://developers.cloudflare.com/rules/transform/url-rewrite/' },
+    { title: 'Rules · Available Managed Transforms', href: 'https://developers.cloudflare.com/rules/transform/managed-transforms/reference/' },
+    { title: 'Rules · Request Header Transform Rules', href: 'https://developers.cloudflare.com/rules/transform/request-header-modification/' },
+    { title: 'Rules · Response Header Transform Rules', href: 'https://developers.cloudflare.com/rules/transform/response-header-modification/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: [

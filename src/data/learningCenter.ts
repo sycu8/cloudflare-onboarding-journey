@@ -21,7 +21,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'ddos',
     title: { vi: 'DDoS attacks', en: 'DDoS attacks' },
     summary: {
-      vi: 'Trong tấn công DDoS, nhiều máy tính phối hợp làm quá tải điểm truy cập, khiến user hợp lệ không dùng được dịch vụ.',
+      vi: 'Trong tấn công DDoS, nhiều máy tính phối hợp làm quá tải điểm truy cập, khiến người dùng hợp lệ không dùng được dịch vụ.',
       en: 'In a DDoS attack, many computers work together to overwhelm an access point and prevent legitimate users from using a service.',
     },
     category: 'security',
@@ -54,7 +54,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'web-app-security',
     title: { vi: 'Web application security', en: 'Web application security' },
     summary: {
-      vi: 'Web app dễ bị tấn công vì bản chất của Internet. Bảo mật web cần tiếp cận toàn diện để giảm thiểu nhiều kiểu tấn công.',
+      vi: 'Web ứng dụng dễ bị tấn công vì bản chất của Internet. Bảo mật web cần tiếp cận toàn diện để giảm thiểu nhiều kiểu tấn công.',
       en: 'Web applications are vulnerable due to the nature of the Internet. Web application security requires a holistic approach to mitigate attacks.',
     },
     category: 'security',
@@ -76,7 +76,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'serverless',
     title: { vi: 'Serverless', en: 'Serverless' },
     summary: {
-      vi: 'Serverless cho phép viết và deploy code mà không phải quản lý hạ tầng. Ngày càng nhiều developer chọn serverless.',
+      vi: 'Serverless cho phép viết và triển khai code mà không phải quản lý hạ tầng. Ngày càng nhiều lập trình viên chọn serverless.',
       en: 'Serverless lets you write and deploy code without managing infrastructure. More developers are choosing serverless.',
     },
     category: 'developer',
@@ -98,7 +98,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'bots',
     title: { vi: 'Bots', en: 'Bots' },
     summary: {
-      vi: 'Bot là ứng dụng tự động duyệt web. Có bot hữu ích, cũng có bot độc hại gây hại cho site và application.',
+      vi: 'Bot là ứng dụng tự động duyệt web. Có bot hữu ích, cũng có bot độc hại gây hại cho website và ứng dụng.',
       en: 'Bots are automated applications that browse the web. Some are helpful; malicious bots can harm sites and applications.',
     },
     category: 'security',
@@ -109,7 +109,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'cloud',
     title: { vi: 'The cloud', en: 'The cloud' },
     summary: {
-      vi: '“Cloud” là server truy cập qua Internet và phần mềm/database chạy trên đó — đặt tại data center toàn cầu.',
+      vi: '“Cloud” là server truy cập qua Internet và phần mềm/database chạy trên đó — đặt tại trung tâm dữ liệu toàn cầu.',
       en: 'The cloud refers to servers accessed over the Internet and the software and databases that run on them in data centers worldwide.',
     },
     category: 'developer',
@@ -120,7 +120,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'zero-trust',
     title: { vi: 'Zero Trust', en: 'Zero Trust' },
     summary: {
-      vi: 'Khác với bảo mật perimeter truyền thống, Zero Trust không tin mặc định user hay device. Mỗi request đều được xác minh.',
+      vi: 'Khác với bảo mật perimeter truyền thống, Zero Trust không tin mặc định người dùng hay thiết bị. Mỗi yêu cầu đều được xác minh.',
       en: 'Unlike traditional perimeter security, Zero Trust trusts no user or device by default. Every request is verified.',
     },
     category: 'zero-trust',
@@ -151,7 +151,7 @@ export const learningTopics: LearningTopic[] = [
   },
   {
     slug: 'privacy',
-    title: { vi: 'Privacy', en: 'Privacy' },
+    title: { vi: 'Quyền riêng tư', en: 'Privacy' },
     summary: {
       vi: 'Data privacy là khả năng quyết định khi nào, như thế nào và mức độ chia sẻ thông tin cá nhân.',
       en: 'Data privacy is the ability to determine when, how, and to what extent personal information is shared.',
@@ -164,7 +164,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'video-streaming',
     title: { vi: 'Video streaming', en: 'Video streaming' },
     summary: {
-      vi: 'Streaming là truyền liên tục audio/video từ server tới client — từ định dạng file đến live encoding.',
+      vi: 'Streaming là truyền liên tục audio/video từ server tới client — từ định dạng tệp đến live encoding.',
       en: 'Streaming is continuous transmission of audio or video from a server to a client — from file formats to live encoding.',
     },
     category: 'developer',
@@ -197,7 +197,7 @@ export const learningTopics: LearningTopic[] = [
     slug: 'domain-registration',
     title: { vi: 'Domain registration', en: 'Domain registration' },
     summary: {
-      vi: 'Domain name là chuỗi text ánh xạ tới địa chỉ IP. Hiểu domain và đăng ký domain là bước đầu với public apps.',
+      vi: 'Domain name là chuỗi text ánh xạ tới địa chỉ IP. Hiểu tên miền và đăng ký tên miền là bước đầu với public ứng dụng.',
       en: 'A domain name maps to an IP address. Understanding domains and registration is a first step for public apps.',
     },
     category: 'network',

@@ -1,0 +1,47 @@
+{
+  "slug": "waf-bao-ve-website-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s2.p0",
+      "text": "Managed rules provide predefined checks.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/managed-rules/",
+      "quote": "pre-configured managed rulesets"
+    },
+    {
+      "id": "C2",
+      "location": "s2.p2",
+      "text": "Custom rules evaluate inbound traffic.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/custom-rules/",
+      "quote": "Custom rules allow you to control incoming traffic"
+    },
+    {
+      "id": "C3",
+      "location": "s2.p1",
+      "text": "Rate limits count matching traffic.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "define rate limits for requests matching an expression"
+    },
+    {
+      "id": "C4",
+      "location": "faq1.a",
+      "text": "Security Events helps review mitigations.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/analytics/security-events/",
+      "quote": "mitigated requests and helps you tailor your security configurations"
+    },
+    {
+      "id": "C5",
+      "location": "faq2.a",
+      "text": "Security Events helps review mitigations.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/analytics/security-events/",
+      "quote": "mitigated requests and helps you tailor your security configurations"
+    },
+    {
+      "id": "C6",
+      "location": "faq2.a",
+      "text": "Managed rules can be scoped with exceptions.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/managed-rules/waf-exceptions/",
+      "quote": "Create an exception to skip the execution"
+    }
+  ]
+}

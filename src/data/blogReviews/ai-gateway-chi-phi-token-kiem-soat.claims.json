@@ -1,0 +1,61 @@
+{
+  "slug": "ai-gateway-chi-phi-token-kiem-soat",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s1.p0",
+      "text": "AI Gateway exposes usage and cost metrics.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/analytics/",
+      "quote": "metrics on requests, tokens, caching, errors, and cost"
+    },
+    {
+      "id": "C2",
+      "location": "s3.p0",
+      "text": "AI Gateway exposes usage and cost metrics.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/analytics/",
+      "quote": "metrics on requests, tokens, caching, errors, and cost"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p1",
+      "text": "Token cost figures are estimates.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/costs/",
+      "quote": "estimate token based costs"
+    },
+    {
+      "id": "C4",
+      "location": "faq0.a",
+      "text": "Token cost figures are estimates.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/costs/",
+      "quote": "estimate token based costs"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p0",
+      "text": "Gateway logging can capture sensitive input and output.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+      "quote": "Each log can include the prompt, response"
+    },
+    {
+      "id": "C6",
+      "location": "s1.p1",
+      "text": "Rate limiting can constrain AI traffic.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/features/rate-limiting/",
+      "quote": "Rate limiting controls the traffic"
+    },
+    {
+      "id": "C7",
+      "location": "s2.p1",
+      "text": "AI Gateway supports multiple providers.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/",
+      "quote": "Workers AI, Anthropic, Google Gemini, OpenAI, Replicate"
+    },
+    {
+      "id": "C8",
+      "location": "faq2.a",
+      "text": "AI Gateway supports multiple providers.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/",
+      "quote": "Workers AI, Anthropic, Google Gemini, OpenAI, Replicate"
+    }
+  ]
+}

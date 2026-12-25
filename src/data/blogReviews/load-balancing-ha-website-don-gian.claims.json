@@ -1,0 +1,47 @@
+{
+  "slug": "load-balancing-ha-website-don-gian",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Pool and endpoint health influence routing.",
+      "sourceUrl": "https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/",
+      "quote": "Pool and endpoint health"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Pool and endpoint health influence routing.",
+      "sourceUrl": "https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/",
+      "quote": "Pool and endpoint health"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p0",
+      "text": "Monitoring determines pool health.",
+      "sourceUrl": "https://developers.cloudflare.com/load-balancing/understand-basics/health-details/",
+      "quote": "system of monitors, health monitors, and pools"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Steering supports weights and fallback pools.",
+      "sourceUrl": "https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/",
+      "quote": "steering policy, weights, and fallback pool"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p1",
+      "text": "Global steering routes to healthy pools.",
+      "sourceUrl": "https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/",
+      "quote": "routes traffic to attached and healthy pools"
+    },
+    {
+      "id": "C6",
+      "location": "s3.p2",
+      "text": "Unhealthy endpoints trigger redistribution according to policy.",
+      "sourceUrl": "https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/",
+      "quote": "redistribute traffic according to these same policies"
+    }
+  ]
+}

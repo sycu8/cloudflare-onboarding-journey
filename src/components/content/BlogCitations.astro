@@ -1,0 +1,18 @@
+---
+import LangText from '../ui/LangText.astro';
+
+interface Props {
+  citations: { href: string; title: string; number: number }[];
+}
+const { citations } = Astro.props;
+---
+{citations.length > 0 && (
+  <div class="citations text-muted mt-1 flex flex-wrap items-center gap-x-2 text-xs" data-citations>
+    <LangText text={{ vi: 'Đối chiếu', en: 'Sources', km: 'ប្រភព' }} />
+    {citations.map(({ href, title, number }) => (
+      <a class="link inline-flex min-h-7 items-center gap-1" href={href} target="_blank" rel="noopener noreferrer">
+        <span>[{number}]</span> {title} ↗
+      </a>
+    ))}
+  </div>
+)}

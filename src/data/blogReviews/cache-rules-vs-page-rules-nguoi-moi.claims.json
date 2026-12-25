@@ -1,0 +1,61 @@
+{
+  "slug": "cache-rules-vs-page-rules-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Cache Rules can change cache eligibility.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/cache-rules/",
+      "quote": "make adjustments to what is eligible to cache"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Cache Rules can change cache eligibility.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/cache-rules/",
+      "quote": "make adjustments to what is eligible to cache"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p2",
+      "text": "Page Rules use URL patterns to trigger actions.",
+      "sourceUrl": "https://developers.cloudflare.com/rules/page-rules/",
+      "quote": "trigger one or more actions whenever a certain URL pattern is matched"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p2",
+      "text": "Multiple Cache Rules may apply to one request.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/cache-rules/page-rules-migration/",
+      "quote": "Multiple matching cache rules can be combined"
+    },
+    {
+      "id": "C5",
+      "location": "faq0.a",
+      "text": "Multiple Cache Rules may apply to one request.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/cache-rules/page-rules-migration/",
+      "quote": "Multiple matching cache rules can be combined"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p0",
+      "text": "Cloudflare considers origin cache directives by default.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+      "quote": "Cloudflare respects the origin web server’s cache headers"
+    },
+    {
+      "id": "C7",
+      "location": "s3.p0",
+      "text": "Cloudflare offers several ways to purge cached files.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/purge-cache/",
+      "quote": "Multiple options are available for purging"
+    },
+    {
+      "id": "C8",
+      "location": "faq1.a",
+      "text": "Cloudflare offers several ways to purge cached files.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/purge-cache/",
+      "quote": "Multiple options are available for purging"
+    }
+  ]
+}

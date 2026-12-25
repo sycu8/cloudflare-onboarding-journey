@@ -9,7 +9,7 @@ export const CLOUDFLARE_RSS_FEEDS_URL =
 export const CHANGELOG_LAST_REVIEWED = '2026-06-02';
 
 export const changelogIntro: LocalizedString = {
-  vi: 'Tóm tắt các thay đổi sản phẩm Cloudflare gần đây — lấy từ Developer Changelog chính thức. Dùng để biết tính năng mới trước khi đọc docs hoặc cập nhật lab; luôn mở bài gốc để xem chi tiết triển khai.',
+  vi: 'Tóm tắt các thay đổi sản phẩm Cloudflare gần đây — lấy từ Developer Changelog chính thức. Dùng để biết tính năng mới trước khi đọc tài liệu hoặc cập nhật lab; luôn mở bài gốc để xem chi tiết triển khai.',
   en: 'Summaries of recent Cloudflare product changes — sourced from the official Developer Changelog. Use this to spot what shipped before diving into docs or labs; always open the original post for implementation details.',
 };
 
@@ -105,7 +105,7 @@ export const changelogEntries: ChangelogEntry[] = [
       en: 'New Cloudflare One Client UI (beta 2026.5.1155.1)',
     },
     summary: {
-      vi: 'macOS/Windows beta: UI WARP mới, captive portal trong client, DNS search suffixes, VNET theo profile, emergency disconnect bằng file local, DNSSEC passthrough, MDM organization configs.',
+      vi: 'macOS/Windows beta: UI WARP mới, captive portal trong client, DNS search suffixes, VNET theo profile, emergency disconnect bằng tệp local, DNSSEC passthrough, MDM organization configs.',
       en: 'macOS/Windows beta: new WARP UI, in-client captive portal, DNS search suffixes, per-profile VNET, local-file emergency disconnect, DNSSEC passthrough, MDM organization configs.',
     },
     href: 'https://developers.cloudflare.com/changelog/post/2026-05-29-warp-macos-beta/',
@@ -134,11 +134,11 @@ export const changelogEntries: ChangelogEntry[] = [
     id: 'logpush-fields-may-29',
     date: '2026-05-29',
     title: {
-      vi: 'Logpush: thêm field Gateway HTTP & HTTP requests',
+      vi: 'Logpush: thêm field Gateway HTTP & HTTP yêu cầu',
       en: 'Logpush: new Gateway HTTP and HTTP request fields',
     },
     summary: {
-      vi: 'DEX Device State thêm DeviceRegistrationProfileID; Gateway HTTP có Added/Deleted/SetHeaders; HTTP requests có MatchedRules.',
+      vi: 'DEX Device State thêm DeviceRegistrationProfileID; Gateway HTTP có Added/Deleted/SetHeaders; HTTP yêu cầu có MatchedRules.',
       en: 'DEX Device State adds DeviceRegistrationProfileID; Gateway HTTP gets Added/Deleted/SetHeaders; HTTP requests get MatchedRules.',
     },
     href: 'https://developers.cloudflare.com/changelog/post/2026-05-29-log-fields-updated/',
@@ -170,7 +170,7 @@ export const changelogEntries: ChangelogEntry[] = [
       en: 'Realtime WebSocket adapter auto-reconnects',
     },
     summary: {
-      vi: 'Stream mode egress: retry endpoint 5s, buffer audio/video “live-first” khi reconnect ngắn — transcription/recording ít đứt hơn.',
+      vi: 'Stream mode egress: thử lại điểm cuối 5s, buffer audio/video “live-first” khi reconnect ngắn — transcription/recording ít đứt hơn.',
       en: 'Stream mode egress: 5s endpoint retry, live-first audio/video buffering on brief reconnects — better for transcription/recording pipelines.',
     },
     href: 'https://developers.cloudflare.com/changelog/post/2026-05-29-websocket-adapter-auto-reconnect/',
@@ -215,7 +215,7 @@ export const changelogEntries: ChangelogEntry[] = [
     id: 'mesh-ha-replica-ui',
     date: '2026-05-28',
     title: {
-      vi: 'Cloudflare Mesh: quản lý replica tính sẵn sàng cao (H/A) trên dashboard',
+      vi: 'Cloudflare Mesh: quản lý replica tính sẵn sàng cao (H/A) trên bảng điều khiển',
       en: 'Mesh High Availability (H/A) replica management in dashboard',
     },
     summary: {
@@ -279,7 +279,7 @@ export const changelogEntries: ChangelogEntry[] = [
     id: 'r2-data-catalog-dashboard',
     date: '2026-05-28',
     title: {
-      vi: 'R2 Data Catalog: dashboard riêng + metrics',
+      vi: 'R2 Data Catalog: dashboard riêng + chỉ số',
       en: 'R2 Data Catalog dedicated dashboard',
     },
     summary: {
@@ -299,7 +299,7 @@ export const changelogEntries: ChangelogEntry[] = [
       en: 'RealtimeKit per-participant track recording',
     },
     summary: {
-      vi: 'WebM riêng từng user qua `user_ids` — transcription và workflow regulated; cần SDK version tối thiểu.',
+      vi: 'WebM riêng từng người dùng qua `user_ids` — transcription và workflow regulated; cần SDK version tối thiểu.',
       en: 'Separate WebM per user via `user_ids` — useful for transcription and regulated workflows; minimum SDK versions apply.',
     },
     href: 'https://developers.cloudflare.com/changelog/post/2026-05-28-realtimekit-track-recording/',
@@ -331,7 +331,7 @@ export const changelogEntries: ChangelogEntry[] = [
       en: 'Images: Transformation flows',
     },
     summary: {
-      vi: 'Automation theo điều kiện URL/extension — provider flow (Fastly) hoặc custom (format, width=auto, thư mục).',
+      vi: 'Automation theo điều kiện URL/extension — nhà cung cấp flow (Fastly) hoặc custom (format, width=auto, thư mục).',
       en: 'Condition-based image automation — provider flows (Fastly) or custom rules (format, width=auto, paths).',
     },
     href: 'https://developers.cloudflare.com/changelog/post/2026-05-27-transformation-flows/',
@@ -375,11 +375,11 @@ export const changelogEntries: ChangelogEntry[] = [
     id: 'cache-bypass-status',
     date: '2026-05-26',
     title: {
-      vi: 'Cache: BYPASS cho mọi response không cache được',
+      vi: 'Cache: BYPASS cho mọi phản hồi không cache được',
       en: 'BYPASS status for all uncacheable responses',
     },
     summary: {
-      vi: 'MISS chỉ còn cho cacheable nhưng chưa có trên edge; analytics hit ratio chính xác hơn — traffic origin không đổi.',
+      vi: 'MISS chỉ còn cho cacheable nhưng chưa có tại điểm biên; analytics hit ratio chính xác hơn — lưu lượng máy chủ gốc không đổi.',
       en: 'MISS reserved for cacheable-but-not-cached; analytics hit ratio more accurate — origin traffic unchanged.',
     },
     href: 'https://developers.cloudflare.com/changelog/post/2026-05-26-bypass-status-for-uncacheable-responses/',

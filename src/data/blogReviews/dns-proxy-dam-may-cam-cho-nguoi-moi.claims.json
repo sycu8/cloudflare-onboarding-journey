@@ -1,0 +1,47 @@
+{
+  "slug": "dns-proxy-dam-may-cam-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "These record types are eligible for proxying.",
+      "sourceUrl": "https://developers.cloudflare.com/dns/proxy-status/",
+      "quote": "A, AAAA, and CNAME records"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Proxied names resolve to Cloudflare anycast IP addresses.",
+      "sourceUrl": "https://developers.cloudflare.com/dns/proxy-status/",
+      "quote": "Cloudflare anycast IP addresses"
+    },
+    {
+      "id": "C3",
+      "location": "s2.p0",
+      "text": "Proxy status determines whether web traffic passes through Cloudflare.",
+      "sourceUrl": "https://developers.cloudflare.com/dns/proxy-status/",
+      "quote": "proxy status controls whether HTTP/HTTPS traffic"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p1",
+      "text": "Proxy status determines whether web traffic passes through Cloudflare.",
+      "sourceUrl": "https://developers.cloudflare.com/dns/proxy-status/",
+      "quote": "proxy status controls whether HTTP/HTTPS traffic"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p2",
+      "text": "The appropriate proxy setting depends on the service.",
+      "sourceUrl": "https://developers.cloudflare.com/dns/proxy-status/use-cases/",
+      "quote": "you should proxy all A, AAAA"
+    },
+    {
+      "id": "C6",
+      "location": "s1.p1",
+      "text": "Default caching depends on file extensions.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+      "quote": "caches based on file extension"
+    }
+  ]
+}

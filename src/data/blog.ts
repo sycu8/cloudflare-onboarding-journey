@@ -132,13 +132,14 @@ export const blogLevelLabels: Record<BlogLevel, LocalizedString> = {
 };
 
 export const blogIntro: LocalizedString = {
-  vi: 'Blog giải thích Cloudflare bằng ngôn ngữ dễ hiểu — AI, Security, CDN, Workers và Developer Platform. Mỗi bài viết lại góc nhìn từ blog.cloudflare.com cho người mới và người học trung cấp, kèm liên kết học tiếp trên hub.',
+  vi: 'Chọn một câu hỏi về bảo mật, tốc độ website, lập trình hoặc AI. Mỗi bài giải thích vấn đề qua một ví dụ và gợi ý cách kiểm tra trên hệ thống của bạn.',
   en: 'Plain-language Cloudflare explainers — AI, Security, CDN, Workers, and the Developer Platform. Each post rewrites ideas from blog.cloudflare.com for beginners and intermediate learners, with links to keep learning on this hub.',
 };
 
 export const blogSourceNote: LocalizedString = {
-  vi: 'Nội dung được viết lại để dễ hiểu hơn; luôn đọc bài gốc trên blog.cloudflare.com và docs chính thức khi cần chi tiết kỹ thuật hoặc cập nhật mới nhất.',
-  en: 'Content is rewritten for clarity; always read the original posts on blog.cloudflare.com and official docs for technical detail or the latest updates.',
+  vi: 'Bạn có thể mở tài liệu ngay dưới đoạn đang đọc. Khi áp dụng cho hệ thống của mình, hãy kiểm tra hạn mức và tính năng của gói đang dùng.',
+  en: 'Links below each passage open the supporting documentation. Check the limits and features for your plan before applying the example.',
+  km: 'តំណក្រោមកថាខណ្ឌនីមួយៗបើកឯកសារយោង។ ពិនិត្យកម្រិត និងមុខងារនៃគម្រោងអ្នកមុនពេលអនុវត្ត។',
 };
 
 /** All published blog posts (6 seed + cadence posts from the editorial queue). */

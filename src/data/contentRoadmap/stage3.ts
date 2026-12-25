@@ -10,7 +10,7 @@ export const stage3: ContentRoadmapStage = {
   descriptionEn:
     'TLS, DDoS, bots, WAF, and common web attacks — security foundations before configuring Cloudflare rules.',
   learnerOutcomeVi:
-    'Phân biệt được HTTPS vs HTTP, hiểu vai trò certificate, WAF, rate limit và cách Cloudflare giảm rủi ro ở edge.',
+    'Phân biệt được HTTPS vs HTTP, hiểu vai trò certificate, WAF, giới hạn tần suất và cách Cloudflare giảm rủi ro tại điểm biên.',
   learnerOutcomeEn:
     'Distinguish HTTPS vs HTTP, understand certificates, WAF, rate limiting, and how Cloudflare reduces risk at the edge.',
   suggestedRoleIds: ['student', 'it-admin'],
@@ -148,7 +148,7 @@ export const stage3: ContentRoadmapStage = {
         relatedExistingRoutes: ['/tracks/developer-platform', '/use-cases/build-serverless-app'],
         relatedCloudflareProducts: ['Turnstile'],
         prerequisites: ['bot-basics'],
-        suggestedExerciseVi: 'Thêm widget Turnstile vào form demo và test submit hợp lệ vs bot.',
+        suggestedExerciseVi: 'Thêm widget Turnstile vào biểu mẫu demo và test submit hợp lệ vs bot.',
       },
     ),
     topic(
@@ -186,7 +186,7 @@ export const stage3: ContentRoadmapStage = {
         relatedExistingRoutes: ['/tracks/application-services', '/glossary/'],
         relatedCloudflareProducts: ['Transform Rules', 'WAF'],
         prerequisites: ['http-vs-https'],
-        suggestedExerciseVi: 'Scan site bằng securityheaders.com và ghi 2 header nên thêm.',
+        suggestedExerciseVi: 'Scan website bằng securityheaders.com và ghi 2 header nên thêm.',
       },
     ),
   ],

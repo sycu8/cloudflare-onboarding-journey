@@ -9,17 +9,17 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
   date: '2026-12-25',
   topic: 'security',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 2,
   title: {
-    vi: 'Tổng quan về Cloudflare CASB',
+    vi: 'CASB giúp tìm tệp chia sẻ quá rộng ra sao?',
     en: 'Overview of Cloudflare CASB',
   },
   description: {
-    vi: 'Các phát hiện được nhóm thành “Posture Findings” (vấn đề cấu hình) và “Content Findings” (vấn đề dữ liệu). Mỗi phát hiện bao gồm loại, mô tả và danh sách các tài sản bị ảnh hưởng, ví dụ như tệp công',
+    vi: 'Sau khi kết nối dịch vụ SaaS được hỗ trợ, nhóm phụ trách có thể dùng CASB để tìm các quyền chia sẻ cần xem lại rồi liên hệ người sở hữu tệp.',
     en: 'Findings are categorized as “Posture Findings” (configuration issues) and “Content Findings” (data issues). Each finding includes a type, description, and a list of affected assets, such as publicly',
   },
   excerpt: {
-    vi: 'Hãy viết ra điều bạn muốn request hoặc response thay đổi, thử trên một hostname để kiểm tra, rồi so kết quả với ghi chú của bạn.',
+    vi: 'Một thư mục nội bộ vẫn mở cho bất kỳ ai có đường dẫn dù dự án đã kết thúc.',
     en: 'Write down what you want the request or the response to do, try it on a test hostname, and compare the result with your notes.',
   },
   keywords: {
@@ -34,7 +34,7 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Các phát hiện được nhóm thành “Posture Findings” (vấn đề cấu hình) và “Content Findings” (vấn đề dữ liệu). Mỗi phát hiện bao gồm loại, mô tả và danh sách các tài sản bị ảnh hưởng, ví dụ như tệp công khai trong Google Workspace.',
+          vi: 'Một thư mục nội bộ vẫn mở cho bất kỳ ai có đường dẫn dù dự án đã kết thúc. Sau khi kết nối dịch vụ SaaS được hỗ trợ, nhóm phụ trách có thể dùng CASB để tìm các quyền chia sẻ cần xem lại rồi liên hệ người sở hữu tệp.',
           en: 'Findings are categorized as “Posture Findings” (configuration issues) and “Content Findings” (data issues). Each finding includes a type, description, and a list of affected assets, such as publicly viewable files in Google Workspace.',
         },
       ],
@@ -62,8 +62,8 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Cloudflare CASB Remediation cho phép các đội bảo mật không chỉ nhìn thấy mà còn sửa chữa các rủi ro ngay trong Cloudflare One. Ví dụ, khi phát hiện tệp được chia sẻ quá rộng trong Microsoft 365 hoặc Google Workspace, bạn có thể nhấn “Remediate” để thu hồi quyền chia sẻ chỉ trong vài cú nhấp chuột.',
-          en: 'Cloudflare CASB Remediation lets security teams go beyond visibility to fix risky file sharing in Microsoft 365 and Google Workspace directly from Cloudflare One, all in just a few clicks.',
+          vi: 'Khi CASB phát hiện một tệp được chia sẻ quá rộng, hãy kiểm tra ai cần đọc tệp đó. Với những trường hợp ứng dụng hỗ trợ xử lý trực tiếp, người có quyền có thể thu hẹp phạm vi chia sẻ. Các trường hợp còn lại cần được xử lý trong ứng dụng gốc.',
+          en: 'When CASB flags a shared file, check who actually needs it. For supported findings, an authorized operator can remediate the issue directly. For other findings, ask the owner to change sharing in the original application and then verify the result.',
         },
         {
           vi: 'Bạn cũng có thể cấu hình các webhook để gửi các phát hiện tới hệ thống ticketing nội bộ, giúp quy trình xử lý được chuẩn hoá và tự động hoá hoàn toàn.',
@@ -78,8 +78,8 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Người dùng miễn phí được phép cấu hình tối đa hai tích hợp CASB. Để thêm nhiều hơn, cần nâng lên gói Enterprise. Mỗi tích hợp yêu cầu quyền đọc‑chỉ, tuân theo mô hình “least privileged”, nghĩa là chỉ cấp tối thiểu để quét dữ liệu.',
-          en: 'Free users can configure up to two CASB integrations. To add more, you need to upgrade to an Enterprise plan. Each integration requires read‑only permissions and follows the least privileged model.',
+          vi: 'Gói miễn phí cho phép cấu hình tối đa hai tích hợp CASB. Hãy thử với một ứng dụng trước, xem quyền đọc mà kết nối yêu cầu và chỉ định người xử lý khi có cảnh báo.',
+          en: 'Free accounts can configure up to two CASB integrations. Start with one service, check the read permissions it requests for scanning and identify who should follow up on each finding.',
         },
         {
           vi: 'Hãy viết ra kết quả bạn muốn thấy trước khi đổi bất cứ điều gì, rồi giữ tờ ghi chú đó bên cạnh.',
@@ -94,7 +94,7 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
           en: 'Save the steps you followed and the question you still cannot answer.',
         },
         {
-          vi: 'Thử trên một hostname dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
+          vi: 'Thử trên một tên máy dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
           en: 'Try the change on a hostname you use for tests before you look at a site that already has visitors.',
         },
         {
@@ -149,14 +149,9 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/cloudflare-one/applications/casb/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://blog.cloudflare.com/tag/casb/',
-    },
+    { title: 'Cloudflare One · Cloud and SaaS findings', href: 'https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/' },
+    { title: 'Cloudflare One · Manage findings', href: 'https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/' },
+    { title: 'Cloudflare One · Webhooks', href: 'https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/' },
   ],
   relatedTrack: 'cloudflare-one',
   relatedProductSlugs: [

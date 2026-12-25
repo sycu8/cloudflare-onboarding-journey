@@ -8,15 +8,15 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
   level: 'entry',
   readingMinutes: 8,
   title: {
-    vi: 'Email Routing và Email Workers: nhận mail tên miền rồi xử lý bằng code',
-    en: 'Email Routing and Email Workers: receive mail for your domain, then handle it in code',
+    vi: 'Chuyển tiếp thư hay xử lý bằng Email Workers?',
+    en: 'Email Routing and Workers for incoming mail on your domain',
   },
   description: {
-    vi: 'Giải thích Email Routing cho người mới: chuyển tiếp thư của tên miền tới hộp thư sẵn có, khác Email Sending ở chỗ nào, và khi nào Worker nên đọc người gửi, người nhận rồi chuyển tiếp, trả lời hoặc từ chối.',
-    en: 'A beginner guide to Email Routing: forward domain mail to an inbox you already have, how that differs from Email Sending, and when a Worker should read the sender and recipient and then forward, reply, or reject.',
+    vi: 'Email Routing có thể chuyển thư đến địa chỉ đã xác minh. Khi cần đọc thông tin của thư để chọn cách xử lý, bạn có thể thêm Email Worker.',
+    en: 'Follow an incoming message from DNS to a mailbox or Worker, check the rules for replies and distinguish routing from outbound email.',
   },
   excerpt: {
-    vi: 'Email Routing giống bàn lễ tân của tên miền. Thư đến đúng địa chỉ, Cloudflare chuyển tiếp hoặc đưa cho Worker. Bạn không cần dựng một máy chủ mail cho từng địa chỉ.',
+    vi: 'Bạn muốn chuyển thư từ địa chỉ hỗ trợ về hộp thư chung hay cần phân loại từng thư?',
     en: 'Email Routing is the front desk for your domain. Mail arrives at the right address, and Cloudflare forwards it or hands it to a Worker. You do not need a mail server for every address.',
   },
   keywords: {
@@ -31,11 +31,11 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Nhiều người mở Cloudflare vì muốn địa chỉ `support@tenmien.com` mà không mua hộp thư mới. Việc đó là nhận thư. Email Routing làm đúng việc này: thư gửi tới tên miền của bạn đi vào Cloudflare, rồi được chuyển tiếp tới Gmail, Outlook hay hộp thư công ty bạn đang dùng. Bạn vẫn đọc thư ở chỗ cũ. Cloudflare không thay hộp thư đó.',
+          vi: 'Bạn muốn chuyển thư từ địa chỉ hỗ trợ về hộp thư chung hay cần phân loại từng thư? Email Routing có thể chuyển thư đến địa chỉ đã xác minh. Khi cần đọc thông tin của thư để chọn cách xử lý, bạn có thể thêm Email Worker.',
           en: 'Many people open Cloudflare because they want `support@example.com` without buying a new mailbox. That job is receiving mail. Email Routing does that job: mail sent to your domain enters Cloudflare, then it is forwarded to the Gmail, Outlook, or company inbox you already use. You still read mail in the old place. Cloudflare does not replace that mailbox.',
         },
         {
-          vi: 'Gửi thư đi là việc khác, tên là Email Sending. Dùng khi app cần gửi xác nhận đơn hàng, mã đăng nhập, hoặc cảnh báo. Tài liệu giá nói gửi tới người nhận bất kỳ cần gói Workers Paid: 3.000 thư một tháng cho mỗi tài khoản, rồi 0,35 USD cho mỗi 1.000 thư. Gửi tới địa chỉ đích đã xác minh thì miễn phí và không tính vào hạn mức đó, kể cả khi bạn chỉ bật Email Routing. Nhận thư qua Routing thì không giới hạn số lượng, trên cả gói Free và Paid.',
+          vi: 'Gửi thư đi là việc khác, tên là Email Sending. Dùng khi ứng dụng cần gửi xác nhận đơn hàng, mã đăng nhập, hoặc cảnh báo. Tài liệu giá nói gửi tới người nhận bất kỳ cần gói Workers Paid: 3.000 thư một tháng cho mỗi tài khoản, rồi 0,35 USD cho mỗi 1.000 thư. Gửi tới địa chỉ đích đã xác minh thì miễn phí và không tính vào hạn mức đó, kể cả khi bạn chỉ bật Email Routing. Nhận thư qua Routing thì không giới hạn số lượng, trên cả gói Free và Paid.',
           en: 'Sending mail out is a different product, Email Sending. Use it when an app must send an order receipt, a login code, or an alert. The pricing docs say sending to any recipient needs the Workers Paid plan: 3,000 messages a month per account, then 0.35 USD per 1,000. Sends to a verified destination address are free and do not count toward that quota, even if you only turned on Email Routing. Inbound mail through Routing is unlimited on both the Free and Paid plans.',
         },
         {
@@ -79,8 +79,8 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
           en: 'Cloudflare checks the message before the Worker runs. Since July 2025, mail must pass SPF or carry a valid DKIM signature. If both fail, it is rejected and not forwarded. Mail is also rejected when it fails the sender domain DMARC policy, or when the IP is on a block list. The Worker should read the first `Authentication-Results` header whose server is `mx.cloudflare.net`. A header with the same name added by the sender is not one to trust. Forwarded mail gets an ARC seal, and the envelope sender is rewritten with SRS, so the destination inbox can still see the original authentication result.',
         },
         {
-          vi: 'Trả lời từ Worker có vài ràng buộc trong tài liệu: thư đến phải có DMARC hợp lệ, mỗi sự kiện chỉ `reply` một lần, người nhận của thư trả lời phải là người gửi ban đầu, và miền người gửi đi phải trùng miền vừa nhận thư. Nếu chuỗi `References` dài quá 100 mục, `reply` ném lỗi, để tránh vòng lặp. Thư lớn hơn 25 MiB bị từ chối từ lúc nhận SMTP. Trên gói Workers Free, handler email dùng chung hạn mức CPU và bộ nhớ. Hết CPU thì nhật ký Worker báo `EXCEEDED_CPU`. Lúc đó nên đơn giản hóa code hoặc lên gói Paid. Đừng nhìn nhầm số liệu: thư gửi bằng binding `send_email` có thể hiện là dropped trong phần Routing dù đã gửi được. Muốn biết thư đi có tới không, xem số liệu Email Sending.',
-          en: 'A reply from a Worker has a few limits in the docs: the incoming mail needs valid DMARC, you may call `reply` only once per event, the reply recipient must be the original sender, and the outgoing sender domain must be the domain that just received the mail. If the `References` list is longer than 100 entries, `reply` throws, which stops loops. Messages larger than 25 MiB are rejected at SMTP receipt. On the Workers Free plan, an email handler shares the CPU and memory limits. When CPU runs out, Workers logs show `EXCEEDED_CPU`. Simplify the code or move to Paid. Do not misread the counters: mail sent with the `send_email` binding can show as dropped in the Routing summary even when it was delivered. To see whether outbound mail arrived, use Email Sending metrics.',
+          vi: 'Muốn trả lời thư bằng Worker, trước tiên hãy kiểm tra kết quả DMARC của thư đến. Mỗi sự kiện chỉ được gọi reply một lần. Nếu nhiều nhánh cùng có thể trả lời, hãy gom quyết định vào một chỗ và thử cả trường hợp thư không qua xác thực.',
+          en: 'A Worker needs a valid DMARC result on incoming mail to send a reply. An event can receive only one reply. If several branches in your handler could answer, decide which message to send first, then call reply once. Test with mail that fails authentication as well.',
         },
       ],
     },
@@ -91,7 +91,7 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Một: chọn một địa chỉ ít rủi ro, ví dụ `hello@`, không phải địa chỉ pháp lý hay hóa đơn. Hai: thêm địa chỉ đích và bấm xác minh trước khi lưu luật. Ba: tạo một luật gửi tới email, gửi thử từ hộp thư khác, kiểm tra spam. Bốn: chỉ khi bước đó ổn mới thêm Worker. Worker đầu tiên chỉ ghi log `from`, `to` và tiêu đề, rồi `forward` về cùng địa chỉ đã xác minh. Năm: chạy thử local bằng `wrangler dev`. Wrangler mở đường dẫn cục bộ để bạn POST một thư mẫu vào handler `email`, khỏi gửi thư thật mỗi lần sửa.',
+          vi: 'Một: chọn một địa chỉ ít rủi ro, ví dụ `hello@`, không phải địa chỉ pháp lý hay hóa đơn. Hai: thêm địa chỉ đích và bấm xác minh trước khi lưu luật. Ba: tạo một luật gửi tới email, gửi thử từ hộp thư khác, kiểm tra spam. Bốn: chỉ khi bước đó ổn mới thêm Worker. Worker đầu tiên chỉ ghi nhật ký `from`, `to` và tiêu đề, rồi `forward` về cùng địa chỉ đã xác minh. Năm: chạy thử local bằng `wrangler dev`. Wrangler mở đường dẫn cục bộ để bạn POST một thư mẫu vào handler `email`, khỏi gửi thư thật mỗi lần sửa.',
           en: 'One: pick a low-stakes address, such as `hello@`, not a legal or billing address. Two: add the destination address and click verify before you save a rule. Three: create one send-to-email rule, send a test from another inbox, and check spam. Four: add a Worker only after that works. The first Worker should log `from`, `to`, and the subject, then `forward` to the same verified address. Five: try it locally with `wrangler dev`. Wrangler exposes a local path so you can POST a sample message into the `email` handler, instead of sending real mail on every edit.',
         },
         {
@@ -99,7 +99,7 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
           en: 'Do not use Routing to send a bulk newsletter. That is Email Sending, and the sending domain reputation is a separate topic. Do not commit secrets to git. Do not create two rules for the same address and hope both run. If you rename a Worker, the old rule loses its link and you must edit the rule to point at the new name. Disable a rule when you want a pause. Deleting a rule means that address is no longer handled.',
         },
         {
-          vi: 'Câu tự kiểm tra: nếu tắt Worker, thư `support@` còn tới hộp thư của bạn không? Nếu không, bạn đang phụ thuộc vào code cho một việc chuyển tiếp đơn giản. Đọc trang Workers trên hub, bài Wrangler, và tài liệu Email Service khi bạn cần `reply` hoặc phân loại thư. Nhật ký hoạt động cho biết thư đã bị từ chối vì xác thực hay chỉ chưa tới hộp thư đích.',
+          vi: 'Câu tự kiểm tra: nếu tắt Worker, thư `support@` còn tới hộp thư của bạn không? Nếu không, bạn đang phụ thuộc vào code cho một việc chuyển tiếp đơn giản. Đọc trang Workers trên trang này, bài Wrangler, và tài liệu Email Service khi bạn cần `reply` hoặc phân loại thư. Nhật ký hoạt động cho biết thư đã bị từ chối vì xác thực hay chỉ chưa tới hộp thư đích.',
           en: 'Self-check: if you turn the Worker off, does `support@` still reach your inbox? If not, you are depending on code for a simple forward. Read the Workers page on this hub, the Wrangler post, and the Email Service docs when you need `reply` or sorting. The activity log tells you whether a message was rejected for authentication or simply never reached the destination inbox.',
         },
       ],
@@ -142,32 +142,15 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
         en: 'Can the Workers Free plan process mail?',
       },
       answer: {
-        vi: 'Có. Routing dùng được trên Free và Paid. Handler phức tạp có thể hết CPU trên Free và lỗi `EXCEEDED_CPU`. Khi đó hãy rút gọn code hoặc nâng gói.',
-        en: 'Yes. Routing works on Free and Paid. A heavy handler can run out of CPU on Free and fail with `EXCEEDED_CPU`. Simplify the code or upgrade the plan when that happens.',
+        vi: 'Có. Email Routing dùng được với Workers Free và Workers Paid. Nếu cần gửi thư mới đến người nhận bất kỳ, hãy kiểm tra riêng điều kiện của Email Sending.',
+        en: 'Yes. Email Routing works with Workers Free and Workers Paid. Check the separate Email Sending requirements if your application needs to send a new message to an arbitrary recipient.',
       },
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Email Routing',
-      href: 'https://blog.cloudflare.com/tag/email-routing/',
-    },
-    {
-      title: 'Cloudflare Docs — Email Service',
-      href: 'https://developers.cloudflare.com/email-service/',
-    },
-    {
-      title: 'Cloudflare Docs — Route emails',
-      href: 'https://developers.cloudflare.com/email-service/get-started/route-emails/',
-    },
-    {
-      title: 'Cloudflare Docs — Email handler',
-      href: 'https://developers.cloudflare.com/email-service/api/route-emails/email-handler/',
-    },
-    {
-      title: 'Cloudflare Docs — Email Service limits',
-      href: 'https://developers.cloudflare.com/email-service/platform/limits/',
-    },
+    { title: 'Email Service · Route emails', href: 'https://developers.cloudflare.com/email-service/get-started/route-emails/' },
+    { title: 'Email Service · Pricing', href: 'https://developers.cloudflare.com/email-service/platform/pricing/' },
+    { title: 'Email Service · Workers API', href: 'https://developers.cloudflare.com/email-service/api/route-emails/email-handler/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['workers'],

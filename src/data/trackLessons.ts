@@ -1,3 +1,4 @@
+import { aiPractice } from './aiPractice';
 import type { LocalizedString } from '../i18n/types';
 import { tracks, type Track, type TrackLesson, type TrackModule } from './tracks';
 import { getFollowAlongLesson } from './followAlongLessons';
@@ -97,7 +98,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   // ── Application Services ──
   'as-0-l1': {
     steps: {
-      vi: ['Đọc kiến trúc Visitor → proxy → SSL → WAF → cache → Origin.', 'Ghi bốn quyết định trước Add a site.'],
+      vi: ['Đọc kiến trúc Visitor → proxy → SSL → WAF → cache → Origin.', 'Ghi bốn quyết định trước Add a website.'],
       en: ['Read Visitor → proxy → SSL → WAF → cache → Origin.', 'Write four decisions before Add a site.'],
     },
     deepDive: {
@@ -111,10 +112,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'as-1-l1': {
     steps: {
       vi: [
-        'Đăng nhập Cloudflare Dashboard → Add a site → nhập domain.',
-        'Cloudflare quét DNS hiện có (hoặc import zone file).',
-        'Review từng record: A/AAAA/CNAME trỏ đúng origin; ghi chú MX, TXT, SRV.',
-        'Đổi nameserver tại registrar theo hướng dẫn — chỉ sau khi đã review.',
+        'Đăng nhập Cloudflare Dashboard → Add a site → nhập tên miền.',
+        'Cloudflare quét DNS hiện có (hoặc import zone tệp).',
+        'Review từng bản ghi: A/AAAA/CNAME trỏ đúng máy chủ gốc; ghi chú MX, TXT, SRV.',
+        'Đổi máy chủ DNS tại nhà đăng ký tên miền theo hướng dẫn — chỉ sau khi đã review.',
       ],
       en: [
         'Log in to Cloudflare Dashboard → Add a site → enter your domain.',
@@ -124,7 +125,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Bước này không chỉ “thêm domain” — bạn đang chuyển quyền điều phối DNS sang Cloudflare. Sai một record có thể làm email ngừng hoạt động hoặc traffic đi nhầm server.',
+      vi: 'Bước này không chỉ “thêm tên miền” — bạn đang chuyển quyền điều phối DNS sang Cloudflare. Sai một bản ghi có thể làm email ngừng hoạt động hoặc lưu lượng đi nhầm server.',
       en: 'This step is not just “add domain” — you are handing DNS control to Cloudflare. One wrong record can break email or send traffic to the wrong server.',
     },
     docsLinks: [
@@ -142,9 +143,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Mở DNS → Records cho zone vừa onboard.',
-        'Bật proxy (đám mây cam) cho record website/API public (A, AAAA, CNAME).',
-        'Giữ DNS only (xám) cho MX, internal hostname, record không cần qua edge.',
-        'Verify bằng `dig` hoặc browser — traffic HTTP/S phải qua Cloudflare.',
+        'Bật proxy (đám mây cam) cho bản ghi website/API public (A, AAAA, CNAME).',
+        'Giữ DNS only cho MX, tên máy nội bộ và các bản ghi không cần qua proxy.',
+        'Kiểm tra bằng `dig` hoặc trình duyệt — lưu lượng HTTP/S phải qua Cloudflare.',
       ],
       en: [
         'Open DNS → Records for your onboarded zone.',
@@ -166,10 +167,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'as-2-l1': {
     steps: {
       vi: [
-        'SSL/TLS → Overview: chọn Full (strict) nếu origin có cert hợp lệ.',
-        'Tránh Flexible khi origin chỉ chấp nhận HTTPS (gây redirect loop).',
+        'SSL/TLS → Overview: chọn Full (strict) nếu máy chủ gốc có cert hợp lệ.',
+        'Tránh Flexible khi máy chủ gốc chỉ chấp nhận HTTPS (gây redirect loop).',
         'Bật Always Use HTTPS + Automatic HTTPS Rewrites.',
-        'Test http:// và https:// — không lỗi cert trên browser.',
+        'Test http:// và https:// — không lỗi cert trên trình duyệt.',
       ],
       en: [
         'SSL/TLS → Overview: choose Full (strict) when origin has a valid cert.',
@@ -179,7 +180,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'SSL mode quyết định mã hóa giữa user↔Cloudflare và Cloudflare↔origin. Đây là nguồn lỗi phổ biến nhất sau khi bật proxy.',
+      vi: 'SSL mode quyết định mã hóa giữa người dùng↔Cloudflare và Cloudflare↔máy chủ gốc. Đây là nguồn lỗi phổ biến nhất sau khi bật proxy.',
       en: 'SSL mode controls encryption user↔Cloudflare and Cloudflare↔origin. This is the most common issue after enabling proxy.',
     },
     docsLinks: [
@@ -190,10 +191,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'as-2-l2': {
     steps: {
       vi: [
-        'Tạo Origin Certificate (15 năm) nếu origin chưa có cert public.',
-        'Cài cert trên origin / load balancer.',
-        'Firewall origin: chỉ cho phép IP Cloudflare (hoặc Authenticated Origin Pulls).',
-        'Test truy cập trực tiếp IP origin — phải bị chặn hoặc từ chối.',
+        'Tạo Origin Certificate (15 năm) nếu máy chủ gốc chưa có cert public.',
+        'Cài cert trên máy chủ gốc / load balancer.',
+        'Firewall máy chủ gốc: chỉ cho phép IP Cloudflare (hoặc Authenticated Origin Pulls).',
+        'Test truy cập trực tiếp IP máy chủ gốc — phải bị chặn hoặc từ chối.',
       ],
       en: [
         'Create an Origin Certificate (15-year) if origin lacks a public cert.',
@@ -203,7 +204,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Attacker có thể bỏ qua WAF nếu biết IP origin. Origin lockdown là lớp bảo vệ bắt buộc cho production.',
+      vi: 'Attacker có thể bỏ qua WAF nếu biết IP máy chủ gốc. Origin lockdown là lớp bảo vệ bắt buộc cho môi trường chính thức.',
       en: 'Attackers can bypass the WAF if they know your origin IP. Origin lockdown is essential for production.',
     },
     docsLinks: [
@@ -216,9 +217,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Security → WAF → Managed rules: bật OWASP/Core ruleset.',
-        'Action Log chỉ có trên Enterprise. Gói khác: Managed Challenge trên path hẹp, xem Security Events, rồi mới Block.',
-        'Tạo custom rule cho path /admin, /api nếu cần.',
-        'Review Security Events để tinh chỉnh false positive.',
+        'Action Log chỉ có trên Enterprise. Gói khác: Managed Challenge trên đường dẫn hẹp, xem Security Events, rồi mới Block.',
+        'Tạo custom rule cho đường dẫn /admin, /api nếu cần.',
+        'Review Security Events để tinh chỉnh trường hợp chặn nhầm.',
       ],
       en: [
         'Security → WAF → Managed rules: enable OWASP/Core rulesets.',
@@ -228,7 +229,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'WAF chặn SQLi, XSS, exploit phổ biến tại edge — trước khi request tới app. Managed rules là baseline nhanh nhất.',
+      vi: 'WAF chặn SQLi, XSS, exploit phổ biến tại điểm biên — trước khi yêu cầu tới ứng dụng. Managed rules là baseline nhanh nhất.',
       en: 'WAF blocks SQLi, XSS, and common exploits at the edge — before requests hit your app. Managed rules are the fastest baseline.',
     },
     docsLinks: [
@@ -269,8 +270,8 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       vi: [
         'Security → Bots: xem Bot Analytics và score distribution.',
         'Bật Super Bot Fight Mode hoặc Bot Management (plan cho phép).',
-        'Challenge traffic score thấp trên form public.',
-        'Allowlist bot hợp lệ (monitoring, SEO) nếu cần.',
+        'Challenge lưu lượng score thấp trên biểu mẫu public.',
+        'Allowlist bot hợp lệ (giám sát, SEO) nếu cần.',
       ],
       en: [
         'Security → Bots: review Bot Analytics and score distribution.',
@@ -280,7 +281,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Bot traffic chiếm phần lớn Internet — phân biệt crawler tốt và scraper xấu giúp giảm tải origin.',
+      vi: 'Bot lưu lượng chiếm phần lớn Internet — phân biệt crawler tốt và scraper xấu giúp giảm tải máy chủ gốc.',
       en: 'Bot traffic is a large share of the Internet — separating good crawlers from bad scrapers reduces origin load.',
     },
     docsLinks: [
@@ -295,7 +296,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
         'Caching → Configuration: xem Cache Rules mặc định.',
         'Mở Caching → Cache Rules: cache static (/assets/*, *.css, *.js).',
         'Bypass cache cho /admin, /checkout, cookie session.',
-        'Kiểm tra response header `CF-Cache-Status`: HIT vs MISS.',
+        'Kiểm tra phản hồi header `CF-Cache-Status`: HIT vs MISS.',
       ],
       en: [
         'Caching → Configuration: review default Cache Rules.',
@@ -305,7 +306,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'CDN cache giảm latency và chi phí origin — nhưng cache nhầm HTML có session sẽ lộ data user.',
+      vi: 'CDN cache giảm độ trễ và chi phí máy chủ gốc — nhưng cache nhầm HTML có phiên sẽ lộ data người dùng.',
       en: 'CDN cache cuts latency and origin cost — but caching session HTML leaks user data.',
     },
     docsLinks: [
@@ -318,10 +319,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'as-4-l2': {
     steps: {
       vi: [
-        'Tạo Cache Rule: Bypass cho path dynamic.',
+        'Tạo Cache Rule: Bypass cho đường dẫn dynamic.',
         'Rule cache Everything hoặc Edge TTL cho /assets/*.',
-        'Sau mỗi deploy frontend: Caching → Purge → Purge by URL hoặc tag.',
-        'Document quy trình purge cho team release.',
+        'Sau mỗi triển khai frontend: Caching → Purge → Purge by URL hoặc tag.',
+        'Document quy trình purge cho nhóm bản phát hành.',
       ],
       en: [
         'Create Cache Rule: Bypass for dynamic paths.',
@@ -331,7 +332,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Purge sai lúc có thể spike origin — purge đúng URL/tag giữ cache hiệu quả sau release.',
+      vi: 'Purge sai lúc có thể spike máy chủ gốc — purge đúng URL/tag giữ cache hiệu quả sau bản phát hành.',
       en: 'Bad purge timing can spike origin load — targeted URL/tag purge keeps cache effective after releases.',
     },
     docsLinks: [
@@ -347,7 +348,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       vi: [
         'Speed → Optimization: bật Brotli, Early Hints, HTTP/3.',
         'Speed → Optimization → Image: Polish/resize nếu dùng legacy; hoặc Cloudflare Images.',
-        'Convert ảnh lớn sang WebP/AVIF tại edge.',
+        'Convert ảnh lớn sang WebP/AVIF tại điểm biên.',
         'Re-test LCP trên PageSpeed hoặc Web Analytics.',
       ],
       en: [
@@ -358,7 +359,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Speed optimizations thường “free win” — không đổi code app, chỉ bật tại dashboard.',
+      vi: 'Speed optimizations thường “free win” — không đổi code ứng dụng, chỉ bật tại dashboard.',
       en: 'Speed optimizations are often free wins — no app code changes, just dashboard toggles.',
     },
     docsLinks: [
@@ -395,11 +396,11 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   },
   'as-5-l1': {
     steps: {
-      vi: ['Bypass cache /api nếu response theo user.', 'WAF + rate limit /api.', 'API Shield schema/mTLS nếu plan có.'],
+      vi: ['Bypass cache /api nếu phản hồi theo người dùng.', 'WAF + rate limit /api.', 'API Shield schema/mTLS nếu plan có.'],
       en: ['Bypass cache on /api if responses are per-user.', 'WAF + rate limit /api.', 'API Shield schema/mTLS if the plan includes it.'],
     },
     deepDive: {
-      vi: 'Không có Enterprise: WAF + origin lockdown vẫn là lớp API hợp lệ.',
+      vi: 'Không có Enterprise: WAF + máy chủ gốc lockdown vẫn là lớp API hợp lệ.',
       en: 'Without Enterprise: WAF + origin lockdown is still a valid API layer.',
     },
     docsLinks: [],
@@ -407,11 +408,11 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   },
   'as-6-l1': {
     steps: {
-      vi: ['LB: monitor /health, pool, failover lab.', 'DDoS khi Proxied.', 'Waiting Room đúng path event.'],
+      vi: ['LB: monitor /health, pool, failover lab.', 'DDoS khi Proxied.', 'Waiting Room đúng đường dẫn event.'],
       en: ['LB: /health monitor, pool, lab failover.', 'DDoS when Proxied.', 'Waiting Room on the event path only.'],
     },
     deepDive: {
-      vi: 'Một origin ổn — chưa cần mua Load Balancing.',
+      vi: 'Một máy chủ gốc ổn — chưa cần mua Load Balancing.',
       en: 'One stable origin — you do not need to buy Load Balancing yet.',
     },
     docsLinks: [],
@@ -421,15 +422,15 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'as-7-l1': {
     steps: { vi: ['Review 10 golden rules với team.'], en: ['Review the 10 golden rules with the team.'] },
     deepDive: {
-      vi: 'Một thay đổi mỗi lần, có rollback.',
+      vi: 'Một thay đổi mỗi lần, có khôi phục cấu hình cũ.',
       en: 'One change at a time, with rollback.',
     },
     docsLinks: [],
   },
   'as-7-l2': {
-    steps: { vi: ['Mở runbook khi ngồi trong dashboard.'], en: ['Open the runbook while you sit in the dashboard.'] },
+    steps: { vi: ['Mở quy trình xử lý khi ngồi trong dashboard.'], en: ['Open the runbook while you sit in the dashboard.'] },
     deepDive: {
-      vi: 'Nhãn menu đổi; path gần nhất.',
+      vi: 'Nhãn menu đổi; đường dẫn gần nhất.',
       en: 'Menu labels shift; use the nearest path.',
     },
     docsLinks: [],
@@ -437,7 +438,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   // ── Developer Platform ──
   'dp-0-l1': {
     steps: {
-      vi: ['App mới → Worker. Git site → Pages. AI sau storage.'],
+      vi: ['App mới → Worker. Git website → Pages. AI sau lưu trữ.'],
       en: ['New app → Worker. Git site → Pages. AI after storage.'],
     },
     deepDive: {
@@ -485,7 +486,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'wrangler.jsonc là source of truth — đừng sửa cùng field trên dashboard.',
+      vi: 'wrangler.jsonc là source of truth — đừng sửa cùng field trên bảng điều khiển.',
       en: 'wrangler.jsonc is the source of truth — do not edit the same fields in the dashboard.',
     },
     docsLinks: [
@@ -507,7 +508,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Pages là đường tương thích cho Git site. App mới: Worker (dp-1).',
+      vi: 'Pages là đường tương thích cho Git website. App mới: Worker (dp-1).',
       en: 'Pages is the compatibility path for Git sites. New apps: Worker (dp-1).',
     },
     docsLinks: [
@@ -521,8 +522,8 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       vi: [
         '`wrangler init` hoặc dashboard Create Worker.',
         'Viết fetch handler: routing theo pathname/hostname.',
-        'Deploy `wrangler deploy` — gán custom domain hoặc route `*.example.com/*`.',
-        'Dùng `wrangler tail` khi debug.',
+        'Deploy `wrangler deploy` — gán tên miền riêng hoặc route `*.example.com/*`.',
+        'Dùng `wrangler tail` khi tìm lỗi.',
       ],
       en: [
         '`wrangler init` or dashboard Create Worker.',
@@ -560,7 +561,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'KV eventually consistent, đọc cực nhanh tại edge — ideal cho read-heavy config.',
+      vi: 'KV eventually consistent, đọc cực nhanh tại điểm biên — ideal cho read-heavy config.',
       en: 'KV is eventually consistent with extremely fast edge reads — ideal for read-heavy config.',
     },
     docsLinks: [
@@ -587,7 +588,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'D1 = SQLite serverless — phù hợp bảng quan hệ nhỏ/vừa, signup form, analytics nhẹ.',
+      vi: 'D1 = SQLite serverless — phù hợp bảng quan hệ nhỏ/vừa, signup biểu mẫu, analytics nhẹ.',
       en: 'D1 is serverless SQLite — great for small/medium relational data, signups, light analytics.',
     },
     docsLinks: [
@@ -605,7 +606,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
         'Dashboard → R2 → Create bucket.',
         'Binding `R2_BUCKET` trong Worker/Pages.',
         'Upload object: `bucket.put(key, stream)`.',
-        'Serve public qua custom domain hoặc signed URL.',
+        'Serve public qua tên miền riêng hoặc signed URL.',
       ],
       en: [
         'Dashboard → R2 → Create bucket.',
@@ -615,7 +616,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'R2 = S3-compatible, egress miễn phí — lý tưởng asset, backup, user upload.',
+      vi: 'R2 = S3-compatible, egress miễn phí — lý tưởng asset, backup, người dùng upload.',
       en: 'R2 is S3-compatible with zero egress fees — ideal for assets, backups, user uploads.',
     },
     docsLinks: [
@@ -630,7 +631,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
         'Analytics → Web Analytics → Add site (snippet hoặc automatic qua zone).',
         'Workers/Pages: bật Observability hoặc `wrangler tail`.',
         'Log structured JSON từ API routes.',
-        'Alert khi error rate tăng (Logpush nếu cần).',
+        'Alert khi lỗi rate tăng (Logpush nếu cần).',
       ],
       en: [
         'Analytics → Web Analytics → Add site (snippet or automatic via zone).',
@@ -640,7 +641,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Edge app cần observability khác server truyền thống — tail logs và analytics là bước vận hành cơ bản.',
+      vi: 'Edge ứng dụng cần observability khác server truyền thống — tail nhật ký và analytics là bước vận hành cơ bản.',
       en: 'Edge apps need different observability than traditional servers — tail logs and analytics are baseline ops.',
     },
     docsLinks: [
@@ -653,7 +654,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Turnstile dashboard → Create widget → copy site key + secret.',
-        'Embed widget trên form; gửi token tới API.',
+        'Embed widget trên biểu mẫu; gửi token tới API.',
         'Server verify: POST `https://challenges.cloudflare.com/turnstile/v0/siteverify`.',
         'Chỉ ghi DB sau khi verify success.',
       ],
@@ -665,7 +666,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Turnstile thay CAPTCHA khó chịu — bảo vệ form public mà UX tốt hơn.',
+      vi: 'Turnstile thay CAPTCHA khó chịu — bảo vệ biểu mẫu public mà UX tốt hơn.',
       en: 'Turnstile replaces painful CAPTCHAs — protects public forms with better UX.',
     },
     docsLinks: [
@@ -676,10 +677,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'dp-5-l1': {
     steps: {
       vi: [
-        'Tạo Worker bằng `wrangler init` hoặc dùng Worker hiện có từ dp-2.',
-        'Thêm Workers AI binding tên `AI` vào cấu hình Worker.',
-        'Gọi một model cho một task cụ thể (ví dụ classification hoặc text generation) từ handler server-side.',
-        'Log model, latency và lỗi; test input hợp lệ, input rỗng và input quá dài trước khi thêm UI.',
+        'Tạo Worker bằng `wrangler init` hoặc mở lại Worker đã dùng trong phần 2.',
+        'Khai báo liên kết Workers AI với tên `AI` trong cấu hình Worker.',
+        'Chọn một việc cụ thể như phân loại yêu cầu hỗ trợ. Gọi mô hình từ mã chạy ở máy chủ rồi kiểm tra kết quả trước khi trả về.',
+        'Ghi tên mô hình, thời gian chờ và mã lỗi. Thử lần lượt với câu hỏi bình thường, nội dung trống và đoạn văn quá dài.',
       ],
       en: [
         'Create a Worker with `wrangler init` or use the Worker from dp-2.',
@@ -689,12 +690,12 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Adoption tốt bắt đầu bằng một capability đo được, không phải chatbot chung chung. Giữ inference trong Worker để client không có quyền gọi model/binding trực tiếp.',
+      vi: 'Chọn tác vụ có thể đo được. Với bài phân loại yêu cầu hỗ trợ, hãy so kết quả với cách nhân viên đã phân loại cùng một nhóm ví dụ. Chạy mô hình ở phía máy chủ để kiểm soát quyền và chi phí.',
       en: 'Healthy adoption starts with one measurable capability, not a generic chatbot. Keep inference in the Worker so the client cannot call a model or binding directly.',
     },
     docsLinks: [
       { label: { vi: 'Workers AI — Get started', en: 'Workers AI — Get started' }, url: 'https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/' },
-      { label: { vi: 'Chọn text generation model', en: 'Choose a text generation model' }, url: 'https://developers.cloudflare.com/workers-ai/guides/tutorials/how-to-choose-the-right-text-generation-model/' },
+      { label: { vi: 'Chọn mô hình tạo văn bản', en: 'Choose a text generation model' }, url: 'https://developers.cloudflare.com/workers-ai/guides/tutorials/how-to-choose-the-right-text-generation-model/' },
     ],
     diagramSlugs: ['ai-composable'],
     productSlugs: ['workers-ai'],
@@ -702,10 +703,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'dp-5-l2': {
     steps: {
       vi: [
-        'Tạo AI Gateway và đặt tên theo environment (development, staging, production).',
-        'Route một model call từ Worker qua gateway thay vì gọi provider trực tiếp.',
-        'Gắn request metadata không nhạy cảm: feature, environment và authenticated user/tenant ID đã được pseudonymize nếu cần.',
-        'Review logs, cache behavior, lỗi và usage trước khi thêm provider hoặc fallback khác.',
+        'Đặt tên cho AI Gateway theo môi trường để dễ phân biệt các lượt gọi thử với lưu lượng thật.',
+        'Đưa một lượt gọi mô hình từ Worker qua AI Gateway rồi tìm lại lượt gọi đó trong bảng điều khiển.',
+        'Ghi tên tính năng và môi trường. Nếu cần đối chiếu giữa các lượt gọi, dùng mã tham chiếu và hạn chế ghi thông tin nhận diện cá nhân.',
+        'Xem nhật ký, lỗi, số lượt gọi và những lần dùng lại kết quả đã lưu trước khi thêm mô hình dự phòng.',
       ],
       en: [
         'Create an AI Gateway and name it for the environment (development, staging, production).',
@@ -715,7 +716,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Gateway là control plane cho adoption: giúp team so sánh model và quan sát usage mà không copy provider logic hoặc credential khắp codebase. Không log prompt/response nhạy cảm chỉ để debug.',
+      vi: 'AI Gateway giúp nhóm theo dõi mức sử dụng và so sánh mô hình mà không phải tự viết lại phần theo dõi cho từng dịch vụ. Hạn chế ghi câu hỏi và câu trả lời có dữ liệu riêng tư.',
       en: 'A gateway is an adoption control plane: it helps teams compare models and observe usage without copying provider logic or credentials across the codebase. Do not log sensitive prompts or responses just for debugging.',
     },
     docsLinks: [
@@ -728,10 +729,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'dp-5-l3': {
     steps: {
       vi: [
-        'Lưu provider key, gateway token và credential tool bằng `wrangler secret put`; không đưa chúng vào client bundle hoặc repo.',
-        'Xác thực user/tenant trước AI endpoint và authorize mỗi action theo policy server-side.',
-        'Rate limit endpoint theo identity và cost/risk; bảo vệ form/chat public bằng Turnstile khi phù hợp.',
-        'Validate mọi tool argument theo schema; deny-by-default cho action ghi, external request hoặc truy cập dữ liệu nhạy cảm.',
+        'Dùng `wrangler secret put` để lưu khóa của nhà cung cấp, mã xác thực Gateway và thông tin truy cập công cụ. Giữ các giá trị này ở phía máy chủ.',
+        'Kiểm tra người dùng thuộc tổ chức nào và xác minh quyền ở máy chủ trước mỗi thao tác của trợ lý.',
+        'Giới hạn lượt gọi theo người dùng và chi phí mỗi thao tác. Với biểu mẫu công khai, cân nhắc thêm Turnstile để hạn chế lượt gửi tự động.',
+        'Kiểm tra kiểu và phạm vi của từng tham số. Từ chối thao tác ghi, gửi ra ngoài hoặc đọc dữ liệu nhạy cảm nếu người dùng chưa có quyền rõ ràng.',
       ],
       en: [
         'Store provider keys, gateway tokens, and tool credentials with `wrangler secret put`; never put them in a client bundle or repository.',
@@ -741,7 +742,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Prompt injection không được giải quyết chỉ bằng prompt. Treat model output là untrusted input: nó không thể tự cấp quyền, chọn tool unrestricted hay vượt qua authorization của app.',
+      vi: 'Mô hình có thể làm theo chỉ dẫn ẩn trong tài liệu. Máy chủ phải kiểm tra đề xuất của mô hình như mọi dữ liệu đầu vào khác trước khi gọi một công cụ.',
       en: 'Prompt injection is not solved by a prompt alone. Treat model output as untrusted input: it must not grant itself access, choose an unrestricted tool, or bypass application authorization.',
     },
     docsLinks: [
@@ -754,10 +755,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'dp-5-l4': {
     steps: {
       vi: [
-        'Xác định document nào được ingest và ACL nào áp dụng cho từng user/tenant trước khi tạo embedding.',
-        'Lưu original documents trong R2; chunk document có metadata source, version và access scope.',
-        'Tạo embeddings và upsert vào Vectorize; tách ingestion job khỏi query path.',
-        'Ở query time: authorize user trước, retrieve only allowed chunks, đưa sources vào prompt và đánh giá grounded answer.',
+        'Chọn tài liệu cần lập chỉ mục. Ghi rõ người dùng và tổ chức nào được đọc từng tài liệu.',
+        'Lưu tệp gốc trong R2. Chia văn bản thành từng đoạn và gắn nguồn, phiên bản cùng phạm vi truy cập cho mỗi đoạn.',
+        'Tạo véc-tơ biểu diễn từng đoạn rồi ghi vào Vectorize. Chạy bước này khi tài liệu thay đổi để tránh làm lại mỗi lần có câu hỏi.',
+        'Xác minh quyền của người hỏi, tìm các đoạn được phép đọc và đính kèm nguồn. Kiểm tra câu trả lời có khớp với nội dung đã trích hay không.',
       ],
       en: [
         'Define which documents are ingested and which ACL applies to every user or tenant before creating embeddings.',
@@ -767,7 +768,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'RAG tăng chất lượng câu trả lời nhưng không thay thế authorization hoặc data lifecycle. Embedding có thể tiết lộ semantic information, nên enforce tenant/ACL filter trước retrieval và có retention/deletion plan.',
+      vi: 'Khi tài liệu bị thu hồi, bạn cần cập nhật cả chỉ mục tìm kiếm. Trước khi gửi nội dung cho mô hình, kiểm tra lại quyền đối với tài liệu gốc.',
       en: 'RAG improves answer quality but does not replace authorization or a data lifecycle. Embeddings can reveal semantic information, so enforce tenant or ACL filters before retrieval and have a retention and deletion plan.',
     },
     docsLinks: [
@@ -780,20 +781,20 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'dp-5-l5': {
     steps: {
       vi: [
-        'Chọn một workflow stateful thật sự cần Agent (ví dụ conversation/session); nếu chỉ là API call stateless, bắt đầu bằng Worker thường.',
-        'Định nghĩa từng tool bằng input/output schema, timeout, audit log và permission tối thiểu.',
-        'Implement authorization bên trong tool/server; không tin model sẽ chọn user, tenant hay resource đúng.',
-        'Viết skills như knowledge/instructions có version, test tool failure path và add human approval cho action có tác động cao.',
+        'Nếu chỉ cần trả về trạng thái đơn hàng, một API có thể đủ. Hãy thử dùng trợ lý khi cần nhớ nội dung khách đã hỏi và chọn bước tiếp theo.',
+        'Ghi rõ dữ liệu đầu vào và kết quả của từng công cụ. Đặt thời gian chờ, giới hạn quyền và xác định thông tin cần ghi nhật ký.',
+        'Kiểm tra quyền ngay trong công cụ. Xác định người dùng và tổ chức từ phiên đã xác thực, kể cả khi mô hình đề xuất một mã khác.',
+        'Lưu phiên bản chỉ dẫn của trợ lý. Thử khi công cụ gặp lỗi và yêu cầu người duyệt trước thao tác có ảnh hưởng lớn.',
       ],
       en: [
         'Choose a workflow that truly needs an Agent (for example a conversation or session); if it is only a stateless API call, start with a regular Worker.',
         'Define each tool with an input/output schema, timeout, audit log, and minimum permissions.',
-        'Implement authorization inside the tool or server; do not trust the model to select the correct user, tenant, or resource.',
+        'Kiểm tra quyền ngay trong công cụ. Xác định người dùng và tổ chức từ phiên đã xác thực, kể cả khi mô hình đề xuất một mã khác.',
         'Write skills as versioned knowledge and instructions, test tool failure paths, and add human approval for high-impact actions.',
       ],
     },
     deepDive: {
-      vi: 'Agent = model + state + tools + policy, không phải chỉ model call. Tool nhỏ, deterministic và auditable giảm blast radius; MCP/skills mở rộng capability nhưng không được mang secrets hoặc bypass permission.',
+      vi: 'Một trợ lý thường cần mô hình, nơi lưu trạng thái và các công cụ có phạm vi rõ ràng. Tách việc đọc đơn hàng khỏi việc sửa đơn để dễ kiểm tra quyền và xử lý lỗi.',
       en: 'An agent is model + state + tools + policy, not merely a model call. Small, deterministic, auditable tools reduce blast radius; MCP and skills extend capability but must not carry secrets or bypass permissions.',
     },
     docsLinks: [
@@ -817,20 +818,20 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     productSlugs: ['durable-objects'],
   },
   'dp-7-l1': {
-    steps: { vi: ['Review 10 golden rules trước khi ship AI.'], en: ['Review the 10 golden rules before shipping AI.'] },
+    steps: { vi: ['Review 10 golden rules trước khi phát hành AI.'], en: ['Review the 10 golden rules before shipping AI.'] },
     deepDive: { vi: 'Worker-first; secret không lên client.', en: 'Worker-first; secrets stay off the client.' },
     docsLinks: [],
   },
   'dp-7-l2': {
     steps: { vi: ['Copy lệnh C3 / wrangler / D1 / R2 / tail.'], en: ['Copy C3 / wrangler / D1 / R2 / tail commands.'] },
-    deepDive: { vi: 'Gắn custom domain sau khi workers.dev ổn.', en: 'Attach a custom domain after workers.dev is healthy.' },
+    deepDive: { vi: 'Gắn tên miền riêng sau khi workers.dev ổn.', en: 'Attach a custom domain after workers.dev is healthy.' },
     docsLinks: [],
   },
   // ── Cloudflare One (aligned with zerotrust.cfsase.workers.dev) ──
   'c1-1-l1': {
     steps: {
       vi: [
-        'Đọc overview: 9 mô-đun, checklist team name / pilot group / app đầu tiên / plan tier.',
+        'Đọc overview: 9 mô-đun, danh sách kiểm tra team name / thử nghiệm group / ứng dụng đầu tiên / plan tier.',
         'Nhớ spine: Identity → Posture → Access → Gateway → DLP → AI controls, cộng inbound AI crawler (M7d).',
         'Chọn phase-1: VPN replacement (ZTNA) hoặc SWG trước — không làm tất cả cùng lúc.',
         'Ghi quyết định managed vs BYOD (ảnh hưởng split tunnel) và Free/PAYG vs Enterprise (DLP/WAN).',
@@ -843,12 +844,12 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Mọi service chạy trên cùng anycast edge nên traffic được verify, filter và route một lần gần user — không backhaul. Golden rule xuyên suốt: pilot → validate → expand.',
+      vi: 'Mọi service chạy trên cùng anycast edge nên lưu lượng được verify, filter và route một lần gần người dùng — không backhaul. Golden rule xuyên suốt: pilot → validate → expand.',
       en: 'Every service runs on the same anycast edge, so traffic is verified, filtered, and routed in one pass near the user — no backhaul. The golden rule throughout: pilot → validate → expand.',
     },
     docsLinks: [
       { label: { vi: 'Kiến trúc và quy trình (follow-along)', en: 'Architecture & workflow (follow-along)' }, url: `${ZT_ONBOARD}/architecture.html` },
-      { label: { vi: 'Tổng quan onboarding', en: 'Onboarding overview' }, url: `${ZT_ONBOARD}/overview.html` },
+      { label: { vi: 'Tổng quan thiết lập ban đầu', en: 'Onboarding overview' }, url: `${ZT_ONBOARD}/overview.html` },
       { label: { vi: 'Thiết lập Cloudflare One', en: 'Cloudflare One setup' }, url: 'https://developers.cloudflare.com/cloudflare-one/setup/' },
       { label: { vi: 'Kiến trúc tham chiếu SASE', en: 'SASE reference architecture' }, url: 'https://developers.cloudflare.com/reference-architecture/architectures/sase/' },
     ],
@@ -861,7 +862,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
         'Đăng ký https://dash.cloudflare.com/sign-up, xác thực email, bật 2FA (My Profile → Authentication).',
         'Mở Zero Trust (`https://dash.cloudflare.com/one/`), chọn team name (chữ thường, số, gạch ngang) và plan.',
         'Ghi team domain `https://<team>.cloudflareaccess.com`. Restrict Cloudflare IdP to account members.',
-        'Incognito: mở team domain, đăng nhập Cloudflare — org đã live trước khi nối IdP công ty.',
+        'Incognito: mở team tên miền, đăng nhập Cloudflare — org đã live trước khi nối IdP công ty.',
       ],
       en: [
         'Sign up at https://dash.cloudflare.com/sign-up, verify email, enable 2FA (My Profile → Authentication).',
@@ -883,10 +884,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-1-l3': {
     steps: {
       vi: [
-        'Phân biệt: admin cần account role; employee chỉ cần enrollment + Access policy.',
+        'Phân biệt: admin cần tài khoản role; employee chỉ cần enrollment + Access chính sách.',
         'Mời Super Admin thứ hai; daily work dùng role hẹp hơn Super Admin.',
-        'Giữ Cloudflare login hoặc OTP làm break-glass nếu sau này Access bọc dashboard.',
-        'Account-owned API tokens có expiry; review audit log sau mỗi thay đổi quyền.',
+        'Giữ Cloudflare đăng nhập hoặc OTP làm break-glass nếu sau này Access bọc dashboard.',
+        'Account-owned API tokens có expiry; review nhật ký kiểm tra sau mỗi thay đổi quyền.',
       ],
       en: [
         'Separate concerns: admins need account roles; employees only need enrollment + Access policies.',
@@ -896,7 +897,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'User groups trên account giúp on/offboard admin không sửa từng role. Organizations (Enterprise/MSSP) tách nhiều account. Break-glass identity phải luôn thỏa policy Access trên dashboard.',
+      vi: 'User groups trên tài khoản giúp on/offboard admin không sửa từng role. Organizations (Enterprise/MSSP) tách nhiều tài khoản. Break-glass danh tính phải luôn thỏa chính sách Access trên bảng điều khiển.',
       en: 'Account user groups make admin on/offboarding a group change, not per-role edits. Organizations (Enterprise/MSSP) separate multiple accounts. The break-glass identity must always satisfy any Access policy on the dashboard.',
     },
     docsLinks: [
@@ -908,8 +909,8 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-2-l1': {
     steps: {
       vi: [
-        'Copy callback `https://<team-name>.cloudflareaccess.com/cdn-cgi/access/callback` (Google: thêm JS origin = team domain).',
-        'IdP admin: đăng ký app riêng (không gallery SaaS), dán callback, tạo client secret, cấp quyền user/group + admin consent.',
+        'Copy callback `https://<team-name>.cloudflareaccess.com/cdn-cgi/access/callback` (Google: thêm JS máy chủ gốc = team tên miền).',
+        'IdP admin: đăng ký ứng dụng riêng (không gallery SaaS), dán callback, tạo client secret, cấp quyền user/group + admin consent.',
         'Cloudflare One → Settings → Authentication → Add IdP; dán client ID, tenant, secret.',
         'Lưu secret một lần; đặt calendar reminder trước ngày hết hạn.',
       ],
@@ -921,7 +922,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Entra cần Graph delegated: email, offline_access, openid, profile, User.Read, Directory.Read.All, GroupMember.Read.All. Okta/Google có wizard tương tự. Cloudflare login mặc định vẫn giữ song song.',
+      vi: 'Entra cần Graph delegated: email, offline_access, openid, profile, User.Read, Directory.Read.All, GroupMember.Read.All. Okta/Google có wizard tương tự. Cloudflare đăng nhập mặc định vẫn giữ song song.',
       en: 'Entra needs Graph delegated: email, offline_access, openid, profile, User.Read, Directory.Read.All, GroupMember.Read.All. Okta/Google have similar wizards. Default Cloudflare login can stay alongside the corporate IdP.',
     },
     docsLinks: [
@@ -934,9 +935,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Nhấn Test trên IdP — phải thấy email và groups của bạn.',
-        'Bật MFA bắt buộc tại Entra / Okta / Google trước Access policy.',
+        'Bật MFA bắt buộc tại Entra / Okta / Google trước Access chính sách.',
         'Bật SCIM khi sẵn sàng để offboard xóa group membership tự động.',
-        'Viết policy theo IdP group; giữ Cloudflare login/OTP làm break-glass.',
+        'Viết chính sách theo IdP group; giữ Cloudflare login/OTP làm break-glass.',
       ],
       en: [
         'Click Test on the IdP — you should see your email and groups.',
@@ -946,7 +947,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Không có group claims thì mọi “Allow Engineering” sẽ fail im lặng hoặc phải fallback per-user. Access tin IdP — MFA tại IdP là lớp mạnh nhất.',
+      vi: 'Không có group claims thì mọi “Allow Engineering” sẽ fail im lặng hoặc phải phương án dự phòng per-user. Access tin IdP — MFA tại IdP là lớp mạnh nhất.',
       en: 'Without group claims, every “Allow Engineering” rule silently fails or falls back to per-user lists. Access trusts your IdP — MFA at the IdP is the strongest layer.',
     },
     docsLinks: [
@@ -960,7 +961,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       vi: [
         'Settings → WARP Client → Device enrollment permissions → Allow emails ending in `@company.com` + IdP Module 2.',
         'Cài Cloudflare One Client từ https://one.one.one.one/ (Windows/macOS/mobile).',
-        'Chọn login Cloudflare Zero Trust, nhập team name, đăng nhập IdP — không dùng consumer 1.1.1.1.',
+        'Chọn đăng nhập Cloudflare Zero Trust, nhập team name, đăng nhập IdP — không dùng consumer 1.1.1.1.',
         'Dashboard: thiết bị Connected. Cài Cloudflare root CA trước HTTP inspection.',
       ],
       en: [
@@ -971,7 +972,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Client là on-ramp mã hóa và nguồn posture. MDM (Intune/Jamf) cho rollout; service token cho server/fleet im lặng. Pilot một laptop trước mass deploy.',
+      vi: 'Client là on-ramp mã hóa và nguồn posture. MDM (Intune/Jamf) cho triển khai; service token cho server/fleet im lặng. Pilot một laptop trước mass triển khai.',
       en: 'The client is the encrypted on-ramp and the source of posture. Use MDM (Intune/Jamf) for rollout; service tokens for silent server/fleet enroll. Pilot one laptop before mass deploy.',
     },
     docsLinks: [
@@ -987,7 +988,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
         'Default profile: Gateway with WARP, Switch Locked on, Auto connect 1 phút, captive portal on.',
         'Managed: Split Tunnels Exclude. BYOD: profile mới, Include chỉ app/mạng công ty.',
         'Match rules theo group/OS; profile hẹp đặt trên profile rộng.',
-        'Verify trên device: Settings → xem profile đang apply. Prefer IP/CIDR hơn domain.',
+        'Verify trên thiết bị: Settings → xem profile đang apply. Prefer IP/CIDR hơn tên miền.',
       ],
       en: [
         'Default profile: Gateway with WARP, Switch Locked on, Auto connect 1 minute, captive portal on.',
@@ -1009,9 +1010,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-3-l3': {
     steps: {
       vi: [
-        'Tạo WARP client check: disk encrypted, firewall, OS version (pilot: disk encryption).',
+        'Tạo WARP client check: disk encrypted, firewall, OS version (thử nghiệm: disk encryption).',
         'Enterprise: thêm service-provider check (CrowdStrike/Intune) — Tanium không dùng trong Gateway.',
-        'Gắn check vào Access policy (app nhạy cảm) và/hoặc Gateway network policy.',
+        'Gắn check vào Access chính sách (ứng dụng nhạy cảm) và/hoặc Gateway network chính sách.',
         'Logs → Access/Gateway: thiết bị fail check bị chặn; compliant đi qua.',
       ],
       en: [
@@ -1022,7 +1023,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Posture tái sử dụng: sửa một check, mọi policy tham chiếu cập nhật. Continuous evaluation = Zero Trust thật. Client cert hỗ trợ `${serial_number}` / `${device_uuid}`.',
+      vi: 'Posture tái sử dụng: sửa một check, mọi chính sách tham chiếu cập nhật. Continuous evaluation = Zero Trust thật. Client cert hỗ trợ `${serial_number}` / `${device_uuid}`.',
       en: 'Posture is reusable: edit one check and every referencing policy updates. Continuous evaluation is the actual Zero Trust payoff. Client certs support `${serial_number}` / `${device_uuid}`.',
     },
     docsLinks: [
@@ -1035,7 +1036,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Zero Trust → Networks → Tunnels → Create cloudflared; tên theo location.',
-        'Chạy lệnh install (token = secret) trên host reach app; mở outbound TCP 7844.',
+        'Chạy lệnh install (token = secret) trên host reach ứng dụng; mở outbound TCP 7844.',
         'Public hostname: subdomain + domain zone Cloudflare → URL local (`localhost:3000`).',
         'Checkpoint: connector Healthy. Thêm connector thứ hai cho tính sẵn sàng cao (H/A).',
       ],
@@ -1060,10 +1061,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-4-l2': {
     steps: {
       vi: [
-        'Access controls → Applications → Self-hosted; cùng hostname với Tunnel; session 24h (ngắn hơn nếu nhạy cảm).',
+        'Access controls → Applications → Self-hosted; cùng tên máy với Tunnel; phiên 24h (ngắn hơn nếu nhạy cảm).',
         'Policy Allow: IdP group + (tuỳ chọn) posture; không Allow Everyone.',
-        'Instant authentication nếu một IdP; Authenticate with Cloudflare One Client cho user đã enroll.',
-        'Tạo Access Group tái sử dụng; test incognito; review Access logs sau 1 tuần pilot.',
+        'Instant authentication nếu một IdP; Authenticate with Cloudflare One Client cho người dùng đã enroll.',
+        'Tạo Access Group tái sử dụng; test incognito; review Access nhật ký sau 1 tuần thử nghiệm.',
       ],
       en: [
         'Access controls → Applications → Self-hosted; same hostname as the Tunnel; session 24h (shorter if sensitive).',
@@ -1073,7 +1074,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'ZTNA = quyền theo app. Rule group gom posture + email/group. Nhiều hostname phụ thuộc (iframe) nên nằm trong một application. Terraform khi số app tăng.',
+      vi: 'ZTNA = quyền theo ứng dụng. Rule group gom posture + email/group. Nhiều tên máy phụ thuộc (iframe) nên nằm trong một ứng dụng. Terraform khi số ứng dụng tăng.',
       en: 'ZTNA = per-app access. Rule groups bundle posture + email/group. Interdependent hostnames (iframes) belong in one application. Use Terraform as the app count grows.',
     },
     docsLinks: [
@@ -1087,10 +1088,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-4-l3': {
     steps: {
       vi: [
-        'Chọn connector: Tunnel (app/CIDR), Mesh (any-to-any), Appliance (cả site).',
-        'Tunnel: public hostname và/hoặc private network route; host ra được :7844.',
+        'Chọn connector: Tunnel (app/CIDR), Mesh (any-to-any), Appliance (cả website).',
+        'Tunnel: public tên máy và/hoặc private network route; host ra được :7844.',
         'Mesh: node trên Linux host; verify map và ping qua mesh.',
-        'Appliance: on-ramp cả chi nhánh — kết hợp với Tunnel cho app cụ thể.',
+        'Appliance: on-ramp cả chi nhánh — kết hợp với Tunnel cho ứng dụng cụ thể.',
       ],
       en: [
         'Pick a connector: Tunnel (apps/CIDRs), Mesh (any-to-any), Appliance (whole site).',
@@ -1100,7 +1101,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Tunnel một chiều (đưa app tới Cloudflare). Mesh hai chiều giữa site/device. Appliance cho cả văn phòng. Đừng mở inbound “cho dễ” — đó là VPN cũ.',
+      vi: 'Tunnel một chiều (đưa ứng dụng tới Cloudflare). Mesh hai chiều giữa site/device. Appliance cho cả văn phòng. Đừng mở inbound “cho dễ” — đó là VPN cũ.',
       en: 'Tunnel is one-way (bring the app to Cloudflare). Mesh is bidirectional between sites/devices. Appliance covers a whole office. Do not open inbound “to make it easy” — that is the old VPN.',
     },
     docsLinks: [
@@ -1113,8 +1114,8 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Gateway → Firewall policies → DNS: Block Security Categories (malware, phishing, C2, cryptomining, DNS tunneling…).',
-        'Pilot device: mở `https://malware.testcategory.com` — phải thấy block page.',
-        'Thêm Network policies; rồi HTTP với TLS decryption sau khi root CA đã cài.',
+        'Pilot thiết bị: mở `https://malware.testcategory.com` — phải thấy block page.',
+        'Thêm Network chính sách; rồi HTTP với TLS decryption sau khi root CA đã cài.',
         'Do Not Inspect cho cert-pinning và Microsoft 365. Log/monitor trước Block rộng.',
       ],
       en: [
@@ -1140,8 +1141,8 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Xác định SaaS nào allowlist IP công ty — cần dedicated egress.',
-        'Tạo egress policy theo identity/group; gán dedicated IPs.',
-        'Nếu allowlist lệch vì IPv6, tắt IPv6 trên device profile.',
+        'Tạo egress chính sách theo identity/group; gán dedicated IPs.',
+        'Nếu allowlist lệch vì IPv6, tắt IPv6 trên thiết bị profile.',
         'Pilot: so sánh IP public trước/sau (`https://one.one.one.one/help` hoặc whatsmyip).',
       ],
       en: [
@@ -1152,7 +1153,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Egress control nằm cuối stack Gateway. Dedicated IP là entitlement — xác nhận plan trước khi hứa với chủ SaaS.',
+      vi: 'Chính sách đầu ra quyết định kết nối rời mạng bằng địa chỉ IP nào. Kiểm tra gói hiện tại có hỗ trợ IP riêng trước khi đăng ký địa chỉ với dịch vụ đích.',
       en: 'Egress control sits at the end of the Gateway stack. Dedicated IPs are an entitlement — confirm the plan before promising them to a SaaS owner.',
     },
     docsLinks: [
@@ -1164,10 +1165,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-5-l3': {
     steps: {
       vi: [
-        'Bật Browser Isolation cho category hoặc hostname rủi ro (kèm identity).',
-        'Tắt copy/paste, upload, print trên session isolated nếu data-sensitive.',
+        'Bật Browser Isolation cho category hoặc tên máy rủi ro (kèm danh tính).',
+        'Tắt copy/paste, upload, print trên phiên isolated nếu data-sensitive.',
         'Clientless isolation cho contractor không cài WARP (không có posture).',
-        'Test journey: login SaaS, upload file, clipboard — rồi mới isolate cả category.',
+        'Test journey: đăng nhập SaaS, tải tệp lên, clipboard — rồi mới isolate cả category.',
       ],
       en: [
         'Enable Browser Isolation for risky categories or hostnames (scoped by identity).',
@@ -1177,7 +1178,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'RBI tách browsing khỏi endpoint. Kết hợp DLP trên isolated session cho AI upload. Không thay WARP cho toàn workforce — dùng có chọn lọc.',
+      vi: 'RBI tách browsing khỏi điểm cuối. Kết hợp DLP trên isolated phiên cho AI upload. Không thay WARP cho toàn workforce — dùng có chọn lọc.',
       en: 'RBI isolates browsing from the endpoint. Combine DLP on isolated sessions for AI uploads. It does not replace WARP for the whole workforce — use it selectively.',
     },
     docsLinks: [
@@ -1191,7 +1192,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       vi: [
         'Bật CASB / Shadow IT discovery; inventory AI SaaS và owner/data type.',
         'Review findings: token, user, unsanctioned file sharing.',
-        'Với mỗi tool: allow + guardrail, isolate, hoặc block — luôn có sanctioned alternative trước block.',
+        'Với mỗi công cụ: allow + guardrail, isolate, hoặc block — luôn có sanctioned alternative trước block.',
         'Feeds Module 7 (AI controls) và Module 6 (DLP trên destination đó).',
       ],
       en: [
@@ -1202,7 +1203,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Visibility trước enforcement. Block mù Shadow AI = usage trên điện thoại. Radar là intelligence, không phải policy engine.',
+      vi: 'Visibility trước enforcement. Block mù Shadow AI = usage trên điện thoại. Radar là intelligence, không phải chính sách engine.',
       en: 'Visibility before enforcement. Blind-blocking Shadow AI just moves usage onto phones. Radar is intelligence, not a policy engine.',
     },
     docsLinks: [
@@ -1218,7 +1219,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
         'Bật TLS decryption. Free và Pay-as-you-go có 2 profile sẵn: Financial Information, và Social Security, Insurance, Tax and Identifier Numbers. Bộ DLP đầy đủ là add-on của Zero Trust Enterprise.',
         'Zero Trust → DLP → Profiles: trên Free và Pay-as-you-go bật hai profile sẵn (Financial Information, và Social Security / Insurance / Tax / Identifier Numbers). Profile custom và phần còn lại cần add-on Zero Trust Enterprise.',
         'Confidence Medium; minimum match count 1 cho high-risk.',
-        'HTTP policy Allow + DLP profile, mọi destination, 1–2 tuần — chỉ log.',
+        'HTTP chính sách Allow + DLP profile, mọi destination, 1–2 tuần — chỉ log.',
       ],
       en: [
         'Turn TLS decryption on. Free and Pay-as-you-go include two predefined profiles: Financial Information, and Social Security, Insurance, Tax, and Identifier Numbers. The full DLP set is an add-on to Zero Trust Enterprise.',
@@ -1228,7 +1229,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'DLP chỉ thấy payload đã decrypt. Monitor-first tránh false positive. Context words gần pattern tăng confidence (ví dụ “SSN” cạnh 9 số).',
+      vi: 'DLP chỉ thấy payload đã decrypt. Monitor-first tránh trường hợp chặn nhầm. Context words gần pattern tăng confidence (ví dụ “SSN” cạnh 9 số).',
       en: 'DLP only sees decrypted payloads. Monitor-first avoids false positives. Nearby context words raise confidence (for example “SSN” next to nine digits).',
     },
     docsLinks: [
@@ -1242,9 +1243,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Tune profile: tắt detector noisy, tăng confidence/match count.',
-        'Block hoặc Isolate khi DLP match tới unsanctioned AI / personal email / public file share.',
+        'Block hoặc Isolate khi DLP match tới unsanctioned AI / personal email / public tệp share.',
         'Giữ Allow+log cho destination sanctioned.',
-        'Review DLP logs theo tuần; profile tái sử dụng — sửa một lần, mọi policy đổi.',
+        'Review DLP nhật ký theo tuần; profile tái sử dụng — sửa một lần, mọi chính sách đổi.',
       ],
       en: [
         'Tune the profile: disable noisy detectors, raise confidence/match count.',
@@ -1254,7 +1255,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Enforce hẹp theo destination trước, không Block toàn internet. Kết hợp RBI khi cần cho user vẫn xem nhưng không paste/upload.',
+      vi: 'Enforce hẹp theo destination trước, không Block toàn internet. Kết hợp RBI khi cần cho người dùng vẫn xem nhưng không paste/upload.',
       en: 'Enforce narrowly by destination first, not Block-the-whole-internet. Combine RBI when users should still view but not paste/upload.',
     },
     docsLinks: [
@@ -1267,7 +1268,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Từ Shadow IT: danh sách AI sanctioned vs unsanctioned.',
-        'Gateway HTTP: allow ChatGPT/Gemini/Claude có DLP trên prompt; isolate hoặc block tool còn lại.',
+        'Gateway HTTP: allow ChatGPT/Gemini/Claude có DLP trên prompt; isolate hoặc block công cụ còn lại.',
         'RBI cho workflow upload source code / PII vào AI.',
         'Đừng hard-block ChatGPT nếu chưa có alternative — mất visibility.',
       ],
@@ -1279,7 +1280,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Bốn lớp: discover (5d) → control apps (7) → protect prompts (6+7) → govern MCP agents (7b). App bạn build dùng AI Gateway/WAF (7c), không nhầm với SWG nhân viên.',
+      vi: 'Xem nhân viên đang dùng dịch vụ nào, đặt quyền truy cập, kiểm tra dữ liệu gửi đi và giới hạn công cụ MCP. Nếu tự xây ứng dụng, kiểm tra thêm API bằng WAF và theo dõi các lượt gọi mô hình qua AI Gateway.',
       en: 'Four layers: discover (5d) → control apps (7) → protect prompts (6+7) → govern MCP agents (7b). Apps you build use AI Gateway/WAF (7c), not the employee SWG.',
     },
     docsLinks: [
@@ -1291,10 +1292,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-7-l2': {
     steps: {
       vi: [
-        'Quyết định từng MCP server: Access làm OAuth (server validate JWT) hay OAuth sẵn có của server.',
-        'Access → MCP servers: add server, policy visibility trên portal.',
+        'Quyết định từng máy chủ MCP: Access làm OAuth (server validate JWT) hay OAuth sẵn có của server.',
+        'Access → MCP servers: add server, chính sách visibility trên portal.',
         'Tạo MCP portal: subdomain, curate tools/prompts, portal URL.',
-        'Human: Managed OAuth. Agent: service token. Xác nhận tool call trong Access logs.',
+        'Human: Managed OAuth. Agent: service token. Xác nhận lượt gọi công cụ trong Access nhật ký.',
       ],
       en: [
         'Decide per MCP server: Access as OAuth (server validates JWT) or the server’s own OAuth.',
@@ -1304,7 +1305,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Policy portal chỉ ẩn tool — user vẫn hit URL trực tiếp nếu Access không phải OAuth provider. Independent MFA không enforce qua portal. Server third-party không sửa code thì dùng OAuth của họ.',
+      vi: 'Policy portal chỉ ẩn công cụ — người dùng vẫn hit URL trực tiếp nếu Access không phải OAuth nhà cung cấp. Independent MFA không enforce qua portal. Server third-party không sửa code thì dùng OAuth của họ.',
       en: 'Portal policies only hide tools — users can still hit the direct URL unless Access is the OAuth provider. Independent MFA is not enforced through a portal. Third-party servers you cannot change should keep their own OAuth.',
     },
     docsLinks: [
@@ -1317,9 +1318,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-7-l3': {
     steps: {
       vi: [
-        'Tạo AI Gateway; trỏ app/agent vào gateway endpoint; xác nhận request trong AI → AI Gateway.',
-        'Bật Authenticated Gateway (token); BYOK / Store Keys cho provider key.',
-        'Guardrails cho unsafe content; DLP (miễn phí; không có Zero Trust thì có 2 profile sẵn) trên request — response scan làm chậm streaming.',
+        'Tạo AI Gateway; trỏ app/agent vào gateway điểm cuối; xác nhận yêu cầu trong AI → AI Gateway.',
+        'Bật Authenticated Gateway (token); BYOK / Store Keys cho nhà cung cấp key.',
+        'Guardrails cho unsafe content; DLP (miễn phí; không có Zero Trust thì có 2 profile sẵn) trên yêu cầu — phản hồi scan làm chậm streaming.',
         'Cost/rate limit; `cf-aig-collect-log-payload: false` nếu không được persist prompt. Gateway riêng cho RAG.',
       ],
       en: [
@@ -1330,7 +1331,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'AI Gateway là control API-layer: không WARP, không TLS decrypt. Phù hợp backend, batch, agent. Guardrails ≠ DLP. Token gateway ≠ provider API key.',
+      vi: 'Ứng dụng gọi mô hình qua AI Gateway ở tầng API. Luồng này không yêu cầu WARP hoặc giải mã lưu lượng trình duyệt. Hãy phân biệt mã xác thực của Gateway với khóa API của nhà cung cấp mô hình.',
       en: 'AI Gateway is an API-layer control: no WARP, no TLS decrypt. It fits backends, batch jobs, and agents. Guardrails ≠ DLP. The gateway token ≠ the provider API key.',
     },
     docsLinks: [
@@ -1342,10 +1343,10 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-7-l4': {
     steps: {
       vi: [
-        'Security → AI Audit / Crawlers: xem crawler nào hit site.',
+        'Security → AI Audit / Crawlers: xem crawler nào hit website.',
         'Policy theo purpose: Training / Agent / Search — Allow, Block, hoặc Block on pages with ads.',
         'Enforce robots.txt; WAF custom rule nếu cần per-path.',
-        'Tuỳ chọn Pay Per Crawl (HTTP 402). Review default mới từ 15 Sep 2026 cho domain mới.',
+        'Tuỳ chọn Pay Per Crawl (HTTP 402). Review default mới từ 15 Sep 2026 cho tên miền mới.',
       ],
       en: [
         'Security → AI Audit / Crawlers: see which crawlers hit the site.',
@@ -1355,7 +1356,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Đây là làn inbound (crawler → content của bạn), không phải SWG nhân viên. Free plan nhận diện theo user-agent; Bot Management bắt crawler không self-identify.',
+      vi: 'Ở đây bạn đang kiểm soát bot đọc website. Muốn quản lý việc nhân viên truy cập công cụ AI bên ngoài, hãy xem chính sách duyệt web trong Gateway.',
       en: 'This is the inbound lane (crawlers → your content), not employee SWG. The Free plan identifies crawlers by user-agent; Bot Management catches crawlers that do not self-identify.',
     },
     docsLinks: [
@@ -1369,9 +1370,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
     steps: {
       vi: [
         'Pre-flight: MSS clamping trên WAN/firewall — quên thì HTTP OK, HTTPS treo.',
-        'Chọn on-ramp: IPsec / GRE / Connector / CNI. Maintenance window + rollback.',
+        'Chọn on-ramp: IPsec / GRE / Connector / CNI. Maintenance window + khôi phục cấu hình cũ.',
         'Tạo hai tunnel; match PSK, lifetime, proposal trên firewall; health check Healthy.',
-        'Một site, IP space không overlap với site khác.',
+        'Một website, IP space không overlap với website khác.',
       ],
       en: [
         'Pre-flight: MSS clamping on the WAN/firewall — skip it and HTTP works while HTTPS hangs.',
@@ -1381,7 +1382,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Cloudflare WAN thay MPLS/VPN mesh cho cả site, không chỉ laptop. Đụng production routing — console access bắt buộc. Enterprise entitlement.',
+      vi: 'Cloudflare WAN kết nối cả chi nhánh. Trước khi thay đổi định tuyến, hãy kiểm tra quyền dùng dịch vụ và chuẩn bị một cách truy cập thiết bị mạng ngoài đường kết nối đang sửa.',
       en: 'Cloudflare WAN replaces MPLS/VPN meshes for whole sites, not just laptops. It touches production routing — console access is mandatory. Enterprise entitlement.',
     },
     docsLinks: [
@@ -1393,9 +1394,9 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
   'c1-8-l2': {
     steps: {
       vi: [
-        'Static routes cho site ổn định, hoặc BGP khi nhiều site thay đổi — đưa subnet vào Magic routing table.',
-        'Magic Firewall baseline; gửi site traffic qua Gateway (DNS/HTTP/DLP giống WARP).',
-        'Test: ping/HTTPS, failover tunnel, Gateway block page từ site.',
+        'Dùng tuyến tĩnh cho chi nhánh ít thay đổi hoặc BGP khi mạng thường xuyên thay đổi — đưa subnet vào Magic routing table.',
+        'Magic Firewall baseline; chuyển lưu lượng của chi nhánh qua Gateway (DNS/HTTP/DLP giống WARP).',
+        'Test: ping/HTTPS, failover tunnel, trang chặn của Gateway từ chi nhánh.',
         'Logpush Access+Gateway; retire MPLS/VPN theo wave sau khi failover đã chứng minh.',
       ],
       en: [
@@ -1406,7 +1407,7 @@ export const trackLessonEnrichment: Record<string, TrackLessonEnrichment> = {
       ],
     },
     deepDive: {
-      vi: 'Go-live: SIEM, pilot, expand, retire VPN. Overlapping RFC1918 giữa chi nhánh là lỗi cổ điển — re-IP hoặc unique ranges trước.',
+      vi: 'Trước khi chuyển cả chi nhánh, hãy kiểm tra các dải địa chỉ riêng có trùng nhau không. Đưa nhật ký vào hệ thống giám sát, thử chuyển dự phòng và chỉ ngừng VPN cũ khi nhóm đã xác nhận kết quả.',
       en: 'Go-live: SIEM, pilot, expand, retire VPN. Overlapping RFC1918 between branches is the classic failure — re-IP or unique ranges first.',
     },
     docsLinks: [
@@ -1441,6 +1442,8 @@ export function getLessonEnrichment(lesson: FlatTrackLesson): TrackLessonEnrichm
   const base =
     trackLessonEnrichment[lesson.id] ??
     buildDefaultEnrichment(lesson, tracks.find((t) => t.slug === lesson.trackSlug)!);
+  const practice = aiPractice[lesson.id];
+  if (practice) return { ...base, docsLinks: practice.sources.map(([title,url]) => ({label:{vi:title,en:title},url})) };
   const bestPracticeNote = trackLessonBestPractices[lesson.id];
   const followAlong = getFollowAlongLesson(lesson.id);
   const followDocs =

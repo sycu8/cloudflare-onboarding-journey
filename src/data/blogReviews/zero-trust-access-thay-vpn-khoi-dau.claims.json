@@ -1,0 +1,40 @@
+{
+  "slug": "zero-trust-access-thay-vpn-khoi-dau",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p2",
+      "text": "Access evaluates identity before forwarding a request.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/",
+      "quote": "acting as an identity-aware proxy"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Access enforces application access policy.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/access-controls/policies/",
+      "quote": "Access determines who can reach your application"
+    },
+    {
+      "id": "C3",
+      "location": "faq2.a",
+      "text": "Access enforces application access policy.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/access-controls/policies/",
+      "quote": "Access determines who can reach your application"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Tunnel can publish an internal application.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/",
+      "quote": "Set up a Cloudflare Tunnel to publish your internal application"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p0",
+      "text": "Policies can evaluate identity and device conditions.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/access-controls/policies/",
+      "quote": "email domain, country, or device posture"
+    }
+  ]
+}

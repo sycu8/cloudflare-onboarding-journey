@@ -1,4 +1,5 @@
 ---
+import NewsroomStudy from '../../components/content/NewsroomStudy.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LangText from '../../components/ui/LangText.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
@@ -42,6 +43,7 @@ const path = chapterPath(example.id);
       <LangText as="p" text={example.answer} />
     </div>
 
+    <NewsroomStudy lesson={example.id} />
     <aside class="card">
       <LangText as="h2" class="text-lg font-semibold" text={tr('Thử suy luận', 'Try it yourself', 'សាកល្បងដោយខ្លួនឯង')} />
       <LangText as="p" class="mt-2 leading-relaxed" text={chapter.exercise} />

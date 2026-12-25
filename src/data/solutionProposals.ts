@@ -98,11 +98,11 @@ export const applicationServicesProposal: SolutionProposal = {
           en: 'Tiered Cache and Argo to optimize paths and egress cost',
         },
         {
-          vi: 'Waiting Room cho traffic spike (bán lẻ, sự kiện)',
+          vi: 'Waiting Room cho lưu lượng spike (bán lẻ, sự kiện)',
           en: 'Waiting Room for traffic spikes (retail, events)',
         },
         {
-          vi: 'Load Balancing health-checked đa origin / đa DC',
+          vi: 'Load Balancing health-checked đa máy chủ gốc / đa DC',
           en: 'Health-checked load balancing across origins and data centers',
         },
       ],
@@ -140,7 +140,7 @@ export const applicationServicesProposal: SolutionProposal = {
           en: 'WAF ML, Attack Score, OWASP managed rulesets, custom rules on body/headers',
         },
         {
-          vi: 'Bot Management (score 1–99), Turnstile cho form công khai',
+          vi: 'Bot Management (score 1–99), Turnstile cho biểu mẫu công khai',
           en: 'Bot Management (scores 1–99), Turnstile for public forms',
         },
         {
@@ -148,7 +148,7 @@ export const applicationServicesProposal: SolutionProposal = {
           en: 'Advanced Rate Limiting: IP, cookie, JA3, JSON body — custom block responses',
         },
         {
-          vi: 'API Shield: discovery endpoint, schema, mTLS, khuyến nghị rate limit',
+          vi: 'API Shield: discovery điểm cuối, schema, mTLS, khuyến nghị giới hạn tần suất',
           en: 'API Shield: endpoint discovery, schema, mTLS, rate limit recommendations',
         },
         {
@@ -160,9 +160,9 @@ export const applicationServicesProposal: SolutionProposal = {
     },
     {
       id: 'ssl-origin',
-      title: { vi: 'Chứng chỉ & bảo vệ origin', en: 'Certificates & origin protection' },
+      title: { vi: 'Chứng chỉ & bảo vệ máy chủ gốc', en: 'Certificates & origin protection' },
       summary: {
-        vi: 'Quản lý vòng đời TLS tại edge, Origin Certificate, chặn truy cập trực tiếp IP origin.',
+        vi: 'Quản lý vòng đời TLS tại điểm biên, Origin Certificate, chặn truy cập trực tiếp IP máy chủ gốc.',
         en: 'TLS lifecycle at the edge, Origin Certificates, block direct origin IP access.',
       },
       capabilities: [
@@ -194,7 +194,7 @@ export const applicationServicesProposal: SolutionProposal = {
   ],
   implementation: [
     {
-      vi: 'Workshop pre-deployment: hiểu topology, domain public-facing',
+      vi: 'Workshop pre-deployment: hiểu topology, tên miền public-facing',
       en: 'Pre-deployment workshop: understand topology and public-facing domains',
     },
     {
@@ -202,7 +202,7 @@ export const applicationServicesProposal: SolutionProposal = {
       en: 'Design and implementation plan for WAF per finalized requirements',
     },
     {
-      vi: 'Migrate policy từ nền tảng cũ (ví dụ Akamai) sang Cloudflare',
+      vi: 'Migrate chính sách từ nền tảng cũ (ví dụ Akamai) sang Cloudflare',
       en: 'Migrate policies from legacy platform (e.g. Akamai) to Cloudflare',
     },
     {
@@ -212,7 +212,7 @@ export const applicationServicesProposal: SolutionProposal = {
   ],
   support: [
     {
-      vi: 'Guided onboarding và Customer Success — rút ngắn time-to-value',
+      vi: 'Xác định người phụ trách và các bước cần hoàn tất khi bắt đầu triển khai',
       en: 'Guided onboarding and Customer Success — shorten time-to-value',
     },
     {
@@ -220,7 +220,7 @@ export const applicationServicesProposal: SolutionProposal = {
       en: 'Premium Success: executive business reviews, best practices, security posture optimization',
     },
     {
-      vi: 'SOC-as-a-Service: monitoring, alerting thông minh, tabletop drills',
+      vi: 'SOC-as-a-Service: giám sát, alerting thông minh, tabletop drills',
       en: 'SOC-as-a-Service: monitoring, high-fidelity alerting, tabletop drills',
     },
   ],
@@ -246,12 +246,12 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
   trackSlug: 'cloudflare-one',
   tag: { vi: 'SASE', en: 'SASE' },
   executiveSummary: {
-    vi: 'Cloudflare One là NaaS Zero Trust trên kiến trúc SASE — thay thế tập hợp appliance và WAN bằng một mạng cloud: bảo mật, hiệu năng và kiểm soát qua một giao diện. Cùng nền tảng với WAF/CDN/DDoS nên gom vendor, threat intelligence thời gian thực và policy nhất quán cho user di động, SaaS và hybrid cloud.',
+    vi: 'Cloudflare One là NaaS Zero Trust trên kiến trúc SASE — thay thế tập hợp appliance và WAN bằng một mạng cloud: bảo mật, hiệu năng và kiểm soát qua một giao diện. Cùng nền tảng với WAF/CDN/DDoS nên gom vendor, threat intelligence thời gian thực và chính sách nhất quán cho người dùng di động, SaaS và hybrid cloud.',
     en: 'Cloudflare One is Zero Trust NaaS on SASE architecture — replacing appliances and WAN sprawl with one cloud network: security, performance, and control through a single interface. Built on the same platform as WAF/CDN/DDoS, it consolidates vendors, delivers real-time threat intelligence, and enforces consistent policy for mobile users, SaaS, and hybrid cloud.',
   },
   businessObjectives: [
     {
-      vi: 'Migrate chức năng mạng on-prem sang cloud theo chiến lược SASE, policy thống nhất tại edge',
+      vi: 'Migrate chức năng mạng on-prem sang cloud theo chiến lược SASE, chính sách thống nhất tại điểm biên',
       en: 'Migrate on-prem networking to cloud per SASE strategy with consistent edge policy',
     },
     {
@@ -269,15 +269,15 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
   ],
   approachPillars: [
     {
-      vi: 'Giảm excessive trust — policy theo identity/context, RBI cho web không tin cậy',
+      vi: 'Giảm excessive trust — chính sách theo identity/context, RBI cho web không tin cậy',
       en: 'Reduce excessive trust — identity/context policies, RBI for untrusted web',
     },
     {
-      vi: 'Loại bỏ phức tạp — ít VPN và point product, một bộ control cho mọi traffic',
+      vi: 'Loại bỏ phức tạp — ít VPN và point product, một bộ control cho mọi lưu lượng',
       en: 'Eliminate complexity — fewer VPNs and point products, one control set for all traffic',
     },
     {
-      vi: 'Khôi phục visibility — log DNS, HTTP, login, in-app; audit trail điều tra',
+      vi: 'Khôi phục visibility — log DNS, HTTP, đăng nhập, in-app; audit trail điều tra',
       en: 'Restore visibility — DNS, HTTP, login, in-app logs; investigation audit trail',
     },
   ],
@@ -286,7 +286,7 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
       id: 'ztna-access',
       title: { vi: 'ZTNA — Cloudflare Access', en: 'ZTNA — Cloudflare Access' },
       summary: {
-        vi: 'Thay VPN castle-and-moat: default-deny theo IdP, bảo vệ app self-hosted, SaaS, SSH/RDP, IP nội bộ.',
+        vi: 'Thay VPN castle-and-moat: default-deny theo IdP, bảo vệ ứng dụng self-hosted, SaaS, SSH/RDP, IP nội bộ.',
         en: 'Replace VPN castle-and-moat: default-deny via IdP, protect self-hosted apps, SaaS, SSH/RDP, internal IPs.',
       },
       capabilities: [
@@ -309,7 +309,7 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
       id: 'swg-gateway',
       title: { vi: 'SWG — Cloudflare Gateway', en: 'SWG — Cloudflare Gateway' },
       summary: {
-        vi: 'Kiểm soát DNS/HTTP/network cho mọi user qua WARP; malware, category, DLP inline.',
+        vi: 'Kiểm soát DNS/HTTP/network cho mọi người dùng qua WARP; malware, category, DLP inline.',
         en: 'DNS/HTTP/network control for all users via WARP; malware, categories, inline DLP.',
       },
       capabilities: [
@@ -351,7 +351,7 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
       id: 'network-warp',
       title: { vi: 'WARP & Network Services', en: 'WARP & Network Services' },
       summary: {
-        vi: 'WARP client, device enrollment, Cloudflare WAN (trước đây là Magic WAN) / on-ramp (theo phạm vi proposal), threat intelligence chung.',
+        vi: 'WARP client, thiết bị enrollment, Cloudflare WAN (trước đây là Magic WAN) / on-ramp (theo phạm vi proposal), threat intelligence chung.',
         en: 'WARP client, device enrollment, Cloudflare WAN (formerly Magic WAN) / on-ramp (per proposal scope), shared threat intelligence.',
       },
       capabilities: [
@@ -369,7 +369,7 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
   ],
   differentiators: [
     {
-      vi: 'Một nền tảng SASE + Application Security — không silo policy',
+      vi: 'Một nền tảng SASE + Application Security — không silo chính sách',
       en: 'One platform for SASE and Application Security — no policy silos',
     },
     {
@@ -383,7 +383,7 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
   ],
   implementation: [
     {
-      vi: 'Phase 1: Offload VPN cho nhóm pilot (contractor, dev, M&A)',
+      vi: 'Phase 1: Offload VPN cho nhóm thử nghiệm (contractor, dev, M&A)',
       en: 'Phase 1: Offload VPN for pilot groups (contractors, dev, M&A)',
     },
     {
@@ -397,7 +397,7 @@ export const cloudflareOneSaseProposal: SolutionProposal = {
   ],
   support: [
     {
-      vi: 'Bảng Support Services theo tier Enterprise — 15 phút initial response (nếu trong hợp đồng)',
+      vi: 'Bảng Support Services theo tier Enterprise — 15 phút initial phản hồi (nếu trong hợp đồng)',
       en: 'Support Services table per Enterprise tier — 15-minute initial response (if contracted)',
     },
     {
@@ -455,7 +455,7 @@ export const emailSecurityProposal: SolutionProposal = {
       en: 'Assume breach — hunt attacker infrastructure before mail hits the inbox',
     },
     {
-      vi: 'Never trust — không tin chỉ vì SPF/DKIM pass hay domain uy tín',
+      vi: 'Never trust — không tin chỉ vì SPF/DKIM pass hay tên miền uy tín',
       en: 'Never trust — do not trust based on SPF/DKIM alone or reputable domains',
     },
     {
@@ -473,7 +473,7 @@ export const emailSecurityProposal: SolutionProposal = {
       },
       capabilities: [
         {
-          vi: 'Lookalike / proximity domain và compromised account visibility',
+          vi: 'Lookalike / proximity tên miền và compromised tài khoản visibility',
           en: 'Lookalike / proximity domains and compromised account visibility',
         },
         {
@@ -526,7 +526,7 @@ export const emailSecurityProposal: SolutionProposal = {
       en: 'Preemptive vs reactive signatures — suited for targeted phishing',
     },
     {
-      vi: 'Phần của Cloudflare One — policy và logging hợp nhất',
+      vi: 'Phần của Cloudflare One — chính sách và logging hợp nhất',
       en: 'Part of Cloudflare One — unified policy and logging story',
     },
     {
@@ -540,7 +540,7 @@ export const emailSecurityProposal: SolutionProposal = {
       en: 'Integrate M365 or Google Workspace tenant',
     },
     {
-      vi: 'Pilot mailbox / phòng ban trước rollout toàn tổ chức',
+      vi: 'Pilot mailbox / phòng ban trước triển khai toàn tổ chức',
       en: 'Pilot mailboxes or departments before org-wide rollout',
     },
     {

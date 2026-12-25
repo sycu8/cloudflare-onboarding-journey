@@ -1,0 +1,40 @@
+{
+  "slug": "sandbox-chay-code-an-toan-tren-edge",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "A sandbox separates code execution.",
+      "sourceUrl": "https://developers.cloudflare.com/sandbox/",
+      "quote": "A sandbox is an isolated place to run code"
+    },
+    {
+      "id": "C2",
+      "location": "faq0.a",
+      "text": "A sandbox separates code execution.",
+      "sourceUrl": "https://developers.cloudflare.com/sandbox/",
+      "quote": "A sandbox is an isolated place to run code"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p0",
+      "text": "Container users supply the image.",
+      "sourceUrl": "https://developers.cloudflare.com/sandbox/",
+      "quote": "Containers run an image you provide"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Sandbox isolation separates execution from the Worker.",
+      "sourceUrl": "https://developers.cloudflare.com/sandbox/concepts/security/",
+      "quote": "Cloudflare isolates the sandbox from your Worker and from other sandboxes"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p0",
+      "text": "Review what the sandbox can access.",
+      "sourceUrl": "https://developers.cloudflare.com/sandbox/concepts/security/",
+      "quote": "files, credentials, and network access"
+    }
+  ]
+}

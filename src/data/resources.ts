@@ -47,7 +47,7 @@ export const resources: ResourceCard[] = [
     slug: 'content-delivery',
     title: { vi: 'Content delivery & hiệu năng web', en: 'Content delivery & web performance' },
     description: {
-      vi: 'Tăng tốc website: CDN, cache rules, Speed, đo LCP — checklist tương tác.',
+      vi: 'Tăng tốc website: CDN, cache rules, Speed, đo LCP — danh sách kiểm tra tương tác.',
       en: 'Speed up websites: CDN, cache rules, Speed, LCP measurement — interactive checklist.',
     },
     type: 'external',
@@ -135,7 +135,7 @@ export const resources: ResourceCard[] = [
     slug: 'beginner-checklist',
     title: { vi: 'Beginner Cloudflare Checklist', en: 'Beginner Cloudflare Checklist' },
     description: {
-      vi: 'Checklist tương tác để tự đánh giá mental model và các bước khởi đầu.',
+      vi: 'Checklist tương tác để tự đánh giá mental mô hình và các bước khởi đầu.',
       en: 'Interactive checklist to self-assess your mental model and first steps.',
     },
     type: 'checklist',
@@ -157,7 +157,7 @@ export const resources: ResourceCard[] = [
     slug: 'dev-platform-checklist',
     title: { vi: 'Developer Platform Checklist', en: 'Developer Platform Checklist' },
     description: {
-      vi: 'Pages, Workers, KV/D1, R2 — lộ trình deploy app serverless đầu tiên.',
+      vi: 'Pages, Workers, KV/D1, R2 — lộ trình triển khai ứng dụng serverless đầu tiên.',
       en: 'Pages, Workers, KV/D1, R2 — your first serverless app deployment path.',
     },
     type: 'checklist',
@@ -179,7 +179,7 @@ export const resources: ResourceCard[] = [
     slug: 'architecture-diagrams',
     title: { vi: 'Architecture diagrams', en: 'Architecture diagrams' },
     description: {
-      vi: 'Sơ đồ request flow và use case architecture (đang bổ sung).',
+      vi: 'Sơ đồ yêu cầu flow và tình huống architecture (đang bổ sung).',
       en: 'Request flow and use case architecture diagrams (being expanded).',
     },
     type: 'diagram',
@@ -201,7 +201,7 @@ export const resources: ResourceCard[] = [
     slug: 'hands-on-labs',
     title: { vi: 'Developer Labs (Workers · MCP · Agents · Sandbox)', en: 'Developer Labs (Workers · MCP · Agents · Sandbox)' },
     description: {
-      vi: '23 bài lab guided từ labs.cloudflare.dev — Bookmark API, MCP server, Agents SDK, Sandbox. Đọc từng bước trên track Developer Platform.',
+      vi: '23 bài thực hành guided từ labs.cloudflare.dev — Bookmark API, máy chủ MCP, Agents SDK, Sandbox. Đọc từng bước trên track Developer Platform.',
       en: '23 guided labs from labs.cloudflare.dev — Bookmark API, MCP server, Agents SDK, Sandbox. Follow each step on the Developer Platform track.',
     },
     type: 'lab',
@@ -223,7 +223,7 @@ export const resources: ResourceCard[] = [
     slug: 'cloudflare-resource-hub',
     title: { vi: 'Cloudflare Resource Hub', en: 'Cloudflare Resource Hub' },
     description: {
-      vi: 'Chỉ mục docs, blog, community, case studies — liên kết tới phần tương ứng trong hub.',
+      vi: 'Chỉ mục tài liệu, blog, community, case studies — liên kết tới phần tương ứng trong bộ hướng dẫn.',
       en: 'Index of docs, blog, community, case studies — linked to matching hub sections.',
     },
     type: 'external',
@@ -256,7 +256,7 @@ export const resources: ResourceCard[] = [
     slug: 'cloudsecop-cloudflare',
     title: { vi: 'CloudSecOp — bài viết Cloudflare thực chiến', en: 'CloudSecOp — Cloudflare field notes' },
     description: {
-      vi: '59+ bài từ cloudsecop.net: 2 handbook (Developer Platform, Cloudflare One) và case study production.',
+      vi: '59+ bài từ cloudsecop.net: 2 handbook (Developer Platform, Cloudflare One) và case study môi trường chính thức.',
       en: '59+ posts from cloudsecop.net: two handbooks (Developer Platform, Cloudflare One) and production case studies.',
     },
     type: 'external',

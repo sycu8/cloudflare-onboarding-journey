@@ -20,7 +20,7 @@ export const cf101Foundations: Cf101Product[] = [
     id: 'dns',
     name: { vi: 'DNS', en: 'DNS' },
     summary: {
-      vi: 'Hệ thống ánh xạ tên miền tới server hoặc dịch vụ phía sau. Trên Cloudflare, bạn quản lý bản ghi DNS và có thể bật proxy (đám mây cam) để traffic đi qua edge.',
+      vi: 'Hệ thống ánh xạ tên miền tới server hoặc dịch vụ phía sau. Trên Cloudflare, bạn quản lý bản ghi DNS và có thể bật proxy (đám mây cam) để lưu lượng đi qua edge.',
       en: 'Maps domain names to servers or services. On Cloudflare you manage DNS records and can enable the proxied (orange cloud) mode so traffic flows through the edge.',
     },
     docsPath: '/dns/',
@@ -29,7 +29,7 @@ export const cf101Foundations: Cf101Product[] = [
     id: 'proxy',
     name: { vi: 'Proxy (orange cloud)', en: 'Proxy (orange cloud)' },
     summary: {
-      vi: 'Khi bản ghi được proxy, mọi request HTTP/S đi qua Cloudflare trước origin — cho phép WAF, cache, routing và analytics mà không đổi IP origin công khai.',
+      vi: 'Khi bản ghi bật proxy, mọi yêu cầu HTTP/S đi qua Cloudflare trước máy chủ gốc — cho phép WAF, cache, routing và analytics mà không đổi IP máy chủ gốc công khai.',
       en: 'When a record is proxied, HTTP/S requests hit Cloudflare before the origin — enabling WAF, cache, routing, and analytics without exposing the origin IP.',
     },
     docsPath: '/fundamentals/concepts/how-cloudflare-works/',
@@ -38,7 +38,7 @@ export const cf101Foundations: Cf101Product[] = [
     id: 'edge',
     name: { vi: 'Edge', en: 'Edge' },
     summary: {
-      vi: 'Lớp xử lý gần người dùng (hàng trăm thành phố). Kiểm tra bảo mật, cache, Workers và routing có thể chạy tại đây thay vì chỉ ở data center của bạn.',
+      vi: 'Lớp xử lý gần người dùng (hàng trăm thành phố). Kiểm tra bảo mật, cache, Workers và routing có thể chạy tại đây thay vì chỉ ở trung tâm dữ liệu của bạn.',
       en: 'Processing close to users (hundreds of cities). Security checks, cache, Workers, and routing can run here instead of only in your data center.',
     },
   },
@@ -46,7 +46,7 @@ export const cf101Foundations: Cf101Product[] = [
     id: 'origin',
     name: { vi: 'Origin', en: 'Origin' },
     summary: {
-      vi: 'Server, ứng dụng, bucket hoặc backend mà Cloudflare bảo vệ, tăng tốc hoặc kết nối tới (VPS, cloud, on-prem, Workers là origin cho Pages Functions, v.v.).',
+      vi: 'Server, ứng dụng, bucket hoặc backend mà Cloudflare bảo vệ, tăng tốc hoặc kết nối tới (VPS, cloud, on-prem, Workers là máy chủ gốc cho Pages Functions, v.v.).',
       en: 'The server, app, bucket, or backend Cloudflare protects, accelerates, or connects to (VPS, cloud, on-prem; Workers can be origin for Pages Functions, etc.).',
     },
   },
@@ -57,7 +57,7 @@ export const cf101Categories: Cf101Category[] = [
     id: 'compute',
     title: { vi: 'Compute', en: 'Compute' },
     intro: {
-      vi: 'Chạy code và workload serverless trên mạng lưới Cloudflare — không cần quản lý máy chủ hay vùng (region) riêng.',
+      vi: 'Chạy code và tác vụ serverless trên mạng lưới Cloudflare — không cần quản lý máy chủ hay vùng (region) riêng.',
       en: 'Run code and serverless workloads on Cloudflare’s network — no servers or regions to manage.',
     },
     products: [
@@ -65,7 +65,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'workers',
         name: { vi: 'Workers', en: 'Workers' },
         summary: {
-          vi: 'Hàm serverless chạy tại edge: API, middleware, rewrite request, cron, webhook. Ngôn ngữ JS/TS/Wasm; binding tới KV, D1, R2, AI.',
+          vi: 'Hàm serverless chạy tại điểm biên: API, middleware, rewrite yêu cầu, cron, webhook. Ngôn ngữ JS/TS/Wasm; binding tới KV, D1, R2, AI.',
           en: 'Edge serverless functions: APIs, middleware, request rewrites, cron, webhooks. JS/TS/Wasm; bindings to KV, D1, R2, AI.',
         },
         docsPath: '/workers/',
@@ -74,7 +74,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'pages',
         name: { vi: 'Pages', en: 'Pages' },
         summary: {
-          vi: 'Deploy site tĩnh và full-stack (Astro, React, v.v.) kèm Pages Functions. Phù hợp frontend + API nhẹ; CI từ Git.',
+          vi: 'Deploy website tĩnh và full-stack (Astro, React, v.v.) kèm Pages Functions. Phù hợp frontend + API nhẹ; CI từ Git.',
           en: 'Deploy static sites and full-stack apps (Astro, React, etc.) with Pages Functions. Great for frontends and light APIs; Git CI.',
         },
         docsPath: '/pages/',
@@ -92,7 +92,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'durable-objects',
         name: { vi: 'Durable Objects', en: 'Durable Objects' },
         summary: {
-          vi: 'State có singleton/coordination (chat room, game session, rate limit toàn cục). Mỗi object có storage SQLite và WebSocket.',
+          vi: 'State có singleton/coordination (chat room, game phiên, giới hạn tần suất toàn cục). Mỗi object có lưu trữ SQLite và WebSocket.',
           en: 'Stateful coordination (chat rooms, game sessions, global rate limits). Each object has SQLite storage and WebSockets.',
         },
         docsPath: '/durable-objects/',
@@ -101,7 +101,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'queues',
         name: { vi: 'Queues', en: 'Queues' },
         summary: {
-          vi: 'Hàng đợi message giữa Workers — xử lý bất đồng bộ, retry, tách producer/consumer.',
+          vi: 'Hàng đợi message giữa Workers — xử lý bất đồng bộ, thử lại, tách producer/consumer.',
           en: 'Message queues between Workers — async processing, retries, producer/consumer separation.',
         },
         docsPath: '/queues/',
@@ -110,7 +110,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'workflows',
         name: { vi: 'Workflows', en: 'Workflows' },
         summary: {
-          vi: 'Điều phối bước dài hạn, durable (human-in-the-loop, chờ API, retry có trạng thái).',
+          vi: 'Điều phối bước dài hạn, durable (human-in-the-loop, chờ API, thử lại có trạng thái).',
           en: 'Long-running, durable orchestration (human-in-the-loop, waiting on APIs, stateful retries).',
         },
         docsPath: '/workflows/',
@@ -119,7 +119,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'browser-rendering',
         name: { vi: 'Browser Rendering', en: 'Browser Rendering' },
         summary: {
-          vi: 'Headless browser tại edge — screenshot, PDF, scrape, test UI mà không tự host Chrome.',
+          vi: 'Headless trình duyệt tại điểm biên — screenshot, PDF, scrape, test UI mà không tự host Chrome.',
           en: 'Headless browsers at the edge — screenshots, PDFs, scraping, UI tests without hosting Chrome yourself.',
         },
         docsPath: '/browser-rendering/',
@@ -147,7 +147,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'workers-ai',
         name: { vi: 'Workers AI', en: 'Workers AI' },
         summary: {
-          vi: 'Model inference (LLM, embedding, vision) qua binding Workers — trả tiền theo usage, chạy gần user.',
+          vi: 'Model suy luận (LLM, embedding, vision) qua binding Workers — trả tiền theo usage, chạy gần người dùng.',
           en: 'Model inference (LLM, embeddings, vision) via Workers bindings — pay per use, runs near users.',
         },
         docsPath: '/workers-ai/',
@@ -156,7 +156,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'ai-gateway',
         name: { vi: 'AI Gateway', en: 'AI Gateway' },
         summary: {
-          vi: 'Lớp quản trị request tới nhiều provider (OpenAI, Anthropic, …): cache, log, rate limit, chi phí.',
+          vi: 'Lớp quản trị yêu cầu tới nhiều nhà cung cấp (OpenAI, Anthropic, …): cache, log, giới hạn tần suất, chi phí.',
           en: 'Govern requests to multiple providers (OpenAI, Anthropic, …): cache, logs, rate limits, cost.',
         },
         docsPath: '/ai-gateway/',
@@ -165,7 +165,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'agents',
         name: { vi: 'Agents', en: 'Agents' },
         summary: {
-          vi: 'SDK xây agent có state, tool calling, WebSocket — chạy trên Workers + Durable Objects.',
+          vi: 'SDK xây agent có trạng thái, công cụ calling, WebSocket — chạy trên Workers + Durable Objects.',
           en: 'SDK for stateful agents with tool calling and WebSockets — on Workers + Durable Objects.',
         },
         docsPath: '/agents/',
@@ -174,7 +174,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'vectorize',
         name: { vi: 'Vectorize', en: 'Vectorize' },
         summary: {
-          vi: 'Vector database cho RAG / semantic search — lưu embedding, query từ Workers AI hoặc model ngoài.',
+          vi: 'Vector cơ sở dữ liệu cho RAG / semantic search — lưu embedding, truy vấn từ Workers AI hoặc mô hình ngoài.',
           en: 'Vector database for RAG / semantic search — store embeddings, query from Workers AI or external models.',
         },
         docsPath: '/vectorize/',
@@ -192,7 +192,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'sandbox',
         name: { vi: 'Sandbox SDK', en: 'Sandbox SDK' },
         summary: {
-          vi: 'Môi trường cách ly chạy code không tin cậy (agent chạy script user) an toàn trên Workers.',
+          vi: 'Môi trường cách ly chạy code không tin cậy (agent chạy script người dùng) an toàn trên Workers.',
           en: 'Isolated environments for untrusted code (agents running user scripts) safely on Workers.',
         },
         docsPath: '/sandbox/',
@@ -203,7 +203,7 @@ export const cf101Categories: Cf101Category[] = [
     id: 'storage',
     title: { vi: 'Storage & Databases', en: 'Storage & Databases' },
     intro: {
-      vi: 'Lưu file, key-value và SQL serverless — truy cập trực tiếp từ Workers, không quản connection pool phức tạp.',
+      vi: 'Lưu tệp, khóa và giá trị và SQL serverless — truy cập trực tiếp từ Workers, không quản connection pool phức tạp.',
       en: 'Files, key-value, and serverless SQL — accessed from Workers without heavy connection pooling.',
     },
     products: [
@@ -211,7 +211,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'r2',
         name: { vi: 'R2', en: 'R2' },
         summary: {
-          vi: 'Object storage (S3-compatible) — ảnh, backup, asset; egress miễn phí so với nhiều cloud khác.',
+          vi: 'Object lưu trữ (S3-compatible) — ảnh, backup, asset; egress miễn phí so với nhiều cloud khác.',
           en: 'S3-compatible object storage — images, backups, assets; no egress fees vs many clouds.',
         },
         docsPath: '/r2/',
@@ -220,7 +220,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'd1',
         name: { vi: 'D1', en: 'D1' },
         summary: {
-          vi: 'SQLite serverless, replicate globally — bảng quan hệ nhỏ/vừa, workshop signup, config app.',
+          vi: 'SQLite serverless, replicate globally — bảng quan hệ nhỏ/vừa, workshop signup, config ứng dụng.',
           en: 'Serverless SQLite, globally replicated — small/medium relational data, signups, app config.',
         },
         docsPath: '/d1/',
@@ -229,7 +229,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'kv',
         name: { vi: 'KV', en: 'KV' },
         summary: {
-          vi: 'Key-value eventually consistent — feature flags, cache config, session nhẹ; đọc cực nhanh tại edge.',
+          vi: 'Key-value eventually consistent — feature flags, cache config, phiên nhẹ; đọc cực nhanh tại điểm biên.',
           en: 'Eventually consistent key-value — feature flags, config cache, light sessions; very fast edge reads.',
         },
         docsPath: '/kv/',
@@ -247,7 +247,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'pipelines',
         name: { vi: 'Pipelines', en: 'Pipelines' },
         summary: {
-          vi: 'Ingest và xử lý stream dữ liệu (logs, events) vào R2 hoặc warehouse.',
+          vi: 'Ingest và xử lý stream dữ liệu (nhật ký, events) vào R2 hoặc warehouse.',
           en: 'Ingest and process data streams (logs, events) into R2 or warehouses.',
         },
         docsPath: '/pipelines/',
@@ -258,7 +258,7 @@ export const cf101Categories: Cf101Category[] = [
     id: 'media',
     title: { vi: 'Media', en: 'Media' },
     intro: {
-      vi: 'Tối ưu, lưu trữ và phát video/ảnh — giảm tải origin và CDN tự xử lý format/kích thước.',
+      vi: 'Tối ưu, lưu trữ và phát video/ảnh — giảm tải máy chủ gốc và CDN tự xử lý format/kích thước.',
       en: 'Optimize, store, and deliver images and video — less origin load; CDN handles formats and sizes.',
     },
     products: [
@@ -266,7 +266,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'images',
         name: { vi: 'Images', en: 'Images' },
         summary: {
-          vi: 'Resize, format (WebP/AVIF), watermark qua URL hoặc API — không cần pipeline ảnh riêng trên origin.',
+          vi: 'Resize, format (WebP/AVIF), watermark qua URL hoặc API — không cần pipeline ảnh riêng trên máy chủ gốc.',
           en: 'Resize, formats (WebP/AVIF), watermarks via URL or API — no separate image pipeline on origin.',
         },
         docsPath: '/images/',
@@ -303,7 +303,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'waf',
         name: { vi: 'WAF', en: 'WAF' },
         summary: {
-          vi: 'Web Application Firewall — rule OWASP, custom rule, managed ruleset chặn SQLi, XSS trước app.',
+          vi: 'Web Application Firewall — rule OWASP, custom rule, managed ruleset chặn SQLi, XSS trước ứng dụng.',
           en: 'Web Application Firewall — OWASP, custom and managed rulesets block SQLi, XSS before your app.',
         },
         docsPath: '/waf/',
@@ -321,7 +321,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'ssl',
         name: { vi: 'SSL/TLS', en: 'SSL/TLS' },
         summary: {
-          vi: 'Certificate miễn phí, TLS 1.3, HSTS, mTLS — mã hóa user ↔ edge và edge ↔ origin.',
+          vi: 'Certificate miễn phí, TLS 1.3, HSTS, mTLS — mã hóa người dùng ↔ edge và edge ↔ máy chủ gốc.',
           en: 'Free certs, TLS 1.3, HSTS, mTLS — encrypt user ↔ edge and edge ↔ origin.',
         },
         docsPath: '/ssl/',
@@ -339,7 +339,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'api-shield',
         name: { vi: 'API Shield', en: 'API Shield' },
         summary: {
-          vi: 'Schema validation, mTLS, discovery cho API — bảo vệ endpoint machine-to-machine.',
+          vi: 'Schema validation, mTLS, discovery cho API — bảo vệ điểm cuối machine-to-machine.',
           en: 'Schema validation, mTLS, API discovery — protect machine-to-machine endpoints.',
         },
         docsPath: '/api-shield/',
@@ -348,7 +348,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'page-shield',
         name: { vi: 'Page Shield', en: 'Page Shield' },
         summary: {
-          vi: 'Giám sát script bên thứ ba trên trang — phát hiện Magecart / supply-chain client-side.',
+          vi: 'Giám sát script bên thứ ba trên trang — phát hiện Magecart / supply-chain phía máy khách.',
           en: 'Monitor third-party scripts on pages — detect Magecart-style client-side supply-chain risk.',
         },
         docsPath: '/page-shield/',
@@ -357,7 +357,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'turnstile',
         name: { vi: 'Turnstile', en: 'Turnstile' },
         summary: {
-          vi: 'CAPTCHA thay thế thân thiện user — verify token server-side trên form đăng ký/login.',
+          vi: 'CAPTCHA thay thế thân thiện người dùng — verify token phía máy chủ trên biểu mẫu đăng ký/login.',
           en: 'User-friendly CAPTCHA alternative — verify tokens server-side on signup/login forms.',
         },
         docsPath: '/turnstile/',
@@ -368,7 +368,7 @@ export const cf101Categories: Cf101Category[] = [
     id: 'cloudflare-one',
     title: { vi: 'Cloudflare One', en: 'Cloudflare One' },
     intro: {
-      vi: 'Zero Trust cho doanh nghiệp — truy cập app nội bộ, duyệt web an toàn, thay/thế VPN truyền thống.',
+      vi: 'Zero Trust cho doanh nghiệp — truy cập ứng dụng nội bộ, duyệt web an toàn, thay/thế VPN truyền thống.',
       en: 'Enterprise Zero Trust — access private apps, secure browsing, replace traditional VPN patterns.',
     },
     products: [
@@ -376,7 +376,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'access',
         name: { vi: 'Access', en: 'Access' },
         summary: {
-          vi: 'ZTNA — xác thực user/device trước khi vào app private (SSO, policy, không mở toàn mạng).',
+          vi: 'ZTNA — xác thực user/device trước khi vào ứng dụng private (SSO, chính sách, không mở toàn mạng).',
           en: 'ZTNA — authenticate users/devices before private apps (SSO, policy, no full network access).',
         },
         docsPath: '/cloudflare-one/access-controls/',
@@ -385,7 +385,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'tunnel',
         name: { vi: 'Tunnel', en: 'Tunnel' },
         summary: {
-          vi: 'Kết nối outbound `cloudflared` — expose app nội bộ không mở port inbound; tên cũ Argo Tunnel.',
+          vi: 'Kết nối outbound `cloudflared` — expose ứng dụng nội bộ không mở port inbound; tên cũ Argo Tunnel.',
           en: 'Outbound `cloudflared` connections — expose internal apps without inbound ports; formerly Argo Tunnel.',
         },
         docsPath: '/cloudflare-one/connections/connect-networks/',
@@ -403,7 +403,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'browser-isolation',
         name: { vi: 'Browser Isolation', en: 'Browser Isolation' },
         summary: {
-          vi: 'Chạy trình duyệt từ xa — tách malware/web không tin cậy khỏi máy user.',
+          vi: 'Chạy trình duyệt từ xa — tách malware/web không tin cậy khỏi máy người dùng.',
           en: 'Remote browser execution — isolate untrusted web/malware from the user device.',
         },
         docsPath: '/cloudflare-one/policies/browser-isolation/',
@@ -412,7 +412,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'warp',
         name: { vi: 'WARP', en: 'WARP' },
         summary: {
-          vi: 'Client đưa traffic thiết bị vào Cloudflare One (VPN nhẹ, device posture).',
+          vi: 'Client đưa lưu lượng thiết bị vào Cloudflare One (VPN nhẹ, tình trạng thiết bị).',
           en: 'Client routes device traffic into Cloudflare One (lightweight VPN, device posture).',
         },
         docsPath: '/cloudflare-one/connections/connect-devices/warp/',
@@ -426,7 +426,7 @@ export const cf101Categories: Cf101Category[] = [
       {
         id: 'dlp',
         name: { vi: 'Data Loss Prevention (DLP)', en: 'Data Loss Prevention (DLP)' },
-        summary: { vi: 'Detect sensitive data trên web/SaaS theo policy; rollout cùng TLS inspection, exception và support plan.', en: 'Detect sensitive data on web/SaaS by policy; roll out with TLS inspection, exceptions, and a support plan.' },
+        summary: { vi: 'Detect sensitive data trên web/SaaS theo chính sách; triển khai cùng TLS inspection, exception và support plan.', en: 'Detect sensitive data on web/SaaS by policy; roll out with TLS inspection, exceptions, and a support plan.' },
         docsPath: '/cloudflare-one/policies/data-loss-prevention/',
       },
     ],
@@ -443,7 +443,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'cache',
         name: { vi: 'Cache / CDN', en: 'Cache / CDN' },
         summary: {
-          vi: 'Cache tĩnh và rule tùy chỉnh — giảm hit origin, purge theo URL/tag.',
+          vi: 'Cache tĩnh và rule tùy chỉnh — giảm hit máy chủ gốc, purge theo URL/tag.',
           en: 'Static caching and custom rules — fewer origin hits, purge by URL/tag.',
         },
         docsPath: '/cache/',
@@ -470,7 +470,7 @@ export const cf101Categories: Cf101Category[] = [
         id: 'zaraz',
         name: { vi: 'Zaraz', en: 'Zaraz' },
         summary: {
-          vi: 'Tag manager phía server/edge — thay GTM/pixel chạy nặng trên browser; giữ analytics & ads, cải thiện LCP/INP.',
+          vi: 'Tag manager phía server/edge — thay GTM/pixel chạy nặng trên trình duyệt; giữ analytics & ads, cải thiện LCP/INP.',
           en: 'Server/edge tag manager — replaces heavy browser GTM/pixels; keep analytics & ads, improve LCP/INP.',
         },
         docsPath: '/zaraz/',

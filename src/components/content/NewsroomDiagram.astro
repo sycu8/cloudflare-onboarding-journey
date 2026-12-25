@@ -32,9 +32,13 @@ const icons: Record<SymbolName, string> = {
       <LangText text={route.choice} />
     </label>
   ))}
+  <button type="button" class="replay link px-2 text-sm font-medium" hidden>
+    <LangText text={tr('↻ Xem lại luồng', '↻ Replay flow', '↻ មើលឡើងវិញ')} />
+  </button>
   <div id="request-path" aria-live="polite" aria-atomic="true">
     {routes.map(route => (
       <div class="path">
+        <span class="packet" aria-hidden="true"></span>
         <ol role="list">
           {route.steps.map((step, i) => (
             <li class:list={{ stopped: step.icon === 'stop' }}>
@@ -57,6 +61,13 @@ const icons: Record<SymbolName, string> = {
 </fieldset>
 
 <style>
+  .path { position:relative; }
+  .packet {
+    pointer-events:none; position:absolute; z-index:2; top:0; left:0; opacity:0;
+    width:12px; height:12px; border-radius:50%; background:#f97316;
+    box-shadow:0 0 0 4px #fb923c33,0 0 0 1px white;
+  }
+  .replay { min-height:44px; }
   .diagram {
     min-inline-size: 0;
     padding: clamp(1rem, 3vw, 1.65rem);
@@ -123,3 +134,44 @@ const icons: Record<SymbolName, string> = {
     .diagram .path { display: block !important; }
   }
 </style>
+
+<script>
+  const diagram = document.querySelector<HTMLElement>('.diagram');
+  if (diagram) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const replay = diagram.querySelector<HTMLButtonElement>('.replay')!;
+    let animations: Animation[] = [];
+    function cancel() {
+      animations.forEach(a => a.cancel());
+      animations = [];
+    }
+    function play() {
+      cancel();
+      replay.hidden = reduced.matches;
+      if (reduced.matches) return;
+      const path = Array.from(diagram!.querySelectorAll<HTMLElement>('.path')).find(p => p.offsetWidth);
+      if (!path) return;
+      const origin = path.getBoundingClientRect();
+      const nodes = Array.from(path.querySelectorAll('li'));
+      const frames = nodes.map((node,i) => {
+        const box = node.getBoundingClientRect();
+        const vertical = matchMedia('(max-width:760px)').matches;
+        const x = (vertical ? box.right - 12 : box.left + box.width/2) - origin.left - 6;
+        const y = (vertical ? box.top + box.height/2 : box.top + 6) - origin.top - 6;
+        animations.push(node.animate([{boxShadow:'0 0 0 2px #f6821a'},{boxShadow:'0 0 0 0 transparent'}], {duration:620,delay:i*600}));
+        return {transform:'translate('+x+'px,'+y+'px)',opacity:1};
+      });
+      animations.push(path.querySelector('.packet')!.animate(frames, {duration:(nodes.length-1)*600}));
+    }
+    replay.onclick = play;
+    diagram.addEventListener('change', play);
+    window.addEventListener('resize', cancel);
+    reduced.addEventListener('change', play);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { observer.disconnect(); play(); }
+      });
+      observer.observe(diagram);
+    } else play();
+  }
+</script>

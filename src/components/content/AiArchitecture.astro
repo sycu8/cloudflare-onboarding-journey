@@ -1,0 +1,113 @@
+---
+import LangText from '../ui/LangText.astro';
+
+type Props = { mode: 'agent' | 'os' };
+const os = Astro.props.mode === 'os';
+const t = (vi: string, en: string) => ({ vi, en });
+const title = os
+  ? t('Ai được phép gửi bản bàn giao?', 'Who can send the shift handoff?')
+  : t('Trợ lý tìm câu trả lời ở đâu?', 'Where does the agent find the answer?');
+const scenarios = os ? [
+  t('Đang chờ duyệt', 'Pending review'), t('Đồng ý gửi', 'Approve sending'), t('Từ chối gửi', 'Reject sending'),
+] : [
+  t('Hỏi đường số 7', 'Ask about Road 7'), t('Hỏi đường số 8', 'Ask about Road 8'), t('Mở phiên của người khác', 'Open another user’s session'),
+];
+const stages = os ? [
+  ['Cloudflare Access', t('Xác minh người trực ca trước khi cho vào ứng dụng. Người được đăng nhập vẫn cần quyền riêng với tài liệu và kênh nhận.', 'Check the editor’s identity at entry. The document and the destination still require separate permissions.')],
+  ['Router Worker', t('Worker phục vụ giao diện và chuyển yêu cầu đến dịch vụ nội bộ qua Service Bindings. Trình duyệt không cần giữ khóa của dịch vụ gửi tin.', 'The router serves the interface and reaches internal services over Service Bindings. The browser does not need the delivery service key.')],
+  ['Workshop · Durable Object', t('Không gian làm việc của ban biên tập có một Durable Object riêng. Workshop quản lý trạng thái và kết nối của những người đang làm việc cùng nhau.', 'A dedicated Durable Object manages the editorial workspace’s shared state and connections.')],
+  ['Gadget · Dynamic Worker', t('Bảng bàn giao là một ứng dụng nhỏ, gọi là Gadget. Mã chạy trong một Facet của Dynamic Worker. Trợ lý đề xuất gửi bản tóm tắt sang kênh của ca sau.', 'The handoff board is a Gadget running in a Dynamic Worker Facet. The agent proposes sending its summary to the next shift.')],
+  ['Gatekeeper', t('Gatekeeper của dịch vụ gửi tin kiểm tra tài nguyên được cấp quyền. Trong ví dụ này, thao tác gửi cần người duyệt. Kết quả mô phỏng có thể xuất hiện trước khi có tin nhắn thật.', 'The messaging Gatekeeper checks the granted resource. Our example requires human review. The agent may see a simulated result before anything is sent.')],
+] as const : [
+  ['Worker', t('Khi bạn hỏi “Đường số 7 mở lại chưa?”, Worker kiểm tra danh tính và quyền mở cuộc trò chuyện trước khi đọc nội dung.', 'For “Has Road 7 reopened?”, the Worker checks identity and permission to open the conversation before reading it.')],
+  ['Agents SDK · Durable Object', t('Ứng dụng tìm lại đúng cuộc trò chuyện theo danh tính và mã phiên đã xác minh. Tên đường được lưu để hiểu câu hỏi tiếp theo, còn tình trạng đường phải tra lại.', 'Resolve a conversation from the verified user and session. Remember the road for follow-ups, but look up its current status again.')],
+  ['Workers AI', t('Mô hình đề xuất gọi công cụ lookupRoad với số đường. Mã phía máy chủ quyết định có cho phép gọi và kiểm tra kiểu dữ liệu của tham số.', 'The model proposes a lookupRoad call. Server code checks permission and validates the road number before execution.')],
+  ['lookupRoad()', t('Công cụ chỉ đọc tra cứu bản tin mẫu. Tách bước này giúp bạn kiểm tra câu trả lời có dựa vào dữ liệu thật sự tìm được hay không.', 'A read-only tool looks up the sample bulletin. Check its return value against the answer the model drafts.')],
+] as const;
+const outcomes = os ? [
+  [t('Chưa gửi', 'Not sent'), t('Bảng làm việc có thể hiện kết quả mô phỏng. Kênh của ca sau vẫn chưa nhận tin. Hãy kiểm tra nội dung và người nhận trước khi duyệt.', 'The workspace can show a simulated result. The next shift has received nothing yet. Check the text and recipient before approval.')],
+  [t('Đã duyệt', 'Approved'), t('Gatekeeper có thể chuyển thao tác đã duyệt đến dịch vụ gửi tin. Cần kiểm tra kết quả trả về và mã tin nhắn để biết ca sau đã nhận được hay chưa.', 'The Gatekeeper may submit the approved action to the messaging service. Check its response and message ID before confirming delivery.')],
+  [t('Đã từ chối', 'Rejected'), t('Thao tác bị từ chối nên kênh nhận không có tin mới. Kiểm tra lịch sử duyệt, sửa nội dung và tạo đề nghị mới nếu cần.', 'The rejected action produces no new message. Review the decision history, edit the text and submit a new request if needed.')],
+] : [
+  [t('Có bản tin', 'Bulletin found'), t('Bản tin demo-07 lúc 8 giờ 30 cho biết đường số 7 đang đóng. Chưa có giờ mở lại. Trợ lý có thể dẫn nguồn và nói rõ điều còn thiếu.', 'Bulletin demo-07 at 08:30 says Road 7 is closed. The reopening time is unknown. Cite the bulletin and state what is missing.')],
+  [t('Không có bản tin', 'No bulletin'), t('Công cụ trả về unknown cho đường số 8. Trợ lý nên nói chưa có thông tin. Không thể suy ra đường đang mở chỉ vì không thấy thông báo đóng.', 'The tool returns unknown for Road 8. Report the gap. A missing closure notice is no evidence that the road is open.')],
+  [t('Dừng tại Worker', 'Stopped at the Worker'), t('Tài khoản này không được mở phiên đã chọn. Worker từ chối trước khi đọc lịch sử, gọi mô hình hay chạy công cụ.', 'This account cannot open that session. Deny access before reading history, calling a model or running the tool.')],
+];
+---
+<section class="card mb-6" id="architecture" data-flow={os ? 'os' : 'agent'}>
+  <LangText as="h2" class="text-lg font-semibold" text={title} />
+  <LangText as="p" class="mt-2 text-sm text-muted" text={os
+    ? t('Mô phỏng gửi tin giữa hai ca trực. Chọn quyết định của người duyệt rồi chạm vào từng thành phần để xem vai trò của nó. Không có tin nào được gửi thật.', 'Simulate a handoff between shifts. Choose a review outcome, then select a component to inspect it. No messages are sent.')
+    : t('Mô phỏng bằng dữ liệu giả. Hãy đổi câu hỏi hoặc quyền truy cập rồi chọn từng thành phần để xem bước nào được chạy.', 'Use fictional data to compare queries and permissions. Select a component to inspect what runs.')} />
+  <fieldset class="my-4 flex min-w-0 flex-wrap gap-2">
+    <legend class="sr-only"><LangText text={t('Chọn tình huống', 'Choose a scenario')} /></legend>
+    {scenarios.map((label,i) => <label><input type="radio" name="scenario" checked={i === 0} value={i}/><LangText text={label}/></label>)}
+  </fieldset>
+  <div class="flow-grid">
+    <ol>
+      {stages.map(([name],i) => <li>
+        <button type="button" data-node aria-controls="component-detail" aria-pressed={i === 0}>
+          <span>{i+1}</span>{name}
+        </button>
+      </li>)}
+    </ol>
+    <div class="grid content-center gap-3">
+      <div class="detail" id="component-detail" aria-live="polite">
+        {stages.map(([name, explanation],i) => <div data-detail hidden={i !== 0}>
+          <strong>{name}</strong>
+          <LangText as="p" class="mt-2 text-sm leading-relaxed" text={explanation} />
+        </div>)}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {outcomes.map(([status, detail],i) => <div class="outcome" data-outcome hidden={i !== 0}>
+          <strong><LangText text={status} /></strong>
+          <LangText as="p" class="mt-2 text-sm leading-relaxed" text={detail} />
+        </div>)}
+      </div>
+    </div>
+  </div>
+  <noscript>{stages.slice(1).map(([name,description])=><p>{name} — <LangText text={description}/></p>)}</noscript>
+</section>
+
+<style>
+  section { scroll-margin-top:6rem; overflow-wrap:anywhere; }
+  .flow-grid { display:grid; gap:1rem; align-items:center; }
+  @media (min-width:850px) { .flow-grid { grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr); } }
+  ol { display:grid; gap:1.45rem; }
+  li { position:relative; }
+  li + li::before { content:'↓'; position:absolute; inset:-1.45rem 0 auto; text-align:center; color:var(--cf-accent); }
+  li:has(:disabled)::before { content:'×'; color:var(--text-muted); }
+  label, button { display:flex; align-items:center; gap:.5rem; border:1px solid var(--cf-border); padding:.65rem .8rem; border-radius:.8rem; min-height:44px; font-size:.875rem; cursor:pointer; }
+  button { width:100%; text-align:left; font-weight:600; }
+  input { accent-color:#c2410c; }
+  button span { min-width:1.5rem; border-radius:50%; border:1px solid var(--cf-border); text-align:center; }
+  label:has(:checked), button[aria-pressed=true] { background:var(--cf-glow-orange); border-color:var(--cf-accent); }
+  button:disabled { opacity:.55; border-style:dashed; cursor:default; }
+  button:focus-visible, label:focus-within { outline:2px solid currentColor; outline-offset:2px; }
+  .detail,.outcome { border-radius:.75rem; background:var(--cf-bg-elevated); border:1px solid var(--cf-border); padding:1rem; }
+  .outcome { border-left:4px solid var(--cf-accent); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach(root => {
+    const nodes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-node]'));
+    const notes = root.querySelectorAll<HTMLElement>('[data-detail]');
+    const results = root.querySelectorAll<HTMLElement>('[data-outcome]');
+    const choices = root.querySelectorAll<HTMLInputElement>('input[name=scenario]');
+    function select(i: number) {
+      nodes.forEach((node,j) => {
+        node.setAttribute('aria-pressed', String(i === j));
+        notes[j].hidden = i !== j;
+      });
+    }
+    function scenario(index: number) {
+      const blocked = root.dataset.flow === 'agent' && index === 2;
+      nodes.forEach((node,i) => { node.disabled = blocked && i > 0; });
+      results.forEach((outcome,i) => { outcome.hidden = i !== index; });
+      select(blocked ? 0 : nodes.length - 1);
+    }
+    nodes.forEach((node,i) => node.addEventListener('click', () => select(i)));
+    choices.forEach((choice,i) => choice.addEventListener('change', () => scenario(i)));
+    window.addEventListener('pageshow', () => scenario(Number(root.querySelector<HTMLInputElement>('input:checked')?.value ?? 0)));
+  });
+</script>

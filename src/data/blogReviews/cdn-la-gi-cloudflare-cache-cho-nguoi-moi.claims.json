@@ -1,0 +1,54 @@
+{
+  "slug": "cdn-la-gi-cloudflare-cache-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Cloudflare caches content on its network.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/",
+      "quote": "Cache content across Cloudflare's global server network"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "HIT indicates the resource was found in cache.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/cache-responses/",
+      "quote": "The resource was found in Cloudflare's cache"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "HIT indicates the resource was found in cache.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/cache-responses/",
+      "quote": "The resource was found in Cloudflare's cache"
+    },
+    {
+      "id": "C4",
+      "location": "s3.p0",
+      "text": "HTML and JSON are not cached by default.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+      "quote": "does not cache HTML or JSON by default"
+    },
+    {
+      "id": "C5",
+      "location": "faq1.a",
+      "text": "HTML and JSON are not cached by default.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+      "quote": "does not cache HTML or JSON by default"
+    },
+    {
+      "id": "C6",
+      "location": "s1.p2",
+      "text": "Origin Cache Control lets origin directives influence caching.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/concepts/cache-control/",
+      "quote": "Origin Cache Control is a Cloudflare feature"
+    },
+    {
+      "id": "C7",
+      "location": "faq2.a",
+      "text": "Images can generate alternative versions on demand.",
+      "sourceUrl": "https://developers.cloudflare.com/images/optimization/features/",
+      "quote": "dynamically generating different versions in real time"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ export type DeveloperLabTrack = {
 };
 
 export const developerLabsIntro: LocalizedString = withKm({
-  vi: '23 bài lab guided từ labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — đọc từng bước ngay trên hub. Bổ sung lộ trình, không thay docs hay bài học trong track.',
+  vi: '23 bài thực hành guided từ labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — đọc từng bước ngay trên trang này. Bổ sung lộ trình, không thay tài liệu hay bài học trong track.',
   en: '23 guided labs from labs.cloudflare.dev — Workers, MCP, Agents SDK, Sandbox SDK — follow each step on this hub. Complements this track; it does not replace docs or the in-track lessons.',
 });
 
@@ -82,7 +82,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
       en: 'Ship a Bookmark API',
     },
     description: {
-      vi: 'Routing, KV, D1 và Workers AI — xây Bookmark API từ zero rồi deploy.',
+      vi: 'Routing, KV, D1 và Workers AI — xây Bookmark API từ zero rồi triển khai.',
       en: 'Routing, KV, D1, and Workers AI — build a Bookmark API from scratch, then deploy.',
     },
     tags: ['HTTP APIs', 'KV', 'D1', 'Workers AI'],
@@ -99,7 +99,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 10,
         title: { vi: 'Bắt đầu: auth, C3, đọc code, test', en: 'Getting started: auth, C3, read the code, test' },
         summary: {
-          vi: 'Đăng nhập Cloudflare, tạo project Bookmark API, hiểu file, chạy local.',
+          vi: 'Đăng nhập Cloudflare, tạo project Bookmark API, hiểu tệp, chạy local.',
           en: 'Sign in to Cloudflare, create the Bookmark API project, read the files, run locally.',
         },
       },
@@ -108,7 +108,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 20,
         title: { vi: 'Routes và CRUD', en: 'Routes and CRUD' },
         summary: {
-          vi: 'Type Bookmark, router, handler create/list/get/delete — test luôn error case.',
+          vi: 'Type Bookmark, router, handler create/list/get/delete — test luôn lỗi case.',
           en: 'Bookmark type, router, create/list/get/delete handlers — including error cases.',
         },
       },
@@ -144,14 +144,14 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 10,
         title: { vi: 'AI Gateway', en: 'AI Gateway' },
         summary: {
-          vi: 'Đưa inference qua Gateway — cache, rate limit, xem analytics dashboard.',
+          vi: 'Đưa suy luận qua Gateway — cache, giới hạn tần suất, xem analytics dashboard.',
           en: 'Route inference through Gateway — cache, rate limit, read dashboard analytics.',
         },
       },
       {
         id: '07-deploy-to-production',
         durationMin: 5,
-        title: { vi: 'Deploy production', en: 'Deploy to production' },
+        title: { vi: 'Đưa ứng dụng vào sử dụng', en: 'Deploy to production' },
         summary: {
           vi: 'Tạo resource remote, wrangler deploy, wrangler tail, rollback khi cần.',
           en: 'Create remote resources, wrangler deploy, wrangler tail, roll back if needed.',
@@ -171,7 +171,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
       en: 'Ship an MCP server + AI assistant',
     },
     description: {
-      vi: 'Remote MCP trên Workers: tool có type, Zod, API ngoài và KV.',
+      vi: 'Remote MCP trên Workers: công cụ có type, Zod, API ngoài và KV.',
       en: 'Remote MCP on Workers: typed tools, Zod, external APIs, and KV.',
     },
     tags: ['Custom Tools', 'Zod', 'External APIs', 'KV'],
@@ -186,7 +186,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
       {
         id: '01-getting-started-with-mcp-server',
         durationMin: 20,
-        title: { vi: 'Tạo MCP server và Inspector', en: 'Create the MCP server and Inspector' },
+        title: { vi: 'Tạo máy chủ MCP và Inspector', en: 'Create the MCP server and Inspector' },
         summary: {
           vi: 'Scaffold server trên Workers, test kết nối bằng MCP Inspector.',
           en: 'Scaffold the server on Workers, test the connection with MCP Inspector.',
@@ -197,7 +197,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 25,
         title: { vi: 'Tool tùy chỉnh', en: 'Custom tools' },
         summary: {
-          vi: 'Thêm tool (random number) có schema — gọi và xem response typed.',
+          vi: 'Thêm công cụ (random number) có schema — gọi và xem phản hồi typed.',
           en: 'Add a typed tool (random number) — call it and inspect the typed response.',
         },
       },
@@ -206,7 +206,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 30,
         title: { vi: 'Tích hợp API ngoài', en: 'External API integration' },
         summary: {
-          vi: 'Gọi drand (hoặc API tương đương) từ tool — validate input bằng Zod.',
+          vi: 'Gọi drand (hoặc API tương đương) từ công cụ — validate input bằng Zod.',
           en: 'Call drand (or an equivalent API) from a tool — validate input with Zod.',
         },
       },
@@ -224,7 +224,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 30,
         title: { vi: 'KV cho tool', en: 'KV for tools' },
         summary: {
-          vi: 'Namespace KV + tool đọc/ghi — state không mất giữa session.',
+          vi: 'Namespace KV + công cụ đọc/ghi — trạng thái không mất giữa phiên.',
           en: 'KV namespace + read/write tools — state survives across sessions.',
         },
       },
@@ -233,16 +233,16 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 45,
         title: { vi: 'Todo bền trên KV', en: 'Persistent todo app' },
         summary: {
-          vi: 'Bộ tool todo (add/list/done) — deploy và kiểm tra persistence.',
+          vi: 'Bộ công cụ todo (add/list/done) — triển khai và kiểm tra persistence.',
           en: 'Todo tools (add/list/done) — deploy and confirm persistence.',
         },
       },
       {
         id: '07-youre-an-mcp-builder-now',
         durationMin: 15,
-        title: { vi: 'Bạn đã là MCP builder', en: "You're an MCP Builder Now" },
+        title: { vi: 'Bạn vừa tạo xong máy chủ MCP', en: "You're an MCP Builder Now" },
         summary: {
-          vi: 'Nhìn lại pattern MCP, gợi ý tool tiếp theo, dùng AI để ship server mới.',
+          vi: 'Nhìn lại pattern MCP, gợi ý công cụ tiếp theo, dùng AI để ship server mới.',
           en: 'Review the MCP pattern, pick a next tool, use AI to ship another server.',
         },
       },
@@ -256,7 +256,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
     sourceHref: `${DEVELOPER_LABS_URL}agents`,
     title: { vi: 'Agents SDK', en: 'Agents SDK', km: 'Agents SDK' },
     outcome: {
-      vi: 'Ship agent có state',
+      vi: 'Ship agent có trạng thái',
       en: 'Ship a stateful agent',
     },
     description: {
@@ -268,16 +268,16 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
     hubModuleIds: ['dp-5', 'dp-6'],
     dependsOn: ['dp-k-ai', 'dp-5-l5'],
     whenInHub: {
-      vi: 'Sau bài Agents ở Phần 5. Phần 6 (Durable Objects) giải thích state theo object phía sau SDK.',
+      vi: 'Sau bài Agents ở Phần 5. Phần 6 (Durable Objects) giải thích trạng thái theo object phía sau SDK.',
       en: 'After the Agents lesson in Part 5. Part 6 (Durable Objects) explains the per-object state behind the SDK.',
     },
     labs: [
       {
         id: '01-getting-started-with-the-agent-starter',
         durationMin: 20,
-        title: { vi: 'Agent starter: tools và schedule', en: 'Agent starter: tools and scheduling' },
+        title: { vi: 'Agent starter: công cụ và schedule', en: 'Agent starter: tools and scheduling' },
         summary: {
-          vi: 'Tạo agent, xem tool có sẵn, đọc cách schedule task.',
+          vi: 'Tạo agent, xem công cụ có sẵn, đọc cách schedule task.',
           en: 'Create an agent, inspect the bundled tools, read how tasks are scheduled.',
         },
       },
@@ -328,9 +328,9 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
       {
         id: '02-core-commands-files',
         durationMin: 20,
-        title: { vi: 'exec() và file', en: 'exec() and files' },
+        title: { vi: 'exec() và tệp', en: 'exec() and files' },
         summary: {
-          vi: 'API exec(), thao tác file, endpoint tùy chỉnh, xử lý lỗi.',
+          vi: 'API exec(), thao tác tệp, điểm cuối tùy chỉnh, xử lý lỗi.',
           en: 'The exec() API, file ops, a custom endpoint, and error handling.',
         },
       },
@@ -366,7 +366,7 @@ const developerLabTracksRaw: DeveloperLabTrack[] = [
         durationMin: 25,
         title: { vi: 'Bảo mật sandbox', en: 'Sandbox security' },
         summary: {
-          vi: 'Validate input, isolate theo user, env/secret, auth — sandbox không phải ACL.',
+          vi: 'Validate input, isolate theo người dùng, env/secret, auth — sandbox không phải ACL.',
           en: 'Validate input, per-user isolation, env/secrets, auth — a sandbox is not an ACL.',
         },
       },

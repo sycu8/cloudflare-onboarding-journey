@@ -28,7 +28,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
 <BaseLayout
   title={{ vi: 'Bắt đầu học Cloudflare từ con số 0', en: 'Start learning Cloudflare from zero', km: 'ចាប់ផ្តើមរៀន Cloudflare ពីដើម' }}
   description={{
-    vi: 'Học Cloudflare từ con số 0: DNS, CDN, Workers, Zero Trust, AI Security và Operational Excellence. Năm lộ trình, checklist, quiz và tài nguyên chính thức.',
+    vi: 'Tìm hiểu Cloudflare qua sáu tình huống ở một tòa soạn, chọn một trong năm lộ trình và tự kiểm tra bằng bài thực hành.',
     en: 'Learn Cloudflare from zero: DNS, CDN, Workers, Zero Trust, AI Security, and Operational Excellence. Five tracks, checklists, quizzes, and official resources.',
     km: 'រៀន Cloudflare ពីដើម៖ DNS, CDN, Workers, Zero Trust, AI Security និង Operational Excellence។ ផ្លូវ 5 track, checklist, quiz និងធនធានផ្លូវការ។',
   }}
@@ -41,14 +41,14 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
   <HeroSection
     eyebrow={{ vi: 'Cloudflare Starter Hub', en: 'Cloudflare Starter Hub', km: 'Cloudflare Starter Hub' }}
     badge={{ vi: 'Người mới', en: 'Beginners', km: 'អ្នកចាប់ផ្តើម' }}
-    title={{ vi: 'Bắt đầu học Cloudflare từ con số 0.', en: 'Start learning Cloudflare from zero.', km: 'ចាប់ផ្តើមរៀន Cloudflare ពីដើម។' }}
+    title={{ vi: 'Bạn muốn làm gì với Cloudflare?', en: 'Start learning Cloudflare from zero.', km: 'ចាប់ផ្តើមរៀន Cloudflare ពីដើម។' }}
     subtitle={{
       vi: 'Vì sao ảnh trên báo có thể tải ngay từ mạng biên, còn bản thảo lại cần kiểm tra danh tính? Cùng tìm hiểu cách Cloudflare xử lý hai yêu cầu này trên cùng một mạng.',
       en: 'Why can a news photo load straight from the edge while a draft needs an identity check? Follow both requests through the same Cloudflare network.',
       km: 'ហេតុអ្វីរូបថតព័ត៌មានអាចទាញយកពីគែមបណ្តាញបានភ្លាមៗ ខណៈការបើកអត្ថបទព្រាងតម្រូវឱ្យផ្ទៀងផ្ទាត់អត្តសញ្ញាណ? តាមដានសំណើទាំងពីរតាមបណ្តាញ Cloudflare ដូចគ្នា។',
     }}
     primaryCta={{ href: '/start-here', label: { vi: 'Bắt đầu tại đây', en: 'Start here', km: 'ចាប់ផ្តើមនៅទីនេះ' } }}
-    secondaryCta={{ href: '/blog/', label: { vi: 'Đọc Blog', en: 'Read the Blog', km: 'អានប្លុក' } }}
+    secondaryCta={{ href: '/blog/', label: { vi: 'Đọc blog', en: 'Read the Blog', km: 'អានប្លុក' } }}
     extraCtas={[{ href: '/first-week', label: { vi: 'Lộ trình 7 ngày', en: '7-day path', km: 'ផ្លូវ 7 ថ្ងៃ' } }]}
   />
 
@@ -58,7 +58,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       <ConceptCard
         title={{ vi: 'Bảo vệ ứng dụng', en: 'Protect applications', km: 'ការពារកម្មវិធី' }}
         description={{
-          vi: 'Bảo vệ website, ứng dụng và API khỏi tấn công, lạm dụng, downtime và các vấn đề hiệu năng.',
+          vi: 'Theo dõi một lượt truy cập để biết khi nào WAF chặn yêu cầu và khi nào ảnh có thể tải ngay từ bộ nhớ đệm.',
           en: 'Protect websites, applications, and APIs from attacks, abuse, downtime, and performance issues.',
           km: 'ការពារគេហទំព័រ កម្មវិធី និង API ពីការវាយប្រហារ ការប្រើប្រាស់មិនសមរម្យ ការដាច់ស្រែង និងបញ្ហាប្រសិទ្ធភាព។',
         }}
@@ -66,7 +66,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       <ConceptCard
         title={{ vi: 'Xây dựng ứng dụng', en: 'Build applications', km: 'សាងកម្មវិធី' }}
         description={{
-          vi: 'Xây dựng và triển khai app frontend, API, ứng dụng dùng storage và workload AI trên Cloudflare.',
+          vi: 'Tạo một Worker, thêm API rồi chọn nơi lưu dữ liệu theo cách ứng dụng cần đọc và ghi.',
           en: 'Build and deploy frontend apps, APIs, storage-backed applications, and AI workloads on Cloudflare.',
           km: 'សាង និងដាក់ឱ្យដំណើរការ frontend, API, កម្មវិធីដែលពឹងផ្អែកលើ storage និង workloads AI លើ Cloudflare។',
         }}
@@ -74,7 +74,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       <ConceptCard
         title={{ vi: 'Bảo vệ người dùng và nhân viên', en: 'Secure users and workforce', km: 'ការពារអ្នកប្រើប្រាស់ និងបុគ្គលិក' }}
         description={{
-          vi: 'Bảo vệ quyền truy cập vào SaaS, ứng dụng nội bộ, duyệt Internet, người dùng, thiết bị và mạng bằng Zero Trust.',
+          vi: 'Thử cho một cộng tác viên vào đúng ứng dụng cần dùng và kiểm tra điều gì xảy ra khi bạn thu hồi quyền.',
           en: 'Secure access to SaaS, private apps, Internet browsing, users, devices, and networks with Zero Trust.',
           km: 'ធានាសុវត្ថិភាពការចូលប្រើ SaaS, កម្មវិធីផ្ទាល់, ការរុករកអ៊ីនធឺណិត អ្នកប្រើប្រាស់ ឧបករណ៍ និងបណ្តាញ ដោយ Zero Trust។',
         }}
@@ -82,15 +82,15 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       <ConceptCard
         title={{ vi: 'Áp dụng AI an toàn', en: 'Adopt AI safely', km: 'ប្រើប្រាស់ AI ដោយសុវត្ថិភាព' }}
         description={{
-          vi: 'Quản trị Shadow AI, bảo vệ dữ liệu và kiểm soát ứng dụng AI với CASB, SWG, AI Gateway và WAF.',
+          vi: 'Tìm hiểu nhân viên đang dùng AI ở đâu, tự làm trợ lý tra cứu rồi thử Cloudflare OS với một nhóm nhỏ.',
           en: 'Govern Shadow AI, protect data, and control AI applications with CASB, SWG, AI Gateway, and WAF.',
           km: 'គ្រប់គ្រង Shadow AI, ការពារទិន្នន័យ និងគ្រប់គ្រងកម្មវិធី AI តាម CASB, SWG, AI Gateway និង WAF។',
         }}
       />
       <ConceptCard
-        title={{ vi: 'Vận hành xuất sắc', en: 'Operate with excellence', km: 'ប្រតិបត្តិការប្រកបដោយភាពអស្ចារ្យ' }}
+        title={{ vi: 'Vận hành hệ thống ổn định', en: 'Operate with excellence', km: 'ប្រតិបត្តិការប្រកបដោយភាពអស្ចារ្យ' }}
         description={{
-          vi: 'Quan sát, phản hồi sự cố, phát hành an toàn và cải thiện độ tin cậy liên tục.',
+          vi: 'Khi website chậm sau một lần cập nhật, bạn sẽ xem số liệu nào và lúc nào nên quay lại phiên bản cũ?',
           en: 'Observe, respond to incidents, release safely, and continuously improve reliability.',
           km: 'សង្កេតការណ៍ ឆ្លើយតបឧប្បត្តិហេតុ ចេញផ្សាយដោយសុវត្ថិភាព និងកែលម្អភាពអាចទុកចិត្តបានជាបន្តបន្ទាប់។',
         }}
@@ -118,7 +118,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       <PathCard
         title={{ vi: 'Tôi có website, ứng dụng hoặc API', en: 'I have a website, application, or API', km: 'ខ្ញុំមាន website, application ឬ API' }}
         description={{
-          vi: 'Học DNS, CDN, SSL/TLS, WAF, DDoS, bảo vệ bot, bảo mật API và hiệu năng.',
+          vi: 'Học DNS, CDN, SSL/TLS, WAF, DDoS, kiểm soát bot, bảo mật API và hiệu năng.',
           en: 'Learn DNS, CDN, SSL/TLS, WAF, DDoS, Bot protection, API security, and performance.',
           km: 'រៀន DNS, CDN, SSL/TLS, WAF, DDoS, Bot protection, API security និង performance។',
         }}
@@ -152,7 +152,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         cta={{ href: '/tracks/ai-security-adoption', label: { vi: 'Bắt đầu AI Security', en: 'Start AI Security', km: 'ចាប់ផ្តើម AI Security' } }}
       />
       <PathCard
-        title={{ vi: 'Tôi vận hành workload môi trường production', en: 'I operate production workloads', km: 'ខ្ញុំប្រតិបត្តិការ workload production' }}
+        title={{ vi: 'Tôi vận hành tác vụ môi trường chính thức', en: 'I operate production workloads', km: 'ខ្ញុំប្រតិបត្តិការ workload production' }}
         description={{
           vi: 'Học quan sát hệ thống, phản hồi sự cố, phát hành an toàn, khả năng phục hồi, hiệu năng và chi phí.',
           en: 'Learn observability, incident response, release safety, resilience, performance, and cost.',
@@ -201,13 +201,13 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       />
       <PathCard
         title={{ vi: 'Operational Excellence', en: 'Operational Excellence', km: 'Operational Excellence' }}
-        description={{ vi: 'Vận hành workload an toàn, ổn định và hiệu quả.', en: 'Operate workloads safely, reliably, and efficiently.', km: 'ប្រតិបត្តិការ workload ដោយសុវត្ថិភាព និរធនភាព និងប្រសិទ្ធភាព។' }}
+        description={{ vi: 'Vận hành tác vụ an toàn, ổn định và hiệu quả.', en: 'Operate workloads safely, reliably, and efficiently.', km: 'ប្រតិបត្តិការ workload ដោយសុវត្ថិភាព និរធនភាព និងប្រសិទ្ធភាព។' }}
         cta={{ href: '/use-cases/operational-excellence', label: { vi: `${oeCount} tình huống`, en: `${oeCount} scenarios`, km: `${oeCount} ករណី` } }}
       />
       <PathCard
         title={{ vi: 'Developer Platform', en: 'Developer Platform', km: 'Developer Platform' }}
         description={{
-          vi: 'Xây dựng và triển khai app serverless — Pages, Workers, D1, KV, R2.',
+          vi: 'Xây dựng và triển khai ứng dụng serverless — Pages, Workers, D1, KV, R2.',
           en: 'Build and deploy serverless apps — Pages, Workers, D1, KV, R2.',
           km: 'សាង និង deploy app serverless — Pages, Workers, D1, KV, R2។',
         }}
@@ -275,12 +275,12 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         <JourneyStepper
           steps={[
             { vi: 'Hiểu Cloudflare làm gì', en: 'Understand what Cloudflare does', km: 'យល់ថា Cloudflare ធ្វើអ្វី' },
-            { vi: 'Hiểu luồng request: người dùng → edge Cloudflare → origin/ứng dụng', en: 'Learn request flow: user → Cloudflare edge → origin/app', km: 'យល់ request flow៖ user → Cloudflare edge → origin/app' },
+            { vi: 'Theo dõi một yêu cầu từ trình duyệt đến Cloudflare và máy chủ gốc', en: 'Learn request flow: user → Cloudflare edge → origin/app', km: 'យល់ request flow៖ user → Cloudflare edge → origin/app' },
             { vi: 'Chọn lộ trình phù hợp', en: 'Pick your track', km: 'ជ្រើស track ដែលសមរម្យ' },
-            { vi: 'Đọc một use case thực tế', en: 'Read one practical use case', km: 'អានករណីប្រើប្រាស់ជាក់ស្តែងមួយ' },
-            { vi: 'Hoàn thành checklist người mới', en: 'Complete the beginner checklist', km: 'បញ្ចប់ beginner checklist' },
-            { vi: 'Làm lộ trình 7 ngày (tuần đầu)', en: 'Follow the 7-day first-week path', km: 'ធ្វើផ្លូវ ៧ ថ្ងៃ (សប្តាហ៍ទី ១)' },
-            { vi: 'Tham gia workshop hoặc thử lab', en: 'Join a workshop or try a lab', km: 'ចូលរួម workshop ឬសាកល្បង lab' },
+            { vi: 'Chọn một tình huống gần với công việc của bạn', en: 'Read one practical use case', km: 'អានករណីប្រើប្រាស់ជាក់ស្តែងមួយ' },
+            { vi: 'Kiểm tra lại các bước cơ bản', en: 'Complete the beginner checklist', km: 'បញ្ចប់ beginner checklist' },
+            { vi: 'Thử mỗi ngày một việc trong tuần đầu', en: 'Follow the 7-day first-week path', km: 'ធ្វើផ្លូវ ៧ ថ្ងៃ (សប្តាហ៍ទី ១)' },
+            { vi: 'Tham gia buổi hướng dẫn hoặc tự làm bài thực hành', en: 'Join a workshop or try a lab', km: 'ចូលរួម workshop ឬសាកល្បង lab' },
           ]}
         />
       </div>
@@ -291,18 +291,18 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
 
     <div class="space-y-4">
       <CTASection
-        title={{ vi: 'Đọc Blog để giữ đà học', en: 'Read the Blog to stay on track', km: 'អានប្លុក ដើម្បីរក្សាចំណូលចិត្តរៀន' }}
+        title={{ vi: 'Tìm câu trả lời cho vấn đề bạn đang gặp', en: 'Read the Blog to stay on track', km: 'អានប្លុក ដើម្បីរក្សាចំណូលចិត្តរៀន' }}
         description={{
-          vi: 'Bài ngắn, dễ hiểu về CDN, WAF, Workers, AI — lịch 1 bài / 3 ngày từ góc nhìn blog.cloudflare.com.',
+          vi: 'Từ một ảnh tải chậm đến một lượt gọi AI bị lỗi, mỗi bài đều bắt đầu bằng tình huống bạn có thể gặp khi vận hành ứng dụng.',
           en: 'Short, plain-language posts on CDN, WAF, Workers, and AI — one new angle every 3 days from blog.cloudflare.com.',
           km: 'អត្ថបទខ្លី ងាយយល់ អំពី CDN, WAF, Workers និង AI — មុំមើលថ្មីរៀងរាល់ 3 ថ្ងៃពី blog.cloudflare.com។',
         }}
-        cta={{ href: '/blog/', label: { vi: 'Mở Blog ngay', en: 'Open the Blog', km: 'បើកប្លុកឥឡូវ' } }}
+        cta={{ href: '/blog/', label: { vi: 'Xem bài viết', en: 'Open the Blog', km: 'បើកប្លុកឥឡូវ' } }}
       />
       <CTASection
         title={{ vi: 'Bắt đầu trong 30 phút', en: 'Get started in 30 minutes', km: 'ចាប់ផ្តើមក្នុង ៣០ នាទី' }}
         description={{
-          vi: 'Đi theo Journey A: Start Here → Cloudflare 101 → Choose Your Path.',
+          vi: 'Theo chân một tòa soạn, làm quen với các thuật ngữ cơ bản rồi chọn chủ đề bạn muốn thử.',
           en: 'Follow Journey A: Start Here → Cloudflare 101 → Choose Your Path.',
           km: 'ធ្វើតាម Journey A៖ Start Here → Cloudflare 101 → Choose Your Path។',
         }}
@@ -327,20 +327,20 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
           as="h2"
           id="home-blog"
           class="text-xl font-semibold md:text-2xl"
-          text={{ vi: 'Blog mới — đọc dễ, học tiếp trên hub', en: 'Fresh blog posts — plain language, hub next steps', km: 'អត្ថបទប្លុកថ្មី — ភាសាងាយ បន្តរៀនលើ hub' }}
+          text={{ vi: 'Bài viết mới', en: 'Fresh blog posts — plain language, hub next steps', km: 'អត្ថបទប្លុកថ្មី — ភាសាងាយ បន្តរៀនលើ hub' }}
         />
         <LangText
           as="p"
           class="text-muted mt-1 max-w-2xl text-sm"
           text={{
-            vi: 'AI, Bảo mật, CDN, Workers và Developer Platform — viết lại cho người mới và trung cấp, kèm FAQ và liên kết lộ trình.',
+            vi: 'Chọn một bài theo vấn đề bạn đang gặp. Cuối bài có phần giải đáp và gợi ý thực hành tiếp theo.',
             en: 'AI, Security, CDN, Workers, and Developer Platform — rewritten for beginners and intermediate learners, with FAQs and track links.',
             km: 'AI, Security, CDN, Workers និង Developer Platform — សរសេរឡើងវិញសម្រាប់អ្នកចាប់ផ្តើម និងកម្រិតមធ្យម ជាមួយ FAQ និងតំណ track។',
           }}
         />
       </div>
       <a class="btn btn-primary shrink-0" href="/blog/">
-        <LangText text={{ vi: 'Xem tất cả bài Blog', en: 'Browse all Blog posts', km: 'មើលអត្ថបទប្លុកទាំងអស់' }} />
+        <LangText text={{ vi: 'Xem tất cả bài viết', en: 'Browse all Blog posts', km: 'មើលអត្ថបទប្លុកទាំងអស់' }} />
       </a>
     </div>
     <div class="grid gap-4 md:grid-cols-3">

@@ -226,7 +226,7 @@ const shareAlt = 'Cloudflare AppSec Best Practices · WAF Builder, CVE, Zero Wir
                   <div class="notice">
                     <L
                       text={t(
-                        'JWT hợp lệ → đạt chính sách. JWT sai hoặc thiếu → Log hoặc Block. Loại trừ endpoint cấp và gia hạn token khi cần.',
+                        'JWT hợp lệ → đạt chính sách. JWT sai hoặc thiếu → Log hoặc Block. Loại trừ điểm cuối cấp và gia hạn token khi cần.',
                         'Valid JWT → policy met. Missing or invalid JWT → Log or Block. Exclude token issuance and refresh endpoints where required.',
                       )}
                     />
@@ -321,7 +321,7 @@ const shareAlt = 'Cloudflare AppSec Best Practices · WAF Builder, CVE, Zero Wir
           <L
             as="p"
             text={t(
-              'API cần cf.colo.id trong characteristics. Không ghép IP với IP hỗ trợ NAT. Xác thực định danh tại origin. Xử lý riêng giá trị thiếu, trống, trùng và body bị cắt. Dấu vân tay TLS có thể dùng chung.',
+              'API cần cf.colo.id trong characteristics. Không ghép IP với IP hỗ trợ NAT. Xác thực định danh tại máy chủ gốc. Xử lý riêng giá trị thiếu, trống, trùng và body bị cắt. Dấu vân tay TLS có thể dùng chung.',
               'Include cf.colo.id in API characteristics. Choose IP or NAT-aware IP. Authenticate identifiers at origin. Cover missing, blank, duplicate and truncated inputs separately. TLS fingerprints can be shared.',
             )}
           />
@@ -613,7 +613,7 @@ const shareAlt = 'Cloudflare AppSec Best Practices · WAF Builder, CVE, Zero Wir
           <L
             as="p"
             text={t(
-              'Gói tối thiểu áp dụng cho ví dụ cụ thể. Kiểm tra quyền sử dụng từng tính năng. Thử trong Log nếu có, hoặc trên hostname thử nghiệm. Thay host, danh sách, ID và ngưỡng. VN chỉ là ví dụ, mỗi chính sách địa lý là một phương án riêng.',
+              'Gói tối thiểu áp dụng cho ví dụ cụ thể. Kiểm tra quyền sử dụng từng tính năng. Thử trong Log nếu có, hoặc trên tên máy thử nghiệm. Thay host, danh sách, ID và ngưỡng. VN chỉ là ví dụ, mỗi chính sách địa lý là một phương án riêng.',
               'The minimum tier applies to each example as written. Verify individual feature access. Start in Log where available or use a staging hostname. Replace hosts, lists, IDs and thresholds. VN is illustrative. Choose one regional policy at a time.',
             )}
           />
