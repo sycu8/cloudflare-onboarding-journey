@@ -63,8 +63,9 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
   </section>
   <section class="mt-10">
     <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{ vi: 'Năm hướng học Cloudflare', en: 'Five ways to explore Cloudflare', km: 'ផ្លូវទាំងប្រាំសម្រាប់រៀនអំពី Cloudflare' }} />
-    <div class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+    <div class="mt-4 grid gap-4">
       <ConceptCard
+        track="application-services"
         title={{ vi: 'Bảo vệ ứng dụng', en: 'Protect applications', km: 'ការពារកម្មវិធី' }}
         description={{
           vi: 'Theo dõi một lượt truy cập để biết khi nào WAF chặn yêu cầu và khi nào ảnh có thể tải ngay từ bộ nhớ đệm.',
@@ -73,6 +74,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         }}
       />
       <ConceptCard
+        track="developer-platform"
         title={{ vi: 'Xây dựng ứng dụng', en: 'Build applications', km: 'សាងកម្មវិធី' }}
         description={{
           vi: 'Tạo một Worker, thêm API rồi chọn nơi lưu dữ liệu theo cách ứng dụng cần đọc và ghi.',
@@ -81,6 +83,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         }}
       />
       <ConceptCard
+        track="cloudflare-one"
         title={{ vi: 'Bảo vệ người dùng và nhân viên', en: 'Secure users and workforce', km: 'ការពារអ្នកប្រើប្រាស់ និងបុគ្គលិក' }}
         description={{
           vi: 'Thử cho một cộng tác viên vào đúng ứng dụng cần dùng và kiểm tra điều gì xảy ra khi bạn thu hồi quyền.',
@@ -89,6 +92,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         }}
       />
       <ConceptCard
+        track="ai-security-adoption"
         title={{ vi: 'Áp dụng AI an toàn', en: 'Adopt AI safely', km: 'ប្រើប្រាស់ AI ដោយសុវត្ថិភាព' }}
         description={{
           vi: 'Tìm hiểu nhân viên đang dùng AI ở đâu, tự làm trợ lý tra cứu rồi thử Cloudflare OS với một nhóm nhỏ.',
@@ -97,6 +101,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         }}
       />
       <ConceptCard
+        track="operational-excellence"
         title={{ vi: 'Vận hành hệ thống ổn định', en: 'Operate with excellence', km: 'ប្រតិបត្តិការប្រកបដោយភាពអស្ចារ្យ' }}
         description={{
           vi: 'Khi website chậm sau một lần cập nhật, bạn sẽ xem số liệu nào và lúc nào nên quay lại phiên bản cũ?',
@@ -124,51 +129,56 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       </a>
     </div>
     <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{ vi: 'Chọn điểm bắt đầu', en: 'Pick your starting point', km: 'ជ្រើសរើសចំណុចចាប់ផ្តើម' }} />
-    <div class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+    <div class="mt-4 grid gap-4">
       <PathCard
+        track="application-services"
         title={{ vi: 'Tôi có website, ứng dụng hoặc API', en: 'I have a website, application, or API', km: 'ខ្ញុំមាន website, application ឬ API' }}
         description={{
           vi: 'Học DNS, CDN, SSL/TLS, WAF, DDoS, kiểm soát bot, bảo mật API và hiệu năng.',
           en: 'Learn DNS, CDN, SSL/TLS, WAF, DDoS, Bot protection, API security, and performance.',
           km: 'រៀន DNS, CDN, SSL/TLS, WAF, DDoS, Bot protection, API security និង performance។',
         }}
-        cta={{ href: '/tracks/application-services', label: { vi: 'Bắt đầu với Application Services', en: 'Start Application Services', km: 'ចាប់ផ្តើម Application Services' } }}
+        cta={{ section: 'tracks', label: { vi: 'Bắt đầu với Application Services', en: 'Start Application Services', km: 'ចាប់ផ្តើម Application Services' } }}
       />
       <PathCard
+        track="developer-platform"
         title={{ vi: 'Tôi muốn xây dựng và triển khai ứng dụng', en: 'I want to build and deploy an app', km: 'ខ្ញុំចង់សាង និង deploy app' }}
         description={{
           vi: 'Học Pages, Workers, R2, D1, KV, AI Gateway và Workers AI.',
           en: 'Learn Pages, Workers, R2, D1, KV, AI Gateway, and Workers AI.',
           km: 'រៀន Pages, Workers, R2, D1, KV, AI Gateway និង Workers AI។',
         }}
-        cta={{ href: '/tracks/developer-platform', label: { vi: 'Bắt đầu với Developer Platform', en: 'Start Developer Platform', km: 'ចាប់ផ្តើម Developer Platform' } }}
+        cta={{ section: 'tracks', label: { vi: 'Bắt đầu với Developer Platform', en: 'Start Developer Platform', km: 'ចាប់ផ្តើម Developer Platform' } }}
       />
       <PathCard
+        track="cloudflare-one"
         title={{ vi: 'Tôi muốn bảo vệ người dùng và nhân viên', en: 'I want to secure users and workforce', km: 'ខ្ញុំចង់ការពារអ្នកប្រើប្រាស់ និង workforce' }}
         description={{
           vi: 'Khám phá lộ trình Zero Trust từng bước: danh tính, thiết bị, ZTNA, Gateway, DLP, AI và Cloudflare WAN.',
           en: 'Explore a follow-along Zero Trust path: identity, devices, ZTNA, Gateway, DLP, AI, and Cloudflare WAN.',
           km: 'ស្វែងរកផ្លូវ Zero Trust follow-along៖ identity, ឧបករណ៍, ZTNA, Gateway, DLP, AI និង Cloudflare WAN។',
         }}
-        cta={{ href: '/tracks/cloudflare-one', label: { vi: 'Bắt đầu với Cloudflare One', en: 'Start Cloudflare One', km: 'ចាប់ផ្តើម Cloudflare One' } }}
+        cta={{ section: 'tracks', label: { vi: 'Bắt đầu với Cloudflare One', en: 'Start Cloudflare One', km: 'ចាប់ផ្តើម Cloudflare One' } }}
       />
       <PathCard
+        track="ai-security-adoption"
         title={{ vi: 'Tôi muốn áp dụng AI an toàn', en: 'I want to adopt AI safely', km: 'ខ្ញុំចង់ប្រើ AI ដោយសុវត្ថិភាព' }}
         description={{
           vi: 'Học CASB, Shadow AI, SWG, RBI, AI Gateway, WAF và bảo mật RAG/agent.',
           en: 'Learn CASB, Shadow AI, SWG, RBI, AI Gateway, WAF, and RAG/agent security.',
           km: 'រៀន CASB, Shadow AI, SWG, RBI, AI Gateway, WAF និងសុវត្ថិភាព RAG/agent។',
         }}
-        cta={{ href: '/tracks/ai-security-adoption', label: { vi: 'Bắt đầu AI Security', en: 'Start AI Security', km: 'ចាប់ផ្តើម AI Security' } }}
+        cta={{ section: 'tracks', label: { vi: 'Bắt đầu AI Security', en: 'Start AI Security', km: 'ចាប់ផ្តើម AI Security' } }}
       />
       <PathCard
+        track="operational-excellence"
         title={{ vi: 'Tôi vận hành tác vụ môi trường chính thức', en: 'I operate production workloads', km: 'ខ្ញុំប្រតិបត្តិការ workload production' }}
         description={{
           vi: 'Học quan sát hệ thống, phản hồi sự cố, phát hành an toàn, khả năng phục hồi, hiệu năng và chi phí.',
           en: 'Learn observability, incident response, release safety, resilience, performance, and cost.',
           km: 'រៀន observability, incident response, release safety, resilience, performance និង cost។',
         }}
-        cta={{ href: '/tracks/operational-excellence', label: { vi: 'Bắt đầu Operational Excellence', en: 'Start Operational Excellence', km: 'ចាប់ផ្តើម Operational Excellence' } }}
+        cta={{ section: 'tracks', label: { vi: 'Bắt đầu Operational Excellence', en: 'Start Operational Excellence', km: 'ចាប់ផ្តើម Operational Excellence' } }}
       />
     </div>
   </section>
@@ -191,8 +201,9 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
         <LangText text={{ vi: 'Xem tất cả', en: 'Browse all', km: 'មើលទាំងអស់' }} />
       </a>
     </div>
-    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+    <div class="grid gap-4">
       <PathCard
+        track="application-services"
         title={{ vi: 'Application Services', en: 'Application Services', km: 'Application Services' }}
         description={{
           vi: 'Bảo vệ website public và API — DNS, CDN, WAF, SSL/TLS.',
@@ -200,21 +211,12 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
           km: 'ការពារ website public និង API — DNS, CDN, WAF, SSL/TLS។',
         }}
         cta={{
-          href: '/use-cases/application-services',
+          section: 'use-cases',
           label: { vi: `${asCount} tình huống`, en: `${asCount} scenarios`, km: `${asCount} ករណី` },
         }}
       />
       <PathCard
-        title={{ vi: 'AI Security & Adoption', en: 'AI Security & Adoption', km: 'AI Security & Adoption' }}
-        description={{ vi: 'Quản trị Shadow AI và bảo vệ ứng dụng AI theo nhiều lớp.', en: 'Govern Shadow AI and protect AI applications in layers.', km: 'គ្រប់គ្រង Shadow AI និងការពារ AI application ជាស្រទាប់ៗ។' }}
-        cta={{ href: '/use-cases/', label: { vi: `${aiCount} tình huống`, en: `${aiCount} scenarios`, km: `${aiCount} ករណី` } }}
-      />
-      <PathCard
-        title={{ vi: 'Operational Excellence', en: 'Operational Excellence', km: 'Operational Excellence' }}
-        description={{ vi: 'Vận hành tác vụ an toàn, ổn định và hiệu quả.', en: 'Operate workloads safely, reliably, and efficiently.', km: 'ប្រតិបត្តិការ workload ដោយសុវត្ថិភាព និរធនភាព និងប្រសិទ្ធភាព។' }}
-        cta={{ href: '/use-cases/operational-excellence', label: { vi: `${oeCount} tình huống`, en: `${oeCount} scenarios`, km: `${oeCount} ករណី` } }}
-      />
-      <PathCard
+        track="developer-platform"
         title={{ vi: 'Developer Platform', en: 'Developer Platform', km: 'Developer Platform' }}
         description={{
           vi: 'Xây dựng và triển khai ứng dụng serverless — Pages, Workers, D1, KV, R2.',
@@ -222,11 +224,12 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
           km: 'សាង និង deploy app serverless — Pages, Workers, D1, KV, R2។',
         }}
         cta={{
-          href: '/use-cases/developer-platform',
+          section: 'use-cases',
           label: { vi: `${dpCount} tình huống`, en: `${dpCount} scenarios`, km: `${dpCount} ករណី` },
         }}
       />
       <PathCard
+        track="cloudflare-one"
         title={{ vi: 'Cloudflare One', en: 'Cloudflare One', km: 'Cloudflare One' }}
         description={{
           vi: 'Zero Trust cho người dùng từ xa — thay VPN, SWG, Access.',
@@ -234,9 +237,21 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
           km: 'Zero Trust សម្រាប់ remote users — ជំនួស VPN, SWG, Access។',
         }}
         cta={{
-          href: '/use-cases/cloudflare-one',
+          section: 'use-cases',
           label: { vi: `${c1Count} tình huống`, en: `${c1Count} scenarios`, km: `${c1Count} ករណី` },
         }}
+      />
+      <PathCard
+        track="ai-security-adoption"
+        title={{ vi: 'AI Security & Adoption', en: 'AI Security & Adoption', km: 'AI Security & Adoption' }}
+        description={{ vi: 'Quản trị Shadow AI và bảo vệ ứng dụng AI theo nhiều lớp.', en: 'Govern Shadow AI and protect AI applications in layers.', km: 'គ្រប់គ្រង Shadow AI និងការពារ AI application ជាស្រទាប់ៗ។' }}
+        cta={{ section: 'use-cases', label: { vi: `${aiCount} tình huống`, en: `${aiCount} scenarios`, km: `${aiCount} ករណី` } }}
+      />
+      <PathCard
+        track="operational-excellence"
+        title={{ vi: 'Operational Excellence', en: 'Operational Excellence', km: 'Operational Excellence' }}
+        description={{ vi: 'Vận hành tác vụ an toàn, ổn định và hiệu quả.', en: 'Operate workloads safely, reliably, and efficiently.', km: 'ប្រតិបត្តិការ workload ដោយសុវត្ថិភាព និរធនភាព និងប្រសិទ្ធភាព។' }}
+        cta={{ section: 'use-cases', label: { vi: `${oeCount} tình huống`, en: `${oeCount} scenarios`, km: `${oeCount} ករណី` } }}
       />
     </div>
   </section>
