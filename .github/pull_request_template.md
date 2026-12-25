@@ -14,7 +14,7 @@
 ## Checklist
 
 - [ ] `npm run build` passes locally
-- [ ] `npm run test:smoke` passed (with `npm run preview` on :4321) — or CI is green
+- [ ] `npm run test:smoke` passed against the Wrangler Pages preview on port 4321 or CI is green
 - [ ] UI changes: `npm run test:e2e` if nav / language / interactive components touched
 - [ ] No secrets (`.env`, `wrangler.toml`, keys) in the diff
 - [ ] Bilingual strings updated (vi + en) where applicable
