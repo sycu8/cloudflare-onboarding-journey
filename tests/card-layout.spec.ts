@@ -128,3 +128,39 @@ test('hover gives feedback and respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(icon).toHaveCSS('transform', 'none');
 });
+
+for (const path of ['/', '/plans/']) {
+  test(`plan names and home action labels stay on one line on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const home = path === '/';
+    const items = page.locator(home ? '.home-actions a.btn' : '.plan-tiers h2');
+    if (home) {
+      expect(await items.evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual([
+        '/blog/', '/start-here', '/quiz/beginner-readiness',
+      ]);
+    } else {
+      await expect(items.locator('.lang-vi')).toHaveText(['Free', 'Pro', 'Business', 'Enterprise']);
+    }
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1652, 1440, 1341, 1024, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const boxes = await items.evaluateAll((els) =>
+        els.map((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el.querySelector('.lang-vi')!);
+          const box = el.getBoundingClientRect();
+          const card = el.closest('.card')!;
+          return {
+            x: box.x, width: box.width, height: box.height,
+            fits: card.scrollWidth <= card.clientWidth + 1 && el.scrollWidth <= el.clientWidth + 1,
+            lines: range.getClientRects().length,
+          };
+        }),
+      );
+      expect(boxes.every((box) => box.fits && box.lines === 1)).toBe(true);
+      if (home) {
+        expect(boxes.every((box) => box.x === boxes[0].x && box.width === boxes[0].width && box.height === boxes[0].height)).toBe(true);
+      }
+    }
+  });
+}

@@ -60,6 +60,8 @@ export const plansPageIntro: LocalizedString = {
   en: 'Find a feature and compare all four plans side by side. Use the filter to focus on differences between Business and Enterprise.',
 };
 
+const subscription: LocalizedString = { vi: 'Theo tháng hoặc năm', en: 'Monthly or yearly' };
+
 export const planTierCards: {
   id: PlanTier;
   name: LocalizedString;
@@ -70,51 +72,42 @@ export const planTierCards: {
   {
     id: 'free',
     name: { vi: 'Free', en: 'Free' },
-    tagline: { vi: 'CDN & DNS cơ bản', en: 'Basic CDN & DNS' },
+    tagline: { vi: 'Trang cá nhân', en: 'Personal sites' },
     typicalBuyer: {
-      vi: 'Blog cá nhân, MVP, thử nghiệm — không cần WAF nâng cao hay SLA.',
-      en: 'Personal sites, MVPs, experiments — no advanced WAF or SLA needs.',
+      vi: 'Bạn có thể thử quản lý DNS và dùng CDN để tải ảnh nhanh hơn cho blog.',
+      en: 'Try managing DNS and serving images for your blog through a CDN.',
     },
-    pricingHint: { vi: '$0', en: '$0' },
+    pricingHint: { vi: 'Miễn phí', en: 'Free of charge' },
   },
   {
     id: 'pro',
     name: { vi: 'Pro', en: 'Pro' },
-    tagline: { vi: 'Website môi trường chính thức nhỏ', en: 'Small production sites' },
+    tagline: { vi: 'Website dịch vụ', en: 'Service websites' },
     typicalBuyer: {
-      vi: 'Startup / team nhỏ có tên miền môi trường chính thức, cần WAF managed rules và SSL đầy đủ.',
-      en: 'Startups or small teams with production domains needing managed WAF rules and full SSL.',
+      vi: 'Dùng bộ quy tắc WAF của Cloudflare để bảo vệ biểu mẫu đặt lịch.',
+      en: 'Use Cloudflare’s managed WAF rules to protect your booking form.',
     },
-    pricingHint: {
-      vi: 'Giá công bố theo zone/tháng — xem cloudflare.com/plans',
-      en: 'Published per-zone monthly pricing — see cloudflare.com/plans',
-    },
+    pricingHint: subscription,
   },
   {
     id: 'business',
     name: { vi: 'Business', en: 'Business' },
-    tagline: { vi: 'SME: bảo mật & hiệu năng chuẩn doanh nghiệp', en: 'SME: standard security & performance' },
+    tagline: { vi: 'Cửa hàng trực tuyến', en: 'Online stores' },
     typicalBuyer: {
-      vi: 'SME có doanh thu từ web/app, cần SLA 100%, WAF custom rules, cache bypass cookie, PCI — trước khi cần IP ưu tiên hoặc API Shield enterprise.',
-      en: 'SMEs with revenue on web/apps needing 100% uptime SLA, custom WAF, cache bypass on cookie, PCI — before needing prioritized IPs or enterprise API Shield.',
+      vi: 'Bạn có thể bỏ qua bộ nhớ đệm khi cookie cho biết khách đã đăng nhập.',
+      en: 'Bypass the cache when a cookie tells you a customer has signed in.',
     },
-    pricingHint: {
-      vi: 'Giá công bố cao hơn Pro — thường là bước nâng đầu cho SME',
-      en: 'Higher published pricing than Pro — often the first upgrade step for SMEs',
-    },
+    pricingHint: subscription,
   },
   {
     id: 'enterprise',
     name: { vi: 'Enterprise', en: 'Enterprise' },
-    tagline: { vi: 'Quy mô lớn, compliance, kiểm soát sâu', en: 'Scale, compliance, deep control' },
+    tagline: { vi: 'Ứng dụng trọng yếu', en: 'Critical applications' },
     typicalBuyer: {
-      vi: 'Tổ chức cần custom cache keys, Enterprise DDoS, Access/SWG/Zero Trust quy mô, hỗ trợ 24/7 named, hợp đồng và roadmap riêng. Purge theo URL, tên máy, tag và prefix có trên mọi gói.',
-      en: 'Organizations needing custom cache keys, Enterprise DDoS, scaled Access/SWG/Zero Trust, 24/7 named support, and custom contracts. Purge by URL, hostname, tag, and prefix is on every plan.',
+      vi: 'Bạn có thể thỏa thuận mức hỗ trợ khi sự cố làm gián đoạn giao dịch.',
+      en: 'When downtime could disrupt transactions, you can agree on specific support terms.',
     },
-    pricingHint: {
-      vi: 'Giá tùy chỉnh — làm việc với Cloudflare Sales / đối tác',
-      en: 'Custom pricing — via Cloudflare Sales or partners',
-    },
+    pricingHint: { vi: 'Theo hợp đồng', en: 'Custom contract' },
   },
 ];
 
