@@ -50,7 +50,7 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
       {newsroomExamples.map((example, index) => (
         <li class="card min-w-0 scroll-mt-24 [overflow-wrap:anywhere]" id={example.id}>
           <h3 class="flex items-baseline gap-3 text-lg font-semibold">
-            <span aria-hidden="true" class="text-sm tabular-nums text-[var(--cf-accent)]">{String(index + 1).padStart(2, '0')}</span>
+            <span aria-hidden="true" class="shrink-0 whitespace-nowrap text-sm tabular-nums text-[var(--cf-accent)]">{String(index + 1).padStart(2, '0')}</span>
             <LangText text={example.title} />
           </h3>
           <LangText as="p" class="text-muted mt-3 text-sm leading-relaxed" text={example.explanation} />
