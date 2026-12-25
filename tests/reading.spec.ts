@@ -113,3 +113,22 @@ test('tutorial menu uses original hub anchors and keeps source links', async ({ 
       .first(),
   ).toBeVisible();
 });
+
+test('checklist has stable links before hydration and retains saved progress', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route('**/ChecklistBlock*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    await route.continue();
+  });
+  await page.goto('/checklists/beginner-cloudflare-checklist/');
+  const box = page.locator('astro-island:not([ssr]) input[type=checkbox]').first();
+  await box.check();
+  await page.reload();
+  await expect(box).toBeChecked();
+  const anchor = page.locator('.field-toc a[href="#2-neu-ban-protect-applications"]');
+  await anchor.click();
+  await expect(page.locator('[id="2-neu-ban-protect-applications"]')).toBeInViewport();
+  expect(errors).toEqual([]);
+});

@@ -237,7 +237,7 @@ const imageUrl = new URL(card?.src ?? siteSeo.defaultImage, siteOrigin).href;
           });
 
           main.querySelectorAll('h2, h3').forEach(function (heading) {
-            if (heading.hasAttribute('data-anchor-heading')) return;
+            if (heading.hasAttribute('data-anchor-heading') || heading.closest('astro-island')) return;
             // Only anchor genuine section headings: nearest section/card/article/island must be a <section>.
             var boundary = heading.closest('section, article, astro-island, .card');
             if (!boundary || boundary.tagName !== 'SECTION') return;

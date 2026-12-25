@@ -62,7 +62,7 @@ export default function ChecklistBlock({ sections }: { sections: ChecklistSectio
             </div>
           </div>
           <button type="button" className="btn btn-secondary" onClick={reset}>
-            <span className="lang-vi">Reset</span>
+            <span className="lang-vi">Làm lại</span>
             <span className="lang-en">Reset</span>
             <span className="lang-km">Reset</span>
           </button>
@@ -74,7 +74,7 @@ export default function ChecklistBlock({ sections }: { sections: ChecklistSectio
 
       {sections.map((section) => (
         <section key={section.id} className="card mb-4">
-          <h2 className="text-lg font-semibold">
+          <h2 id={section.anchor} data-anchor-heading="" className="text-lg font-semibold">
             <span className="lang-vi">{section.title.vi}</span>
             <span className="lang-en">{section.title.en}</span>
             <span className="lang-km">{section.title.en}</span>

@@ -113,7 +113,8 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
     const seen = new Set<string>();
     headings = targets.filter((h) => {
       if (
-        h.closest('[data-skip-contents],astro-island') ||
+        h.closest('[data-skip-contents]') ||
+        (h.closest('astro-island') && !h.hasAttribute('data-anchor-heading')) ||
         !h.getClientRects().length ||
         h.closest('details:not([open]),[hidden]')
       )
