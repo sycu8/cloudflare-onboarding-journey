@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
@@ -17,7 +17,7 @@ import { getDiagramsForHubPage } from '../data/referenceDiagrams';
 const deliveryDiagrams = getDiagramsForHubPage('/content-delivery');
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: 'Tối ưu Content Delivery & tăng tốc website',
     en: 'Optimize content delivery & speed up your website',
@@ -164,4 +164,4 @@ const deliveryDiagrams = getDiagramsForHubPage('/content-delivery');
     }}
     cta={{ href: '/tracks/application-services', label: { vi: 'Mở lộ trình', en: 'Open track' , km: 'Open track' } }}
   />
-</BaseLayout>
+</ReadingLayout>

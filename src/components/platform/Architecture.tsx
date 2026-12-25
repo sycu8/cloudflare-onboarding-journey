@@ -1,3 +1,5 @@
+import RequestPlayer from './RequestPlayer';
+import { traceRequest, type Mode } from './requestTrace';
 import Migration from './MigrationPanel';
 import { migration } from './migration';
 import { Fragment, useEffect, useState } from 'react';
@@ -9,8 +11,8 @@ export default function Architecture({ industry }: { industry?: Sector }) {
   const lang = useLang();
   const vi = lang === 'vi';
   const [config, setConfig] = useState<Config>(() => preset(industry ?? 'banking'));
-  const [active, select] = useState('worker');
-  const [fault, simulate] = useState(false);
+  const [active, select] = useState(industry ? 'client' : 'worker');
+  const [mode, simulate] = useState<Mode>('normal');
   const [checks, mark] = useState<string[]>([]);
   const [share, setShare] = useState<'ok' | 'manual' | ''>('');
   const [url, setUrl] = useState('');
@@ -19,7 +21,9 @@ export default function Architecture({ industry }: { industry?: Sector }) {
   const lanes = design(config);
   const nodes = lanes.flatMap((l) => l.nodes);
   const focus = nodes.find((n) => n.id === active) ?? nodes[0];
-  const failurePoint = sector === 'banking' ? 'origin' : sector === 'commerce' ? 'stock' : 'worker';
+  const request = industry ? traceRequest(sector, mode) : undefined;
+  const failurePoint = request?.stop;
+  const fault = mode === 'exception' || mode === 'edge';
   const stop = lanes[0].nodes.findIndex((n) => n.id === failurePoint);
   const refs = nodes.flatMap((n) => (n.source ? [n.source] : [])) as (keyof typeof docs)[];
   if (sector === 'saas') refs.push('Workers for Platforms');
@@ -153,35 +157,45 @@ export default function Architecture({ industry }: { industry?: Sector }) {
           <span className="lab-kicker">
             <i /> {vi ? 'Sơ đồ tham khảo' : 'Reference design'} · {lanes.length} {vi ? 'luồng' : 'flows'}
           </span>
-          <code>{s.path}</code>
+          <code>{request ? request.path : s.path}</code>
         </div>
         {industry && (
-          <div className="lab-switch">
-            <button
-              aria-pressed={!fault}
-              onClick={() => {
-                simulate(false);
-                select('worker');
-              }}
-            >
-              {vi ? 'Bình thường' : 'Normal flow'}
-            </button>
-            <button
-              aria-pressed={fault}
-              onClick={() => {
-                simulate(true);
-                select(failurePoint);
-              }}
-            >
-              {s.failure[lang]}
-            </button>
-          </div>
-        )}
-        {industry && (
-          <div className="lab-note" role="status">
-            <b>{fault ? s.failure[lang] : vi ? 'Kết quả dự kiến' : 'Expected result'}</b>
-            <p>{(fault ? s.result : s.success)[lang]}</p>
-          </div>
+          <>
+            <div className="lab-switch">
+              {(
+                ['normal', 'edge', ...(sector === 'commerce' ? ['image' as const] : []), 'exception'] as const
+              ).map((k) => (
+                <button
+                  key={k}
+                  data-mode={k}
+                  aria-pressed={mode === k}
+                  onClick={() => {
+                    if (mode === k) return;
+                    simulate(k);
+                    select(k === 'image' ? 'asset' : 'client');
+                  }}
+                >
+                  {k === 'normal'
+                    ? vi
+                      ? 'Bình thường'
+                      : 'Normal flow'
+                    : k === 'edge'
+                      ? vi
+                        ? 'Chặn tại biên'
+                        : 'Edge block'
+                      : k === 'image'
+                        ? vi
+                          ? 'Ảnh có sẵn trong cache'
+                          : 'Image cache hit'
+                        : s.failure[lang]}
+                </button>
+              ))}
+            </div>
+            <RequestPlayer key={mode} request={request!} sector={sector} lang={lang} mode={mode} onStep={select} />
+            <h2 className="trace-overview">
+              {vi ? 'Xem từng dịch vụ trong kiến trúc' : 'Inspect the architecture'}
+            </h2>
+          </>
         )}
         <div className="network" data-design="">
           {lanes.map(({ title, nodes: row }, r) => (
@@ -189,7 +203,10 @@ export default function Architecture({ industry }: { industry?: Sector }) {
               <span>{title[lang]}</span>
               <div className="route">
                 {row.map((n, i) => {
-                  const blocked = fault && (r === 0 ? i > stop : row[0].id === 'confirmed');
+                  const blocked =
+                    mode === 'image'
+                      ? row[0].id !== 'asset' || n.id === 'assets'
+                      : fault && (r === 0 ? i > stop : row[0].id === 'confirmed');
                   return (
                     <Fragment key={n.id}>
                       <button

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import TutorialGuide from '../../components/content/TutorialGuide.astro';
@@ -53,7 +53,7 @@ function safeSeoDescription(value: string | undefined, fallback: string): string
   return value.replace(/\s+/g, ' ').trim().slice(0, 320);
 }
 const pageDesc = {
-  vi: safeSeoDescription(preview?.summaryVi, `Hướng dẫn tutorial Cloudflare trên hub — có backlink tới docs gốc.`),
+  vi: safeSeoDescription(preview?.summaryVi, `Thực hành từng bước và đối chiếu với tài liệu gốc của Cloudflare.`),
   en: safeSeoDescription(preview?.summaryEn, `Cloudflare tutorial guide on the hub with links to official docs.`),
   km: safeSeoDescription(
     preview?.summaryKm ?? preview?.summaryEn,
@@ -64,7 +64,7 @@ const pageDesc = {
 const hasGuide = Boolean(preview?.sections && preview.sections.length > 0);
 ---
 
-<BaseLayout title={pageTitle} description={pageDesc} canonicalPath={`/tutorials/${pathParam}/`}>
+<ReadingLayout title={pageTitle} description={pageDesc} canonicalPath={`/tutorials/${pathParam}/`}>
   <Breadcrumbs
     items={[
       { href: '/resources', label: tutorialChrome.resources },
@@ -183,7 +183,7 @@ const hasGuide = Boolean(preview?.sections && preview.sections.length > 0);
       </section>
     )}
   </article>
-</BaseLayout>
+</ReadingLayout>
 
 <style>
   .tutorial-notes {

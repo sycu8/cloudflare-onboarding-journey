@@ -55,6 +55,11 @@ export type BlogSection = {
 export type BlogFaq = {
   question: LocalizedString;
   answer: LocalizedString;
+  /** Optional source attribution retained by imported FAQ entries. */
+  location?: string;
+  text?: string;
+  sourceUrl?: string;
+  quote?: string;
 };
 
 export type BlogSource = {

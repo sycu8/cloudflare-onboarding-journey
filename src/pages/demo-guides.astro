@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import DemoVignetteList from '../components/interactive/DemoVignetteList';
@@ -12,7 +12,7 @@ import {
 } from '../data/demoScripts';
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: 'Dashboard overview — Application Security & Cloudflare One',
     en: 'Dashboard overview — Application Security & Cloudflare One',
@@ -133,4 +133,4 @@ import {
   <aside class="card border-dashed p-4 text-xs leading-relaxed" style="border-color: var(--cf-border)">
     <LangText as="p" class="text-muted" text={demoScriptsDisclaimer} />
   </aside>
-</BaseLayout>
+</ReadingLayout>

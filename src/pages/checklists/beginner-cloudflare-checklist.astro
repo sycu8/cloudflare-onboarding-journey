@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import ChecklistBlock from '../../components/interactive/ChecklistBlock';
 import { beginnerChecklist } from '../../data/checklists';
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{ vi: 'Beginner Cloudflare checklist', en: 'Beginner Cloudflare checklist', km: 'Beginner Cloudflare checklist' }}
   description={{
     vi: 'Checklist tương tác để tự đánh giá bạn đã sẵn sàng bước tiếp theo chưa.',
@@ -29,4 +29,4 @@ import { beginnerChecklist } from '../../data/checklists';
   </header>
 
   <ChecklistBlock client:load sections={beginnerChecklist} />
-</BaseLayout>
+</ReadingLayout>

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
@@ -33,7 +33,7 @@ const howToLd = {
 };
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{ vi: 'Tuần đầu học Cloudflare (7 ngày)', en: 'Your first week learning Cloudflare (7 days)', km: 'Your first week learning Cloudflare (7 days)' }}
   description={{
     vi: 'Lộ trình 7 ngày cho người mới: mental mô hình, chọn track, danh sách kiểm tra, thử sandbox và kế hoạch 30 ngày.',
@@ -157,4 +157,4 @@ const howToLd = {
     }}
     cta={{ href: '/quiz/beginner-readiness', label: { vi: 'Làm bài kiểm tra', en: 'Take knowledge check' , km: 'Take knowledge check' } }}
   />
-</BaseLayout>
+</ReadingLayout>

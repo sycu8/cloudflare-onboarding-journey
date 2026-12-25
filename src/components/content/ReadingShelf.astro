@@ -1,0 +1,89 @@
+---
+import L from '../ui/LangText.astro';
+import { readingList } from '../../data/readingList';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const { title, href, groups } = readingList(path);
+---
+
+<div class="reading-shelf">
+  <a class="course-name" href={href}>
+    <L text={title} />
+  </a>
+  <label class="lesson-filter" hidden>
+    <L text={{ vi: 'Lọc danh sách này', en: 'Filter this list', km: 'ស្វែងរកក្នុងបញ្ជី' }} />
+    <input type="search" autocomplete="off" />
+  </label>
+  <button type="button" class="clear-shelf" hidden>
+    <L text={{ vi: 'Không tìm thấy bài. Xóa bộ lọc', en: 'No results. Clear filter', km: 'Clear filter' }} />
+  </button>
+  <nav aria-label={title.en}>
+    {groups.map((group) => (
+      <details open={groups.length === 1 || group.items.some((i) => i.href === path) || path === href}>
+        <summary>
+          <L text={group.title} /> <small>{group.items.length}</small>
+        </summary>
+        {group.items.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+            <L text={item.title} />
+          </a>
+        ))}
+      </details>
+    ))}
+  </nav>
+  <div class="shelf-more">
+    <a href="/blog/">
+      <L text={{ vi: 'Tất cả bài blog', en: 'All blog posts' }} /> →
+    </a>
+    <a href="/resources/#cloudflare-resources">
+      <L text={{ vi: 'Tìm hướng dẫn khác', en: 'Browse tutorials' }} /> →
+    </a>
+    <a href="/tracks/">
+      <L text={{ vi: 'Các lộ trình học', en: 'Learning tracks' }} /> →
+    </a>
+  </div>
+</div>
+<script>
+  const shelf = document.querySelector<HTMLElement>('.reading-shelf')!;
+  const label = shelf.querySelector('label')!;
+  const input = shelf.querySelector('input')!;
+  const clear = shelf.querySelector('button')!;
+  const normalize = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/đ/g, 'd');
+  const groups = Array.from(shelf.querySelectorAll('details')).map((group) => ({
+    group,
+    initial: group.open,
+    links: Array.from(group.querySelectorAll('a')).map((link) => ({
+      link,
+      keywords: normalize(
+        [link.textContent, group.querySelector('summary')?.textContent, link.pathname].join(' '),
+      ),
+    })),
+  }));
+  function filter() {
+    const query = normalize(input.value.trim());
+    let total = 0;
+    for (const { group, initial, links } of groups) {
+      let count = 0;
+      for (const { link, keywords } of links) {
+        link.hidden = !keywords.includes(query);
+        if (!link.hidden) count++;
+      }
+      group.hidden = count === 0;
+      group.open = query ? !!count : initial;
+      group.querySelector('small')!.textContent = String(count);
+      total += count;
+    }
+    clear.hidden = total > 0;
+  }
+  label.hidden = false;
+  input.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    input.value = '';
+    filter();
+    input.focus();
+  });
+</script>

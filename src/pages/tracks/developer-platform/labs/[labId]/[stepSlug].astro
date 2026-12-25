@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../../../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../../../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../../../../components/ui/LangText.astro';
 import LabArticle from '../../../../../components/content/LabArticle.astro';
@@ -37,7 +37,7 @@ const prerequisites = locList(article.prerequisites);
 const objectives = locList(article.objectives);
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: `${title.vi} · ${track.title.vi}`,
     en: `${title.en} · ${track.title.en}`,
@@ -142,4 +142,4 @@ const objectives = locList(article.objectives);
       </a>
     )}
   </nav>
-</BaseLayout>
+</ReadingLayout>

@@ -20,7 +20,7 @@ type TutorialSectionOverlay = {
   titleVi?: string;
   titleKm?: string;
   summaryVi?: string;
-  summaryKm?: string;
+  summaryKm?: string | null;
   blocks?: TutorialBlockOverlay[];
 };
 

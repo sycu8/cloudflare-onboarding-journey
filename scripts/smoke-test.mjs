@@ -126,6 +126,7 @@ const ROUTES = [
   '/checklists/beginner-cloudflare-checklist',
   '/quiz/beginner-readiness',
   '/glossary',
+  '/tutorials/workers/tutorials/deploy-an-express-app/',
   '/blog/',
   '/blog/cdn-la-gi-cloudflare-cache-cho-nguoi-moi/',
   '/blog/waf-bao-ve-website-cho-nguoi-moi/',

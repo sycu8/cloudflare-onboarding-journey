@@ -1,6 +1,6 @@
 ---
 import NewsroomStudy from '../../components/content/NewsroomStudy.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import LangText from '../../components/ui/LangText.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import NewsroomDiagram from '../../components/content/NewsroomDiagram.astro';
@@ -22,7 +22,7 @@ const chapterLabel = tr('Chương', 'Chapter', 'ជំពូក');
 const path = chapterPath(example.id);
 ---
 
-<BaseLayout title={chapter.topic} description={example.explanation} canonicalPath={path} showProgressBar>
+<ReadingLayout title={chapter.topic} description={example.explanation} canonicalPath={path} showProgressBar>
   <article class="mx-auto max-w-4xl [overflow-wrap:anywhere]">
     <Breadcrumbs items={[{ href: '/start-here/#newsroom', label: overview }, { href: path, label: chapter.topic }]} />
     <header class="mb-6">
@@ -72,4 +72,4 @@ const path = chapterPath(example.id);
       </a>
     </nav>
   </article>
-</BaseLayout>
+</ReadingLayout>

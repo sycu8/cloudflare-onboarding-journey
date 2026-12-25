@@ -17,7 +17,7 @@ const thumb =
 const thumbAlt = post.images?.[0]?.alt?.en ?? post.title?.en ?? post.slug;
 ---
 
-<article class="card flex h-full flex-col overflow-hidden p-0">
+<article data-skip-contents class="card flex h-full flex-col overflow-hidden p-0">
   {
     thumb ? (
       <a href={href} class="block border-b border-[var(--cf-border)] bg-[var(--cf-bg-elevated)]">

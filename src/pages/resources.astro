@@ -1,6 +1,6 @@
 ---
 import PracticeLinks from '../components/platform/PracticeLinks.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import ResourceCard from '../components/content/ResourceCard.astro';
@@ -66,7 +66,7 @@ import DeveloperLabsSection from '../components/content/DeveloperLabsSection.ast
 const featuredBlog = blogPosts.slice(0, 4);
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{ vi: 'Tài nguyên học Cloudflare', en: 'Cloudflare learning resources', km: 'Cloudflare learning resources' }}
   description={{
     vi: 'Tài nguyên học Cloudflare: Blog, Resource Hub, Developer Labs, kiến trúc tham chiếu, GitHub, Learning Center, CloudSecOp — có lọc và phân trang cho danh sách dài.',
@@ -598,4 +598,4 @@ const featuredBlog = blogPosts.slice(0, 4);
       <LearningTopicGrid client:load topics={learningTopics} />
     </div>
   </section>
-</BaseLayout>
+</ReadingLayout>
