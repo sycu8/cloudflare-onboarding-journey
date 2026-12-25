@@ -1,5 +1,6 @@
 import type { LocalizedString } from '../i18n/types';
 import plansData from './cloudflarePlans.data.json';
+import { planExplanations } from './planExplanations';
 
 export type PlanTier = 'free' | 'pro' | 'business' | 'enterprise';
 
@@ -8,6 +9,7 @@ export type PlanCell = string;
 export type PlanFeature = {
   id: string;
   name: LocalizedString;
+  explanation: LocalizedString;
   free: PlanCell;
   pro: PlanCell;
   business: PlanCell;
@@ -43,7 +45,15 @@ export const planCategories: PlanCategory[] = plansData.categories.map((category
   ...category,
   features: category.features
     .filter((feature) => tiers.some((tier) => feature[tier].trim()))
-    .map((feature) => ({ ...feature, ...reviewed[feature.id] })),
+    // The imported notes are English spreadsheet excerpts, some truncated. Only
+    // pass reviewed footnotes and complete explanations to the interactive table.
+    .map(({ note: _excerpt, ...feature }) => {
+      const explanation = planExplanations[feature.id];
+      if (!explanation?.vi.trim() || !explanation?.en.trim()) {
+        throw new Error(`Missing plan explanation for ${feature.id}`);
+      }
+      return { ...feature, ...reviewed[feature.id], explanation };
+    }),
 }));
 export const businessEnterpriseHighlights = planCategories.flatMap((category) =>
   category.features.filter((feature) => feature.business !== feature.enterprise)
