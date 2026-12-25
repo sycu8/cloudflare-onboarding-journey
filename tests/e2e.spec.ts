@@ -101,7 +101,10 @@ test.describe('Cloudflare Starter Hub E2E', () => {
     await waitForIslands(page);
     await page.getByRole('button', { name: /^Menu$/i }).click();
     await expect(page.getByRole('link', { name: /^Bắt đầu$|^Start$/i }).first()).toBeVisible();
-    await page.getByRole('button', { name: /^Thêm$|^More$/i }).click();
+    const more = page.getByRole('button', { name: /^Thêm$|^More$/i });
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('link', { name: /Tuần đầu|First week/i }).first()).toBeVisible();
   });
 

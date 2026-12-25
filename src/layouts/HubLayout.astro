@@ -35,8 +35,14 @@ const expanded = mobileNavMore.some((item) => current(item.href));
             </a>
           ))}
         </div>
-        <button type="button" id="hub-more" aria-controls="hub-extra" aria-expanded={String(expanded)}>
-          <L text={{ vi: 'Thêm', en: 'More', km: 'បន្ថែម' }} />
+        <button
+          type="button"
+          id="hub-more"
+          aria-labelledby="hub-more-label"
+          aria-controls="hub-extra"
+          aria-expanded={String(expanded)}
+        >
+          <L id="hub-more-label" text={{ vi: 'Thêm', en: 'More', km: 'បន្ថែម' }} />
         </button>
         <div id="hub-extra" hidden={!expanded}>
           {mobileNavMore.map(({ href, label }) => (
