@@ -58,30 +58,17 @@ import {
     </p>
   </header>
 
-  <section class="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-    {
-      planTierCards.map((tier) => (
-        <article class="card flex h-full flex-col p-4">
-          <div class="flex items-baseline justify-between gap-2">
-            <LangText as="h2" class="text-lg font-semibold" text={tier.name} />
-            <span class="badge-accent text-xs">
-              <span class="lang-vi">{tier.pricingHint.vi}</span>
-              <span class="lang-en">{tier.pricingHint.en}</span>
-              <span class="lang-km">{tier.pricingHint.en}</span>
-            </span>
-          </div>
-          <LangText as="p" class="text-muted mt-1 text-xs font-medium" text={tier.tagline} />
-          <LangText as="p" class="text-muted mt-3 flex-1 text-sm leading-relaxed" text={tier.typicalBuyer} />
-          {(tier.id === 'business' || tier.id === 'enterprise') && (
-            <p class="mt-3 text-xs font-medium text-[var(--cf-accent)]">
-              <span class="lang-vi">{tier.id === 'business' ? '← Thường là bước đầu cho SME' : '← Khi cần scale & hợp đồng'}</span>
-              <span class="lang-en">{tier.id === 'business' ? '← Often the first SME upgrade' : '← When you need scale & contracts'}</span>
-              <span class="lang-km">{tier.id === 'business' ? '← Often the first SME upgrade' : '← When you need scale & contracts'}</span>
-            </p>
-          )}
+  <section class="plan-tiers @container mb-10">
+    <div class="grid gap-4 @min-[26rem]:grid-cols-2 @min-[51rem]:grid-cols-4">
+      {planTierCards.map((tier) => (
+        <article class="card flex min-w-0 flex-col" data-tier={tier.id}>
+          <LangText as="h2" class="whitespace-nowrap text-lg font-semibold" text={tier.name} />
+          <LangText as="p" class="mt-1 text-sm font-medium" text={tier.tagline} />
+          <LangText as="p" class="text-muted my-3 flex-1 text-sm" text={tier.typicalBuyer} />
+          <LangText class="self-start rounded-md bg-[var(--wash)] px-2 py-1 text-xs font-medium text-[var(--accent)]" text={tier.pricingHint} />
         </article>
-      ))
-    }
+      ))}
+    </div>
   </section>
 
   <section class="mb-10 grid gap-6 lg:grid-cols-2">

@@ -10,7 +10,6 @@ import ConnectivityCloudFigure from '../components/content/ConnectivityCloudFigu
 import PathCard from '../components/content/PathCard.astro';
 import JourneyStepper from '../components/content/JourneyStepper.astro';
 import LangText from '../components/ui/LangText.astro';
-import CTASection from '../components/content/CTASection.astro';
 import DeploymentExamplesHighlight from '../components/content/DeploymentExamplesHighlight.astro';
 import BlogPostCard from '../components/content/BlogPostCard.astro';
 import { useCases, getUseCasesByTrack } from '../data/useCases';
@@ -27,6 +26,43 @@ const c1Count = getUseCasesByTrack('cloudflare-one').length;
 const aiCount = getUseCasesByTrack('ai-security-adoption').length;
 const oeCount = getUseCasesByTrack('operational-excellence').length;
 const featuredBlogPosts = blogPosts.slice(0, 3);
+
+// Keep shared links to these sections stable when the visible titles change.
+const homeActions = [
+  {
+    id: 'tim-cau-tra-loi-cho-van-de-ban-dang-gap',
+    title: { vi: 'Gỡ lỗi thường gặp', en: 'Troubleshooting', km: 'ដោះស្រាយបញ្ហា' },
+    description: {
+      vi: 'Ảnh tải chậm hay API báo lỗi? Xem cách tìm nguyên nhân.',
+      en: 'Find out why an image loads slowly or an API call fails.',
+      km: 'ស្វែងរកមូលហេតុដែលរូបភាពផ្ទុកយឺត ឬការហៅ API បរាជ័យ។',
+    },
+    href: '/blog/',
+    label: { vi: 'Đọc bài viết', en: 'Read posts', km: 'អានអត្ថបទ' },
+  },
+  {
+    id: 'bat-dau-trong-30-phut',
+    title: { vi: '30 phút đầu tiên', en: 'First 30 minutes', km: '៣០ នាទីដំបូង' },
+    description: {
+      vi: 'Học Cloudflare qua 6 tình huống ở một tòa soạn.',
+      en: 'See how a newsroom uses Cloudflare in six everyday situations.',
+      km: 'ស្វែងយល់ពីរបៀបដែលបន្ទប់ព័ត៌មានប្រើ Cloudflare តាមរយៈឧទាហរណ៍ ៦។',
+    },
+    href: '/start-here',
+    label: { vi: 'Bắt đầu học', en: 'Start here', km: 'ចាប់ផ្តើម' },
+  },
+  {
+    id: 'san-sang-chua',
+    title: { vi: 'Ôn lại kiến thức', en: 'Quick review', km: 'រំលឹកមេរៀន' },
+    description: {
+      vi: 'Trả lời 12 câu hỏi và xem giải thích cho từng đáp án.',
+      en: 'Answer 12 questions and see why each answer is correct.',
+      km: 'ឆ្លើយសំណួរ ១២ ហើយមើលការពន្យល់សម្រាប់ចម្លើយនីមួយៗ។',
+    },
+    href: '/quiz/beginner-readiness',
+    label: { vi: 'Làm bài', en: 'Take quiz', km: 'ធ្វើតេស្ត' },
+  },
+];
 ---
 
 <HubLayout
@@ -291,7 +327,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
     </div>
   </section>
 
-  <section class="mt-10 grid gap-6 md:grid-cols-2 md:items-start">
+  <section class="mt-10 grid gap-6 md:grid-cols-2">
     <div class="card">
       <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{ vi: 'Lộ trình khuyến nghị cho người mới', en: 'Recommended beginner path', km: 'ផ្លូវណែនាំសម្រាប់អ្នកចាប់ផ្តើម' }} />
       <p class="text-muted mt-2 text-sm">
@@ -317,34 +353,18 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
       </a>
     </div>
 
-    <div class="space-y-4">
-      <CTASection
-        title={{ vi: 'Tìm câu trả lời cho vấn đề bạn đang gặp', en: 'Read the Blog to stay on track', km: 'អានប្លុក ដើម្បីរក្សាចំណូលចិត្តរៀន' }}
-        description={{
-          vi: 'Từ một ảnh tải chậm đến một lượt gọi AI bị lỗi, mỗi bài đều bắt đầu bằng tình huống bạn có thể gặp khi vận hành ứng dụng.',
-          en: 'Short, plain-language posts on CDN, WAF, Workers, and AI — one new angle every 3 days from blog.cloudflare.com.',
-          km: 'អត្ថបទខ្លី ងាយយល់ អំពី CDN, WAF, Workers និង AI — មុំមើលថ្មីរៀងរាល់ 3 ថ្ងៃពី blog.cloudflare.com។',
-        }}
-        cta={{ href: '/blog/', label: { vi: 'Xem bài viết', en: 'Open the Blog', km: 'បើកប្លុកឥឡូវ' } }}
-      />
-      <CTASection
-        title={{ vi: 'Bắt đầu trong 30 phút', en: 'Get started in 30 minutes', km: 'ចាប់ផ្តើមក្នុង ៣០ នាទី' }}
-        description={{
-          vi: 'Theo chân một tòa soạn, làm quen với các thuật ngữ cơ bản rồi chọn chủ đề bạn muốn thử.',
-          en: 'Follow Journey A: Start Here → Cloudflare 101 → Choose Your Path.',
-          km: 'ធ្វើតាម Journey A៖ Start Here → Cloudflare 101 → Choose Your Path។',
-        }}
-        cta={{ href: '/start-here', label: { vi: 'Bắt đầu tại đây', en: 'Start here', km: 'ចាប់ផ្តើមនៅទីនេះ' } }}
-      />
-      <CTASection
-        title={{ vi: 'Sẵn sàng chưa?', en: 'Ready yet?', km: 'ត្រៀមខ្លួនហើយឬនៅ?' }}
-        description={{
-          vi: 'Làm bài kiểm tra 12 câu — có giải thích từng đáp án để ôn lại kiến thức.',
-          en: 'Take a 12-question knowledge check with explanations for every answer.',
-          km: 'ធ្វើការត្រួតពិនិត្យចំណេះដឹង ១២ សំណួរ — មានការពន្យល់រាល់ចម្លើយ។',
-        }}
-        cta={{ href: '/quiz/beginner-readiness', label: { vi: 'Kiểm tra kiến thức', en: 'Knowledge check', km: 'ត្រួតពិនិត្យចំណេះដឹង' } }}
-      />
+    <div class="home-actions @container grid min-w-0 auto-rows-fr gap-4">
+      {homeActions.map(({ id, title, description, href, label }) => (
+        <section class="card grid grid-rows-[1fr_auto] gap-4 @min-[25rem]:grid-cols-[minmax(0,1fr)_8rem] @min-[25rem]:grid-rows-1 @min-[25rem]:items-center">
+          <div>
+            <LangText as="h2" id={id} class="font-semibold" text={title} />
+            <LangText as="p" class="text-muted mt-2 text-sm text-balance" text={description} />
+          </div>
+          <a class="btn btn-primary min-h-11 w-full" href={href}>
+            <LangText class="whitespace-nowrap" text={label} />
+          </a>
+        </section>
+      ))}
     </div>
   </section>
 
@@ -378,3 +398,10 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
 
   <SiteFaq />
 </HubLayout>
+
+<style>
+  .home-actions :global(.heading-anchor) {
+    position: absolute;
+    margin-left: -1em;
+  }
+</style>
