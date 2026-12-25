@@ -1,3 +1,4 @@
+import FeatureIcon from '../ui/FeatureIcon';
 import { useEffect, useMemo, useState } from 'react';
 import type { LessonKind } from '../../data/lessonKind';
 import {
@@ -138,6 +139,7 @@ export default function TrackToc({
           </a>
         )}
         <label className="lesson-filter mb-3 block text-xs">
+          <FeatureIcon name="search" size={15} />
           <span className="lang-vi">Tìm bài trong lộ trình</span>
           <span className="lang-en">Find a lesson</span>
           <span className="lang-km">ស្វែងរកមេរៀន</span>
@@ -184,27 +186,34 @@ export default function TrackToc({
                   return (
                     <li key={item.key} className={current ? 'track-toc-current' : ''}>
                       <div className="flex items-start gap-1.5 px-1 py-1">
-                        <input
-                          type="checkbox"
-                          className="mt-1 h-3.5 w-3.5 shrink-0 accent-[var(--cf-accent)]"
-                          checked={Boolean(progress[item.key])}
-                          onChange={() => toggle(item.key)}
-                          aria-label={item.title.en}
-                        />
+                        <label className="lesson-check">
+                          <input
+                            type="checkbox"
+                            className="size-4 accent-[var(--cf-accent)]"
+                            checked={Boolean(progress[item.key])}
+                            onChange={() => toggle(item.key)}
+                          />
+                          <span className="sr-only">
+                            <span className="lang-vi">Đã xong bài {item.title.vi}</span>
+                            <span className="lang-en">Completed {item.title.en}</span>
+                            <span className="lang-km">បានបញ្ចប់ {item.title.km ?? item.title.en}</span>
+                          </span>
+                        </label>
                         <a href={item.href} className="min-w-0 flex-1 no-underline" aria-current={current ? 'page' : undefined}>
-                          <span className={`block text-[0.8rem] leading-snug ${current ? 'font-semibold' : ''} ${progress[item.key] ? 'text-muted line-through' : ''}`}>
+                          <span className={`block text-[0.8rem] leading-snug ${current ? 'font-semibold' : ''} ${progress[item.key] ? 'text-muted' : ''}`}>
                             <span className="lang-vi">{item.title.vi}</span>
                             <span className="lang-en">{item.title.en}</span>
                             <span className="lang-km">{item.title.km ?? item.title.en}</span>
                           </span>
                           <span className="mt-0.5 flex flex-wrap items-center gap-1">
-                            <span className="text-muted text-[0.65rem]">
+                            <span className="lesson-kind text-muted">
+                              <FeatureIcon name={item.kind} size={14} />
                               <span className="lang-vi">{kindLabel[item.kind].vi}</span>
                               <span className="lang-en">{kindLabel[item.kind].en}</span>
                               <span className="lang-km">{kindLabel[item.kind].en}</span>
                             </span>
                             {item.duration ? (
-                              <span className="text-muted text-[0.65rem]">
+                              <span className="text-muted text-xs">
                                 · <span className="lang-vi">{item.duration.vi}</span>
                                 <span className="lang-en">{item.duration.en}</span>
                                 <span className="lang-km">{item.duration.km ?? item.duration.en}</span>

@@ -40,16 +40,12 @@
     text-wrap: balance;
   }
   & h2 {
-    font-size: 1.25rem;
+    font-size: var(--type-section);
     font-weight: 600;
-    line-height: 1.75rem;
-    @media (min-width: 48rem) {
-      font-size: 1.5rem;
-      line-height: 2rem;
-    }
+    line-height: 1.35;
   }
   & h3 {
-    font-size: 1.125rem;
+    font-size: var(--type-card);
     font-weight: 600;
     line-height: 1.75rem;
   }
@@ -948,19 +944,25 @@
 /* Keep headings and introductions consistent across the guides. */
 .field-page .appsec.course #reading h1,
 .field-page .appsec .field-hero h1 {
-  font-size: clamp(1.95rem, 3.1vw, 3.3rem);
-  letter-spacing: -0.042em;
-  line-height: 1.15;
-  @media (max-width: 1023px) {
-    font-size: clamp(1.7rem, 5vw, 2.5rem);
-  }
+  font-size: var(--type-title);
+  letter-spacing: -.03em;
+  line-height: 1.22;
 }
 .field-page .appsec.course #reading :is(h2, h3),
 .field-page .appsec:not(.lab):not(.course) h2 {
   line-height: 1.35;
-  letter-spacing: -0.018em;
+  letter-spacing: -.015em;
 }
 .field-page .appsec.course #reading p,
 .field-page .appsec .field-lead {
-  line-height: 1.7;
+  line-height: var(--leading-body);
+}
+
+
+#field-menu[aria-expanded="false"] .menu-close,
+#field-menu[aria-expanded="true"] .menu-open {
+  display: none;
+}
+.field-page .appsec #field-nav {
+  overscroll-behavior: contain;
 }

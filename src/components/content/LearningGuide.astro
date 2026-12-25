@@ -1,4 +1,5 @@
 ---
+import FeatureIcon from '../ui/FeatureIcon';
 import FieldBar from '../chrome/FieldBar.astro';
 import L from '../ui/LangText.astro';
 import { tracks, type Track, ACTIVE_TRACK_STORAGE_KEY } from '../../data/tracks';
@@ -72,7 +73,10 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
       )}
       <details class="field-contents" hidden>
         <summary>
-          <L text={here} /> ↓
+          <FeatureIcon name="outline" />
+          <L text={{ vi: 'Mục lục', en: 'Contents', km: 'មាតិកា' }} />
+          <span class="chapter-name" aria-hidden="true"></span>
+          <FeatureIcon name="chevron" size={16} />
         </summary>
         <nav data-chapters></nav>
       </details>
@@ -103,6 +107,25 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
   }
   const navs = root.querySelectorAll<HTMLElement>('[data-chapters]');
   const mobile = root.querySelector<HTMLDetailsElement>('.field-contents')!;
+  const summary = mobile.querySelector('summary')!;
+  const chapter = mobile.querySelector<HTMLElement>('.chapter-name')!;
+  const list = mobile.querySelector<HTMLElement>('nav')!;
+  mobile.addEventListener('toggle', () => {
+    if (!mobile.open) return;
+    const active = list.querySelector<HTMLElement>('[aria-current]');
+    if (active) list.scrollTop += active.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobile.open) {
+      mobile.open = false;
+      summary.focus({ preventScroll: true });
+    }
+  });
+  function dismissOutline(event: Event) {
+    if (mobile.open && event.target instanceof Node && !mobile.contains(event.target)) mobile.open = false;
+  }
+  document.addEventListener('click', dismissOutline);
+  document.addEventListener('focusin', dismissOutline);
   const reading = root.querySelector<HTMLElement>('#reading')!;
   let headings: HTMLElement[] = [];
   const targets = Array.from(
@@ -152,12 +175,15 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
     headings.forEach((h, i) => {
       if (h.getBoundingClientRect().top <= 120) active = i;
     });
-    navs.forEach((nav) =>
-      Array.from(nav.children).forEach((a, i) => {
-        if (i === active) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
-      }),
-    );
+    const title = list.children[active]?.textContent ?? '';
+    if (chapter.textContent !== title) chapter.textContent = title;
+    navs.forEach((nav) => {
+      const next = nav.children[active];
+      const previous = nav.querySelector('[aria-current]');
+      if (previous === next) return;
+      previous?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'location');
+    });
   }
   let scheduled = false;
   window.addEventListener(

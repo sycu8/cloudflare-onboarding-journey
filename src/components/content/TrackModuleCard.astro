@@ -1,4 +1,5 @@
 ---
+import FeatureIcon from '../ui/FeatureIcon';
 import LangText from '../ui/LangText.astro';
 import LessonKindBadge from './LessonKindBadge.astro';
 import AppSecGuideLink from './AppSecGuideLink.astro';
@@ -34,9 +35,9 @@ const byKey = new Map(flow.map((item) => [item.key, item]));
     ) : null}
     {module.duration ? <span class="badge"><LangText text={module.duration} /></span> : null}
     <span class="badge">
-      <span class="lang-vi">{module.lessons.length} bài</span>
-      <span class="lang-en">{module.lessons.length} lessons</span>
-      <span class="lang-km">{module.lessons.length} lessons</span>
+      <span class="lang-vi">{items.length} bài</span>
+      <span class="lang-en">{items.length} lessons</span>
+      <span class="lang-km">{items.length} lessons</span>
     </span>
   </div>
 
@@ -54,17 +55,18 @@ const byKey = new Map(flow.map((item) => [item.key, item]));
         .map((id) => byKey.get(id))
         .filter((entry): entry is FlowItem => !!entry);
       return (
-        <li class="min-w-0 border-t border-[var(--cf-border)] pt-3">
+        <li class="lesson-card" data-lesson-key={item.key}>
           <div class="flex flex-wrap items-center gap-2">
             <LessonKindBadge kind={item.kind} />
             {item.duration ? (
-              <span class="badge">
+              <span class="lesson-time">
+                <FeatureIcon name="clock" size={15} />
                 <LangText text={item.duration} />
               </span>
             ) : null}
           </div>
-          <a href={item.href} class="group mt-2 block">
-            <LangText as="h4" class="font-medium group-hover:text-[var(--cf-accent)]" text={item.title} />
+          <a href={item.href} class="lesson-link group mt-2 block">
+            <LangText as="h4" class="font-semibold" text={item.title} />
           </a>
           {item.summary ? (
             <LangText as="p" class="text-muted mt-1 text-sm leading-relaxed" text={item.summary} />
@@ -90,6 +92,16 @@ const byKey = new Map(flow.map((item) => [item.key, item]));
               <span class="lang-km">No prerequisites.</span>
             </p>
           ) : null}
+          <div class="lesson-state">
+            <span data-state="done">
+              <FeatureIcon name="complete" size={17} />
+              <LangText text={{ vi: 'Đã xong', en: 'Completed', km: 'បានបញ្ចប់' }} />
+            </span>
+            <span data-state="resume">
+              <FeatureIcon name="resume" size={17} />
+              <LangText text={{ vi: 'Học tiếp', en: 'Resume', km: 'បន្តរៀន' }} />
+            </span>
+          </div>
         </li>
       );
     })}
