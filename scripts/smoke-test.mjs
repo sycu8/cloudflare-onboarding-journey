@@ -61,6 +61,8 @@ async function siteFetch(url, options = {}, attempt = 1) {
 const ROUTES = [
   '/',
   '/start-here',
+  '/anycast/',
+  '/architecture-compare/',
   '/agent-playground/',
   '/cloudflare-os-playground/',
   '/tracks/',

@@ -381,3 +381,56 @@
 .field-page .appsec.course #reading .lab-track-head :is(h1, p, a.link) {
   color: white;
 }
+
+.field-page .appsec.course.hub {
+  @media (max-width: 639px) {
+    & .hub-hero .flex:has(> .btn-primary) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    & .hub-hero a.btn-primary {
+      grid-column: 1/-1;
+    }
+    & #reading .hub-hero a.btn {
+      font-size: 14px;
+      padding-inline: 6px;
+    }
+  }
+  & #hub-more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  & #hub-more::after {
+    content: '+';
+  }
+  & #hub-more[aria-expanded='true']::after {
+    content: '−';
+  }
+  & #hub-extra[hidden] {
+    display: none;
+  }
+  & #reading .hub-hero .card {
+    background: radial-gradient(80% 100% at 0 0, var(--wash), transparent), var(--sheet);
+    padding: clamp(20px, 3vw, 40px);
+  }
+  & .hub-demo {
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    padding: clamp(14px, 2vw, 28px);
+    margin-top: 22px;
+  }
+  & #reading [class~='xl:grid-cols-5'] {
+    grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+  }
+  & #reading a.card:hover {
+    border-color: var(--orange);
+  }
+}

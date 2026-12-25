@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
@@ -16,7 +16,7 @@ import {
 } from '../data/cloudflarePlans';
 ---
 
-<BaseLayout
+<HubLayout
   title={{
     vi: 'So sánh gói Cloudflare: Free, Pro, Business, Enterprise cho SME',
     en: 'Cloudflare plan comparison: Free, Pro, Business, Enterprise for SMEs',
@@ -194,4 +194,4 @@ import {
       <span class="lang-km">Workshop signup →</span>
     </a>
   </p>
-</BaseLayout>
+</HubLayout>

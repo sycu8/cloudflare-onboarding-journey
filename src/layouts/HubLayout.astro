@@ -1,0 +1,60 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import LearningGuide from '../components/content/LearningGuide.astro';
+import ReadingShelf from '../components/content/ReadingShelf.astro';
+import L from '../components/ui/LangText.astro';
+import { mobileNavPrimary, mobileNavMore } from '../data/navigation';
+import { catalogFor } from '../data/readingList';
+type Props = ComponentProps<typeof BaseLayout>;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const catalog = catalogFor(path);
+const primary = [
+  { href: '/', label: { vi: 'Trang chủ', en: 'Home', km: 'ទំព័រដើម' } },
+  ...mobileNavPrimary,
+  { href: '/products/', label: { vi: 'Sản phẩm', en: 'Products' } },
+  { href: '/solutions/', label: { vi: 'Giải pháp', en: 'Solutions' } },
+];
+const current = (href: string) => (path === href.replace(/\/?$/, '/') ? 'page' : undefined);
+const expanded = mobileNavMore.some((item) => current(item.href));
+---
+
+<BaseLayout {...Astro.props} fieldGuide guideFooter>
+  <Fragment slot="head">
+    <slot name="head" />
+  </Fragment>
+  <LearningGuide hub>
+    <Fragment slot="library">
+      {catalog && <ReadingShelf />}
+      <nav aria-label="Primary">
+        <div>
+          <L class="field-eyebrow" text={{ vi: 'Khám phá', en: 'Explore' }} />
+          {primary.map(({ href, label }) => (
+            <a href={href} aria-current={current(href)}>
+              <L text={label} />
+            </a>
+          ))}
+        </div>
+        <button type="button" id="hub-more" aria-controls="hub-extra" aria-expanded={String(expanded)}>
+          <L text={{ vi: 'Thêm', en: 'More', km: 'បន្ថែម' }} />
+        </button>
+        <div id="hub-extra" hidden={!expanded}>
+          {mobileNavMore.map(({ href, label }) => (
+            <a href={href} aria-current={current(href)}>
+              <L text={label} />
+            </a>
+          ))}
+        </div>
+      </nav>
+    </Fragment>
+    <slot />
+  </LearningGuide>
+</BaseLayout>
+<script>
+  const more = document.getElementById('hub-more')!;
+  const extra = document.getElementById('hub-extra')!;
+  more.addEventListener('click', () => {
+    extra.hidden = !extra.hidden;
+    more.setAttribute('aria-expanded', String(!extra.hidden));
+  });
+</script>

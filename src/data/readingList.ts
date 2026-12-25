@@ -1,3 +1,7 @@
+import { productPages, productCategoryOrder } from './productPages';
+import { useCaseTrackOrder, useCaseTrackLabels, getUseCasesByTrack } from './useCases';
+import { allSolutionProposals } from './solutionProposals';
+import { roleRoadmaps } from './roleRoadmaps';
 import { blogPosts, blogTopicLabels, blogPostPath, type BlogTopic } from './blog';
 import { getAllTutorialPreviews, getTutorialDisplayTitle, getTutorialHubPath } from './tutorialPreviews';
 import { cloudflareResources } from './cloudflareResources';
@@ -72,7 +76,51 @@ const reference = {
     link('/cheatsheets/enterprise-support-success-packages/', 'Các gói hỗ trợ', 'Support packages'),
   ],
 };
+const catalogs = [
+  {
+    ...link('/products/', 'Sản phẩm', 'Products'),
+    groups: productCategoryOrder
+      .map((cat) => ({
+        title: cat.label,
+        items: productPages
+          .filter((p) => p.categoryId === cat.id)
+          .map((p) => ({ href: `/products/${p.slug}/`, title: p.name })),
+      }))
+      .filter((g) => g.items.length),
+  },
+  {
+    ...link('/use-cases/', 'Tình huống', 'Use cases'),
+    groups: useCaseTrackOrder.map((track) => ({
+      title: useCaseTrackLabels[track].title,
+      items: [
+        link(`/use-cases/${track}/`, 'Xem cả nhóm', 'Track overview'),
+        ...getUseCasesByTrack(track).map((item) => ({ href: `/use-cases/${item.slug}/`, title: item.title })),
+      ],
+    })),
+  },
+  {
+    ...link('/solutions/', 'Giải pháp', 'Solutions'),
+    groups: [
+      {
+        title: { vi: 'Theo nhu cầu', en: 'By need' },
+        items: allSolutionProposals.map((item) => ({ href: `/solutions/${item.slug}/`, title: item.title })),
+      },
+    ],
+  },
+  {
+    ...link('/roadmaps/', 'Lộ trình theo vai trò', 'Role roadmaps'),
+    groups: [
+      {
+        title: { vi: 'Chọn vai trò', en: 'Choose role' },
+        items: roleRoadmaps.map((item) => link(`/roadmaps/${item.roleId}/`, item.roleNameVi, item.roleNameEn)),
+      },
+    ],
+  },
+];
+export const catalogFor = (path: string) => catalogs.find((catalog) => path.startsWith(catalog.href));
 export function readingList(path: string): Item & { groups: Group[] } {
+  const catalog = catalogFor(path);
+  if (catalog) return catalog;
   if (path.startsWith('/blog/')) return { ...link('/blog/', 'Blog'), groups: blogGroups };
   if (path.startsWith('/tutorials/')) {
     const product = path.split('/')[2];

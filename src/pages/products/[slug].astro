@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import CTASection from '../../components/content/CTASection.astro';
@@ -30,7 +30,7 @@ const related = product.relatedProductSlugs
   .filter((p): p is NonNullable<typeof p> => !!p);
 ---
 
-<BaseLayout
+<HubLayout
   title={{
     vi: `${product.name.vi} là gì? · Cloudflare cho người mới`,
     en: `What is ${product.name.en}? · Cloudflare for beginners`,
@@ -167,4 +167,4 @@ const related = product.relatedProductSlugs
       label: { vi: 'Chọn lộ trình', en: 'Choose your path' , km: 'Choose your path' },
     }}
   />
-</BaseLayout>
+</HubLayout>

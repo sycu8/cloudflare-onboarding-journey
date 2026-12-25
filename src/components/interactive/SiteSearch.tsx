@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { AiSearchHit, LocalSearchHit } from '../../types/search';
 import { searchLocalDocuments } from '../../lib/search/localSearch';
 import { loadSearchIndex, useSearchIndex } from '../../lib/search/useSearchIndex';
@@ -25,7 +26,7 @@ function HitList({
   onNavigate,
 }: {
   hits: Array<LocalSearchHit | AiSearchHit>;
-  lang: 'vi' | 'en';
+  lang: ReturnType<typeof usePageLang>;
   onNavigate?: () => void;
 }) {
   if (!hits.length) {
@@ -41,10 +42,10 @@ function HitList({
   return (
     <ul className="max-h-[min(50vh,24rem)] space-y-1 overflow-y-auto">
       {hits.map((hit) => {
-        const title = 'title' in hit && typeof hit.title === 'object' ? hit.title[lang] : hit.title;
+        const title = typeof hit.title === 'string' ? hit.title : hit.title[lang] ?? hit.title.en;
         const description =
           'description' in hit
-            ? hit.description[lang]
+            ? hit.description[lang] ?? hit.description.en
             : 'snippet' in hit
               ? hit.snippet
               : '';
@@ -69,7 +70,7 @@ function HitList({
   );
 }
 
-export default function SiteSearch() {
+export default function SiteSearch({ guide = false }: { guide?: boolean } = {}) {
   const lang = usePageLang();
   const { index } = useSearchIndex();
   const { aiSearchEnabled } = useSearchStatus();
@@ -138,7 +139,7 @@ export default function SiteSearch() {
     <>
       <button
         type="button"
-        className="btn btn-ghost inline-flex px-2.5 py-2 text-sm"
+        className={guide ? 'lab-search' : 'btn btn-ghost inline-flex px-2.5 py-2 text-sm'}
         onClick={() => setOpen(true)}
         aria-label={lang === 'en' ? 'Search' : 'Tìm kiếm'}
         title={lang === 'en' ? 'Search (Ctrl+K)' : 'Tìm kiếm (Ctrl+K)'}
@@ -158,7 +159,7 @@ export default function SiteSearch() {
         </span>
       </button>
 
-      {open ? (
+      {open ? createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-start justify-center bg-black/40 p-4 pt-[10vh] backdrop-blur-sm"
           role="presentation"
@@ -251,7 +252,8 @@ export default function SiteSearch() {
               </p>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );

@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import QuizBlock from '../../components/interactive/QuizBlock';
 import { beginnerReadinessQuiz } from '../../data/quiz';
 ---
 
-<BaseLayout
+<HubLayout
   title={beginnerReadinessQuiz.title}
   description={beginnerReadinessQuiz.description}
   canonicalPath="/quiz/beginner-readiness"
@@ -53,4 +53,4 @@ import { beginnerReadinessQuiz } from '../../data/quiz';
   </section>
 
   <QuizBlock client:load />
-</BaseLayout>
+</HubLayout>

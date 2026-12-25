@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import ChangelogFeed from '../components/interactive/ChangelogFeed';
@@ -17,7 +17,7 @@ import {
 const featured = getFeaturedChangelogEntries(4);
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Changelog sản phẩm Cloudflare', en: 'Cloudflare product changelog', km: 'Cloudflare product changelog' }}
   description={{
     vi: 'Cập nhật sản phẩm từ Developer Changelog chính thức — Agents, Workers, Cloudflare One, R2, security và hơn nữa.',
@@ -151,4 +151,4 @@ const featured = getFeaturedChangelogEntries(4);
       </a>
     </div>
   </section>
-</BaseLayout>
+</HubLayout>

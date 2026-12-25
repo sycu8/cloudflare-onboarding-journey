@@ -1,10 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HubLayout from '../layouts/HubLayout.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Cảm ơn bạn', en: 'Thank you' }}
   description={{ vi: 'Đăng ký workshop đã được ghi nhận.', en: 'Your workshop registration was received.' }}
   canonicalPath="/thank-you"
@@ -38,4 +38,4 @@ import CTASection from '../components/content/CTASection.astro';
     description={{ vi: 'Bắt đầu track phù hợp với mục tiêu của bạn.', en: 'Start the track that fits your goal.' }}
     cta={{ href: '/choose-your-path', label: { vi: 'Chọn lộ trình', en: 'Choose your path' } }}
   />
-</BaseLayout>
+</HubLayout>

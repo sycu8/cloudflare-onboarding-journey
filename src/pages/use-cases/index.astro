@@ -1,15 +1,15 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import UseCaseCatalog from '../../components/content/UseCaseCatalog.astro';
 import { useCases, OFFICIAL_USE_CASES_HUB } from '../../data/useCases';
 ---
 
-<BaseLayout
+<HubLayout
   title={{ vi: 'Tình huống thực tế', en: 'Practical use cases' }}
   description={{
-    vi: 'Tình huống Cloudflare: build web/AI/SaaS mới, bảo vệ & tăng tốc ứng dụng hiện có — theo nhóm Use cases chính thức và lộ trình học.',
+    vi: 'Tìm cách xây dựng ứng dụng, tăng tốc website và bảo vệ dữ liệu qua các tình huống thực tế trên Cloudflare.',
     en: 'Cloudflare scenarios: build new web/AI/SaaS apps, secure and accelerate existing apps — aligned with official Use cases and learning tracks.',
   }}
   canonicalPath="/use-cases"
@@ -23,7 +23,7 @@ import { useCases, OFFICIAL_USE_CASES_HUB } from '../../data/useCases';
       as="p"
       class="text-muted mt-2 max-w-3xl text-sm leading-relaxed"
       text={{
-        vi: `${useCases.length} kịch bản theo hai nhóm như tài liệu Cloudflare: Build mới (web, AI, SaaS) và Bảo vệ & tăng tốc (security, CDN, Zero Trust, e-commerce, media). Mỗi tình huống gắn lộ trình học nội bộ.`,
+        vi: `Bạn đang xây ứng dụng mới hay muốn cải thiện hệ thống đang chạy? Chọn một trong ${useCases.length} tình huống gần với công việc của bạn để xem cách triển khai và tìm bài học liên quan.`,
         en: `${useCases.length} scenarios in two groups like Cloudflare docs: Build something new (web, AI, SaaS) and Secure and accelerate (security, CDN, Zero Trust, e-commerce, media). Each maps to a learning track.`,
       }}
     />
@@ -40,4 +40,4 @@ import { useCases, OFFICIAL_USE_CASES_HUB } from '../../data/useCases';
   </header>
 
   <UseCaseCatalog />
-</BaseLayout>
+</HubLayout>
