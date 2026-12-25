@@ -42,6 +42,15 @@ test('the plan filter, expandable notes and column labels work on a phone', asyn
   const panel = page.locator('astro-island:not([ssr])').filter({ has: page.locator('.feature-matrix') });
   const filter = panel.locator('input[type="search"]');
   const rows = panel.locator('tbody tr:has(th)');
+  await expect(page.locator('#full-comparison h2 .lang-vi')).toHaveText('bảng so sánh tính năng các gói của Cloudflare');
+  const views = panel.locator('button.btn');
+  await expect(views).toHaveText(['Business vs Enterprise', 'Tất cả dòng']);
+  const total = await rows.count();
+  await views.first().click();
+  await expect.poll(() => rows.count()).toBeLessThan(total);
+  expect(await rows.count()).toBeGreaterThan(0);
+  await views.last().click();
+  await expect(rows).toHaveCount(total);
   await filter.fill('no-such-feature-1347');
   await expect(rows).toHaveCount(0);
   await filter.clear();

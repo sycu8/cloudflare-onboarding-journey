@@ -7,7 +7,6 @@ import CTASection from '../components/content/CTASection.astro';
 import PlanComparisonTable from '../components/interactive/PlanComparisonTable';
 import {
   planCategories,
-  planFeatureCount,
   planTierCards,
   plansPageIntro,
   PLANS_SOURCE_NOTE,
@@ -164,7 +163,11 @@ import {
     <LangText
       as="h2"
       class="mb-2 text-xl font-semibold"
-      text={{ vi: `Bảng so sánh đầy đủ (${planFeatureCount} tính năng)`, en: `Full comparison (${planFeatureCount} features)`, km: `Full comparison (${planFeatureCount} features)` }}
+      text={{
+        vi: 'bảng so sánh tính năng các gói của Cloudflare',
+        en: 'Cloudflare plan feature comparison',
+        km: 'Cloudflare plan feature comparison',
+      }}
     />
     <LangText
       as="p"

@@ -49,7 +49,6 @@ export const businessEnterpriseHighlights = planCategories.flatMap((category) =>
   category.features.filter((feature) => feature.business !== feature.enterprise)
     .map((feature) => ({ ...feature, categoryId: category.id })),
 );
-export const planFeatureCount = planCategories.reduce((sum, category) => sum + category.features.length, 0);
 
 export const PLANS_SOURCE_NOTE: LocalizedString = {
   vi: 'Bảng dựa trên dữ liệu năm 2025 và cập nhật một số hạn mức trong năm 2026. Giá và quyền sử dụng có thể thay đổi theo hợp đồng.',
