@@ -88,3 +88,26 @@ for (const scenario of ['private', 'conflict', 'match']) {
   }
 }
 console.log('✓ Cloud migration · 72 plans in two languages and all local OS transitions');
+
+import { traceRequest } from '../src/components/platform/requestTrace.ts';
+for (const sector of sectorKeys) {
+  const ids = (mode) => traceRequest(sector, mode).hops.map((h) => h.id);
+  const normal = ids('normal');
+  assert.deepEqual(normal.slice(0, 4), ['connect', 'client', 'edge', 'worker']);
+  assert.deepEqual(normal.slice(-4), ['origin', 'reply', 'queue', 'consumer']);
+  assert.deepEqual(ids('edge'), ['connect', 'client', 'edge', 'reply']);
+  const issue = traceRequest(sector, 'exception');
+  assert.equal(issue.hops.at(-2).id, { banking: 'origin', commerce: 'stock', saas: 'worker' }[sector]);
+  assert.equal(issue.http, { banking: '200', commerce: '409', saas: '403' }[sector]);
+  assert.equal(ids('exception').at(-1), 'reply');
+  assert.ok(!ids('exception').includes('queue'));
+  for (const mode of ['normal', 'edge', 'exception']) {
+    for (const hop of traceRequest(sector, mode).hops)
+      for (const lang of ['vi', 'en']) assert.ok(hop.message[lang] && hop.label[lang]);
+  }
+}
+assert.deepEqual(
+  traceRequest('commerce', 'image').hops.map((h) => h.id),
+  ['connect', 'asset', 'cache', 'reply'],
+);
+console.log('✓ Unified Platform · 10 browser-only request paths');

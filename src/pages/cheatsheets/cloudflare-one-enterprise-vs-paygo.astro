@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import CTASection from '../../components/content/CTASection.astro';
@@ -18,7 +18,7 @@ import {
 } from '../../data/cloudflareOnePlans';
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: 'Cloudflare One: Pay-as-you-go vs Enterprise',
     en: 'Cloudflare One: Pay-as-you-go vs Enterprise',
@@ -205,4 +205,4 @@ import {
     }}
     cta={{ href: '/tracks/cloudflare-one', label: { vi: 'Mở lộ trình Cloudflare One', en: 'Open Cloudflare One track' } }}
   />
-</BaseLayout>
+</ReadingLayout>

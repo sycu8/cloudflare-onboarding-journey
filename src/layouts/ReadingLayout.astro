@@ -1,0 +1,19 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import LearningGuide from '../components/content/LearningGuide.astro';
+import ReadingShelf from '../components/content/ReadingShelf.astro';
+type Props = ComponentProps<typeof BaseLayout>;
+---
+
+<BaseLayout {...Astro.props} fieldGuide guideFooter showProgressBar={Astro.props.showProgressBar ?? true}>
+  <Fragment slot="head">
+    <slot name="head" />
+  </Fragment>
+  <LearningGuide>
+    <Fragment slot="library">
+      <ReadingShelf />
+    </Fragment>
+    <slot />
+  </LearningGuide>
+</BaseLayout>

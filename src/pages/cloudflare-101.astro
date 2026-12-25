@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
@@ -16,7 +16,7 @@ import { getDiagramsForHubPage } from '../data/referenceDiagrams';
 const cf101Diagrams = getDiagramsForHubPage('/cloudflare-101');
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: 'Cloudflare 101: bản đồ sản phẩm theo Developer Docs',
     en: 'Cloudflare 101: product map aligned with Developer Docs',
@@ -222,4 +222,4 @@ const cf101Diagrams = getDiagramsForHubPage('/cloudflare-101');
     }}
     cta={{ href: '/choose-your-path', label: { vi: 'Chọn lộ trình', en: 'Choose your path' , km: 'Choose your path' } }}
   />
-</BaseLayout>
+</ReadingLayout>

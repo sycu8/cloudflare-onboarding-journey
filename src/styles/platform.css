@@ -770,3 +770,142 @@
     }
   }
 }
+.field-page .lab {
+  & .request-player {
+    margin: 20px 0 30px;
+    min-width: 0;
+  }
+  & .trace-overview {
+    border-top: 1px solid var(--edge);
+    padding-top: 26px;
+  }
+  & .hop-line {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(76px, 100%), 1fr));
+    list-style: none;
+    margin: 22px 0 18px;
+    padding: 0;
+  }
+  & .hop-line button {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: center;
+    text-align: center;
+    padding: 0 3px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+    font-weight: 550;
+  }
+  & .hop-line button:before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--edge);
+  }
+  & .hop-line li:first-child button:before {
+    left: 50%;
+    width: 50%;
+  }
+  & .hop-line li:last-child button:before {
+    width: 50%;
+  }
+  & .hop-line .hop-async button:before {
+    background: none;
+    border-top: 2px dashed var(--strong);
+  }
+  & .hop-line button span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--strong);
+    background: var(--sheet);
+    z-index: 1;
+    font:
+      600 13px ui-monospace,
+      monospace;
+  }
+  & .hop-line button svg {
+    width: 17px;
+    height: 17px;
+  }
+  & .hop-line button[data-seen='true'] span {
+    color: var(--accent);
+    background: var(--wash);
+    border-color: var(--orange);
+  }
+  & .hop-line button:is(:hover, [aria-current]) {
+    color: var(--type);
+    font-weight: 700;
+  }
+  & .hop-line button:is(:hover, [aria-current]) span {
+    background: var(--orange);
+    color: #151515;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px var(--wash);
+  }
+  & .trace-summary {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--wash);
+    border-left: 4px solid var(--orange);
+  }
+  & .trace-summary p {
+    margin: 7px 0 0;
+    min-height: 3.2em;
+  }
+  & .trace-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  & .trace-controls button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  & .trace-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  & .trace-readout strong {
+    display: block;
+    color: var(--type);
+  }
+  @media (max-width: 1200px) {
+    & .hop-line {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      row-gap: 16px;
+    }
+  }
+  @media (max-width: 650px) {
+    & .hop-line {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    & .trace-controls button {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    & .trace-summary {
+      padding: 12px;
+    }
+    & .trace-readout span {
+      line-height: 1.45;
+      font-size: 12px;
+    }
+    & .trace-readout strong {
+      margin-top: 5px;
+    }
+  }
+}

@@ -1,4 +1,6 @@
 ---
+import LearningGuide from '../../../../../components/content/LearningGuide.astro';
+import { tracks } from '../../../../../data/tracks';
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../../../../components/ui/LangText.astro';
@@ -42,7 +44,7 @@ const tocItems = getTrackFlow('developer-platform').map((item) => ({
 }));
 ---
 
-<BaseLayout
+<BaseLayout fieldGuide guideFooter
   title={{
     vi: `${track.title.vi} · Developer Labs`,
     en: `${track.title.en} · Developer Labs`,
@@ -51,6 +53,10 @@ const tocItems = getTrackFlow('developer-platform').map((item) => ({
   description={track.description}
   canonicalPath={developerLabHubPath(labId)}
 >
+  <LearningGuide track={tracks.find(item=>item.slug==='developer-platform')}>
+    <Fragment slot="contents">
+      <TrackToc client:load trackSlug="developer-platform" items={tocItems} currentKey={flowKey} />
+    </Fragment>
   <Breadcrumbs
     items={[
       { href: '/tracks/developer-platform/', label: { vi: 'Developer Platform', en: 'Developer Platform', km: 'Developer Platform' } },
@@ -58,10 +64,6 @@ const tocItems = getTrackFlow('developer-platform').map((item) => ({
       { href: developerLabHubPath(labId), label: track.title },
     ]}
   />
-
-  <div class="track-layout">
-    <TrackToc client:load trackSlug="developer-platform" items={tocItems} currentKey={flowKey} />
-    <div class="min-w-0">
 
   <header class="lab-track-head mb-8">
     <div class="mb-3 flex flex-wrap items-center gap-2">
@@ -142,9 +144,9 @@ const tocItems = getTrackFlow('developer-platform').map((item) => ({
     next={neighbors.next}
     trackHref="/tracks/developer-platform/"
   />
-    </div>
-  </div>
+  </LearningGuide>
 </BaseLayout>
+
 
 <style>
   .lab-track-head {

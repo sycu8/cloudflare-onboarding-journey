@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import BlogPostCard from '../../components/content/BlogPostCard.astro';
@@ -44,7 +44,7 @@ const itemListJsonLd = {
 };
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: 'Blog Cloudflare dễ hiểu — AI, Security, CDN, Workers',
     en: 'Plain-language Cloudflare blog — AI, Security, CDN, Workers',
@@ -66,8 +66,8 @@ const itemListJsonLd = {
     <LangText as="p" class="text-muted mt-2 max-w-3xl text-sm leading-relaxed md:text-base" text={blogIntro} />
     <LangText as="p" class="text-muted mt-2 max-w-3xl text-xs" text={blogSourceNote} />
     <div class="mt-4 flex flex-wrap gap-2">
-      <a class="btn btn-primary" href="https://blog.cloudflare.com/" target="_blank" rel="noopener noreferrer">
-        <LangText text={{ vi: 'Nguồn: blog.cloudflare.com ↗', en: 'Source: blog.cloudflare.com ↗' }} />
+      <a class="btn btn-secondary" href="https://blog.cloudflare.com/" target="_blank" rel="noopener noreferrer">
+        <LangText text={{ vi: 'Đọc blog Cloudflare ↗', en: 'Source: blog.cloudflare.com ↗' }} />
       </a>
       <a class="btn btn-secondary" href="/tracks/">
         <LangText text={{ vi: 'Lộ trình học', en: 'Learning tracks' }} />
@@ -137,9 +137,9 @@ const itemListJsonLd = {
       en: 'Want a structured learning path?',
     }}
     description={{
-      vi: 'Blog giúp bạn hiểu nhanh; tracks và tình huống thực tế giúp bạn luyện theo từng bước.',
+      vi: 'Chọn một lộ trình để thử áp dụng những điều vừa đọc vào tình huống cụ thể.',
       en: 'The blog builds intuition; tracks and use cases help you practice step by step.',
     }}
     cta={{ href: '/start-here/', label: { vi: 'Bắt đầu tại đây', en: 'Start here' } }}
   />
-</BaseLayout>
+</ReadingLayout>

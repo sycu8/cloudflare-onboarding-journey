@@ -1,6 +1,6 @@
 ---
 import NewsroomStudy from '../components/content/NewsroomStudy.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import ReadingLayout from '../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
@@ -11,7 +11,7 @@ import { getDiagramsForHubPage, REF_ARCH_DIAGRAMS_URL } from '../data/referenceD
 const startDiagrams = getDiagramsForHubPage('/start-here');
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{ vi: 'Bắt đầu tại đây: hiểu Cloudflare trong 30 phút', en: 'Start here: understand Cloudflare in 30 minutes', km: 'ចាប់ផ្តើមនៅទីនេះ៖ យល់ពី Cloudflare ក្នុង ៣០ នាទី' }}
   description={{
     vi: 'Theo chân một tòa soạn qua sáu tình huống để hiểu cách Cloudflare phân phối nội dung, chạy trợ lý AI, kiểm soát truy cập và xử lý dữ liệu.',
@@ -208,5 +208,5 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
     description={{ vi: 'Nắm các khái niệm nền tảng để đọc tiếp toàn bộ hub.', en: 'Learn the foundational concepts for the rest of the hub.', km: 'Learn the foundational concepts for the rest of the hub.' }}
     cta={{ href: '/cloudflare-101', label: { vi: 'Đi đến Cloudflare 101', en: 'Go to Cloudflare 101' , km: 'Go to Cloudflare 101' } }}
   />
-</BaseLayout>
+</ReadingLayout>
 

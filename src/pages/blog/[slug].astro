@@ -1,6 +1,6 @@
 ---
 import BlogCitations from '../../components/content/BlogCitations.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import CTASection from '../../components/content/CTASection.astro';
@@ -138,7 +138,7 @@ const breadcrumbJsonLd = {
 };
 ---
 
-<BaseLayout
+<ReadingLayout
   title={post.title}
   description={post.description}
   canonicalPath={`/blog/${post.slug}/`}
@@ -372,4 +372,4 @@ const breadcrumbJsonLd = {
     }}
     cta={{ href: '/blog/', label: { vi: 'Về trang Blog', en: 'Back to Blog' } }}
   />
-</BaseLayout>
+</ReadingLayout>

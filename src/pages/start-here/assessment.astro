@@ -1,16 +1,16 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import LangText from '../../components/ui/LangText.astro';
 import NewsroomStudy from '../../components/content/NewsroomStudy.astro';
 import { tr } from '../../data/newsroomChapters';
 const title = tr('Bạn sẽ xử lý thế nào nếu trực tòa soạn?', 'What would you do on the newsroom shift?', 'តើអ្នកនឹងធ្វើអ្វីពេលប្រចាំការនៅបន្ទប់ព័ត៌មាន?');
 const description = tr('Mỗi chương có một câu hỏi. Chọn đủ sáu đáp án để xem điểm, lời giải và đường dẫn ôn bài.', 'Answer one question per chapter to see your score, explanations and review links.', 'ឆ្លើយសំណួរមួយក្នុងមួយជំពូកដើម្បីមើលពិន្ទុ និងការពន្យល់។');
 ---
-<BaseLayout title={title} description={description} canonicalPath="/start-here/assessment/">
+<ReadingLayout title={title} description={description} canonicalPath="/start-here/assessment/">
   <article class="mx-auto max-w-3xl">
     <a class="link" href="/start-here/#newsroom">← <LangText text={tr('Về sáu chương','All six chapters','ជំពូកទាំងប្រាំមួយ')} /></a>
     <LangText as="h1" class="my-4 text-3xl font-semibold" text={title} />
     <LangText as="p" class="text-muted" text={description} />
     <NewsroomStudy quiz />
   </article>
-</BaseLayout>
+</ReadingLayout>

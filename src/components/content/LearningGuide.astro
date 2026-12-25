@@ -14,11 +14,17 @@ const here = { vi: 'Trong trang này', en: 'On this page', km: 'នៅលើទ�
 const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប់មេរៀន' };
 ---
 
-<div class="appsec course" data-track-context={track?.slug} data-progress-key={ACTIVE_TRACK_STORAGE_KEY}>
+<div
+  class:list={['appsec course', Astro.slots.has('library') && 'reader']}
+  data-track-context={track?.slug}
+  data-progress-key={ACTIVE_TRACK_STORAGE_KEY}
+>
   <FieldBar name="Field Guide" />
   <div class="guide-layout">
     <aside id="field-nav">
-      {track ? (
+      {Astro.slots.has('library') ? (
+        <slot name="library" />
+      ) : track ? (
         <>
           <a class="course-all" href="/tracks/">
             ← <L text={all} />
@@ -42,6 +48,7 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
         </nav>
       )}
       <div class="field-foot">
+        <a href="/unified-platform/">Unified Platform ↗</a>
         <a href="/architecture-builder/">
           <L text={{ vi: 'Thiết kế kiến trúc', en: 'Architecture builder' }} /> ↗
         </a>
@@ -94,7 +101,9 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
   const mobile = root.querySelector<HTMLDetailsElement>('.field-contents')!;
   const reading = root.querySelector<HTMLElement>('#reading')!;
   let headings: HTMLElement[] = [];
-  const targets = Array.from(reading.querySelectorAll<HTMLElement>('h1,h2,article[id] > h3'));
+  const targets = Array.from(
+    reading.querySelectorAll<HTMLElement>('h1,h2,.tutorial-sections section h3,article[id] > h3'),
+  );
   const label = (h: HTMLElement) =>
     h.innerText
       .replace(/^#\s*|#\s*$/g, '')
@@ -103,7 +112,13 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
   function populate() {
     const seen = new Set<string>();
     headings = targets.filter((h) => {
-      if (!h.getClientRects().length || h.closest('details:not([open]),[hidden]')) return false;
+      if (
+        h.closest('[data-skip-contents]') ||
+        (h.closest('astro-island') && !h.hasAttribute('data-anchor-heading')) ||
+        !h.getClientRects().length ||
+        h.closest('details:not([open]),[hidden]')
+      )
+        return false;
       const title = label(h);
       if (!title || seen.has(title)) return false;
       seen.add(title);
@@ -114,7 +129,9 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
       const links = headings.map((h) => {
         if (!h.id) h.id = 'guide-section-' + targets.indexOf(h);
         const a = document.createElement('a');
-        a.href = '#' + encodeURIComponent(h.id);
+        const tutorial = h.closest<HTMLElement>('.tutorial-sections section[id]');
+        a.href = '#' + encodeURIComponent(tutorial?.id || h.id);
+        if (h.tagName === 'H3') a.classList.add('subheading');
         a.textContent = label(h);
         a.addEventListener('click', () => {
           mobile.open = false;
@@ -156,6 +173,7 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
     attributeFilter: ['data-lang'],
   });
   reading.addEventListener('toggle', populate, true);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', populate);
-  else populate();
+  // Let BaseLayout assign its existing section slugs before adding fallback IDs.
+  if (document.readyState === 'complete') populate();
+  else window.addEventListener('DOMContentLoaded', populate, { once: true });
 </script>

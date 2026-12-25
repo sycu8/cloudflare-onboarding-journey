@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 
 const origin = Astro.site?.href.replace(/\/$/, '') ?? 'https://onboarding.orangecloud.vn';
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{ vi: 'API cho agent & tích hợp', en: 'API for agents & integrations', km: 'API for agents & integrations' }}
   description={{
     vi: 'Tài liệu REST API, OpenAPI, api-catalog và OAuth discovery cho Cloudflare Starter Hub.',
@@ -71,4 +71,4 @@ const origin = Astro.site?.href.replace(/\/$/, '') ?? 'https://onboarding.orange
       <LangText text={{ vi: '← Về trang chủ', en: '← Back to home', km: '← Back to home' }} />
     </a>
   </p>
-</BaseLayout>
+</ReadingLayout>

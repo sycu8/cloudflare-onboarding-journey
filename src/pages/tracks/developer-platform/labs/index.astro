@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../../../components/ui/LangText.astro';
 import DeveloperLabTrackCard from '../../../../components/content/DeveloperLabTrackCard.astro';
@@ -16,7 +16,7 @@ import { labChrome } from '../../../../data/developerLabs.copy';
 const totalLabs = totalLabArticleCount();
 ---
 
-<BaseLayout
+<ReadingLayout
   title={labChrome.pageTitle}
   description={labChrome.indexDesc}
   canonicalPath={DEVELOPER_LABS_HUB_PATH}
@@ -61,7 +61,7 @@ const totalLabs = totalLabArticleCount();
       </div>
     ))}
   </div>
-</BaseLayout>
+</ReadingLayout>
 
 <style>
   .lab-hub-banner {

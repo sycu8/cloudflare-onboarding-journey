@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
 import CTASection from '../../components/content/CTASection.astro';
@@ -16,7 +16,7 @@ import {
 } from '../../data/enterpriseSuccessPackages';
 ---
 
-<BaseLayout
+<ReadingLayout
   title={{
     vi: 'Enterprise: Standard & Premium Success Packages',
     en: 'Enterprise: Standard & Premium Success Packages',
@@ -145,4 +145,4 @@ import {
     }}
     cta={{ href: '/workshop', label: { vi: 'Đăng ký hội thảo', en: 'Workshop signup' } }}
   />
-</BaseLayout>
+</ReadingLayout>
