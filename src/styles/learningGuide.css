@@ -119,9 +119,6 @@
     pointer-events: none;
   }
   & #reading h1 {
-    font-size: clamp(1.95rem, 3.1vw, 3.3rem);
-    letter-spacing: -0.042em;
-    line-height: 1.15;
     text-wrap: balance;
     color: var(--type);
   }
@@ -139,18 +136,11 @@
   & #reading .card:hover {
     transform: none;
   }
-  & #reading p {
-    line-height: 1.7;
-  }
   & #reading .text-muted {
     color: var(--muted);
   }
   & #reading :is(h1, h2, h3, [id]) {
     scroll-margin-top: 88px;
-  }
-  & #reading :is(h2, h3) {
-    line-height: 1.35;
-    letter-spacing: -0.018em;
   }
   & #reading .card h2 {
     font-size: 1.18rem;
@@ -242,9 +232,6 @@
     }
     & .lesson-filter input {
       font-size: 16px;
-    }
-    & #reading h1 {
-      font-size: clamp(1.7rem, 5vw, 2.5rem);
     }
   }
 }
