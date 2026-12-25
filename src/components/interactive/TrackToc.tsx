@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { LessonKind } from '../../data/lessonKind';
 import {
-  TRACK_PROGRESS_EVENT,
+  onProgressChange,
+  rememberLesson,
   loadTrackProgress,
   toggleTrackProgress,
   type TrackProgressMap,
@@ -45,15 +46,10 @@ export default function TrackToc({
   const [progress, setProgress] = useState<TrackProgressMap>({});
 
   useEffect(() => {
-    const sync = () => setProgress(loadTrackProgress());
-    sync();
-    window.addEventListener(TRACK_PROGRESS_EVENT, sync);
-    window.addEventListener('storage', sync);
-    return () => {
-      window.removeEventListener(TRACK_PROGRESS_EVENT, sync);
-      window.removeEventListener('storage', sync);
-    };
-  }, []);
+    rememberLesson(trackSlug, currentKey);
+  }, [trackSlug, currentKey]);
+
+  useEffect(() => onProgressChange(() => setProgress(loadTrackProgress())), []);
 
   const visible = useMemo(
     () =>
@@ -134,6 +130,13 @@ export default function TrackToc({
           </p>
         </div>
 
+        {items.length > 0 && doneCount === items.length && (
+          <a href="/progress/" className="badge badge-accent mb-3">
+            <span className="lang-vi">✓ Đã nhận huy hiệu · Xem tiến độ</span>
+            <span className="lang-en">✓ Badge earned · View progress</span>
+            <span className="lang-km">✓ ទទួលបានមេដាយ · មើលវឌ្ឍនភាព</span>
+          </a>
+        )}
         <label className="lesson-filter mb-3 block text-xs">
           <span className="lang-vi">Tìm bài trong lộ trình</span>
           <span className="lang-en">Find a lesson</span>

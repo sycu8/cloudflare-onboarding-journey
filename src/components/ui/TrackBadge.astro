@@ -1,0 +1,38 @@
+---
+import L from './LangText.astro';
+---
+
+<span class="earned" data-earned hidden>
+  <svg
+    width="20"
+    height="22"
+    viewBox="0 0 24 26"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m7 15-2 9 7-4 7 4-2-9" />
+    <circle cx="12" cy="10" r="8" />
+    <path d="m8 10 3 3 5-6" />
+  </svg>
+  <L text={{ vi: 'Đã hoàn thành', en: 'Completed', km: 'បានបញ្ចប់' }} />
+</span>
+<style>
+  .earned:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    background: var(--wash);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 6px;
+  }
+  .earned svg {
+    flex: none;
+  }
+</style>

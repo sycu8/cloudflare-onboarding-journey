@@ -8,10 +8,11 @@ const { as: Grid = 'div', class: className } = Astro.props;
 </Grid>
 
 <script>
-  import { loadTrackProgress, TRACK_PROGRESS_EVENT, TRACK_PROGRESS_KEY } from '../../lib/trackProgress';
+  import { loadTrackProgress, onProgressChange } from '../../lib/trackProgress';
 
   const meters = Array.from(document.querySelectorAll<HTMLElement>('[data-lesson-keys]'), (element) => ({
     keys: element.dataset.lessonKeys!.split(' '),
+    badge: element.querySelector<HTMLElement>('[data-earned]')!,
     count: element.querySelector<HTMLElement>('[data-completed]')!,
     percent: element.querySelector('strong')!,
     bar: element.querySelector('progress')!,
@@ -19,18 +20,14 @@ const { as: Grid = 'div', class: className } = Astro.props;
 
   function refresh() {
     const progress = loadTrackProgress();
-    for (const { keys, count, percent, bar } of meters) {
+    for (const { keys, badge, count, percent, bar } of meters) {
       const done = keys.filter((key) => progress[key]).length;
+      badge.hidden = done !== keys.length;
       count.textContent = String(done);
       percent.textContent = Math.round((100 * done) / keys.length) + '%';
       bar.value = done;
     }
   }
 
-  refresh();
-  window.addEventListener(TRACK_PROGRESS_EVENT, refresh);
-  window.addEventListener('pageshow', refresh);
-  window.addEventListener('storage', (event) => {
-    if (event.key === TRACK_PROGRESS_KEY || event.key === null) refresh();
-  });
+  onProgressChange(refresh);
 </script>

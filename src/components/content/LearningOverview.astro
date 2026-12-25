@@ -1,0 +1,279 @@
+---
+import { TRACK_DISPLAY_ORDER } from '../../data/trackCatalog';
+import { getTrackFlow } from '../../data/trackFlow';
+import { tracks } from '../../data/tracks';
+import L from '../ui/LangText.astro';
+import TrackBadge from '../ui/TrackBadge.astro';
+import TrackIcon from '../ui/TrackIcon.astro';
+
+const { dashboard = false } = Astro.props;
+const courses = TRACK_DISPLAY_ORDER.map((slug) => ({
+  slug,
+  title: tracks.find((track) => track.slug === slug)!.title,
+  items: getTrackFlow(slug).map(({ key, href, title }) => ({ key, href, title: dashboard ? title : undefined })),
+}));
+const total = courses.reduce((sum, course) => sum + course.items.length, 0);
+const resume = { vi: 'Học tiếp', en: 'Resume', km: 'រៀនបន្ត' };
+const myProgress = { vi: 'Tiến độ của tôi', en: 'My progress', km: 'វឌ្ឍនភាពរបស់ខ្ញុំ' };
+---
+
+<div data-learning={JSON.stringify(courses)} class:list={['learning-overview', dashboard && 'dashboard']}>
+  <div class:list={['overview-top', dashboard && 'card']}>
+    {dashboard && (
+      <>
+        <div class="overall" data-overall>
+          0%
+        </div>
+        <div class="counts" aria-live="polite">
+          <div>
+            <b data-total>0/{total}</b>{' '}
+            <L text={{ vi: 'bài đã xong', en: 'lessons completed', km: 'មេរៀនបានបញ្ចប់' }} />
+          </div>
+          <div>
+            <b data-badges>0/{courses.length}</b> <L text={{ vi: 'huy hiệu', en: 'badges', km: 'មេដាយ' }} />
+          </div>
+        </div>
+      </>
+    )}
+    <a class="btn btn-primary" data-resume hidden>
+      <L text={resume} /> <span data-course-name></span> →
+    </a>
+    {dashboard ? (
+      <div data-all-done hidden>
+        <L
+          text={{
+            vi: 'Bạn đã hoàn thành cả 5 lộ trình!',
+            en: 'You finished all five tracks!',
+            km: 'អ្នកបានបញ្ចប់ផ្លូវសិក្សាទាំងប្រាំ!',
+          }}
+        />
+      </div>
+    ) : (
+      <a class="link" href="/progress/">
+        <L text={myProgress} /> →
+      </a>
+    )}
+  </div>
+  {dashboard && (
+    <>
+      <L
+        as="p"
+        class="text-muted text-sm mt-4"
+        text={{
+          vi: 'Đánh dấu từng bài đã xong, kể cả bài thực hành. Khi hoàn tất một lộ trình, bạn sẽ nhận được huy hiệu ngay tại đây.',
+          en: 'Mark each lesson and lab as done. Finish a track to earn its badge here.',
+          km: 'គូសសម្គាល់មេរៀន និងលំហាត់ដែលបានបញ្ចប់។ បញ្ចប់ផ្លូវសិក្សានីមួយៗដើម្បីទទួលបានមេដាយ។',
+        }}
+      />
+      <ol class="journeys">
+        {courses.map(({ slug, title, items }) => (
+          <li data-journey={slug} class="card">
+            <TrackIcon track={slug} />
+            <div class="details">
+              <a class="name" href={`/tracks/${slug}/`}>
+                <L text={title} />
+              </a>
+              <div class="bar">
+                <progress value="0" max={items.length} aria-hidden="true"></progress>
+                <span data-count>0/{items.length} · 0%</span>
+              </div>
+              <p class="text-muted text-sm" data-next>
+                <L text={{ vi: 'Bài tiếp theo', en: 'Up next', km: 'មេរៀនបន្ទាប់' }} /> · <span data-title></span>
+              </p>
+              <TrackBadge />
+            </div>
+            <a class="btn btn-secondary" data-action href={items[0].href}>
+              <span data-start>
+                <L text={{ vi: 'Bắt đầu', en: 'Start', km: 'ចាប់ផ្តើម' }} />
+              </span>
+              <span data-continue hidden>
+                <L text={resume} />
+              </span>
+              <span data-review hidden>
+                <L text={{ vi: 'Ôn lại', en: 'Review', km: 'រំលឹកឡើងវិញ' }} />
+              </span>
+              →
+            </a>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+</div>
+
+<script>
+  import { learningSummary, onProgressChange } from '../../lib/trackProgress';
+  import type { LocalizedString } from '../../i18n/types';
+
+  type Course = {
+    slug: string;
+    title: LocalizedString;
+    items: { key: string; href: string; title?: LocalizedString }[];
+  };
+  function label(element: HTMLElement, text: LocalizedString) {
+    element.replaceChildren(
+      ...(['vi', 'en', 'km'] as const).map((lang) => {
+        const span = document.createElement('span');
+        span.className = 'lang-' + lang;
+        span.textContent = text[lang] || text.en;
+        return span;
+      }),
+    );
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-learning]')) {
+    const courses: Course[] = JSON.parse(root.dataset.learning!);
+    const link = root.querySelector<HTMLAnchorElement>('[data-resume]')!;
+    onProgressChange(() => {
+      const { rows, resume, done, total, badges } = learningSummary(courses);
+      link.hidden = !resume?.next;
+      if (resume?.next) {
+        link.href = resume.next.href;
+        label(link.querySelector('[data-course-name]')!, courses.find((c) => c.slug === resume.slug)!.title);
+      } else link.removeAttribute('href');
+      if (!root.classList.contains('dashboard')) return;
+
+      const percent = Math.round((100 * done) / total);
+      const ring = root.querySelector<HTMLElement>('[data-overall]')!;
+      ring.textContent = percent + '%';
+      ring.style.setProperty('--done', percent + '%');
+      root.querySelector('[data-total]')!.textContent = done + '/' + total;
+      root.querySelector('[data-badges]')!.textContent = badges + '/' + rows.length;
+      root.querySelector<HTMLElement>('[data-all-done]')!.hidden = done !== total;
+      for (const row of rows) {
+        const li = root.querySelector<HTMLElement>(`[data-journey="${row.slug}"]`)!;
+        li.querySelector('progress')!.value = row.done;
+        li.querySelector('[data-count]')!.textContent =
+          row.done + '/' + row.total + ' · ' + Math.round((100 * row.done) / row.total) + '%';
+        li.querySelector<HTMLElement>('[data-earned]')!.hidden = !!row.next;
+        li.querySelector<HTMLElement>('[data-next]')!.hidden = !row.next;
+        if (row.next?.title) label(li.querySelector('[data-title]')!, row.next.title);
+        const action = li.querySelector<HTMLAnchorElement>('[data-action]')!;
+        action.href = row.next?.href ?? `/tracks/${row.slug}/`;
+        action.querySelector<HTMLElement>('[data-start]')!.hidden = row.started;
+        action.querySelector<HTMLElement>('[data-continue]')!.hidden = !row.started || !row.next;
+        action.querySelector<HTMLElement>('[data-review]')!.hidden = !!row.next;
+      }
+    });
+  }
+</script>
+
+<style>
+  .learning-overview {
+    margin-block: 18px 24px;
+    font-size: 14px;
+  }
+  .learning-overview [hidden] {
+    display: none !important;
+  }
+  .overview-top {
+    display: flex;
+    align-items: center;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+  }
+  .overview-top .link {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .overview-top .btn {
+    flex-wrap: wrap;
+    white-space: normal;
+    max-width: 100%;
+    gap: 5px;
+  }
+  .counts {
+    margin-right: auto;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .counts b {
+    color: var(--type);
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+  }
+  .overall {
+    width: 82px;
+    height: 82px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, var(--sheet) 82%, transparent 84%),
+      conic-gradient(var(--orange) var(--done, 0%), var(--edge) 0);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .journeys {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 0;
+  }
+  .journeys li.card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 20px;
+  }
+  .journeys .name {
+    color: var(--type);
+    font-size: 17px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .journeys .name:hover {
+    text-decoration: underline;
+  }
+  .bar {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bar progress {
+    flex: 1;
+    min-width: 0;
+    height: 7px;
+    appearance: none;
+    background: var(--edge);
+    border: none;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bar progress::-webkit-progress-bar {
+    background: var(--edge);
+  }
+  .bar progress::-webkit-progress-value {
+    background: var(--orange);
+  }
+  .bar progress::-moz-progress-bar {
+    background: var(--orange);
+  }
+  .journeys .btn {
+    min-width: 116px;
+  }
+  @media (max-width: 760px) {
+    .journeys li.card {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .journeys .btn {
+      grid-column: 1/-1;
+    }
+    .dashboard .overview-top .btn {
+      width: 100%;
+    }
+    .overall {
+      width: 64px;
+      height: 64px;
+      font-size: 16px;
+    }
+  }
+</style>

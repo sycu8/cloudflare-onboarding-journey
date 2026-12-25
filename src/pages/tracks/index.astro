@@ -1,4 +1,5 @@
 ---
+import LearningOverview from '../../components/content/LearningOverview.astro';
 import TrackCardGrid from '../../components/content/TrackCardGrid.astro';
 import TrackCard from '../../components/content/TrackCard.astro';
 import TrackIcon from '../../components/ui/TrackIcon.astro';
@@ -60,6 +61,7 @@ const courseLd = courseJsonLd(
     />
   </header>
 
+  <LearningOverview />
   <section class="card mb-6" id="step-0">
     <div class="flex flex-wrap items-center gap-2">
       <span class="badge badge-accent">

@@ -21,6 +21,7 @@ export const mobileNavPrimary: NavItem[] = [
   { href: '/start-here', label: { vi: 'Bắt đầu', en: 'Start', km: 'ចាប់ផ្តើម' } },
   { href: '/cloudflare-101', label: { vi: 'Cloudflare 101', en: 'Cloudflare 101', km: 'Cloudflare 101' } },
   { href: '/tracks', label: { vi: 'Lộ trình học', en: 'Tracks', km: 'ផ្លូវសិក្សា' } },
+  { href: '/progress/', label: { vi: 'Tiến độ của tôi', en: 'My progress', km: 'វឌ្ឍនភាពរបស់ខ្ញុំ' } },
   { href: '/use-cases/', label: { vi: 'Tình huống', en: 'Use cases', km: 'ករណីប្រើប្រាស់' } },
   { href: '/blog/', label: { vi: 'Blog', en: 'Blog', km: 'ប្លុក' } },
   { href: '/resources', label: { vi: 'Tài nguyên', en: 'Resources', km: 'ធនធាន' } },
