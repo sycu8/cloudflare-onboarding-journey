@@ -6,7 +6,7 @@ export const stage4: ContentRoadmapStage = {
   titleVi: 'Mô hình tư duy Cloudflare',
   titleEn: 'Cloudflare Mental Model',
   descriptionVi:
-    'Cloudflare nằm ở đâu trong luồng traffic, orange vs gray cloud, ba họ sản phẩm và cách chọn đúng nhóm giải pháp.',
+    'Cloudflare nằm ở đâu trong luồng lưu lượng, orange vs gray cloud, ba họ sản phẩm và cách chọn đúng nhóm giải pháp.',
   descriptionEn:
     'Where Cloudflare sits in traffic flow, orange vs gray cloud, three product families, and choosing the right solution group.',
   learnerOutcomeVi:
@@ -125,7 +125,7 @@ export const stage4: ContentRoadmapStage = {
           'Dùng Tunnel thay CDN cho website public static.',
           'Chỉ Workers mà không có WAF cho API production.',
         ],
-        suggestedExerciseVi: 'Làm quiz beginner readiness và xem track được gợi ý.',
+        suggestedExerciseVi: 'Làm bài kiểm tra beginner readiness và xem track được gợi ý.',
       },
     ),
   ],

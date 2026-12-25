@@ -6,11 +6,11 @@ export const stage8: ContentRoadmapStage = {
   titleVi: 'Use case thực tế',
   titleEn: 'Practical Use Cases',
   descriptionVi:
-    'Áp dụng kiến thức vào tình huống thực tế — map pain point sang kiến trúc Cloudflare và trang use case trên hub.',
+    'Áp dụng kiến thức vào tình huống thực tế — map pain point sang kiến trúc Cloudflare và trang tình huống trên trang này.',
   descriptionEn:
     'Apply knowledge to real scenarios — map pain points to Cloudflare architecture and hub use case pages.',
   learnerOutcomeVi:
-    'Chọn được use case phù hợp, mô tả architecture một dòng và biết bước triển khai tiếp theo trên hub.',
+    'Chọn được tình huống phù hợp, mô tả architecture một dòng và biết bước triển khai tiếp theo trên trang này.',
   learnerOutcomeEn:
     'Pick the right use case, describe architecture in one line, and know the next deployment step on the hub.',
   suggestedRoleIds: ['sales', 'solution-engineer', 'startup-founder'],
@@ -75,7 +75,7 @@ export const stage8: ContentRoadmapStage = {
         relatedCloudflareProducts: ['Zaraz', 'Cloudflare Fonts', 'Speed', 'Web Analytics'],
         prerequisites: ['uc-speed-up-website'],
         suggestedExerciseVi:
-          'Liệt kê tag đang load trên landing; thêm 1 tool vào Zaraz và so sánh số request third-party trước/sau.',
+          'Liệt kê tag đang load trên landing; thêm 1 công cụ vào Zaraz và so sánh số yêu cầu third-party trước/sau.',
         commonMistakesVi: [
           'Nhồi hết pixel client-side trước khi dùng Zaraz',
           'Bật Auto Minify/Rocket Loader không test staging',
@@ -202,7 +202,7 @@ export const stage8: ContentRoadmapStage = {
         ],
         relatedCloudflareProducts: ['Pages', 'Workers', 'D1', 'R2', 'Turnstile'],
         prerequisites: ['dp-fullstack-app', 'when-to-use-which-product'],
-        suggestedExerciseVi: 'Viết one-pager kiến trúc MVP: user flow, sản phẩm Cloudflare, ước lượng cost free tier.',
+        suggestedExerciseVi: 'Viết one-pager kiến trúc MVP: người dùng flow, sản phẩm Cloudflare, ước lượng cost hạn mức miễn phí.',
         commonMistakesVi: ['Over-engineer Durable Objects/Queues trước khi có user thật.'],
       },
     ),

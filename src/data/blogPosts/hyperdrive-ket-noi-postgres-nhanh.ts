@@ -11,15 +11,15 @@ export const postHyperdriveKetNoiPostgresNhanhHon: BlogPost = {
   level: 'intermediate',
   readingMinutes: 2,
   title: {
-    vi: 'Giới thiệu Hyperdrive',
+    vi: 'Kết nối PostgreSQL từ Workers qua Hyperdrive',
     en: 'Introducing Hyperdrive',
   },
   description: {
-    vi: 'Hyperdrive tăng tốc truy cập các cơ sở dữ liệu hiện có từ Cloudflare Workers, khiến các cơ sở dữ liệu một vùng duy nhất cảm giác như được phân phối toàn cầu.',
+    vi: 'Hãy đo cả thời gian mở kết nối. Hyperdrive có thể tái sử dụng kết nối tới PostgreSQL, còn truy vấn chậm vẫn cần được kiểm tra riêng.',
     en: 'Hyperdrive accelerates access to your existing databases from Cloudflare Workers, making even single‑region databases feel globally distributed.',
   },
   excerpt: {
-    vi: 'Hyperdrive giảm thời gian kết nối và tải cho PostgreSQL bằng cách duy trì pool kết nối và cache các truy vấn đọc phổ biến.',
+    vi: 'Một câu truy vấn chạy rất nhanh trong cơ sở dữ liệu nhưng người dùng vẫn phải chờ.',
     en: 'Hyperdrive cuts connection latency and load for PostgreSQL by maintaining a connection pool and caching common read queries.',
   },
   keywords: {
@@ -34,7 +34,7 @@ export const postHyperdriveKetNoiPostgresNhanhHon: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Hyperdrive tăng tốc truy cập các cơ sở dữ liệu hiện có từ Cloudflare Workers, khiến các cơ sở dữ liệu một vùng duy nhất cảm giác như được phân phối toàn cầu.',
+          vi: 'Một câu truy vấn chạy rất nhanh trong cơ sở dữ liệu nhưng người dùng vẫn phải chờ. Hãy đo cả thời gian mở kết nối. Hyperdrive có thể tái sử dụng kết nối tới PostgreSQL, còn truy vấn chậm vẫn cần được kiểm tra riêng.',
           en: 'Hyperdrive accelerates access to your existing databases from Cloudflare Workers, making even single‑region databases feel globally distributed.',
         },
         {
@@ -70,7 +70,7 @@ export const postHyperdriveKetNoiPostgresNhanhHon: BlogPost = {
       },
       paragraphs: [
         {
-          vi: '1. Đăng nhập vào Cloudflare Dashboard và chuyển tới mục Hyperdrive. 2. Chạy `cf hyperdrive create` (hoặc `wrangler hyperdrive create`) và cung cấp chuỗi kết nối tới cơ sở dữ liệu của bạn. 3. Khi cấu hình được tạo, sao chép ID và gắn nó vào Worker của bạn bằng cách thêm `hyperdrive` binding trong file `wrangler.toml`.',
+          vi: '1. Đăng nhập vào Cloudflare Dashboard và chuyển tới mục Hyperdrive. 2. Chạy `cf hyperdrive create` (hoặc `wrangler hyperdrive create`) và cung cấp chuỗi kết nối tới cơ sở dữ liệu của bạn. 3. Khi cấu hình được tạo, sao chép ID và gắn nó vào Worker của bạn bằng cách thêm `hyperdrive` binding trong tệp `wrangler.toml`.',
           en: '1. Log in to the Cloudflare Dashboard and navigate to the Hyperdrive section. 2. Run `cf hyperdrive create` (or `wrangler hyperdrive create`) with your database connection string. 3. Once the configuration is created, copy its ID and bind it to your Worker by adding a `hyperdrive` binding in `wrangler.toml`.',
         },
         {
@@ -94,7 +94,7 @@ export const postHyperdriveKetNoiPostgresNhanhHon: BlogPost = {
           en: 'Save the steps you followed and the question you still cannot answer.',
         },
         {
-          vi: 'Thử trên một hostname dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
+          vi: 'Thử trên một tên máy dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
           en: 'Try the change on a hostname you use for tests before you look at a site that already has visitors.',
         },
         {

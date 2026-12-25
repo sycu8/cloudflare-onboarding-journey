@@ -50,24 +50,24 @@ export const dpArchitectureLesson: KnowledgeLesson = lesson(
   '',
   t('Kiến trúc Developer Platform', 'Developer Platform architecture'),
   t(
-    'App mới chạy trên Worker. Site Git có sẵn thì dùng Pages. Dữ liệu đi qua binding (KV, D1, R2). AI chỉ làm sau khi secret và storage đã ổn.',
+    'App mới chạy trên Worker. Site Git có sẵn thì dùng Pages. Dữ liệu đi qua binding (KV, D1, R2). AI chỉ làm sau khi secret và lưu trữ đã ổn.',
     'A new app runs on a Worker. An existing Git site uses Pages. Data goes through a binding (KV, D1, or R2). Add AI only after secrets and storage are in place.',
   ),
   {
     how: t(
-      'Worker là một chương trình nhỏ chạy trên mạng Cloudflare. Bạn không thuê máy chủ. Request vào Worker, Worker gọi binding nếu cần, rồi trả lời. Pages giữ file tĩnh từ Git và có thể gọi Function cùng runtime đó.',
+      'Worker là một chương trình nhỏ chạy trên mạng Cloudflare. Bạn không thuê máy chủ. Request vào Worker, Worker gọi binding nếu cần, rồi trả lời. Pages giữ tệp tĩnh từ Git và có thể gọi Function cùng runtime đó.',
       'A Worker is a small program that runs on Cloudflare’s network. You do not rent a server. A request hits the Worker, the Worker calls a binding if it needs data, then it answers. Pages keeps static files from Git and can call a Function on the same runtime.',
     ),
     architecture: t(
-      'Thứ tự học: (1) Worker với C3 và Wrangler, (2) Pages chỉ khi site đã nằm trên Git, (3) chọn KV, D1 hoặc R2, (4) log và Turnstile, (5) Workers AI. Durable Objects, Queues, Workflows và Hyperdrive là nhánh sau, mỗi cái một việc.',
+      'Thứ tự học: (1) Worker với C3 và Wrangler, (2) Pages chỉ khi website đã nằm trên Git, (3) chọn KV, D1 hoặc R2, (4) log và Turnstile, (5) Workers AI. Durable Objects, Queues, Workflows và Hyperdrive là nhánh sau, mỗi cái một việc.',
       'Learn in this order: (1) a Worker with C3 and Wrangler, (2) Pages only when the site already lives in Git, (3) pick KV, D1, or R2, (4) logs and Turnstile, (5) Workers AI. Durable Objects, Queues, Workflows, and Hyperdrive come later, one job each.',
     ),
     whenToUse: t(
-      'Dùng lộ trình này khi bạn muốn ship API, tool nội bộ hoặc MVP mà không quản máy chủ.',
+      'Dùng lộ trình này khi bạn muốn ship API, công cụ nội bộ hoặc MVP mà không quản máy chủ.',
       'Use this path when you want to ship an API, an internal tool, or an MVP without running a server.',
     ),
     whenNot: t(
-      'Đừng bắt đầu API mới bằng Pages Functions. Đừng gọi model trước khi secret nằm trên Worker, không nằm trong code gửi xuống trình duyệt.',
+      'Đừng bắt đầu API mới bằng Pages Functions. Đừng gọi mô hình trước khi secret nằm trên Worker, không nằm trong code gửi xuống trình duyệt.',
       'Do not start a new API with Pages Functions. Do not call a model before the secret lives on the Worker, not in code sent to the browser.',
     ),
     planNotes: t(
@@ -77,7 +77,7 @@ export const dpArchitectureLesson: KnowledgeLesson = lesson(
     terms: [
       {
         term: 'Worker',
-        detail: t('Chương trình chạy mỗi khi có request, không cần máy chủ riêng.', 'A program that runs when a request arrives, without a server of your own.'),
+        detail: t('Chương trình chạy mỗi khi có yêu cầu, không cần máy chủ riêng.', 'A program that runs when a request arrives, without a server of your own.'),
       },
       {
         term: 'Binding',
@@ -92,24 +92,24 @@ export const dpWorkerLesson: KnowledgeLesson = lesson(
   'dp-k-worker',
   t('Worker, C3 và Wrangler', 'Workers, C3, and Wrangler'),
   t(
-    'C3 tạo project. Wrangler chạy local, đăng nhập và deploy. URL workers.dev là chỗ kiểm tra. Secret không ghi vào file git.',
+    'C3 tạo project. Wrangler chạy local, đăng nhập và triển khai. URL workers.dev là chỗ kiểm tra. Secret không ghi vào tệp git.',
     'C3 creates the project. Wrangler runs it locally, logs you in, and deploys. The workers.dev URL is the checkpoint. Secrets do not go in git.',
   ),
   {
     how: t(
-      'Lệnh `npm create cloudflare` hỏi vài câu rồi tạo `wrangler.jsonc` và `src/`. `wrangler dev` chạy server local. `wrangler deploy` đưa code lên mạng Cloudflare. `wrangler secret put` lưu secret trên account Cloudflare, không nằm trong file.',
+      'Lệnh `npm create cloudflare` hỏi vài câu rồi tạo `wrangler.jsonc` và `src/`. `wrangler dev` chạy server local. `wrangler deploy` đưa code lên mạng Cloudflare. `wrangler secret put` lưu secret trên tài khoản Cloudflare, không nằm trong tệp.',
       '`npm create cloudflare` asks a few questions, then creates `wrangler.jsonc` and `src/`. `wrangler dev` runs a local server. `wrangler deploy` puts the code on Cloudflare’s network. `wrangler secret put` stores the secret on the Cloudflare account, not in a file.',
     ),
     architecture: t(
-      'Trình duyệt hoặc app gọi URL workers.dev. Cloudflare chạy Worker gần người dùng. Worker đọc biến và secret từ config. Docs nói đừng để thông tin nhạy cảm trong `vars` dạng chữ thường. Hãy dùng secret.',
+      'Trình duyệt hoặc ứng dụng gọi URL workers.dev. Cloudflare chạy Worker gần người dùng. Worker đọc biến và secret từ config. Docs nói đừng để thông tin nhạy cảm trong `vars` dạng chữ thường. Hãy dùng secret.',
       'A browser or app calls the workers.dev URL. Cloudflare runs the Worker near the user. The Worker reads variables and secrets from config. The docs say not to put sensitive information in plaintext `vars`. Use a secret.',
     ),
     whenToUse: t(
-      'Dùng Worker cho API, webhook, form handler, hoặc bất kỳ logic nào không gắn với một site Git có sẵn.',
+      'Dùng Worker cho API, webhook, biểu mẫu handler, hoặc bất kỳ logic nào không gắn với một website Git có sẵn.',
       'Use a Worker for an API, a webhook, a form handler, or any logic that is not tied to an existing Git site.',
     ),
     whenNot: t(
-      'Đừng dùng Worker chỉ để host file tĩnh của một framework đã có trên Git. Việc đó là Pages. Đừng nhét API key vào biến thường trong file config.',
+      'Đừng dùng Worker chỉ để host tệp tĩnh của một framework đã có trên Git. Việc đó là Pages. Đừng nhét khóa API vào biến thường trong tệp config.',
       'Do not use a Worker only to host the static files of a framework that already lives in Git. That job is Pages. Do not put an API key in a plaintext variable in the config file.',
     ),
     planNotes: t(
@@ -134,20 +134,20 @@ export const dpPagesLesson: KnowledgeLesson = lesson(
   'dp-k-pages',
   t('Pages và Functions', 'Pages and Functions'),
   t(
-    'Pages lấy site từ Git, build, rồi giữ file trong output directory. Function là Worker gắn với site đó. Đây không phải mẫu cho API mới.',
+    'Pages lấy website từ Git, build, rồi giữ tệp trong output directory. Function là Worker gắn với website đó. Đây không phải mẫu cho API mới.',
     'Pages takes a site from Git, builds it, and keeps the files in the output directory. A Function is a Worker attached to that site. This is not the template for a new API.',
   ),
   {
     how: t(
-      'Bạn nối repo Git. Pages chạy lệnh build (ví dụ `npm run build`) và lấy thư mục output (`dist` với Astro, `build` với một số framework khác). Sai thư mục thì site trắng. Mỗi pull request có URL preview.',
+      'Bạn nối repo Git. Pages chạy lệnh build (ví dụ `npm run build`) và lấy thư mục output (`dist` với Astro, `build` với một số framework khác). Sai thư mục thì website trắng. Mỗi pull yêu cầu có URL preview.',
       'You connect a Git repo. Pages runs the build command (for example `npm run build`) and takes the output folder (`dist` for Astro, `build` for some other frameworks). The wrong folder means a blank site. Each pull request gets a preview URL.',
     ),
     architecture: t(
-      'File tĩnh đi thẳng từ Pages. Request khớp Function thì tính như một request Worker và dùng chung hạn mức Workers. Hub này là site nội dung trên Pages. API mới thì tách Worker.',
+      'File tĩnh đi thẳng từ Pages. Request khớp Function thì tính như một yêu cầu Worker và dùng chung hạn mức Workers. Hub này là website nội dung trên Pages. API mới thì tách Worker.',
       'Static files come straight from Pages. A request that matches a Function counts as a Worker request and shares the Workers quota. This hub is a content site on Pages. A new API should be its own Worker.',
     ),
     whenToUse: t(
-      'Dùng Pages khi site framework đã nằm trên Git và bạn muốn preview theo pull request.',
+      'Dùng Pages khi website framework đã nằm trên Git và bạn muốn preview theo pull yêu cầu.',
       'Use Pages when a framework site already lives in Git and you want a preview per pull request.',
     ),
     whenNot: t(
@@ -161,7 +161,7 @@ export const dpPagesLesson: KnowledgeLesson = lesson(
     terms: [
       {
         term: 'Output directory',
-        detail: t('Thư mục chứa site sau khi build. Pages chỉ publish thư mục này.', 'The folder that holds the site after the build. Pages publishes only this folder.'),
+        detail: t('Thư mục chứa website sau khi build. Pages chỉ publish thư mục này.', 'The folder that holds the site after the build. Pages publishes only this folder.'),
       },
       {
         term: 'Function',
@@ -176,24 +176,24 @@ export const dpStorageLesson: KnowledgeLesson = lesson(
   'dp-k-storage',
   t('KV, D1 và R2', 'KV, D1, and R2'),
   t(
-    'Ba chỗ giữ dữ liệu, ba việc khác nhau. KV giữ cặp khóa và giá trị. D1 là SQL nhỏ. R2 giữ file. Chọn sai thì app chạy được lúc demo và hỏng lúc thật.',
+    'Ba chỗ giữ dữ liệu, ba việc khác nhau. KV giữ cặp khóa và giá trị. D1 là SQL nhỏ. R2 giữ tệp. Chọn sai thì ứng dụng chạy được lúc demo và hỏng lúc thật.',
     'Three places to keep data, three different jobs. KV keeps a key and a value. D1 is a small SQL database. R2 keeps files. The wrong pick works in a demo and breaks for real.',
   ),
   {
     how: t(
-      'KV đọc nhanh theo một key: cờ tính năng, session ngắn, bộ đếm. Nó không hợp giao dịch cần đúng từng dòng. D1 dùng câu SQL và migration. R2 giống kho file: PDF, ảnh, upload. Cả ba gắn vào Worker bằng binding.',
+      'KV đọc nhanh theo một key: cờ tính năng, phiên ngắn, bộ đếm. Nó không hợp giao dịch cần đúng từng dòng. D1 dùng câu SQL và migration. R2 giống kho tệp: PDF, ảnh, upload. Cả ba gắn vào Worker bằng binding.',
       'KV reads fast by one key: a feature flag, a short session, a counter. It is a poor fit for a transaction that must get every row right. D1 uses SQL and migrations. R2 is a file store: PDFs, images, uploads. All three attach to a Worker with a binding.',
     ),
     architecture: t(
-      'Worker không giữ dữ liệu giữa các lần chạy. Binding là cửa ra ngoài. Một app thường dùng một kho chính: SQL thì D1, file thì R2, cờ thì KV. Đừng nhét bảng quan hệ vào KV.',
+      'Worker không giữ dữ liệu giữa các lần chạy. Binding là cửa ra ngoài. Một ứng dụng thường dùng một kho chính: SQL thì D1, tệp thì R2, cờ thì KV. Đừng nhét bảng quan hệ vào KV.',
       'A Worker does not keep data between runs. A binding is the door out. An app usually has one main store: SQL in D1, files in R2, flags in KV. Do not put a relational table in KV.',
     ),
     whenToUse: t(
-      'Đọc bài này trước khi tạo namespace, database hoặc bucket. Lab hub ở sau chỉ thao tác đúng loại bạn đã chọn.',
+      'Đọc bài này trước khi tạo namespace, cơ sở dữ liệu hoặc bucket. Lab hub ở sau chỉ thao tác đúng loại bạn đã chọn.',
       'Read this before you create a namespace, a database, or a bucket. The hub lab after this page only operates the kind you already chose.',
     ),
     whenNot: t(
-      'Đừng dùng KV cho số dư tiền hoặc đơn hàng. Đừng dùng R2 cho một dòng cấu hình nhỏ. Đừng dùng D1 làm kho file.',
+      'Đừng dùng KV cho số dư tiền hoặc đơn hàng. Đừng dùng R2 cho một dòng cấu hình nhỏ. Đừng dùng D1 làm kho tệp.',
       'Do not use KV for a balance or an order. Do not use R2 for one small config line. Do not use D1 as a file store.',
     ),
     planNotes: t(
@@ -218,24 +218,24 @@ export const dpOperateLesson: KnowledgeLesson = lesson(
   'dp-k-operate',
   t('Log và Turnstile', 'Logs and Turnstile'),
   t(
-    'Worker lỗi thì không có máy chủ để SSH vào. Bạn xem log. Form public cần Turnstile, và token phải được kiểm tra trên server trước khi ghi D1.',
+    'Worker lỗi thì không có máy chủ để SSH vào. Bạn xem nhật ký. Form public cần Turnstile, và token phải được kiểm tra trên server trước khi ghi D1.',
     'When a Worker fails, there is no server to SSH into. You read the logs. A public form needs Turnstile, and the token must be checked on the server before you write to D1.',
   ),
   {
     how: t(
-      '`wrangler tail` hiện log lúc bạn gọi API. Dashboard cũng có log. Turnstile hiện thử thách trên form. Server gửi token đó tới Cloudflare. Chỉ khi Cloudflare nói token hợp lệ thì mới INSERT.',
+      '`wrangler tail` hiện log lúc bạn gọi API. Dashboard cũng có log. Turnstile hiện thử thách trên biểu mẫu. Server gửi token đó tới Cloudflare. Chỉ khi Cloudflare nói token hợp lệ thì mới INSERT.',
       '`wrangler tail` prints logs while you call the API. The dashboard has logs too. Turnstile shows a check on the form. The server sends that token to Cloudflare. Only when Cloudflare says the token is valid do you INSERT.',
     ),
     architecture: t(
-      'Widget trên trang chỉ là nửa đầu. Ai cũng có thể POST thẳng vào API và bỏ qua widget. Nhánh kiểm tra nằm trong Worker hoặc Function, cạnh câu lệnh ghi database.',
+      'Widget trên trang chỉ là nửa đầu. Ai cũng có thể POST thẳng vào API và bỏ qua widget. Nhánh kiểm tra nằm trong Worker hoặc Function, cạnh câu lệnh ghi cơ sở dữ liệu.',
       'The widget on the page is only the first half. Anyone can POST straight to the API and skip the widget. The check belongs in the Worker or Function, next to the database write.',
     ),
     whenToUse: t(
-      'Bật log trước khi đoán lỗi. Thêm Turnstile khi form ghi dữ liệu thật: đăng ký, liên hệ, OTP.',
+      'Bật log trước khi đoán lỗi. Thêm Turnstile khi biểu mẫu ghi dữ liệu thật: đăng ký, liên hệ, OTP.',
       'Turn logs on before you guess at a bug. Add Turnstile when a form writes real data: signup, contact, OTP.',
     ),
     whenNot: t(
-      'Đừng coi widget là đủ. Đừng tắt log trên production rồi mới hỏi vì sao API im.',
+      'Đừng coi widget là đủ. Đừng tắt log trên hệ thống đang chạy rồi mới hỏi vì sao API im.',
       'Do not treat the widget as enough. Do not turn logs off in production and then ask why the API is silent.',
     ),
     planNotes: t(
@@ -245,7 +245,7 @@ export const dpOperateLesson: KnowledgeLesson = lesson(
     terms: [
       {
         term: 'wrangler tail',
-        detail: t('Lệnh xem log Worker đang chạy, gần như xem trực tiếp.', 'The command that shows logs from a running Worker, close to live.'),
+        detail: t('Lệnh xem nhật ký Worker đang chạy, gần như xem trực tiếp.', 'The command that shows logs from a running Worker, close to live.'),
       },
       {
         term: 'Siteverify',
@@ -260,24 +260,24 @@ export const dpAiLesson: KnowledgeLesson = lesson(
   'dp-k-ai',
   t('Workers AI, Gateway và agent', 'Workers AI, Gateway, and agents'),
   t(
-    'Bài này nói cách gọi model từ Worker. Chính sách dùng AI trong công ty nằm ở track AI Security. Một task rõ trước, chat và nhiều provider sau.',
+    'Bài này nói cách gọi mô hình từ Worker. Chính sách dùng AI trong công ty nằm ở track AI Security. Một task rõ trước, chat và nhiều nhà cung cấp sau.',
     'This page is about calling a model from a Worker. Company policy for AI use lives on the AI Security track. One clear task first. Chat and extra providers later.',
   ),
   {
     how: t(
-      'Binding AI cho phép Worker gọi model phía server. AI Gateway đứng giữa app và model: thấy request, cache khi hợp, đổi provider mà không đưa key xuống trình duyệt. RAG lấy đoạn tài liệu có nguồn rồi mới hỏi model. Agent là Worker có tool. Mỗi tool cần schema và quyền hẹp.',
+      'Binding AI cho phép Worker gọi mô hình phía server. AI Gateway đứng giữa ứng dụng và mô hình: thấy yêu cầu, cache khi hợp, đổi nhà cung cấp mà không đưa key xuống trình duyệt. RAG lấy đoạn tài liệu có nguồn rồi mới hỏi mô hình. Agent là Worker có công cụ. Mỗi công cụ cần schema và quyền hẹp.',
       'An AI binding lets the Worker call a model on the server. AI Gateway sits between the app and the model: it can see the request, cache when that is safe, and change provider without sending the key to the browser. RAG fetches a sourced passage, then asks the model. An agent is a Worker with tools. Each tool needs a schema and a narrow permission.',
     ),
     architecture: t(
-      'Kiểm tra secret và danh tính người dùng trước khi tới endpoint AI. Vector search không phải quyền đọc dữ liệu. Kết quả tìm được vẫn phải qua kiểm tra “user này được xem tài liệu này không”.',
+      'Kiểm tra secret và danh tính người dùng trước khi tới điểm cuối AI. Vector search không phải quyền đọc dữ liệu. Kết quả tìm được vẫn phải qua kiểm tra “người dùng này được xem tài liệu này không”.',
       'Check the secret and the user’s identity before the request reaches the AI endpoint. Vector search is not permission to read data. A search hit still has to pass “is this user allowed to see this document?”.',
     ),
     whenToUse: t(
-      'Làm lab AI sau khi Worker và storage đã chạy. Sau các lab hub phần này là official lab MCP, Agents và Sandbox. Bước tóm tắt và Gateway trong official lab Workers (đã làm sau Phần 1) cũng khớp phần này.',
+      'Thực hành AI sau khi Worker và lưu trữ đã chạy. Sau các bài thực hành hub phần này là official lab MCP, Agents và Sandbox. Bước tóm tắt và Gateway trong official lab Workers (đã làm sau Phần 1) cũng khớp phần này.',
       'Do the AI lab after the Worker and storage already run. After this part’s hub labs come the official MCP, Agents, and Sandbox labs. The summary and Gateway steps of the official Workers lab (done after Part 1) also match this part.',
     ),
     whenNot: t(
-      'Đừng bắt đầu bằng agent tự gọi nhiều tool. Đừng coi bài này là quy định Shadow AI. Việc đó sang track AI Security.',
+      'Đừng bắt đầu bằng agent tự gọi nhiều công cụ. Đừng coi bài này là quy định Shadow AI. Việc đó sang track AI Security.',
       'Do not start with an agent that calls many tools. Do not treat this page as the Shadow AI policy. That belongs on the AI Security track.',
     ),
     planNotes: t(
@@ -287,11 +287,11 @@ export const dpAiLesson: KnowledgeLesson = lesson(
     terms: [
       {
         term: 'Neuron',
-        detail: t('Đơn vị Workers AI dùng để tính mức gọi model mỗi ngày.', 'The unit Workers AI uses to meter model calls each day.'),
+        detail: t('Đơn vị Workers AI dùng để tính mức gọi mô hình mỗi ngày.', 'The unit Workers AI uses to meter model calls each day.'),
       },
       {
         term: 'RAG',
-        detail: t('Lấy đoạn tài liệu liên quan, rồi mới nhờ model trả lời.', 'Fetch a relevant passage, then ask the model to answer.'),
+        detail: t('Lấy đoạn tài liệu liên quan, rồi mới nhờ mô hình trả lời.', 'Fetch a relevant passage, then ask the model to answer.'),
       },
     ],
   },
@@ -302,7 +302,7 @@ export const dpStatefulLesson: KnowledgeLesson = lesson(
   'dp-k-stateful',
   t('Durable Objects, Queues, Workflows, Hyperdrive', 'Durable Objects, Queues, Workflows, Hyperdrive'),
   t(
-    'Bốn sản phẩm, bốn việc. Cả bốn đều có mức Free có hạn, không phải “chỉ Paid”. Chọn một cái khi Worker và storage đã ổn. Đối chiếu dashboard trước khi bật.',
+    'Bốn sản phẩm, bốn việc. Cả bốn đều có mức Free có hạn, không phải “chỉ Paid”. Chọn một cái khi Worker và lưu trữ đã ổn. Đối chiếu dashboard trước khi bật.',
     'Four products, four jobs. All four have a limited Free allowance. They are not “Paid only”. Pick one after the Worker and storage are stable. Check the dashboard before you turn one on.',
   ),
   {
@@ -311,15 +311,15 @@ export const dpStatefulLesson: KnowledgeLesson = lesson(
       'A Durable Object keeps the state of one thing, such as one chat room. On Free, only the SQLite backend is available. A queue takes background work and does it later. A Workflow is a long chain of steps that can pause (sleep) between steps. Hyperdrive connects a Worker to external Postgres or MySQL. It does not replace D1.',
     ),
     architecture: t(
-      'Worker thường vô trạng thái. Những sản phẩm này thêm trạng thái, hàng đợi, hoặc đường tới database có sẵn. Gắn một binding, đừng gắn cả bốn cho lab đầu.',
+      'Worker thường vô trạng thái. Những sản phẩm này thêm trạng thái, hàng đợi, hoặc đường tới cơ sở dữ liệu có sẵn. Gắn một binding, đừng gắn cả bốn cho lab đầu.',
       'A Worker is usually stateless. These products add state, a queue, or a path to a database you already have. Attach one binding. Do not attach all four for the first lab.',
     ),
     whenToUse: t(
-      'Đọc để biết mình chưa cần mua gì. Làm lab hub khi một use case thật đã chọn đúng một sản phẩm.',
+      'Đọc để biết mình chưa cần mua gì. Thực hành hub khi một tình huống thật đã chọn đúng một sản phẩm.',
       'Read this to see what you do not need to buy yet. Do the hub lab when a real use case has picked exactly one product.',
     ),
     whenNot: t(
-      'Đừng thêm Durable Object chỉ để lưu một cờ. Việc đó là KV. Đừng dùng Hyperdrive thay database SQL nhỏ. Việc đó là D1.',
+      'Đừng thêm Durable Object chỉ để lưu một cờ. Việc đó là KV. Đừng dùng Hyperdrive thay cơ sở dữ liệu SQL nhỏ. Việc đó là D1.',
       'Do not add a Durable Object just to store one flag. That job is KV. Do not use Hyperdrive instead of a small SQL database. That job is D1.',
     ),
     planNotes: t(

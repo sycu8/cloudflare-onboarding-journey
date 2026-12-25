@@ -8,38 +8,38 @@ export const postWranglerDeployTuMayTinhLenEdge: BlogPost = {
   level: 'entry',
   readingMinutes: 7,
   title: {
-    vi: 'Wrangler là gì? Từ code trên máy tính tới chạy toàn cầu trên edge',
+    vi: 'Triển khai Worker từ máy tính bằng Wrangler',
     en: 'What is Wrangler? From laptop code to running globally at the edge',
   },
   description: {
-    vi: 'Giải thích Wrangler CLI cho người mới: dev local, deploy production, secrets không commit, và mối liên hệ với Workers và Pages.',
+    vi: 'Kiểm tra tài khoản và tên Worker đích trước khi triển khai. Mở địa chỉ Wrangler trả về rồi so sánh kết quả với bản chạy trên máy.',
     en: 'A beginner guide to the Wrangler CLI: local dev, production deploy, never committing secrets, and how it ties to Workers and Pages.',
   },
   excerpt: {
-    vi: 'Wrangler là “cần cẩu” đưa Worker và static site từ máy bạn lên mạng Cloudflare. Hiểu `dev`, `deploy` và secrets giúp bạn ship mà không lộ khóa API.',
+    vi: 'Bạn đã chạy được ứng dụng trên máy cá nhân và muốn thử qua một địa chỉ web.',
     en: 'Wrangler is the crane that lifts Workers and static sites from your machine onto Cloudflare’s network. Understanding `dev`, `deploy`, and secrets helps you ship without leaking API keys.',
   },
   keywords: {
-    vi: 'Wrangler là gì, deploy Cloudflare Workers, wrangler deploy, CLI Cloudflare, học Developer Platform',
+    vi: 'Wrangler là gì, triển khai Cloudflare Workers, wrangler deploy, CLI Cloudflare, học Developer Platform',
     en: 'what is Wrangler, deploy Cloudflare Workers, wrangler deploy, Cloudflare CLI, learn Developer Platform',
   },
   sections: [
     {
       heading: {
-        vi: 'Wrangler giải quyết vấn đề gì cho developer?',
+        vi: 'Wrangler giải quyết vấn đề gì cho lập trình viên?',
         en: 'What problem does Wrangler solve for developers?',
       },
       paragraphs: [
         {
-          vi: 'Trước khi có Wrangler, deploy lên edge thường nghĩa là dashboard thủ công hoặc script tự viết. Wrangler là CLI chính thức: tạo project (`wrangler init`), chạy local (`wrangler dev`), deploy (`wrangler deploy` hoặc `wrangler pages deploy`), quản lý D1/KV/R2 binding và secrets — một file `wrangler.toml` (hoặc cấu hình tương đương) mô tả môi trường.',
+          vi: 'Bạn đã chạy được ứng dụng trên máy cá nhân và muốn thử qua một địa chỉ web. Kiểm tra tài khoản và tên Worker đích trước khi triển khai. Mở địa chỉ Wrangler trả về rồi so sánh kết quả với bản chạy trên máy.',
           en: 'Before Wrangler, deploying to the edge often meant manual dashboard clicks or homemade scripts. Wrangler is the official CLI: scaffold (`wrangler init`), run locally (`wrangler dev`), deploy (`wrangler deploy` or `wrangler pages deploy`), manage D1/KV/R2 bindings and secrets — with `wrangler.toml` (or equivalent config) describing the environment.',
         },
         {
-          vi: 'Các bài trên blog.cloudflare.com về Developer Platform thường coi Wrangler là “đường vào” cho Workers: bạn viết TypeScript/JavaScript, Wrangler đóng gói và đẩy lên hàng trăm điểm edge. Không cần SSH vào server hay cấu hình nginx chỉ để thử API nhỏ.',
+          vi: 'Wrangler là công cụ dòng lệnh cho dự án Cloudflare. Trong thư mục dự án, kiểm tra tệp cấu hình như `wrangler.toml` hoặc `wrangler.jsonc`. Sau đó dùng `wrangler dev` để chạy thử và `wrangler deploy` khi đã sẵn sàng phát hành Worker.',
           en: 'Developer Platform posts on blog.cloudflare.com treat Wrangler as the on-ramp to Workers: you write TypeScript/JavaScript, Wrangler bundles and pushes to hundreds of edge locations. No SSH into a server or nginx tuning just to try a small API.',
         },
         {
-          vi: 'Trên hub này, workshop signup và quiz chạy qua Pages Functions — local full stack thường là `npm run build` rồi `wrangler pages dev dist`. Astro dev (`npm run dev`) chỉ phục vụ trang tĩnh; API `/api/*` cần Wrangler pages dev.',
+          vi: 'Với trang Astro có Pages Functions, bạn có thể dựng trang bằng `npm run build` rồi chạy `wrangler pages dev dist` nếu thư mục đầu ra là dist. Khi triển khai trực tiếp lên Pages, lệnh tương ứng là `wrangler pages deploy` kèm thư mục đầu ra.',
           en: 'On this hub, workshop signup and quiz run through Pages Functions — local full stack is often `npm run build` then `wrangler pages dev dist`. Astro dev (`npm run dev`) serves static pages only; `/api/*` needs Wrangler pages dev.',
         },
       ],
@@ -47,56 +47,56 @@ export const postWranglerDeployTuMayTinhLenEdge: BlogPost = {
     },
     {
       heading: {
-        vi: 'Local dev vs production: hai “thế giới” cần tách bạch',
+        vi: 'Phân biệt bản chạy trên máy và hệ thống đang phục vụ người dùng',
         en: 'Local dev vs production: two worlds to keep separate',
       },
       paragraphs: [
         {
-          vi: '`wrangler dev` (hoặc `pages dev`) mô phỏng binding local: D1 local, KV preview, biến từ `.dev.vars`. Đây là nơi bạn phá hoại thoải mái. Production dùng binding remote thật — sai migration hoặc xóa nhầm bảng sẽ ảnh hưởng user thật.',
+          vi: 'Kiểm tra liên kết D1, KV và các dịch vụ khác trước khi thử ghi dữ liệu. Một dự án đang chạy trên máy vẫn có thể gọi tài nguyên từ xa nếu bạn cấu hình như vậy. Dùng dữ liệu giả và giữ tệp `.dev.vars` ngoài Git.',
           en: '`wrangler dev` (or `pages dev`) simulates local bindings: local D1, KV preview, variables from `.dev.vars`. This is where you break things safely. Production uses real remote bindings — wrong migrations or accidental table drops hit real users.',
         },
         {
-          vi: 'Quy tắc vàng: không copy production secret vào chat Slack; dùng `wrangler secret put KEY` cho production và `.dev.vars` (gitignored) cho local. File `wrangler.toml` trong repo hub dùng bản `.example` — bản thật không commit.',
+          vi: 'Để đặt giá trị bí mật cho Worker, dùng `wrangler secret put KEY` với đúng môi trường đích. Chỉ chia sẻ tên biến với đồng nghiệp, tránh gửi giá trị thật trong tin nhắn.',
           en: 'Golden rule: do not paste production secrets into Slack; use `wrangler secret put KEY` for production and `.dev.vars` (gitignored) for local. This hub’s `wrangler.toml` uses a `.example` file — the real one is not committed.',
         },
         {
-          vi: 'Preview URL từ Git integration (Pages) cho mỗi PR là “production giả”: dùng binding preview riêng khi có thể, tránh test destructive trên DB production chung.',
+          vi: 'Nếu Pages tạo bản xem trước cho từng nhánh, hãy kiểm tra riêng biến môi trường và liên kết dữ liệu của bản xem trước. Thử gửi biểu mẫu và xác nhận bản ghi nằm đúng nơi.',
           en: 'Preview URLs from Git integration (Pages) per PR are “fake production”: use separate preview bindings when possible; avoid destructive tests on a shared production database.',
         },
       ],
     },
     {
       heading: {
-        vi: 'Luồng deploy điển hình: Worker đơn và site Astro + Functions',
+        vi: 'Thử một thay đổi từ đầu đến cuối',
         en: 'Typical deploy flows: a single Worker and an Astro site with Functions',
       },
       paragraphs: [
         {
-          vi: 'Worker API đơn: `wrangler init` → code trong `src/index.ts` → `wrangler dev` test → `wrangler deploy` → gán route hoặc custom domain trong dashboard. Site tĩnh + API: build frontend (`npm run build`), Functions trong `functions/`, `wrangler pages deploy dist` hoặc push Git để Pages CI deploy.',
+          vi: 'Trong một Worker mẫu tạo bằng `wrangler init`, sửa lời chào trong `src/index.ts`. Dùng `wrangler dev` để xem kết quả. Kiểm tra tên Worker và tài khoản trước khi chạy `wrangler deploy`.',
           en: 'Single Worker API: `wrangler init` → code in `src/index.ts` → test with `wrangler dev` → `wrangler deploy` → attach a route or custom domain in the dashboard. Static site + API: build frontend (`npm run build`), Functions in `functions/`, `wrangler pages deploy dist` or push Git for Pages CI deploy.',
         },
         {
-          vi: 'Sau deploy, `wrangler tail` xem log realtime — hữu ích hơn `console.log` mù khi debug 500 trên production. Kết hợp observability trong dashboard khi traffic tăng.',
+          vi: 'Gửi một yêu cầu thử rồi xem nhật ký trực tiếp bằng `wrangler tail`. Nếu không thấy yêu cầu, kiểm tra lại địa chỉ vừa mở và Worker mà bạn đang theo dõi.',
           en: 'After deploy, `wrangler tail` streams realtime logs — more useful than blind `console.log` when debugging production 500s. Add dashboard observability as traffic grows.',
         },
         {
-          vi: 'Đọc bài Workers intro và Developer Platform trên hub trước khi tối ưu CI phức tạp. Mục tiêu tuần đầu: một lần deploy thành công từ máy bạn, một lần từ Git — hiểu hai đường đó đã đủ cho hầu hết side project.',
+          vi: 'Nếu dùng Pages và đã kết nối Git, hãy xem lịch sử bản dựng của nhánh vừa đẩy. Đối chiếu mã phiên bản với thay đổi bạn muốn thử.',
           en: 'Read the Workers intro and Developer Platform posts on this hub before optimizing complex CI. Week-one goal: one successful deploy from your laptop, one from Git — knowing both paths is enough for most side projects.',
         },
       ],
     },
     {
       heading: {
-        vi: 'Checklist trước khi bấm deploy lần đầu',
+        vi: 'Ba việc cần kiểm tra trước lần phát hành đầu tiên',
         en: 'Checklist before your first deploy',
       },
       paragraphs: [
         {
-          vi: 'Một: `wrangler.toml` có đúng `name` và `compatibility_date`. Hai: binding D1/KV khớp tên trong code (`env.DB`). Ba: secrets đã set remote, không nằm trong Git. Bốn: chạy smoke test local với `wrangler pages dev` nếu site có API. Năm: kiểm tra custom domain và SSL mode (Full strict khi origin có cert hợp lệ).',
+          vi: 'Kiểm tra `name` và `compatibility_date` trong cấu hình. Xác nhận tên tài nguyên liên kết. Cuối cùng, thử một yêu cầu có kết quả dễ đối chiếu trên bản xem trước.',
           en: 'One: `wrangler.toml` has the right `name` and `compatibility_date`. Two: D1/KV binding names match code (`env.DB`). Three: secrets are set remotely, not in Git. Four: run local smoke tests with `wrangler pages dev` if the site has APIs. Five: check custom domain and SSL mode (Full strict when origin has a valid cert).',
         },
         {
-          vi: 'Câu hỏi tự kiểm tra: “Nếu đẩy nhánh này lên main, có migration D1 nào chạy tự động không?” Nếu có, review file SQL trước. Wrangler giúp deploy nhanh — trách nhiệm review vẫn là của bạn.',
+          vi: 'Nếu bản mới có lỗi, bạn sẽ quay lại phiên bản nào? Với thay đổi cấu trúc dữ liệu, hãy kiểm tra xem mã cũ còn đọc được dữ liệu sau thay đổi không.',
           en: 'Self-check: “If I merge this branch to main, will any D1 migration run automatically?” If yes, review the SQL first. Wrangler makes deploy fast — review responsibility stays yours.',
         },
       ],
@@ -105,31 +105,31 @@ export const postWranglerDeployTuMayTinhLenEdge: BlogPost = {
   faq: [
     {
       question: {
-        vi: 'Wrangler khác dashboard deploy chỗ nào?',
+        vi: 'Khi nào nên dùng Wrangler thay cho bảng điều khiển?',
         en: 'How is Wrangler different from dashboard deploy?',
       },
       answer: {
-        vi: 'Dashboard phù hợp thử nhanh. Wrangler lặp lại được trong CI, version control cấu hình binding, và script hóa secrets — chuẩn cho team và production.',
+        vi: 'Bảng điều khiển tiện cho lần thử đầu. Khi nhiều người cùng phát hành, lưu cấu hình trong Git và chạy Wrangler trong CI giúp cả nhóm xem lại từng thay đổi.',
         en: 'The dashboard suits quick experiments. Wrangler repeats in CI, versions binding config, and scripts secrets — the norm for teams and production.',
       },
     },
     {
       question: {
-        vi: 'Có cần Wrangler nếu chỉ dùng Pages Git integration?',
+        vi: 'Đã kết nối Pages với Git thì có cần cài Wrangler không?',
         en: 'Do you need Wrangler if you only use Pages Git integration?',
       },
       answer: {
-        vi: 'CI Git có thể deploy không cần Wrangler local hàng ngày, nhưng Wrangler vẫn hữu ích cho `pages dev`, secrets, D1 migrations và debug `tail`.',
+        vi: 'Pages có thể tự dựng trang khi bạn đẩy mã lên Git. Wrangler vẫn hữu ích nếu bạn muốn thử Pages Functions ngay trên máy.',
         en: 'Git CI can deploy without daily local Wrangler, but Wrangler still helps with `pages dev`, secrets, D1 migrations, and `tail` debugging.',
       },
     },
     {
       question: {
-        vi: 'Lỡ commit secret vào Git thì sao?',
+        vi: 'Tôi lỡ đưa khóa bí mật vào Git thì xử lý thế nào?',
         en: 'What if you committed a secret to Git?',
       },
       answer: {
-        vi: 'Rotate (đổi) secret ngay trên nhà cung cấp và Cloudflare, xóa khỏi lịch sử Git nếu có thể, và dùng `wrangler secret put` thay vì file plain text. Coi secret đã lộ là compromised.',
+        vi: 'Thu hồi khóa đã lộ, tạo khóa mới và cập nhật dịch vụ đang dùng khóa đó. Xem lại nhật ký trong khoảng thời gian khóa có thể đã bị đọc, sau đó xử lý các bản sao trong kho mã và nhật ký dựng ứng dụng.',
         en: 'Rotate the secret immediately on the provider and Cloudflare, remove it from Git history if possible, and use `wrangler secret put` instead of plain files. Treat exposed secrets as compromised.',
       },
     },
@@ -154,9 +154,9 @@ export const postWranglerDeployTuMayTinhLenEdge: BlogPost = {
   hubLinks: [
     { href: '/products/workers/', label: { vi: 'Workers (trang sản phẩm)', en: 'Workers (product page)' } },
     { href: '/tracks/developer-platform/', label: { vi: 'Lộ trình Developer Platform', en: 'Developer Platform track' } },
-    { href: '/use-cases/deploy-static-site/', label: { vi: 'Use case: deploy static site', en: 'Use case: deploy a static site' } },
-    { href: '/roadmaps/developer/', label: { vi: 'Roadmap Developer', en: 'Developer roadmap' } },
-    { href: '/changelog/', label: { vi: 'Changelog sản phẩm', en: 'Product changelog' } },
+    { href: '/use-cases/deploy-static-site/', label: { vi: 'Triển khai website tĩnh với Pages', en: 'Use case: deploy a static site' } },
+    { href: '/roadmaps/developer/', label: { vi: 'Lộ trình cho lập trình viên', en: 'Developer roadmap' } },
+    { href: '/changelog/', label: { vi: 'Cập nhật sản phẩm', en: 'Product changelog' } },
   ],
   diagramSlugs: ['serverless-global-apis', 'fullstack-application'],
 };

@@ -6,11 +6,11 @@ export const stage6: ContentRoadmapStage = {
   titleVi: 'Lộ trình Developer Platform',
   titleEn: 'Developer Platform Path',
   descriptionVi:
-    'Build và deploy trên Cloudflare — Pages, Workers, storage (KV, D1, R2), messaging và AI tại edge.',
+    'Build và triển khai trên Cloudflare — Pages, Workers, lưu trữ (KV, D1, R2), messaging và AI tại điểm biên.',
   descriptionEn:
     'Build and deploy on Cloudflare — Pages, Workers, storage (KV, D1, R2), messaging, and edge AI.',
   learnerOutcomeVi:
-    'Chọn đúng storage/compute, deploy app full-stack đơn giản và hiểu binding giữa Workers và dịch vụ Cloudflare.',
+    'Chọn đúng storage/compute, triển khai ứng dụng full-stack đơn giản và hiểu binding giữa Workers và dịch vụ Cloudflare.',
   learnerOutcomeEn:
     'Pick the right storage/compute, deploy a simple full-stack app, and understand Workers bindings to Cloudflare services.',
   suggestedRoleIds: ['developer', 'startup-founder'],
@@ -29,7 +29,7 @@ export const stage6: ContentRoadmapStage = {
         relatedExistingRoutes: ['/tracks/developer-platform', '/use-cases/deploy-static-site'],
         relatedCloudflareProducts: ['Pages'],
         relatedTutorialPaths: ['/pages/tutorials/build-an-api-with-pages-functions'],
-        suggestedExerciseVi: 'Deploy site Astro/HTML demo lên Pages và gắn subdomain.',
+        suggestedExerciseVi: 'Deploy website Astro/HTML demo lên Pages và gắn subdomain.',
       },
     ),
     topic(
@@ -194,7 +194,7 @@ export const stage6: ContentRoadmapStage = {
         ],
         relatedCloudflareProducts: ['Pages', 'Workers', 'D1', 'R2'],
         prerequisites: ['dp-pages', 'dp-workers', 'dp-d1'],
-        suggestedExerciseVi: 'Sketch kiến trúc todo app: Pages UI + Worker API + D1 + Turnstile.',
+        suggestedExerciseVi: 'Sketch kiến trúc todo ứng dụng: Pages UI + Worker API + D1 + Turnstile.',
         commonMistakesVi: ['Deploy production không có WAF/rate limit cho API public.'],
       },
     ),

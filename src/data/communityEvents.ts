@@ -56,7 +56,7 @@ export const communityEvents: CommunityEvent[] = [
     ],
     highlights: {
       vi: [
-        'Khám phá Cloudflare Developer Platform và các dịch vụ hỗ trợ developers',
+        'Khám phá Cloudflare Developer Platform và các dịch vụ hỗ trợ lập trình viên',
         'Demo và triển khai thực tế Workers, Pages, R2, Durable Objects',
         'Chia sẻ từ team product và diễn giả cộng đồng',
         'Networking với cộng đồng Cloudflare Việt Nam',

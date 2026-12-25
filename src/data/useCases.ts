@@ -44,16 +44,16 @@ export const useCaseHubCategoryMeta: Record<
   { title: LocalizedString; headline: LocalizedString }
 > = {
   'build-new': {
-    title: { vi: 'Build mới (Build something new)', en: 'Build something new' },
+    title: { vi: 'Xây ứng dụng mới', en: 'Build something new' },
     headline: {
       vi: 'Deploy website, API, AI và nền tảng SaaS trên Cloudflare từ đầu.',
       en: 'Deploy websites, APIs, AI apps, and SaaS platforms on Cloudflare from the ground up.',
     },
   },
   'secure-accelerate': {
-    title: { vi: 'Bảo vệ & tăng tốc (Secure and accelerate)', en: 'Secure and accelerate' },
+    title: { vi: 'Bảo vệ và tăng tốc ứng dụng', en: 'Secure and accelerate' },
     headline: {
-      vi: 'Thêm Cloudflare vào app hoặc hạ tầng hiện có — bảo mật, performance, Zero Trust, media.',
+      vi: 'Thêm Cloudflare vào ứng dụng hoặc hạ tầng hiện có — bảo mật, performance, Zero Trust, media.',
       en: 'Add Cloudflare to existing apps or infrastructure — security, performance, Zero Trust, media.',
     },
   },
@@ -68,7 +68,7 @@ export const useCases: UseCase[] = [
     officialUrl: 'https://developers.cloudflare.com/use-cases/application-security/',
     title: { vi: 'Bảo vệ website với Cloudflare', en: 'Protect a website with Cloudflare' },
     problem: {
-      vi: 'Bạn có public website và muốn giảm downtime, chặn các tấn công phổ biến, cải thiện tốc độ tải trang và hiểu traffic tốt hơn.',
+      vi: 'Bạn có public website và muốn giảm thời gian gián đoạn, chặn các tấn công phổ biến, cải thiện tốc độ tải trang và hiểu lưu lượng tốt hơn.',
       en: 'You have a public website and want to reduce downtime, block common attacks, improve loading speed, and understand traffic.',
     },
     architecture: {
@@ -77,9 +77,9 @@ export const useCases: UseCase[] = [
     },
     steps: {
       vi: [
-        'Add domain vào Cloudflare',
+        'Add tên miền vào Cloudflare',
         'Review DNS records',
-        'Proxy đúng records',
+        'Proxy đúng bản ghi',
         'Set SSL/TLS mode đúng cách',
         'Enable basic security rules',
         'Review cache behavior',
@@ -98,24 +98,24 @@ export const useCases: UseCase[] = [
     commonMistakes: {
       vi: [
         {
-          title: 'Proxy hết mọi thứ mà không hiểu traffic',
-          detail: 'Chỉ proxy những record cần đi qua Cloudflare. Các record nội bộ/đặc thù có thể cần giữ “DNS only”.',
+          title: 'Proxy hết mọi thứ mà không hiểu lưu lượng',
+          detail: 'Chỉ proxy những bản ghi cần đi qua Cloudflare. Các bản ghi nội bộ/đặc thù có thể cần giữ “DNS only”.',
         },
         {
           title: 'Chọn sai SSL/TLS mode',
-          detail: 'Sai mode dễ gây redirect loop hoặc “invalid certificate”. Hãy hiểu mối quan hệ giữa Cloudflare và chứng chỉ ở origin.',
+          detail: 'Sai mode dễ gây redirect loop hoặc “invalid certificate”. Hãy hiểu mối quan hệ giữa Cloudflare và chứng chỉ ở máy chủ gốc.',
         },
         {
           title: 'Cache “mù” các trang dynamic',
-          detail: 'Không cache trang có user-specific content (login/cart). Bắt đầu với static assets và các trang thật sự cacheable.',
+          detail: 'Không cache trang có user-specific content (login/cart). Bắt đầu với tệp tĩnh và các trang thật sự cacheable.',
         },
         {
-          title: 'Không rate limit login/forms',
-          detail: 'Login, signup, OTP, search là path hay bị abuse. Thêm rate limiting theo path trước.',
+          title: 'Không giới hạn tần suất login/forms',
+          detail: 'Login, signup, OTP, search là đường dẫn hay bị abuse. Thêm giới hạn tần suất theo đường dẫn trước.',
         },
         {
-          title: 'Bỏ quên origin security',
-          detail: 'Cloudflare không thay thế hoàn toàn hardening ở origin. Chặn bypass, cập nhật dependencies, và kiểm soát admin endpoints.',
+          title: 'Bỏ quên máy chủ gốc security',
+          detail: 'Cloudflare không thay thế hoàn toàn hardening ở máy chủ gốc. Chặn bypass, cập nhật dependencies, và kiểm soát admin endpoints.',
         },
       ],
       en: [
@@ -150,7 +150,7 @@ export const useCases: UseCase[] = [
     officialUrl: 'https://developers.cloudflare.com/use-cases/apis/',
     title: { vi: 'Bảo vệ API với Cloudflare', en: 'Secure an API with Cloudflare' },
     problem: {
-      vi: 'API thường bị abuse bởi bots, scrapers, credential stuffing, excessive requests và broken clients.',
+      vi: 'API thường bị abuse bởi bots, scrapers, credential stuffing, excessive yêu cầu và broken clients.',
       en: 'APIs are often abused by bots, scrapers, credential stuffing, excessive requests, and broken clients.',
     },
     architecture: {
@@ -162,7 +162,7 @@ export const useCases: UseCase[] = [
         'API Shield: discovery endpoint, schema validation, sequence analytics',
         'WAF + managed rules cho pattern phổ biến',
         'Rate limiting theo endpoint (login, OTP, search, checkout)',
-        'Bot protection cho traffic automation xấu',
+        'Bot protection cho lưu lượng automation xấu',
         'mTLS/JWT validation cho client và auth endpoints',
         'Logging/analytics để thấy top paths & top clients',
       ],
@@ -185,9 +185,9 @@ export const useCases: UseCase[] = [
     slug: 'defend-ddos-attacks',
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/use-cases/application-security/ddos/',
-    title: { vi: 'Chống DDoS và giữ site online', en: 'Defend against DDoS and stay online' },
+    title: { vi: 'Giữ website hoạt động khi gặp DDoS', en: 'Defend against DDoS and stay online' },
     problem: {
-      vi: 'Website hoặc API bị flood traffic, dễ sập origin hoặc tốn chi phí bandwidth khi không có lớp bảo vệ L3/L7.',
+      vi: 'Website hoặc API bị flood lưu lượng, dễ sập máy chủ gốc hoặc tốn chi phí bandwidth khi không có lớp bảo vệ L3/L7.',
       en: 'Your website or API faces traffic floods, risking origin overload or bandwidth cost without L3/L7 protection.',
     },
     architecture: {
@@ -196,11 +196,11 @@ export const useCases: UseCase[] = [
     },
     bullets: {
       vi: [
-        'Bật proxy orange-cloud cho record public',
-        'DDoS protection tự động ở edge; theo dõi Security Events',
+        'Bật proxy orange-cloud cho bản ghi public',
+        'DDoS protection tự động tại điểm biên; theo dõi Security Events',
         'WAF managed rules + custom rules cho pattern lạ',
-        'Rate limiting khi attack nhắm path cụ thể',
-        'Origin chỉ nhận traffic đã lọc — chặn bypass IP trực tiếp',
+        'Rate limiting khi attack nhắm đường dẫn cụ thể',
+        'Origin chỉ nhận lưu lượng đã lọc — chặn bypass IP trực tiếp',
       ],
       en: [
         'Proxy public DNS records (orange cloud)',
@@ -222,7 +222,7 @@ export const useCases: UseCase[] = [
     officialUrl: 'https://developers.cloudflare.com/use-cases/performance/',
     title: { vi: 'Tăng tốc phân phối nội dung (CDN)', en: 'Accelerate content delivery' },
     problem: {
-      vi: 'Người dùng toàn cầu trải nghiệm chậm vì origin xa, cache chưa tối ưu và routing chưa thông minh.',
+      vi: 'Người dùng toàn cầu trải nghiệm chậm vì máy chủ gốc xa, cache chưa tối ưu và routing chưa thông minh.',
       en: 'Global users see slow experiences because the origin is far away, caching is not tuned, and routing is not optimized.',
     },
     architecture: {
@@ -231,10 +231,10 @@ export const useCases: UseCase[] = [
     },
     bullets: {
       vi: [
-        'Cache static và dynamic tại edge',
+        'Cache static và dynamic tại điểm biên',
         'Image optimization (WebP/AVIF, resize)',
         'Argo Smart Routing / HTTP/3 (tuỳ plan)',
-        'Load balancing giữa nhiều origin',
+        'Load balancing giữa nhiều máy chủ gốc',
         'Web Analytics / RUM để đo trải nghiệm thật',
       ],
       en: [
@@ -256,11 +256,11 @@ export const useCases: UseCase[] = [
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/zaraz/',
     title: {
-      vi: 'Tối ưu landing & marketing (tag, font, tốc độ)',
+      vi: 'Giúp trang giới thiệu tải nhanh hơn',
       en: 'Optimize marketing & landing pages (tags, fonts, speed)',
     },
     problem: {
-      vi: 'Landing và trang campaign chậm vì quá nhiều tag phía browser (GTM, Meta Pixel, TikTok…), font tải từ Google Fonts CDN, và team marketing không đo được LCP/INP thực tế sau khi chạy ads.',
+      vi: 'Landing và trang campaign chậm vì quá nhiều tag phía trình duyệt (GTM, Meta Pixel, TikTok…), font tải từ Google Fonts CDN, và team marketing không đo được LCP/INP thực tế sau khi chạy ads.',
       en: 'Landing and campaign pages feel slow because too many browser tags (GTM, Meta Pixel, TikTok…), fonts load from Google Fonts CDN, and marketing cannot see real LCP/INP after ads go live.',
     },
     architecture: {
@@ -269,10 +269,10 @@ export const useCases: UseCase[] = [
     },
     steps: {
       vi: [
-        'Xác nhận domain đã proxy (orange cloud) — không proxy thì Speed/Zaraz/Fonts không áp dụng',
-        'Speed > Optimization: bật Brotli và Early Hints; Auto Minify chỉ sau khi test staging',
+        'Xác nhận tên miền đã proxy (orange cloud) — không proxy thì Speed/Zaraz/Fonts không áp dụng',
+        'Speed > Optimization: bật Brotli và Early Hints; Auto Minify chỉ sau khi test môi trường thử nghiệm',
         'Bật Cloudflare Fonts để phục vụ font qua edge thay third-party font CDN',
-        'Tag Administration / Zaraz: thêm tool (GA, Meta…) và dần tắt script GTM/pixel trên HTML',
+        'Tag Administration / Zaraz: thêm công cụ (GA, Meta…) và dần tắt script GTM/pixel trên HTML',
         'Bật Web Analytics hoặc Speed Observatory — so sánh LCP/INP trước và sau campaign',
       ],
       en: [
@@ -285,9 +285,9 @@ export const useCases: UseCase[] = [
     },
     bullets: {
       vi: [
-        'Zaraz = tag manager phía edge/server: giữ tracking & ads, giảm JS nặng trên browser',
-        'Cloudflare Fonts: privacy + ít kết nối phụ + cache font tại PoP gần user',
-        'Speed (Brotli, Early Hints, HTTP/3): tối ưu delivery từ dashboard, không cần sửa code app',
+        'Zaraz = tag manager phía edge/server: giữ tracking & ads, giảm JS nặng trên trình duyệt',
+        'Cloudflare Fonts: privacy + ít kết nối phụ + cache font tại PoP gần người dùng',
+        'Speed (Brotli, Early Hints, HTTP/3): tối ưu delivery từ dashboard, không cần sửa code ứng dụng',
         'Web Analytics / RUM: chứng minh cải thiện Core Web Vitals cho stakeholder',
         'Song song CDN/cache static (xem tình huống tăng tốc CDN) khi asset nặng',
       ],
@@ -303,11 +303,11 @@ export const useCases: UseCase[] = [
       vi: [
         {
           title: 'Nhồi hết pixel/GTM phía client rồi mới nghĩ tới tốc độ',
-          detail: 'Mỗi tag thêm JS và request. Ưu tiên Zaraz (hoặc giảm số tool) trước khi tối ưu ảnh/hero.',
+          detail: 'Mỗi tag thêm JS và yêu cầu. Ưu tiên Zaraz (hoặc giảm số công cụ) trước khi tối ưu ảnh/hero.',
         },
         {
-          title: 'Bật Auto Minify hoặc Rocket Loader không test staging',
-          detail: 'Có thể làm gãy tracking hoặc layout. Bật từng bước trên staging/preview, rồi mới production.',
+          title: 'Bật Auto Minify hoặc Rocket Loader không test môi trường thử nghiệm',
+          detail: 'Có thể làm gãy tracking hoặc layout. Bật từng bước trên staging/preview, rồi mới môi trường chính thức.',
         },
         {
           title: 'Quên consent / privacy khi migrate tag',
@@ -315,7 +315,7 @@ export const useCases: UseCase[] = [
         },
         {
           title: 'Chỉ nhìn Lighthouse lab, bỏ RUM sau campaign',
-          detail: 'Lab khác traffic thật. Dùng Web Analytics hoặc Speed Observatory khi ads đang chạy để thấy LCP/INP thực tế.',
+          detail: 'Lab khác lưu lượng thực tế. Dùng Web Analytics hoặc Speed Observatory khi ads đang chạy để thấy LCP/INP thực tế.',
         },
       ],
       en: [
@@ -347,9 +347,9 @@ export const useCases: UseCase[] = [
     slug: 'ecommerce-security-performance',
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/use-cases/e-commerce/',
-    title: { vi: 'E-commerce: bảo mật & performance', en: 'E-commerce security and performance' },
+    title: { vi: 'Bảo vệ và tăng tốc cửa hàng trực tuyến', en: 'E-commerce security and performance' },
     problem: {
-      vi: 'Cửa hàng online cần checkout nhanh, chống bot/card testing và bảo vệ form nhạy cảm trong mùa cao điểm.',
+      vi: 'Cửa hàng online cần checkout nhanh, chống bot/card testing và bảo vệ biểu mẫu nhạy cảm trong mùa cao điểm.',
       en: 'Online stores need fast checkout, protection from bots/card testing, and secure forms during peak traffic.',
     },
     architecture: {
@@ -359,8 +359,8 @@ export const useCases: UseCase[] = [
     bullets: {
       vi: [
         'Cache catalog & static assets; bypass cache cho cart/checkout',
-        'WAF + rate limit trên login/payment paths',
-        'Bot Management / Turnstile cho form nhạy cảm',
+        'WAF + giới hạn tần suất trên login/payment paths',
+        'Bot Management / Turnstile cho biểu mẫu nhạy cảm',
         'SSL/TLS full strict; PCI-aware origin config',
         'Load balancing khi scale campaign',
       ],
@@ -382,7 +382,7 @@ export const useCases: UseCase[] = [
     slug: 'media-streaming-delivery',
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/use-cases/media-streaming/',
-    title: { vi: 'Stream video & media tại scale', en: 'Deliver images and stream video at scale' },
+    title: { vi: 'Phân phối ảnh và video cho nhiều người xem', en: 'Deliver images and stream video at scale' },
     problem: {
       vi: 'Bạn cần phân phối video, ảnh hoặc rich media toàn cầu với encode, tối ưu và chi phí egress hợp lý.',
       en: 'You need to deliver video, images, or rich media globally with encoding, optimization, and sensible egress cost.',
@@ -397,7 +397,7 @@ export const useCases: UseCase[] = [
         'Images / Image Resizing cho thumbnail & poster',
         'R2 cho lưu trữ asset (tuỳ kiến trúc)',
         'Cache rules cho segment & manifest',
-        'Bảo vệ origin và signed URLs khi cần',
+        'Bảo vệ máy chủ gốc và signed URLs khi cần',
       ],
       en: [
         'Cloudflare Stream for on-demand / live video',
@@ -417,9 +417,9 @@ export const useCases: UseCase[] = [
     slug: 'build-serverless-app',
     hubCategory: 'build-new',
     officialUrl: 'https://developers.cloudflare.com/use-cases/web-apps/',
-    title: { vi: 'Build serverless app trên Cloudflare', en: 'Build a serverless app on Cloudflare' },
+    title: { vi: 'Xây ứng dụng không cần quản lý máy chủ', en: 'Build a serverless app on Cloudflare' },
     problem: {
-      vi: 'Bạn muốn deploy app nhanh mà không cần quản lý server.',
+      vi: 'Bạn muốn triển khai ứng dụng nhanh mà không cần quản lý server.',
       en: 'You want to deploy an app quickly without managing servers.',
     },
     architecture: {
@@ -450,12 +450,12 @@ export const useCases: UseCase[] = [
     commonMistakes: {
       vi: [
         {
-          title: 'Deploy production trước khi test preview URL',
-          detail: 'Mỗi PR có preview Pages — dùng để QA trước khi merge vào branch production.',
+          title: 'Deploy môi trường chính thức trước khi test preview URL',
+          detail: 'Mỗi PR có preview Pages — dùng để QA trước khi merge vào branch môi trường chính thức.',
         },
         {
-          title: 'Binding D1/KV/R2 thiếu trên production env',
-          detail: 'Binding có thể khác giữa preview và production trong Pages settings. Kiểm tra cả hai environment.',
+          title: 'Binding D1/KV/R2 thiếu trên hệ thống đang chạy env',
+          detail: 'Binding có thể khác giữa preview và môi trường chính thức trong Pages settings. Kiểm tra cả hai environment.',
         },
         {
           title: 'Worker chạy logic nặng không phù hợp isolate',
@@ -483,9 +483,9 @@ export const useCases: UseCase[] = [
     slug: 'deploy-static-site',
     hubCategory: 'build-new',
     officialUrl: 'https://developers.cloudflare.com/use-cases/web-apps/deploy-frontend/',
-    title: { vi: 'Deploy static site với Pages', en: 'Deploy a static site with Pages' },
+    title: { vi: 'Đưa website tĩnh lên Pages', en: 'Deploy a static site with Pages' },
     problem: {
-      vi: 'Bạn có frontend tĩnh (marketing site, docs, landing) và muốn deploy nhanh, HTTPS, preview PR mà không quản lý server.',
+      vi: 'Bạn có frontend tĩnh (marketing website, tài liệu, landing) và muốn triển khai nhanh, HTTPS, preview PR mà không quản lý server.',
       en: 'You have a static frontend (marketing, docs, landing) and want fast deploy, HTTPS, and PR previews without servers.',
     },
     architecture: {
@@ -498,7 +498,7 @@ export const useCases: UseCase[] = [
         'Chọn framework preset và output directory (Astro: dist)',
         'Deploy production branch',
         'Dùng preview URL cho mỗi PR',
-        'Tùy chọn: custom domain + Web Analytics',
+        'Tùy chọn: tên miền riêng + Web Analytics',
       ],
       en: [
         'Connect a Git repo (GitHub/GitLab)',
@@ -518,22 +518,22 @@ export const useCases: UseCase[] = [
     slug: 'build-ai-applications',
     hubCategory: 'build-new',
     officialUrl: 'https://developers.cloudflare.com/use-cases/ai/',
-    title: { vi: 'Build ứng dụng AI trên Cloudflare', en: 'Build AI applications on Cloudflare' },
+    title: { vi: 'Thêm trợ lý AI vào ứng dụng', en: 'Build AI applications on Cloudflare' },
     problem: {
-      vi: 'Bạn muốn thêm inference, RAG hoặc gateway tới nhiều model mà không tự vận hành GPU cluster.',
+      vi: 'Bạn muốn trợ lý trả lời theo tài liệu nội bộ và dẫn lại nguồn. Tài liệu nào người hỏi được phép xem, và ai kiểm tra trước khi trợ lý thực hiện một thao tác?',
       en: 'You want inference, RAG, or multi-model gateways without operating your own GPU clusters.',
     },
     architecture: {
-      vi: 'User → Worker/Pages → AI Gateway / Workers AI → Vectorize + R2/KV',
+      vi: 'Worker xác minh người hỏi, tìm tài liệu họ được phép đọc rồi gửi phần liên quan cho mô hình.',
       en: 'User → Worker/Pages → AI Gateway / Workers AI → Vectorize + R2/KV',
     },
     bullets: {
       vi: [
-        'Workers AI cho inference tại edge',
-        'AI Gateway: routing, cache, observability tới LLM providers',
-        'Vectorize cho RAG embeddings',
-        'Durable Objects cho session/stateful chat',
-        'R2/KV cho documents & config',
+        'Chạy mô hình bằng Workers AI.',
+        'Dùng AI Gateway để theo dõi thời gian chờ và lỗi khi gọi mô hình.',
+        'Tìm đoạn liên quan bằng Vectorize và giới hạn kết quả theo quyền đọc.',
+        'Dùng Durable Objects để giữ riêng từng cuộc trò chuyện.',
+        'Lưu tài liệu gốc trong R2 và cấu hình ít thay đổi trong KV.',
       ],
       en: [
         'Workers AI for edge inference',
@@ -553,9 +553,9 @@ export const useCases: UseCase[] = [
     slug: 'build-saas-platform',
     hubCategory: 'build-new',
     officialUrl: 'https://developers.cloudflare.com/use-cases/saas/',
-    title: { vi: 'Build nền tảng SaaS multi-tenant', en: 'Build a multi-tenant SaaS platform' },
+    title: { vi: 'Tách dữ liệu khách hàng trên cùng ứng dụng SaaS', en: 'Build a multi-tenant SaaS platform' },
     problem: {
-      vi: 'SaaS cần custom domain cho khách hàng, SSL tự động, compute/storage tách tenant và quan sát usage.',
+      vi: 'Mỗi khách hàng cần tên miền và chứng chỉ riêng. Bạn muốn biết họ dùng bao nhiêu tài nguyên và bảo đảm họ chỉ đọc được dữ liệu của mình.',
       en: 'SaaS needs customer custom domains, automatic SSL, isolated tenant compute/storage, and usage visibility.',
     },
     architecture: {
@@ -589,9 +589,9 @@ export const useCases: UseCase[] = [
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/cloudflare-one/',
     title: { vi: 'Quản trị AI doanh nghiệp', en: 'Govern enterprise AI adoption' },
-    problem: { vi: 'Team dùng nhiều AI SaaS và LLM provider nhưng thiếu visibility, data controls và policy nhất quán cho user, prompt, tool và public AI app.', en: 'Teams use many AI SaaS tools and LLM providers but lack visibility, data controls, and consistent policy for users, prompts, tools, and public AI apps.' },
-    architecture: { vi: 'User/device → WARP + SWG → CASB/DLP → sanctioned AI (Access/RBI) → AI Gateway hoặc AI app (WAF + Bots)', en: 'User/device → WARP + SWG → CASB/DLP → sanctioned AI (Access/RBI) → AI Gateway or AI app (WAF + Bots)' },
-    bullets: { vi: ['CASB inventory Shadow AI và SaaS posture', 'SWG allow/block/steer AI destinations theo policy', 'RBI giảm rủi ro upload file vào AI web app', 'AI Gateway cho routing, guardrails và audit của app-owned AI', 'WAF/Firewall for AI, rate limiting và Bot controls cho public endpoint'], en: ['CASB inventories Shadow AI and SaaS posture', 'SWG allows, blocks, or steers AI destinations by policy', 'RBI reduces file-upload risk in AI web apps', 'AI Gateway provides routing, guardrails, and audit for app-owned AI', 'WAF/Firewall for AI, rate limiting, and bot controls protect public endpoints'] },
+    problem: { vi: 'Nhân viên dùng công cụ AI trên web, còn ứng dụng của công ty gọi mô hình qua API. Làm sao biết ở mỗi nơi dữ liệu nào có thể rời khỏi công ty?', en: 'Teams use many AI SaaS tools and LLM providers but lack visibility, data controls, and consistent policy for users, prompts, tools, and public AI apps.' },
+    architecture: { vi: 'Với nhân viên, kiểm tra thiết bị và dịch vụ họ truy cập. Với ứng dụng, kiểm tra người gọi, quyền của công cụ và dữ liệu gửi đến mô hình.', en: 'User/device → WARP + SWG → CASB/DLP → sanctioned AI (Access/RBI) → AI Gateway or AI app (WAF + Bots)' },
+    bullets: { vi: ['Xem dịch vụ AI trong nhật ký Gateway và rà quyền chia sẻ của ứng dụng đã kết nối CASB.', 'Dùng Gateway để cho phép hoặc chặn truy cập theo nhóm người dùng.', 'Giới hạn tải tệp trong phiên duyệt web cách ly.', 'Dùng AI Gateway để theo dõi lượt gọi mô hình từ ứng dụng của công ty.', 'Kiểm tra yêu cầu bằng WAF và giới hạn tần suất gọi API công khai.'], en: ['CASB inventories Shadow AI and SaaS posture', 'SWG allows, blocks, or steers AI destinations by policy', 'RBI reduces file-upload risk in AI web apps', 'AI Gateway provides routing, guardrails, and audit for app-owned AI', 'WAF/Firewall for AI, rate limiting, and bot controls protect public endpoints'] },
     relatedTrack: 'ai-security-adoption',
     nextCta: { href: '/tracks/ai-security-adoption/asa-1-l1', label: { vi: 'Bắt đầu AI Security & Adoption', en: 'Start AI Security & Adoption' } },
   },
@@ -609,7 +609,7 @@ export const useCases: UseCase[] = [
       en: 'User + device + identity → Cloudflare Zero Trust policy → Private application',
     },
     steps: {
-      vi: ['Liệt kê internal apps', 'Xác định user groups', 'Kết nối identity provider', 'Define access policies', 'Test với một low-risk app', 'Monitor access logs', 'Mở rộng dần'],
+      vi: ['Liệt kê internal ứng dụng', 'Xác định người dùng groups', 'Kết nối danh tính nhà cung cấp', 'Define access policies', 'Test với một low-risk ứng dụng', 'Monitor access logs', 'Mở rộng dần'],
       en: ['List internal apps', 'Identify user groups', 'Connect identity provider', 'Define access policies', 'Test with one low-risk app', 'Monitor access logs', 'Expand gradually'],
     },
     relatedTrack: 'cloudflare-one',
@@ -617,15 +617,15 @@ export const useCases: UseCase[] = [
       vi: [
         {
           title: 'Coi Zero Trust là “VPN mới” với full network access',
-          detail: 'ZTNA cấp quyền theo app, không phải subnet. User không nên thấy toàn bộ mạng nội bộ sau khi login.',
+          detail: 'ZTNA cấp quyền theo ứng dụng, không phải subnet. User không nên thấy toàn bộ mạng nội bộ sau khi đăng nhập.',
         },
         {
           title: 'Không log và audit Access sessions',
-          detail: 'Thiếu log khiến không điều tra được sự cố. Bật logging và review định kỳ ai vào app nào.',
+          detail: 'Thiếu log khiến không điều tra được sự cố. Bật logging và review định kỳ ai vào ứng dụng nào.',
         },
         {
           title: 'Policy không có owner và ngày review',
-          detail: 'Policy cũ tích tụ quyền thừa. Mỗi app policy cần owner và lịch review hàng quý.',
+          detail: 'Policy cũ tích tụ quyền thừa. Mỗi ứng dụng chính sách cần owner và lịch review hàng quý.',
         },
       ],
       en: [
@@ -660,7 +660,7 @@ export const useCases: UseCase[] = [
     },
     bullets: {
       vi: [
-        'ZTNA / Access cho app nội bộ & SaaS',
+        'ZTNA / Access cho ứng dụng nội bộ & SaaS',
         'Secure Web Gateway + DNS filtering',
         'CASB + DLP cho data exfiltration',
         'Email security chống phishing',
@@ -685,11 +685,11 @@ export const useCases: UseCase[] = [
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/use-cases/company-security/internet-access/',
     title: {
-      vi: 'Kết nối user an toàn (remote & hybrid)',
+      vi: 'Truy cập ứng dụng từ nhà và văn phòng',
       en: 'Secure user connections (remote & hybrid)',
     },
     problem: {
-      vi: 'Users làm việc từ nhiều network, dùng SaaS tools, truy cập internal apps và duyệt Internet ngoài office perimeter.',
+      vi: 'Users làm việc từ nhiều network, dùng SaaS công cụ, truy cập internal ứng dụng và duyệt Internet ngoài office perimeter.',
       en: 'Users work from many networks, use SaaS tools, access internal apps, and browse the Internet outside the office perimeter.',
     },
     architecture: {
@@ -698,8 +698,8 @@ export const useCases: UseCase[] = [
     },
     bullets: {
       vi: [
-        'Secure Web Gateway: kiểm soát web traffic theo policy',
-        'DNS filtering: chặn domain độc hại sớm',
+        'Secure Web Gateway: kiểm soát web lưu lượng theo chính sách',
+        'DNS filtering: chặn tên miền độc hại sớm',
         'CASB: kiểm soát rủi ro SaaS',
         'DLP: giảm rò rỉ dữ liệu',
         'ZTNA: access private apps theo identity/device context',
@@ -718,15 +718,15 @@ export const useCases: UseCase[] = [
     commonMistakes: {
       vi: [
         {
-          title: 'Chỉ bật SWG mà không có ZTNA cho app nội bộ',
-          detail: 'Remote user vẫn cần VPN nếu app private chưa publish qua Access. Kết hợp SWG + ZTNA theo use case.',
+          title: 'Chỉ bật SWG mà không có ZTNA cho ứng dụng nội bộ',
+          detail: 'Remote người dùng vẫn cần VPN nếu ứng dụng private chưa publish qua Access. Kết hợp SWG + ZTNA theo tình huống.',
         },
         {
-          title: 'Block quá aggressive gây false positive',
-          detail: 'DNS/HTTP policy chặn domain hợp pháp (CDN, update server) làm user không làm việc được. Pilot log-only trước.',
+          title: 'Block quá aggressive gây trường hợp chặn nhầm',
+          detail: 'DNS/HTTP chính sách chặn tên miền hợp pháp (CDN, update server) làm người dùng không làm việc được. Pilot log-only trước.',
         },
         {
-          title: 'Bỏ qua email security trong remote work',
+          title: 'Bỏ qua email security trong làm việc từ xa',
           detail: 'Phishing qua email vẫn là vector chính. Gateway email hoặc Area 1 bổ sung cho SWG browsing.',
         },
       ],
@@ -753,7 +753,7 @@ export const useCases: UseCase[] = [
     officialUrl: 'https://developers.cloudflare.com/use-cases/company-security/employee-access/',
     title: { vi: 'Truy cập SaaS an toàn với Access', en: 'Secure SaaS access with Access' },
     problem: {
-      vi: 'Team dùng Salesforce, Google Workspace, internal tools — cần SSO, policy theo group và không mở toàn bộ mạng như VPN.',
+      vi: 'Team dùng Salesforce, Google Workspace, internal công cụ — cần SSO, chính sách theo group và không mở toàn bộ mạng như VPN.',
       en: 'Teams use Salesforce, Google Workspace, internal tools — you need SSO, group policies, not full-network VPN access.',
     },
     architecture: {
@@ -762,11 +762,11 @@ export const useCases: UseCase[] = [
     },
     bullets: {
       vi: [
-        'Kết nối identity provider (Google, Azure AD, Okta…)',
-        'Tạo Access application cho từng SaaS hoặc hostname',
-        'Policy: allow theo group, device posture (tuỳ plan)',
-        'Không cần VPN cho từng app SaaS',
-        'Audit log ai truy cập app nào',
+        'Kết nối danh tính nhà cung cấp (Google, Azure AD, Okta…)',
+        'Tạo Access ứng dụng cho từng SaaS hoặc tên máy',
+        'Policy: allow theo group, tình trạng thiết bị (tuỳ plan)',
+        'Không cần VPN cho từng ứng dụng SaaS',
+        'Audit log ai truy cập ứng dụng nào',
       ],
       en: [
         'Connect identity provider (Google, Azure AD, Okta…)',
@@ -786,10 +786,10 @@ export const useCases: UseCase[] = [
     slug: 'operate-cloudflare-workloads',
     hubCategory: 'secure-accelerate',
     officialUrl: 'https://developers.cloudflare.com/fundamentals/reference/',
-    title: { vi: 'Vận hành workload Cloudflare', en: 'Operate Cloudflare workloads' },
-    problem: { vi: 'Team cần phát hiện sự cố nhanh, release an toàn, giữ service available và tối ưu performance/cost khi workload tăng.', en: 'Teams need to detect incidents quickly, release safely, keep services available, and optimize performance/cost as workloads grow.' },
+    title: { vi: 'Vận hành tác vụ Cloudflare', en: 'Operate Cloudflare workloads' },
+    problem: { vi: 'Team cần phát hiện sự cố nhanh, bản phát hành an toàn, giữ service available và tối ưu performance/cost khi tác vụ tăng.', en: 'Teams need to detect incidents quickly, release safely, keep services available, and optimize performance/cost as workloads grow.' },
     architecture: { vi: 'Signals (analytics, logs, Security Events) → triage/runbook → safe change/rollback → verify → operational review', en: 'Signals (analytics, logs, Security Events) → triage/runbook → safe change/rollback → verify → operational review' },
-    steps: { vi: ['Thiết lập baseline traffic, error, latency và security signals', 'Viết runbook cho outage, attack và bad release', 'Dùng preview + production verification + rollback criteria', 'Review status, incidents, performance và cost định kỳ'], en: ['Establish traffic, error, latency, and security baselines', 'Write runbooks for outages, attacks, and bad releases', 'Use preview + production verification + rollback criteria', 'Review status, incidents, performance, and cost regularly'] },
+    steps: { vi: ['Thiết lập baseline lưu lượng, lỗi, độ trễ và security signals', 'Viết quy trình xử lý cho outage, attack và bad bản phát hành', 'Dùng preview + môi trường chính thức verification + khôi phục cấu hình cũ criteria', 'Review status, incidents, performance và cost định kỳ'], en: ['Establish traffic, error, latency, and security baselines', 'Write runbooks for outages, attacks, and bad releases', 'Use preview + production verification + rollback criteria', 'Review status, incidents, performance, and cost regularly'] },
     relatedTrack: 'operational-excellence',
     nextCta: { href: '/tracks/operational-excellence/oe-1-l1', label: { vi: 'Bắt đầu Operational Excellence', en: 'Start Operational Excellence' } },
   },
@@ -804,7 +804,7 @@ export const useCaseTrackLabels: Record<
   'application-services': {
     title: { vi: 'Application Services', en: 'Application Services' },
     headline: {
-      vi: 'Website, API public, CDN, WAF, SSL/TLS và performance.',
+      vi: 'Website, API công khai, CDN, WAF, SSL/TLS và performance.',
       en: 'Websites, public APIs, CDN, WAF, SSL/TLS, and performance.',
     },
     trackHref: '/tracks/application-services',
@@ -812,7 +812,7 @@ export const useCaseTrackLabels: Record<
   'developer-platform': {
     title: { vi: 'Developer Platform', en: 'Developer Platform' },
     headline: {
-      vi: 'Pages, Workers, D1, KV, R2, Turnstile và deploy serverless.',
+      vi: 'Pages, Workers, D1, KV, R2, Turnstile và triển khai serverless.',
       en: 'Pages, Workers, D1, KV, R2, Turnstile, and serverless deploy.',
     },
     trackHref: '/tracks/developer-platform',
@@ -827,12 +827,12 @@ export const useCaseTrackLabels: Record<
   },
   'ai-security-adoption': {
     title: { vi: 'AI Security & Adoption', en: 'AI Security & Adoption' },
-    headline: { vi: 'Quản trị Shadow AI và bảo vệ AI application theo nhiều lớp.', en: 'Govern Shadow AI and protect AI applications in layers.' },
+    headline: { vi: 'Tìm công cụ AI đang được dùng, bảo vệ dữ liệu và xây trợ lý có giới hạn quyền.', en: 'Govern Shadow AI and protect AI applications in layers.' },
     trackHref: '/tracks/ai-security-adoption',
   },
   'operational-excellence': {
     title: { vi: 'Operational Excellence', en: 'Operational Excellence' },
-    headline: { vi: 'Vận hành workload Cloudflare an toàn, ổn định và hiệu quả.', en: 'Operate Cloudflare workloads safely, reliably, and efficiently.' },
+    headline: { vi: 'Vận hành tác vụ Cloudflare an toàn, ổn định và hiệu quả.', en: 'Operate Cloudflare workloads safely, reliably, and efficiently.' },
     trackHref: '/tracks/operational-excellence',
   },
 };

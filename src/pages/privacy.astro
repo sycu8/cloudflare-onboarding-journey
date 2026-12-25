@@ -5,14 +5,14 @@ import LangText from '../components/ui/LangText.astro';
 ---
 
 <BaseLayout
-  title={{ vi: 'Privacy', en: 'Privacy', km: 'Privacy' }}
+  title={{ vi: 'Quyền riêng tư', en: 'Privacy', km: 'Privacy' }}
   description={{ vi: 'Thông tin thu thập và cách sử dụng dữ liệu trên Cloudflare Starter Hub.', en: 'What we collect and how data is used on Cloudflare Starter Hub.', km: 'What we collect and how data is used on Cloudflare Starter Hub.' }}
   canonicalPath="/privacy"
 >
-  <Breadcrumbs items={[{ href: '/privacy', label: { vi: 'Privacy', en: 'Privacy' , km: 'Privacy' } }]} />
+  <Breadcrumbs items={[{ href: '/privacy', label: { vi: 'Quyền riêng tư', en: 'Privacy' , km: 'Privacy' } }]} />
 
   <header class="mb-6">
-    <LangText as="h1" class="text-2xl font-semibold" text={{ vi: 'Privacy', en: 'Privacy', km: 'Privacy' }} />
+    <LangText as="h1" class="text-2xl font-semibold" text={{ vi: 'Quyền riêng tư', en: 'Privacy', km: 'Privacy' }} />
   </header>
 
   <div class="card prose-learn space-y-4 text-sm">
@@ -24,17 +24,17 @@ import LangText from '../components/ui/LangText.astro';
       </h2>
       <ul class="mt-2 list-disc space-y-2 pl-5">
         <li>
-          <span class="lang-vi">Workshop signup: tên, email, công ty, vai trò, mối quan tâm, câu hỏi.</span>
+          <span class="lang-vi">Khi đăng ký buổi hướng dẫn, bạn cung cấp tên, email, công ty, vai trò, nội dung quan tâm và câu hỏi.</span>
           <span class="lang-en">Workshop signup: name, email, company, role, interest, question.</span>
           <span class="lang-km">Workshop signup: name, email, company, role, interest, question.</span>
         </li>
         <li>
-          <span class="lang-vi">Quiz analytics: điểm, quiz id, lộ trình gợi ý (ẩn danh).</span>
+          <span class="lang-vi">Thống kê ẩn danh của bài kiểm tra đầu vào gồm điểm, mã bài và lộ trình gợi ý.</span>
           <span class="lang-en">Quiz analytics: score, quiz id, suggested path (anonymous).</span>
           <span class="lang-km">Quiz analytics: score, quiz id, suggested path (anonymous).</span>
         </li>
         <li>
-          <span class="lang-vi">Feedback: tin nhắn và trang bạn gửi từ.</span>
+          <span class="lang-vi">Khi bạn góp ý, hệ thống nhận nội dung và địa chỉ trang bạn đang xem.</span>
           <span class="lang-en">Feedback: message and page path.</span>
           <span class="lang-km">Feedback: message and page path.</span>
         </li>
@@ -43,7 +43,7 @@ import LangText from '../components/ui/LangText.astro';
     <section>
       <h2 class="font-semibold">localStorage</h2>
       <p class="mt-2">
-        <span class="lang-vi">Checklist, quiz, ngôn ngữ và theme được lưu trên trình duyệt — không gửi lên server trừ khi bạn submit form/quiz.</span>
+        <span class="lang-vi">Trình duyệt lưu lựa chọn ngôn ngữ, giao diện và các mục bạn đã hoàn thành. Riêng sáu chương về tòa soạn, câu trả lời và tiến độ chỉ lưu trên trình duyệt này. Xóa dữ liệu trang web cũng sẽ xóa tiến độ.</span>
         <span class="lang-en">Checklist, quiz, language, and theme are stored in your browser — not sent to the server unless you submit a form/quiz.</span>
         <span class="lang-km">Checklist, quiz, language, and theme are stored in your browser — not sent to the server unless you submit a form/quiz.</span>
       </p>
@@ -55,7 +55,7 @@ import LangText from '../components/ui/LangText.astro';
         <span class="lang-km">No raw IP storage</span>
       </h2>
       <p class="mt-2">
-        <span class="lang-vi">Server có thể hash IP/user-agent để rate limiting, không lưu địa chỉ IP trực tiếp.</span>
+        <span class="lang-vi">Máy chủ có thể tạo mã băm từ IP và thông tin trình duyệt để giới hạn tần suất gửi yêu cầu. Hệ thống không lưu địa chỉ IP gốc.</span>
         <span class="lang-en">The server may hash IP/user-agent for rate limiting; raw IPs are not stored.</span>
         <span class="lang-km">The server may hash IP/user-agent for rate limiting; raw IPs are not stored.</span>
       </p>

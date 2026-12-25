@@ -11,15 +11,15 @@ export const postZarazThirdPartyScriptGonHon: BlogPost = {
   level: 'entry',
   readingMinutes: 4,
   title: {
-    vi: 'Thêm công cụ bên thứ ba qua Dashboard',
+    vi: 'Đo ảnh hưởng của mã bên thứ ba với Zaraz',
     en: 'Adding third‑party tools via the Dashboard',
   },
   description: {
-    vi: 'Bạn có thể thêm công cụ mới trực tiếp trong Cloudflare dashboard. Vào trang Tag Setup, chọn “Add new tool”, chọn công cụ từ catalog và cấu hình các thiết lập cần thiết.',
+    vi: 'Đo số yêu cầu và thời gian trình duyệt bận xử lý trước khi thay đổi. Sau khi chuyển công cụ phù hợp sang Zaraz, hãy kiểm tra cả tốc độ lẫn số sự kiện ghi nhận.',
     en: 'You can add a new tool directly in the Cloudflare dashboard. Go to the Tag Setup page, click “Add new tool”, pick a tool from the catalog and configure the required settings.',
   },
   excerpt: {
-    vi: 'Zaraz cho phép bạn thêm công cụ bên thứ ba qua dashboard, dùng sự kiện, trigger và action để tải script chỉ khi cần.',
+    vi: 'Trang tải chậm sau khi nhóm thêm công cụ đo lượt truy cập.',
     en: 'Zaraz lets you add third‑party tools via the dashboard, using events, triggers and actions to load scripts only when needed.',
   },
   keywords: {
@@ -34,7 +34,7 @@ export const postZarazThirdPartyScriptGonHon: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Bạn có thể thêm công cụ mới trực tiếp trong Cloudflare dashboard. Vào trang Tag Setup, chọn “Add new tool”, chọn công cụ từ catalog và cấu hình các thiết lập cần thiết.',
+          vi: 'Trang tải chậm sau khi nhóm thêm công cụ đo lượt truy cập. Đo số yêu cầu và thời gian trình duyệt bận xử lý trước khi thay đổi. Sau khi chuyển công cụ phù hợp sang Zaraz, hãy kiểm tra cả tốc độ lẫn số sự kiện ghi nhận.',
           en: 'You can add a new tool directly in the Cloudflare dashboard. Go to the Tag Setup page, click “Add new tool”, pick a tool from the catalog and configure the required settings.',
         },
         {
@@ -139,7 +139,7 @@ export const postZarazThirdPartyScriptGonHon: BlogPost = {
         en: 'How does Zaraz handle user consent?',
       },
       answer: {
-        vi: 'Zaraz cung cấp Consent Manager tích hợp, cho phép bật IAB TCF và truy cập trạng thái consent qua thuộc tính system.consent trong context.',
+        vi: 'Zaraz cung cấp Consent Manager tích hợp, cho phép bật IAB TCF và truy cập trạng thái consent qua thuộc tính system.consent trong ngữ cảnh.',
         en: 'Zaraz includes a built‑in Consent Manager that lets you enable IAB TCF compliance and read consent status via the system.consent property in the Zaraz Context.',
       },
       location: 'faq2.q',

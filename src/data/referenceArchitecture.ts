@@ -81,7 +81,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'cdn',
     title: { vi: 'Kiến trúc tham chiếu CDN', en: 'CDN Reference Architecture' },
     summary: {
-      vi: 'Thách thức web app truyền thống, cách CDN Cloudflare giải quyết, và thiết kế kiến trúc CDN.',
+      vi: 'Thách thức ứng dụng web truyền thống, cách CDN Cloudflare giải quyết, và thiết kế kiến trúc CDN.',
       en: 'Traditional web app challenges, how Cloudflare CDN solves them, and CDN architecture design.',
     },
     docType: 'reference-architecture',
@@ -94,7 +94,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'load-balancing',
     title: { vi: 'Kiến trúc tham chiếu Load Balancing', en: 'Load Balancing Reference Architecture' },
     summary: {
-      vi: 'Global và local traffic management — cho team vận hành web, hosting và network.',
+      vi: 'Global và local lưu lượng management — cho nhóm vận hành web, hosting và network.',
       en: 'Global and local traffic management — for web, hosting, and network teams.',
     },
     docType: 'reference-architecture',
@@ -141,9 +141,9 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
   },
   {
     slug: 'ztna-policies',
-    title: { vi: 'Thiết kế policy truy cập ZTNA', en: 'Designing ZTNA access policies' },
+    title: { vi: 'Thiết kế chính sách truy cập ZTNA', en: 'Designing ZTNA access policies' },
     summary: {
-      vi: 'Best practices xây policy Cloudflare Access / ZTNA hiệu quả.',
+      vi: 'Best practices xây chính sách Cloudflare Access / ZTNA hiệu quả.',
       en: 'Best practices for effective Cloudflare Access / ZTNA policies.',
     },
     docType: 'design-guide',
@@ -179,7 +179,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'waf-deployment',
     title: { vi: 'Triển khai WAF thống nhất', en: 'Streamlined WAF deployment' },
     summary: {
-      vi: 'Triển khai WAF thống nhất trên nhiều zone và application.',
+      vi: 'Triển khai WAF thống nhất trên nhiều zone và ứng dụng.',
       en: 'Deploy WAF consistently across zones and applications.',
     },
     docType: 'design-guide',
@@ -192,7 +192,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'fullstack-workers',
     title: { vi: 'Ứng dụng fullstack trên Workers', en: 'Fullstack applications on Workers' },
     summary: {
-      vi: 'Ví dụ kiến trúc fullstack thực tế — Workers, storage, compute phối hợp.',
+      vi: 'Ví dụ kiến trúc fullstack thực tế — Workers, lưu trữ, compute phối hợp.',
       en: 'A practical fullstack architecture — Workers, storage, and compute together.',
     },
     docType: 'diagram',
@@ -205,7 +205,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'ai-rag',
     title: { vi: 'Sơ đồ kiến trúc RAG', en: 'RAG architecture diagram' },
     summary: {
-      vi: 'Retrieval Augmented Generation — kết hợp retrieval và generative models trên Cloudflare.',
+      vi: 'Retrieval Augmented Generation — kết hợp retrieval và generative mô hình trên Cloudflare.',
       en: 'Retrieval Augmented Generation — retrieval plus generative models on Cloudflare.',
     },
     docType: 'diagram',
@@ -229,7 +229,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'bot-management',
     title: { vi: 'Sơ đồ quản lý bot', en: 'Bot management diagram' },
     summary: {
-      vi: 'Phát hiện và giảm thiểu bot traffic — bảo vệ domain khỏi bot xấu.',
+      vi: 'Phát hiện và giảm thiểu bot lưu lượng — bảo vệ tên miền khỏi bot xấu.',
       en: 'Detect and mitigate bot traffic — protect domains from bad bots.',
     },
     docType: 'diagram',
@@ -241,7 +241,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'distributed-web-performance',
     title: { vi: 'Hiệu năng web phân tán', en: 'Distributed web performance' },
     summary: {
-      vi: 'Pattern L7 giảm latency, tăng cache hit, cải thiện Core Web Vitals.',
+      vi: 'Pattern L7 giảm độ trễ, tăng cache hit, cải thiện Core Web Vitals.',
       en: 'L7 pattern to cut latency, raise cache efficiency, and improve Core Web Vitals.',
     },
     docType: 'diagram',
@@ -267,7 +267,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'r2-egress-free',
     title: { vi: 'Lưu trữ đa cloud không phí egress', en: 'Egress-free storage multi-cloud' },
     summary: {
-      vi: 'Dùng R2 để object storage đa cloud không phí egress.',
+      vi: 'Dùng R2 để kho lưu trữ đối tượng đa cloud không phí egress.',
       en: 'Use R2 for multi-cloud object storage without egress fees.',
     },
     docType: 'diagram',
@@ -304,7 +304,7 @@ export const referenceArchitectureItems: ReferenceArchitectureItem[] = [
     slug: 'find-by-solution',
     title: { vi: 'Tìm theo nhóm giải pháp', en: 'Find by solution area' },
     summary: {
-      vi: 'Duyệt tài liệu theo use case: SASE, CDN, Workers, data storage…',
+      vi: 'Duyệt tài liệu theo tình huống: SASE, CDN, Workers, data lưu trữ…',
       en: 'Browse docs by use case: SASE, CDN, Workers, data storage…',
     },
     docType: 'reference-architecture',

@@ -1,0 +1,195 @@
+---
+import LangText from '../ui/LangText.astro';
+import { chapterPath, newsroomExamples } from '../../data/newsroom';
+import { tr } from '../../data/newsroomChapters';
+import { practice } from '../../data/newsroomPractice';
+
+type Props = { lesson?: keyof typeof practice; quiz?: boolean };
+const { lesson, quiz } = Astro.props;
+const lab = lesson && practice[lesson];
+const quizPath = '/start-here/assessment/';
+---
+<section class="card my-6" data-study data-ids={newsroomExamples.map(x => x.id).join(',')} id={lab ? 'lab' : 'progress'}>
+  {lab && (
+    <form data-lab={lesson} data-target={lab.target}>
+      <LangText as="h2" class="text-xl font-semibold" text={tr('Thử cấu hình', 'Try the settings', 'សាកល្បងការកំណត់')} />
+      <LangText as="p" class="text-muted mt-1 text-xs" text={tr('Bài mô phỏng trên trình duyệt. Các lựa chọn ở đây không thay đổi hệ thống thật.', 'Browser simulation only. No live settings change.', 'សាកល្បងក្នុងកម្មវិធីរុករកប៉ុណ្ណោះ។ គ្មានការប្តូរប្រព័ន្ធពិតទេ។')} />
+      <fieldset class="mt-4">
+        <legend class="mb-3 leading-relaxed"><LangText text={lab.goal} /></legend>
+        {lab.switches.map((item,i) => (
+          <label><input type="checkbox" name={String(i)} /><LangText text={item} /></label>
+        ))}
+      </fieldset>
+      <button class="btn btn-primary mt-3" type="submit"><LangText text={tr('Chạy thử', 'Run simulation', 'សាកល្បង')} /></button>
+      <div aria-live="polite">
+        {lab.hints.map(hint => <p class="mt-3 text-sm" data-hint hidden><LangText text={hint} /></p>)}
+        <p data-pass hidden class="mt-4 text-sm font-medium">✓ <LangText text={lab.success} /></p>
+      </div>
+    </form>
+  )}
+  {quiz && (
+    <form data-quiz>
+      {newsroomExamples.map(({id},index) => {
+        const item = practice[id];
+        return (
+          <fieldset data-id={id} data-answer={item.correct} class="mb-7 min-w-0">
+            <legend class="mb-2 font-semibold">{index+1}. <LangText text={item.question} /></legend>
+            {item.options.map((option,i) => (
+              <label><input name={id} type="radio" required value={i} /><LangText text={option} /></label>
+            ))}
+            <div hidden data-feedback class="mt-3 text-sm leading-relaxed">
+              <strong data-right><LangText text={tr('Đúng rồi.', 'Correct.', 'ត្រឹមត្រូវ។')} /></strong>
+              <strong data-wrong><LangText text={tr('Bạn xem lại nhé.', 'Review this one.', 'សូមពិនិត្យឡើងវិញ។')} /></strong>
+              <LangText text={item.why} />
+              <a class="link underline" href={chapterPath(id)}><LangText text={tr('Ôn bài', 'Review chapter', 'រំឭកមេរៀន')} /></a>
+            </div>
+          </fieldset>
+        );
+      })}
+      <button class="btn btn-primary" type="submit"><LangText text={tr('Xem kết quả', 'Check answers', 'មើលលទ្ធផល')} /></button>
+      <button class="btn btn-secondary" type="reset"><LangText text={tr('Làm lại', 'Retake', 'ធ្វើឡើងវិញ')} /></button>
+      <p data-result tabindex="-1" class="mt-4 text-xl font-semibold" hidden>
+        <LangText text={tr('Số câu đúng', 'Correct answers', 'ចម្លើយត្រឹមត្រូវ')} /> <span data-score></span>
+      </p>
+    </form>
+  )}
+  <div class:list={['text-sm', (quiz || lab) && 'mt-5 border-t border-[var(--cf-border)] pt-4']}>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <strong aria-live="polite"><LangText text={tr('Bài thực hành đã làm đúng', 'Labs completed', 'លំហាត់ដែលបានបញ្ចប់')} /> <span data-count>0 / 6</span></strong>
+      {!quiz && <a href={quizPath} class="link font-medium"><LangText text={tr('Kiểm tra cả 6 chương →', 'Take the six-chapter quiz →', 'ប្រឡងទាំង ៦ ជំពូក →')} /></a>}
+    </div>
+    <div class="my-3 flex gap-1.5">
+      {newsroomExamples.map((item,i) => (
+        <a href={chapterPath(item.id)+'#lab'} class="step" data-step={item.id}>
+          <span hidden data-tick>✓ </span>{i+1}<LangText class="sr-only" text={item.title} />
+        </a>
+      ))}
+    </div>
+    <p class="text-muted text-xs leading-relaxed" data-local>
+      <LangText text={tr('Chọn số chương để thực hành. Tiến độ và câu trả lời chỉ lưu trên trình duyệt này.', 'Choose a chapter number to practice. Progress and answers stay in this browser.', 'ជ្រើសរើសលេខជំពូកដើម្បីហាត់។ លទ្ធផលរក្សាទុកតែក្នុងកម្មវិធីរុករកនេះ។')} />
+    </p>
+    <p class="text-xs" hidden data-volatile><LangText text={tr('Trình duyệt đang chặn lưu dữ liệu. Bạn vẫn có thể làm bài trên trang này.', 'Storage unavailable. You can still practice on this page.', 'មិនអាចរក្សាទុកបាន។ អ្នកនៅតែអាចហាត់នៅទីនេះ។')} /></p>
+    {!quiz && <p class="mt-2" data-saved hidden><LangText text={tr('Kết quả lần gần nhất', 'Last score', 'ពិន្ទុចុងក្រោយ')} /> <strong data-score></strong></p>}
+  </div>
+</section>
+
+<style>
+  label, .step { display:flex; gap:.65rem; align-items:center; min-height:44px; border:1px solid var(--cf-border); border-radius:.65rem; cursor:pointer; }
+  label { padding:.65rem .85rem; margin:.4rem 0; font-size:.95rem; }
+  label:hover, label:has(:checked), .step:hover { border-color:var(--cf-accent); background:var(--cf-glow-orange); }
+  input { flex-shrink:0; accent-color:#c2410c; width:1rem; height:1rem; }
+  .step { flex:1; justify-content:center; gap:.12rem; font-weight:600; }
+  .step.done, [data-pass], [data-right] { color:#047857; }
+  .step.done { background:#10b98119; border-color:#10b981; }
+  :global(html.dark) :is(.step.done, [data-pass], [data-right]) { color:#6ee7b7; }
+  [data-wrong] { color:#b45309; }
+  :global(html.dark) [data-wrong] { color:#fbbf24; }
+  [id] { scroll-margin-top:6rem; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-study]');
+  if (root) {
+    const ids = root.dataset.ids!.split(',');
+    const key = 'cfhub_newsroom_v1:';
+    const get = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const memory = new Map<string, string>();
+    let local = true;
+    function unavailable() {
+      local = false;
+      get('volatile').hidden = false;
+      get('local').hidden = true;
+    }
+    function read(name: string) {
+      if (local) {
+        try { return localStorage.getItem(key + name); } catch { unavailable(); }
+      }
+      return memory.get(name);
+    }
+    function save(name: string, value: string) {
+      memory.set(name, value);
+      if (local) {
+        try { localStorage.setItem(key + name, value); } catch { unavailable(); }
+      }
+    }
+    function progress() {
+      let count = 0;
+      root!.querySelectorAll<HTMLElement>('[data-step]').forEach(link => {
+        const done = read('done-' + link.dataset.step) === '1';
+        link.classList.toggle('done', done);
+        link.querySelector<HTMLElement>('[data-tick]')!.hidden = !done;
+        if (done) count++;
+      });
+      get('count').textContent = count + ' / ' + ids.length;
+      const score = read('score');
+      if (get('saved')) {
+        get('saved').hidden = !score;
+        get('score').textContent = score || '';
+      }
+    }
+    progress();
+    window.addEventListener('pageshow', progress);
+    window.addEventListener('storage', progress);
+    const lab = root.querySelector<HTMLFormElement>('[data-lab]');
+    if (lab) {
+      const inputs = Array.from(lab.querySelectorAll('input'));
+      const hints = lab.querySelectorAll<HTMLElement>('[data-hint]');
+      const draft = read('lab-' + lab.dataset.lab);
+      if (draft) inputs.forEach((input,i) => input.checked = draft[i] === '1');
+      const settings = () => inputs.map(input => input.checked ? '1' : '0').join('');
+      lab.onchange = () => {
+        hints.forEach(hint => hint.hidden = true);
+        get('pass').hidden = true;
+        save('lab-' + lab.dataset.lab, settings());
+      };
+      lab.onsubmit = event => {
+        event.preventDefault();
+        const bits = settings();
+        hints.forEach((hint,i) => hint.hidden = bits[i] === lab.dataset.target![i]);
+        get('pass').hidden = bits !== lab.dataset.target;
+        if (bits === lab.dataset.target) {
+          save('done-' + lab.dataset.lab, '1');
+          progress();
+        }
+      };
+    }
+    const quiz = root.querySelector<HTMLFormElement>('[data-quiz]');
+    if (quiz) {
+      const fields = Array.from(quiz.querySelectorAll<HTMLFieldSetElement>('[data-answer]'));
+      const answers = () => fields.map(field => field.querySelector<HTMLInputElement>(':checked')?.value ?? '-').join('');
+      function grade() {
+        const values = answers();
+        let score = 0;
+        fields.forEach((field,i) => {
+          const right = values[i] === field.dataset.answer;
+          if (right) score++;
+          field.querySelector<HTMLElement>('[data-feedback]')!.hidden = false;
+          field.querySelector<HTMLElement>('[data-right]')!.hidden = !right;
+          field.querySelector<HTMLElement>('[data-wrong]')!.hidden = right;
+        });
+        get('result').hidden = false;
+        get('score').textContent = score + ' / ' + fields.length;
+        save('score', get('score').textContent);
+        save('graded', values);
+      }
+      const draft = read('answers');
+      if (draft) {
+        fields.forEach((field,i) => field.querySelectorAll('input').forEach(input => input.checked = draft[i] === input.value));
+        if (draft === read('graded') && !answers().includes('-')) grade();
+      }
+      function clearFeedback() {
+        quiz!.querySelectorAll<HTMLElement>('[data-feedback]').forEach(el => el.hidden = true);
+        get('result').hidden = true;
+        save('graded','');
+      }
+      quiz.onchange = () => { clearFeedback(); save('answers', answers()); };
+      quiz.onreset = () => { clearFeedback(); save('answers',''); };
+      quiz.onsubmit = event => {
+        event.preventDefault();
+        save('answers',answers());
+        grade();
+        get('result').focus();
+      };
+    }
+  }
+</script>

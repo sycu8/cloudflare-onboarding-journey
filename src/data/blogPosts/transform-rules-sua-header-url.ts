@@ -11,15 +11,15 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
   level: 'entry',
   readingMinutes: 4,
   title: {
-    vi: 'Bước 1 – Xác định mục tiêu và chuẩn bị môi trường kiểm thử',
+    vi: 'Sửa đường dẫn và trường HTTP bằng Transform Rules',
     en: 'Step 1 – Define your goal and prepare a testing environment',
   },
   description: {
-    vi: 'Việc này giúp bạn có một tiêu chuẩn để so sánh sau khi rule được áp dụng.',
+    vi: 'Hãy xác định cần thay đổi yêu cầu chuyển tới máy chủ hay cần đưa trình duyệt sang địa chỉ mới. Hai trường hợp này sẽ cho kết quả khác nhau trên thanh địa chỉ.',
     en: 'This gives you a baseline for later comparison. Read the linked official documentation before you change a live site.',
   },
   excerpt: {
-    vi: 'Viết ra mục tiêu, thử trên hostname kiểm thử, so sánh kết quả và ghi chú lại để có quy trình làm việc nhất quán.',
+    vi: 'Ứng dụng cũ cần một đường dẫn khác nhưng bạn muốn giữ nguyên liên kết khách đang dùng.',
     en: 'Write down your goal, test on a test hostname, compare the result and keep notes so you have a repeatable workflow.',
   },
   keywords: {
@@ -34,15 +34,15 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Việc này giúp bạn có một tiêu chuẩn để so sánh sau khi rule được áp dụng.',
+          vi: 'Ứng dụng cũ cần một đường dẫn khác nhưng bạn muốn giữ nguyên liên kết khách đang dùng. Hãy xác định cần thay đổi yêu cầu chuyển tới máy chủ hay cần đưa trình duyệt sang địa chỉ mới. Hai trường hợp này sẽ cho kết quả khác nhau trên thanh địa chỉ.',
           en: 'This gives you a baseline for later comparison.',
         },
         {
-          vi: 'Luôn tạo một hostname riêng cho môi trường staging.',
+          vi: 'Luôn tạo một tên máy riêng cho môi trường thử nghiệm.',
           en: 'Always create a dedicated hostname for staging, such as “test.example.com”, so live traffic isn’t affected.',
         },
         {
-          vi: 'Bạn có thể dùng Managed Transforms để nhanh chóng thêm các header bảo mật hoặc thông tin vị trí. "They can modify HTTP request headers or response headers" (source: https://developers.cloudflare.com/rules/transform/managed-transforms/reference/, location: paragraph 2).',
+          vi: 'Bạn có thể dùng Managed Transforms để nhanh chóng thêm các header bảo mật hoặc thông tin vị trí. "They can modify HTTP yêu cầu headers or phản hồi headers" (source: https://developers.cloudflare.com/rules/transform/managed-transforms/reference/, location: paragraph 2).',
           en: 'You can use Managed Transforms to quickly add security or location headers. "They can modify HTTP request headers or response headers" (source: https://developers.cloudflare.com/rules/transform/managed-transforms/reference/, location: paragraph 2).',
         },
       ],
@@ -65,7 +65,7 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
     },
     {
       heading: {
-        vi: 'Bước 3 – Xác nhận, ghi chú và triển khai vào môi trường production',
+        vi: 'Bước 3 – Xác nhận, ghi chú và triển khai vào môi trường chính thức',
         en: 'Step 3 – Verify, document, and roll out to production',
       },
       paragraphs: [
@@ -74,7 +74,7 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
           en: 'This makes it easy to recreate the rule later.',
         },
         {
-          vi: 'Nếu bạn sử dụng Managed Transforms, nhớ bật chúng trong môi trường staging trước, sau đó chuyển sang production.',
+          vi: 'Nếu bạn sử dụng Managed Transforms, nhớ bật chúng trong môi trường thử nghiệm trước, sau đó chuyển sang môi trường chính thức.',
           en: 'If you’re using Managed Transforms, enable them in staging first, then promote to production.',
         },
         {
@@ -94,7 +94,7 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
           en: 'Save the steps you followed and the question you still cannot answer.',
         },
         {
-          vi: 'Thử trên một hostname dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
+          vi: 'Thử trên một tên máy dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
           en: 'Try the change on a hostname you use for tests before you look at a site that already has visitors.',
         },
         {
@@ -118,7 +118,7 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Nếu bạn mới bắt đầu, hãy đọc phần "Bước 1" để thiết lập môi trường staging, sau đó tiến tới "Bước 2" để tạo rule và cuối cùng là "Bước 3" để triển khai vào production.',
+          vi: 'Nếu bạn mới bắt đầu, hãy đọc phần "Bước 1" để thiết lập môi trường thử nghiệm, sau đó tiến tới "Bước 2" để tạo rule và cuối cùng là "Bước 3" để triển khai vào sử dụng.',
           en: 'If you are new, start with "Step 1" to set up a staging environment, then move to "Step 2" to create the rule, and finish with "Step 3" to roll it out to production.',
         },
       ],
@@ -151,7 +151,7 @@ export const postTransformRulesSuaHeaderUrl: BlogPost = {
         en: 'How can I test a rule safely?',
       },
       answer: {
-        vi: 'Sử dụng một hostname riêng cho môi trường staging, gửi yêu cầu bằng curl hoặc trình duyệt, và so sánh kết quả với ghi chú. Nếu có sai lệch, chỉnh sửa rule và lặp lại cho đến khi khớp.',
+        vi: 'Sử dụng một tên máy riêng cho môi trường thử nghiệm, gửi yêu cầu bằng curl hoặc trình duyệt, và so sánh kết quả với ghi chú. Nếu có sai lệch, chỉnh sửa rule và lặp lại cho đến khi khớp.',
         en: 'Use a dedicated staging hostname, send requests with curl or a browser, and compare the outcome with your notes. If there’s a mismatch, edit the rule and repeat until it matches.',
       },
     },

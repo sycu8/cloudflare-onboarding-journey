@@ -40,7 +40,7 @@ export const SUCCESS_PACKAGES_SOURCE_NOTE: LocalizedString = {
 };
 
 export const successPackagesPageIntro: LocalizedString = {
-  vi: 'Gói Enterprise bao gồm Standard Success & Support — onboarding modules, hỗ trợ 24/7, phone khẩn cấp, và SLA phản hồi case theo severity (P1 ≤2 giờ). Premium Success là nâng cấp tùy chọn (~20% giá trị hợp đồng/năm) với hàng đợi ưu tiên, SLA nhanh hơn, Named CSM và tối ưu cấu hình sâu hơn — tier Premium phụ thuộc ACV.',
+  vi: 'Gói Enterprise bao gồm Standard Success & Support — thiết lập ban đầu modules, hỗ trợ 24/7, phone khẩn cấp, và SLA phản hồi case theo severity (P1 ≤2 giờ). Premium Success là nâng cấp tùy chọn (~20% giá trị hợp đồng/năm) với hàng đợi ưu tiên, SLA nhanh hơn, Named CSM và tối ưu cấu hình sâu hơn — tier Premium phụ thuộc ACV.',
   en: 'Enterprise includes Standard Success & Support — onboarding modules, 24/7 support, emergency phone, and severity-based case response SLAs (P1 ≤2 hours). Premium Success is an optional upgrade (~20% of annual contract value) with a priority queue, faster SLAs, a named CSM, and deeper configuration optimization — Premium tier depends on ACV.',
 };
 
@@ -59,7 +59,7 @@ export const standardVsPremiumSummary: {
     en: 'Standard vs Premium — quick summary',
   },
   standard: {
-    vi: 'Đi kèm Enterprise: CSM theo team, SLA P1 ≤2h, webinar tối ưu, credit SLA 10×, không có premium queue hay expert setup session.',
+    vi: 'Đi kèm Enterprise: CSM theo team, SLA P1 ≤2h, webinar tối ưu, credit SLA 10×, không có premium queue hay expert setup phiên.',
     en: 'Included with Enterprise: team CSM, P1 SLA ≤2h, webinar optimization, 10× SLA credits, no premium queue or expert setup session.',
   },
   premium: {

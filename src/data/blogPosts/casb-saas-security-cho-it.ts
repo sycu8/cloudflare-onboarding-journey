@@ -11,15 +11,15 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
   level: 'intermediate',
   readingMinutes: 8,
   title: {
-    vi: 'Tổng quan về Cloudflare CASB',
+    vi: 'CASB giúp tìm tệp chia sẻ quá rộng ra sao?',
     en: 'Overview of Cloudflare CASB',
   },
   description: {
-    vi: 'Các phát hiện được nhóm thành “Posture Findings” (vấn đề cấu hình) và “Content Findings” (vấn đề dữ liệu). Mỗi phát hiện bao gồm loại, mô tả và danh sách các tài sản bị ảnh hưởng, ví dụ như tệp công',
+    vi: 'Sau khi kết nối dịch vụ SaaS được hỗ trợ, nhóm phụ trách có thể dùng CASB để tìm các quyền chia sẻ cần xem lại rồi liên hệ người sở hữu tệp.',
     en: 'Findings are categorized as “Posture Findings” (configuration issues) and “Content Findings” (data issues). Each finding includes a type, description, and a list of affected assets, such as publicly',
   },
   excerpt: {
-    vi: 'Hãy viết ra điều bạn muốn request hoặc response thay đổi, thử trên một hostname để kiểm tra, rồi so kết quả với ghi chú của bạn.',
+    vi: 'Một thư mục nội bộ vẫn mở cho bất kỳ ai có đường dẫn dù dự án đã kết thúc.',
     en: 'Write down what you want the request or the response to do, try it on a test hostname, and compare the result with your notes.',
   },
   keywords: {
@@ -34,7 +34,7 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Các phát hiện được nhóm thành “Posture Findings” (vấn đề cấu hình) và “Content Findings” (vấn đề dữ liệu). Mỗi phát hiện bao gồm loại, mô tả và danh sách các tài sản bị ảnh hưởng, ví dụ như tệp công khai trong Google Workspace.',
+          vi: 'Một thư mục nội bộ vẫn mở cho bất kỳ ai có đường dẫn dù dự án đã kết thúc. Sau khi kết nối dịch vụ SaaS được hỗ trợ, nhóm phụ trách có thể dùng CASB để tìm các quyền chia sẻ cần xem lại rồi liên hệ người sở hữu tệp.',
           en: 'Findings are categorized as “Posture Findings” (configuration issues) and “Content Findings” (data issues). Each finding includes a type, description, and a list of affected assets, such as publicly viewable files in Google Workspace.',
         },
       ],
@@ -94,7 +94,7 @@ export const postCasbSaasSecurityChoIt: BlogPost = {
           en: 'Save the steps you followed and the question you still cannot answer.',
         },
         {
-          vi: 'Thử trên một hostname dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
+          vi: 'Thử trên một tên máy dùng để kiểm tra, rồi mới xem trang đang có người dùng.',
           en: 'Try the change on a hostname you use for tests before you look at a site that already has visitors.',
         },
         {

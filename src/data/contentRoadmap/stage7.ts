@@ -6,11 +6,11 @@ export const stage7: ContentRoadmapStage = {
   titleVi: 'Lộ trình Cloudflare One',
   titleEn: 'Cloudflare One Path',
   descriptionVi:
-    'Zero Trust, Access, Gateway, WARP và Tunnel — bảo vệ user, thiết bị và truy cập app nội bộ/SaaS thay mô hình VPN perimeter.',
+    'Zero Trust, Access, Gateway, WARP và Tunnel — bảo vệ người dùng, thiết bị và truy cập ứng dụng nội bộ/SaaS thay mô hình VPN perimeter.',
   descriptionEn:
     'Zero Trust, Access, Gateway, WARP, and Tunnel — secure users, devices, and internal/SaaS access instead of perimeter VPN.',
   learnerOutcomeVi:
-    'Giải thích ZTNA vs VPN, thiết kế policy Access/Gateway cơ bản và onboard remote user với WARP/Tunnel.',
+    'Giải thích ZTNA vs VPN, thiết kế chính sách Access/Gateway cơ bản và onboard remote người dùng với WARP/Tunnel.',
   learnerOutcomeEn:
     'Explain ZTNA vs VPN, design basic Access/Gateway policies, and onboard remote users with WARP/Tunnel.',
   suggestedRoleIds: ['it-admin', 'solution-engineer'],
@@ -63,7 +63,7 @@ export const stage7: ContentRoadmapStage = {
         relatedCloudflareProducts: ['Access'],
         relatedTutorialPaths: ['/cloudflare-one/tutorials/clientless-access-private-dns'],
         prerequisites: ['c1-zero-trust'],
-        suggestedExerciseVi: 'Tạo Access application self-hosted demo với policy email domain.',
+        suggestedExerciseVi: 'Tạo Access ứng dụng self-hosted demo với chính sách email tên miền.',
       },
     ),
     topic(

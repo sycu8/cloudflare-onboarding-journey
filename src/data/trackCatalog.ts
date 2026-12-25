@@ -20,7 +20,7 @@ export const trackIndexMeta: Record<Track['slug'], TrackIndexMeta> = {
   'application-services': {
     level: { vi: 'Cơ bản', en: 'Basics' },
     prereq: {
-      vi: 'Nếu DNS hay proxy còn mới, làm bước 0 trước.',
+      vi: 'Nếu bạn chưa biết DNS và proxy làm gì, hãy bắt đầu từ bước 0.',
       en: 'If DNS or the proxy is new, do step 0 first.',
     },
     suggestedStart: true,
@@ -28,14 +28,14 @@ export const trackIndexMeta: Record<Track['slug'], TrackIndexMeta> = {
   'developer-platform': {
     level: { vi: 'Trung bình', en: 'Intermediate' },
     prereq: {
-      vi: 'Có thể bắt đầu bằng workers.dev. Muốn gắn domain riêng thì học Application Services trước.',
+      vi: 'Có thể bắt đầu bằng workers.dev. Muốn gắn tên miền riêng thì học Application Services trước.',
       en: 'You can start on workers.dev. Learn Application Services first if you want your own domain.',
     },
   },
   'cloudflare-one': {
     level: { vi: 'Nâng cao', en: 'Advanced' },
     prereq: {
-      vi: 'Nên đã có tài khoản Cloudflare. Lộ trình này nặng về kiến trúc và cách rollout.',
+      vi: 'Bạn sẽ cần tài khoản Cloudflare để thử cách cấp quyền cho một nhóm nhỏ trước khi áp dụng rộng hơn.',
       en: 'You should already have a Cloudflare account. This track is heavier on architecture and rollout.',
     },
   },
@@ -49,7 +49,7 @@ export const trackIndexMeta: Record<Track['slug'], TrackIndexMeta> = {
   'operational-excellence': {
     level: { vi: 'Trung bình', en: 'Intermediate' },
     prereq: {
-      vi: 'Nên đã có ít nhất một zone hoặc một Worker.',
+      vi: 'Chọn một tên miền hoặc Worker đang hoạt động để thử theo dõi và tìm lỗi.',
       en: 'You should already have at least one zone or one Worker.',
     },
   },

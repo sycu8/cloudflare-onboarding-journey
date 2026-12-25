@@ -8,15 +8,15 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
   level: 'entry',
   readingMinutes: 8,
   title: {
-    vi: 'Email Routing và Email Workers: nhận mail tên miền rồi xử lý bằng code',
+    vi: 'Chuyển tiếp thư hay xử lý bằng Email Workers?',
     en: 'Email Routing and Email Workers: receive mail for your domain, then handle it in code',
   },
   description: {
-    vi: 'Giải thích Email Routing cho người mới: chuyển tiếp thư của tên miền tới hộp thư sẵn có, khác Email Sending ở chỗ nào, và khi nào Worker nên đọc người gửi, người nhận rồi chuyển tiếp, trả lời hoặc từ chối.',
+    vi: 'Email Routing có thể chuyển thư đến địa chỉ đã xác minh. Khi cần đọc thông tin của thư để chọn cách xử lý, bạn có thể thêm Email Worker.',
     en: 'A beginner guide to Email Routing: forward domain mail to an inbox you already have, how that differs from Email Sending, and when a Worker should read the sender and recipient and then forward, reply, or reject.',
   },
   excerpt: {
-    vi: 'Email Routing giống bàn lễ tân của tên miền. Thư đến đúng địa chỉ, Cloudflare chuyển tiếp hoặc đưa cho Worker. Bạn không cần dựng một máy chủ mail cho từng địa chỉ.',
+    vi: 'Bạn muốn chuyển thư từ địa chỉ hỗ trợ về hộp thư chung hay cần phân loại từng thư?',
     en: 'Email Routing is the front desk for your domain. Mail arrives at the right address, and Cloudflare forwards it or hands it to a Worker. You do not need a mail server for every address.',
   },
   keywords: {
@@ -31,11 +31,11 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Nhiều người mở Cloudflare vì muốn địa chỉ `support@tenmien.com` mà không mua hộp thư mới. Việc đó là nhận thư. Email Routing làm đúng việc này: thư gửi tới tên miền của bạn đi vào Cloudflare, rồi được chuyển tiếp tới Gmail, Outlook hay hộp thư công ty bạn đang dùng. Bạn vẫn đọc thư ở chỗ cũ. Cloudflare không thay hộp thư đó.',
+          vi: 'Bạn muốn chuyển thư từ địa chỉ hỗ trợ về hộp thư chung hay cần phân loại từng thư? Email Routing có thể chuyển thư đến địa chỉ đã xác minh. Khi cần đọc thông tin của thư để chọn cách xử lý, bạn có thể thêm Email Worker.',
           en: 'Many people open Cloudflare because they want `support@example.com` without buying a new mailbox. That job is receiving mail. Email Routing does that job: mail sent to your domain enters Cloudflare, then it is forwarded to the Gmail, Outlook, or company inbox you already use. You still read mail in the old place. Cloudflare does not replace that mailbox.',
         },
         {
-          vi: 'Gửi thư đi là việc khác, tên là Email Sending. Dùng khi app cần gửi xác nhận đơn hàng, mã đăng nhập, hoặc cảnh báo. Tài liệu giá nói gửi tới người nhận bất kỳ cần gói Workers Paid: 3.000 thư một tháng cho mỗi tài khoản, rồi 0,35 USD cho mỗi 1.000 thư. Gửi tới địa chỉ đích đã xác minh thì miễn phí và không tính vào hạn mức đó, kể cả khi bạn chỉ bật Email Routing. Nhận thư qua Routing thì không giới hạn số lượng, trên cả gói Free và Paid.',
+          vi: 'Gửi thư đi là việc khác, tên là Email Sending. Dùng khi ứng dụng cần gửi xác nhận đơn hàng, mã đăng nhập, hoặc cảnh báo. Tài liệu giá nói gửi tới người nhận bất kỳ cần gói Workers Paid: 3.000 thư một tháng cho mỗi tài khoản, rồi 0,35 USD cho mỗi 1.000 thư. Gửi tới địa chỉ đích đã xác minh thì miễn phí và không tính vào hạn mức đó, kể cả khi bạn chỉ bật Email Routing. Nhận thư qua Routing thì không giới hạn số lượng, trên cả gói Free và Paid.',
           en: 'Sending mail out is a different product, Email Sending. Use it when an app must send an order receipt, a login code, or an alert. The pricing docs say sending to any recipient needs the Workers Paid plan: 3,000 messages a month per account, then 0.35 USD per 1,000. Sends to a verified destination address are free and do not count toward that quota, even if you only turned on Email Routing. Inbound mail through Routing is unlimited on both the Free and Paid plans.',
         },
         {
@@ -91,7 +91,7 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Một: chọn một địa chỉ ít rủi ro, ví dụ `hello@`, không phải địa chỉ pháp lý hay hóa đơn. Hai: thêm địa chỉ đích và bấm xác minh trước khi lưu luật. Ba: tạo một luật gửi tới email, gửi thử từ hộp thư khác, kiểm tra spam. Bốn: chỉ khi bước đó ổn mới thêm Worker. Worker đầu tiên chỉ ghi log `from`, `to` và tiêu đề, rồi `forward` về cùng địa chỉ đã xác minh. Năm: chạy thử local bằng `wrangler dev`. Wrangler mở đường dẫn cục bộ để bạn POST một thư mẫu vào handler `email`, khỏi gửi thư thật mỗi lần sửa.',
+          vi: 'Một: chọn một địa chỉ ít rủi ro, ví dụ `hello@`, không phải địa chỉ pháp lý hay hóa đơn. Hai: thêm địa chỉ đích và bấm xác minh trước khi lưu luật. Ba: tạo một luật gửi tới email, gửi thử từ hộp thư khác, kiểm tra spam. Bốn: chỉ khi bước đó ổn mới thêm Worker. Worker đầu tiên chỉ ghi nhật ký `from`, `to` và tiêu đề, rồi `forward` về cùng địa chỉ đã xác minh. Năm: chạy thử local bằng `wrangler dev`. Wrangler mở đường dẫn cục bộ để bạn POST một thư mẫu vào handler `email`, khỏi gửi thư thật mỗi lần sửa.',
           en: 'One: pick a low-stakes address, such as `hello@`, not a legal or billing address. Two: add the destination address and click verify before you save a rule. Three: create one send-to-email rule, send a test from another inbox, and check spam. Four: add a Worker only after that works. The first Worker should log `from`, `to`, and the subject, then `forward` to the same verified address. Five: try it locally with `wrangler dev`. Wrangler exposes a local path so you can POST a sample message into the `email` handler, instead of sending real mail on every edit.',
         },
         {
@@ -99,7 +99,7 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
           en: 'Do not use Routing to send a bulk newsletter. That is Email Sending, and the sending domain reputation is a separate topic. Do not commit secrets to git. Do not create two rules for the same address and hope both run. If you rename a Worker, the old rule loses its link and you must edit the rule to point at the new name. Disable a rule when you want a pause. Deleting a rule means that address is no longer handled.',
         },
         {
-          vi: 'Câu tự kiểm tra: nếu tắt Worker, thư `support@` còn tới hộp thư của bạn không? Nếu không, bạn đang phụ thuộc vào code cho một việc chuyển tiếp đơn giản. Đọc trang Workers trên hub, bài Wrangler, và tài liệu Email Service khi bạn cần `reply` hoặc phân loại thư. Nhật ký hoạt động cho biết thư đã bị từ chối vì xác thực hay chỉ chưa tới hộp thư đích.',
+          vi: 'Câu tự kiểm tra: nếu tắt Worker, thư `support@` còn tới hộp thư của bạn không? Nếu không, bạn đang phụ thuộc vào code cho một việc chuyển tiếp đơn giản. Đọc trang Workers trên trang này, bài Wrangler, và tài liệu Email Service khi bạn cần `reply` hoặc phân loại thư. Nhật ký hoạt động cho biết thư đã bị từ chối vì xác thực hay chỉ chưa tới hộp thư đích.',
           en: 'Self-check: if you turn the Worker off, does `support@` still reach your inbox? If not, you are depending on code for a simple forward. Read the Workers page on this hub, the Wrangler post, and the Email Service docs when you need `reply` or sorting. The activity log tells you whether a message was rejected for authentication or simply never reached the destination inbox.',
         },
       ],

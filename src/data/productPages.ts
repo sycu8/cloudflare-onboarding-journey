@@ -99,7 +99,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'cdn',
     name: { vi: 'CDN', en: 'CDN' },
     summary: {
-      vi: 'Mạng phân phối nội dung — phục vụ file gần người dùng để site nhanh hơn và origin nhẹ hơn.',
+      vi: 'Mạng phân phối nội dung — phục vụ tệp gần người dùng để website nhanh hơn và máy chủ gốc nhẹ hơn.',
       en: 'Content delivery network — serves files close to users so sites feel faster and origins stay lighter.',
     },
     categoryId: 'delivery',
@@ -113,7 +113,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'rate-limiting',
     name: { vi: 'Rate limiting', en: 'Rate limiting' },
     summary: {
-      vi: 'Giới hạn số request theo thời gian — chặn abuse và bảo vệ API/origin khỏi bị quá tải.',
+      vi: 'Giới hạn số yêu cầu theo thời gian — chặn abuse và bảo vệ API/origin khỏi bị quá tải.',
       en: 'Caps requests per time window — stops abuse and protects APIs/origins from overload.',
     },
     categoryId: 'app-security',
@@ -127,7 +127,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'api-security',
     name: { vi: 'API security', en: 'API security' },
     summary: {
-      vi: 'Tập hợp kiểm soát bảo vệ API: xác thực, rate limit, schema validation, bot management, logging.',
+      vi: 'Tập hợp kiểm soát bảo vệ API: xác thực, giới hạn tần suất, schema validation, bot management, logging.',
       en: 'Controls that protect APIs: auth, rate limits, schema validation, bot management, logging.',
     },
     categoryId: 'app-security',
@@ -141,7 +141,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'zero-trust',
     name: { vi: 'Zero Trust', en: 'Zero Trust' },
     summary: {
-      vi: 'Không tin mặc định — mỗi truy cập phải được xác minh theo identity, thiết bị và policy.',
+      vi: 'Không tin mặc định — mỗi truy cập phải được xác minh theo danh tính, thiết bị và chính sách.',
       en: 'Never trust by default — every access is verified by identity, device, and policy.',
     },
     categoryId: 'cloudflare-one',
@@ -155,7 +155,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'ztna',
     name: { vi: 'ZTNA', en: 'ZTNA' },
     summary: {
-      vi: 'Zero Trust Network Access — truy cập app nội bộ theo policy thay vì mở toàn bộ mạng như VPN.',
+      vi: 'Zero Trust Network Access — truy cập ứng dụng nội bộ theo chính sách thay vì mở toàn bộ mạng như VPN.',
       en: 'Zero Trust Network Access — policy-based private app access instead of full-network VPN.',
     },
     categoryId: 'cloudflare-one',
@@ -169,7 +169,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'swg',
     name: { vi: 'SWG (Secure Web Gateway)', en: 'SWG (Secure Web Gateway)' },
     summary: {
-      vi: 'Bảo vệ người dùng khi duyệt Internet — lọc DNS/HTTP, chặn malware và áp policy.',
+      vi: 'Bảo vệ người dùng khi duyệt Internet — lọc DNS/HTTP, chặn malware và áp chính sách.',
       en: 'Protects users browsing the Internet — DNS/HTTP filtering, malware blocking, and policy.',
     },
     categoryId: 'cloudflare-one',
@@ -211,7 +211,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'sase',
     name: { vi: 'SASE', en: 'SASE' },
     summary: {
-      vi: 'Secure Access Service Edge — kết hợp networking + Zero Trust để bảo vệ user và kết nối tới app/data.',
+      vi: 'Secure Access Service Edge — kết hợp networking + Zero Trust để bảo vệ người dùng và kết nối tới app/data.',
       en: 'Secure Access Service Edge — networking + Zero Trust to protect users and reach apps/data.',
     },
     categoryId: 'cloudflare-one',
@@ -239,7 +239,7 @@ const glossaryOnlyProducts: Omit<ProductPage, 'detail' | 'diagramSlugs' | 'relat
     slug: 'web-analytics',
     name: { vi: 'Web Analytics', en: 'Web Analytics' },
     summary: {
-      vi: 'Analytics nhẹ cho website — đo traffic và hiệu năng mà không cần script nặng trên browser.',
+      vi: 'Analytics nhẹ cho website — đo lưu lượng và hiệu năng mà không cần script nặng trên trình duyệt.',
       en: 'Lightweight site analytics — measure traffic and performance without heavy browser scripts.',
     },
     categoryId: 'delivery',
@@ -303,35 +303,35 @@ function buildDetail(
 
   const categoryWhy: Record<string, LocalizedString> = {
     foundations: {
-      vi: 'Nắm bốn khái niệm này giúp bạn đọc mọi tài liệu Cloudflare mà không bị lạc giữa DNS, proxy, edge và origin.',
+      vi: 'Nắm bốn khái niệm này giúp bạn đọc mọi tài liệu Cloudflare mà không bị lạc giữa DNS, proxy, edge và máy chủ gốc.',
       en: 'These four ideas help you read any Cloudflare doc without getting lost between DNS, proxy, edge, and origin.',
     },
     compute: {
-      vi: 'Bạn chạy code gần user mà không tự quản server — phù hợp API, automation và logic tại edge.',
+      vi: 'Bạn chạy code gần người dùng mà không tự quản server — phù hợp API, automation và logic tại điểm biên.',
       en: 'Run code close to users without managing servers — great for APIs, automation, and edge logic.',
     },
     ai: {
-      vi: 'Thêm AI vào app mà không tự host GPU — inference và RAG chạy trên mạng Cloudflare.',
+      vi: 'Thêm AI vào ứng dụng mà không tự host GPU — suy luận và RAG chạy trên mạng Cloudflare.',
       en: 'Add AI to apps without hosting GPUs — inference and RAG run on Cloudflare’s network.',
     },
     storage: {
-      vi: 'Lưu file, config và SQL nhỏ gọn — gắn trực tiếp vào Workers/Pages qua binding.',
+      vi: 'Lưu tệp, config và SQL nhỏ gọn — gắn trực tiếp vào Workers/Pages qua binding.',
       en: 'Store files, config, and small SQL — bind directly to Workers/Pages.',
     },
     media: {
-      vi: 'Ảnh và video nặng làm chậm origin — Cloudflare tối ưu và phát trực tiếp từ edge.',
+      vi: 'Ảnh và video nặng làm chậm máy chủ gốc — Cloudflare tối ưu và phát trực tiếp từ edge.',
       en: 'Heavy images and video slow origins — Cloudflare optimizes and delivers from the edge.',
     },
     'app-security': {
-      vi: 'Website/API công khai luôn bị quét tấn công — lớp bảo vệ tại proxy chặn sớm trước app của bạn.',
+      vi: 'Website/API công khai luôn bị quét tấn công — lớp bảo vệ tại proxy chặn sớm trước ứng dụng của bạn.',
       en: 'Public sites/APIs are constantly probed — proxy-layer protection blocks threats before your app.',
     },
     'cloudflare-one': {
-      vi: 'Nhân viên làm việc từ mọi nơi — Zero Trust thay VPN “mở toàn mạng” bằng truy cập theo policy.',
+      vi: 'Nhân viên làm việc từ mọi nơi — Zero Trust thay VPN “mở toàn mạng” bằng truy cập theo chính sách.',
       en: 'People work from anywhere — Zero Trust replaces “full network” VPN with policy-based access.',
     },
     delivery: {
-      vi: 'User cảm nhận tốc độ ngay từ lần tải đầu — cache và tối ưu delivery giảm tải origin.',
+      vi: 'User cảm nhận tốc độ ngay từ lần tải đầu — cache và tối ưu delivery giảm tải máy chủ gốc.',
       en: 'Users feel speed on first load — caching and delivery optimizations reduce origin load.',
     },
   };
@@ -339,9 +339,9 @@ function buildDetail(
   const whenTemplates: Record<string, { vi: string[]; en: string[] }> = {
     foundations: {
       vi: [
-        'Khi đọc tài liệu Cloudflare và gặp từ edge, origin, proxy',
-        'Trước khi bật orange cloud hoặc deploy Workers',
-        'Khi debug “request đi đâu trước khi tới server?”',
+        'Khi đọc tài liệu Cloudflare và gặp từ edge, máy chủ gốc, proxy',
+        'Trước khi bật orange cloud hoặc triển khai Workers',
+        'Khi tìm lỗi “yêu cầu đi đâu trước khi tới server?”',
       ],
       en: [
         'When reading Cloudflare docs and seeing edge, origin, or proxy',
@@ -353,7 +353,7 @@ function buildDetail(
       vi: [
         `Khi bạn cần giải pháp ${label} trên Cloudflare thay vì tự host`,
         'Khi team mới bắt đầu và muốn bản free/low-ops để thử',
-        'Khi tài liệu chính thức gợi ý sản phẩm này cho use case của bạn',
+        'Khi tài liệu chính thức gợi ý sản phẩm này cho tình huống của bạn',
       ],
       en: [
         `When you need ${label} on Cloudflare instead of self-hosting`,

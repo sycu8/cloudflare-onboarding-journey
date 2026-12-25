@@ -10,7 +10,7 @@ export const stage5: ContentRoadmapStage = {
   descriptionEn:
     'Protect and accelerate websites and APIs — from DNS/CDN to WAF, bots, and SSL/TLS modes.',
   learnerOutcomeVi:
-    'Cấu hình được zone cơ bản, cache/WAF rule đầu tiên, hiểu SSL mode và bảo vệ origin cho app đã có sẵn.',
+    'Cấu hình được zone cơ bản, cache/WAF rule đầu tiên, hiểu SSL mode và bảo vệ máy chủ gốc cho ứng dụng đã có sẵn.',
   learnerOutcomeEn:
     'Configure a basic zone, first cache/WAF rules, SSL modes, and origin protection for an existing app.',
   suggestedRoleIds: ['sales', 'solution-engineer', 'it-admin'],

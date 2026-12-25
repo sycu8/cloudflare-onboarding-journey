@@ -8,19 +8,19 @@ export const postWorkersAi: BlogPost = {
   level: 'entry',
   readingMinutes: 8,
   title: {
-    vi: 'Workers AI là gì? Chạy mô hình AI trên Cloudflare mà không tự quản lý GPU',
+    vi: 'Gọi mô hình AI ngay từ Worker',
     en: 'What is Workers AI? Run AI models on Cloudflare without managing GPUs yourself',
   },
   description: {
-    vi: 'Giải thích Workers AI theo ngôn ngữ đời thường: inference là gì, vì sao không cần tự mua GPU, và cách nó gắn với Workers, AI Gateway, Agents trên Developer Platform.',
+    vi: 'Worker nhận nội dung, gọi mô hình qua Workers AI rồi trả kết quả. Dùng một đoạn văn có tên và con số rõ ràng để kiểm tra độ chính xác.',
     en: 'A plain-language guide to Workers AI: what inference means, why you may not need your own GPUs, and how it connects to Workers, AI Gateway, and Agents on the Developer Platform.',
   },
   excerpt: {
-    vi: 'Workers AI giống thuê bếp công nghiệp đã sẵn sàng: bạn gọi món (mô hình), nhận kết quả — không phải tự xây nhà bếp GPU.',
+    vi: 'Bạn cần tóm tắt một đoạn văn ngắn trong ứng dụng hiện có.',
     en: 'Workers AI is like renting a ready commercial kitchen: you order a dish (model), get results — without building your own GPU kitchen.',
   },
   keywords: {
-    vi: 'Workers AI là gì, chạy AI trên Cloudflare, inference edge, AI không cần GPU, học AI Cloudflare',
+    vi: 'Workers AI là gì, chạy AI trên Cloudflare, suy luận edge, AI không cần GPU, học AI Cloudflare',
     en: 'what is Workers AI, run AI on Cloudflare, edge inference, AI without GPUs, learn Cloudflare AI',
   },
   sections: [
@@ -31,11 +31,11 @@ export const postWorkersAi: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Khi báo chí nói “train mô hình”, đó là giai đoạn rất đắt và chuyên sâu — giống viết sách giáo khoa. Còn hầu hết ứng dụng bạn dùng hàng ngày chỉ cần inference: đưa câu hỏi hoặc ảnh vào mô hình đã có sẵn và nhận câu trả lời. Workers AI tập trung vào inference trên mạng Cloudflare.',
+          vi: 'Bạn cần tóm tắt một đoạn văn ngắn trong ứng dụng hiện có. Worker nhận nội dung, gọi mô hình qua Workers AI rồi trả kết quả. Dùng một đoạn văn có tên và con số rõ ràng để kiểm tra độ chính xác.',
           en: 'When the press talks about “training a model,” that is an expensive, specialist stage — like writing a textbook. Most everyday apps only need inference: send a question or image into an existing model and get an answer. Workers AI focuses on inference on Cloudflare’s network.',
         },
         {
-          vi: 'Theo hướng các bài trên blog.cloudflare.com về Workers AI và AI Platform, ý tưởng cốt lõi là: developer gọi API/binding, Cloudflare lo phần chạy mô hình quy mô lớn — kể cả các mô hình open-source frontier — để bạn không phải trở thành kỹ sư GPU mới bắt đầu được.',
+          vi: 'Theo hướng các bài trên blog.cloudflare.com về Workers AI và AI Platform, ý tưởng cốt lõi là: lập trình viên gọi API/binding, Cloudflare lo phần chạy mô hình quy mô lớn — kể cả các mô hình open-source frontier — để bạn không phải trở thành kỹ sư GPU mới bắt đầu được.',
           en: 'Following themes from Cloudflare Blog posts on Workers AI and the AI Platform, the core idea is: developers call an API or binding, Cloudflare handles running models at scale — including frontier open-source models — so you do not need to become a GPU engineer just to start.',
         },
         {
@@ -52,7 +52,7 @@ export const postWorkersAi: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Một Worker nhận request từ người dùng → gọi Workers AI để sinh câu trả lời → có thể lưu lịch sử vào D1 hoặc file vào R2 → trả kết quả về trình duyệt. AI Gateway có thể đứng giữa để quan sát, giới hạn, và định tuyến tới nhiều nhà cung cấp mô hình.',
+          vi: 'Một Worker nhận yêu cầu từ người dùng → gọi Workers AI để sinh câu trả lời → có thể lưu lịch sử vào D1 hoặc tệp vào R2 → trả kết quả về trình duyệt. AI Gateway có thể đứng giữa để quan sát, giới hạn, và định tuyến tới nhiều nhà cung cấp mô hình.',
           en: 'A Worker receives a user request → calls Workers AI to generate an answer → may store history in D1 or files in R2 → returns a result to the browser. AI Gateway can sit in the middle to observe, rate-limit, and route across model providers.',
         },
         {
@@ -60,7 +60,7 @@ export const postWorkersAi: BlogPost = {
           en: 'When Cloudflare talks about agents, they often add Durable Objects, Workflows, and an Agents SDK — because a chatbot with memory and tools needs more than one model call. You do not learn it all in a day; treat Workers AI as step one: successfully calling a model from code.',
         },
         {
-          vi: 'Trên hub này, hãy nối kiến thức với lộ trình AI Security & Adoption, cheatsheet bảo vệ AI, và use case xây ứng dụng AI. Bảo mật không đứng sau cùng: prompt injection, lộ dữ liệu, và lạm dụng bot là rủi ro thật ngay cả với demo nhỏ.',
+          vi: 'Trên hub này, hãy nối kiến thức với lộ trình AI Security & Adoption, cheatsheet bảo vệ AI, và tình huống xây ứng dụng AI. Bảo mật không đứng sau cùng: prompt injection, lộ dữ liệu, và lạm dụng bot là rủi ro thật ngay cả với demo nhỏ.',
           en: 'On this hub, connect the idea to the AI Security & Adoption track, the AI protection cheatsheet, and the build-AI-applications use case. Security is not last: prompt injection, data leakage, and bot abuse are real risks even for small demos.',
         },
       ],
@@ -72,7 +72,7 @@ export const postWorkersAi: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Ngày 1: hiểu Worker là gì (đọc bài Workers trong blog này). Ngày 2: chạy ví dụ inference đơn giản theo docs. Ngày 3: thêm AI Gateway để nhìn log và kiểm soát. Ngày 4: viết lại sản phẩm bằng ngôn ngữ người dùng — vì AEO/SEO cũng cần câu trả lời rõ ràng cho câu hỏi “Workers AI là gì?”.',
+          vi: 'Bắt đầu với một Worker nhận câu hỏi. Gọi một mô hình, đối chiếu câu trả lời với nội dung gốc rồi thử đưa cùng yêu cầu qua AI Gateway để xem thời gian phản hồi và lỗi.',
           en: 'Day 1: understand what a Worker is (read the Workers post in this blog). Day 2: run a simple inference example from the docs. Day 3: add AI Gateway for logs and control. Day 4: rewrite your product story in human language — because AEO/SEO also need a clear answer to “What is Workers AI?”.',
         },
         {
@@ -80,7 +80,7 @@ export const postWorkersAi: BlogPost = {
           en: 'When reading blog.cloudflare.com, separate two layers: (1) product/model announcements, and (2) durable principles — run near users, less DIY infrastructure, platform integration. Layer 2 guides architecture; layer 1 updates model choices.',
         },
         {
-          vi: 'Cuối cùng, đo thành công bằng use case chứ không bằng “chạy được model to”. Một mô hình nhỏ trả lời đúng FAQ nội bộ vẫn giá trị hơn demo hào nhoáng không ai dùng. Giữ chân người xem web cũng vậy: bài viết rõ ràng + đường dẫn học tiếp trên hub quan trọng hơn thuật ngữ thời thượng.',
+          vi: 'Cuối cùng, đo thành công bằng tình huống chứ không bằng “chạy được mô hình to”. Một mô hình nhỏ trả lời đúng FAQ nội bộ vẫn giá trị hơn demo hào nhoáng không ai dùng. Giữ chân người xem web cũng vậy: bài viết rõ ràng + đường dẫn học tiếp trên trang này quan trọng hơn thuật ngữ thời thượng.',
           en: 'Finally, measure success by use case, not by “we ran a huge model.” A small model that answers internal FAQs well beats a flashy demo nobody uses. The same is true for retaining readers: clear writing plus next-step hub links beats trendy jargon.',
         },
       ],
@@ -93,7 +93,7 @@ export const postWorkersAi: BlogPost = {
         en: 'How is Workers AI different from ChatGPT?',
       },
       answer: {
-        vi: 'ChatGPT là sản phẩm chat cho người dùng cuối. Workers AI là nền tảng inference để bạn gắn mô hình vào ứng dụng/API của mình trên Cloudflare, kiểm soát trải nghiệm và tích hợp dữ liệu riêng (với thiết kế phù hợp).',
+        vi: 'ChatGPT là sản phẩm chat cho người dùng. Workers AI là nền tảng suy luận để bạn gắn mô hình vào ứng dụng/API của mình trên Cloudflare, kiểm soát trải nghiệm và tích hợp dữ liệu riêng (với thiết kế phù hợp).',
         en: 'ChatGPT is an end-user chat product. Workers AI is an inference platform for wiring models into your own apps/APIs on Cloudflare, so you control the experience and can integrate your data with a proper design.',
       },
     },
@@ -103,7 +103,7 @@ export const postWorkersAi: BlogPost = {
         en: 'Do I need Python/ML skills to use Workers AI?',
       },
       answer: {
-        vi: 'Không bắt buộc để bắt đầu. Nhiều ví dụ dùng JavaScript/TypeScript với Workers. Hiểu prompt, giới hạn mô hình, và bảo mật dữ liệu quan trọng hơn kiến thức train model.',
+        vi: 'Không bắt buộc để bắt đầu. Nhiều ví dụ dùng JavaScript/TypeScript với Workers. Hiểu prompt, giới hạn mô hình, và bảo mật dữ liệu quan trọng hơn kiến thức train mô hình.',
         en: 'Not required to start. Many examples use JavaScript/TypeScript with Workers. Understanding prompts, model limits, and data security matters more than training expertise.',
       },
     },
@@ -113,7 +113,7 @@ export const postWorkersAi: BlogPost = {
         en: 'Does Workers AI replace AI Gateway?',
       },
       answer: {
-        vi: 'Không. Workers AI chạy/gọi mô hình; AI Gateway giúp quan sát, kiểm soát và thống nhất đường gọi tới nhiều provider. Chúng bổ sung nhau — xem bài AI Gateway trong blog này.',
+        vi: 'Không. Workers AI chạy/gọi mô hình; AI Gateway giúp quan sát, kiểm soát và thống nhất đường gọi tới nhiều nhà cung cấp. Chúng bổ sung nhau — xem bài AI Gateway trong blog này.',
         en: 'No. Workers AI runs/calls models; AI Gateway helps you observe, control, and unify calls across providers. They complement each other — see the AI Gateway post in this blog.',
       },
     },

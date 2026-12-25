@@ -34,3 +34,81 @@ for (const [index, id] of chapters.entries()) {
     );
   });
 }
+
+test('six simulations give hints and remember completed labs', async ({ page }) => {
+  const targets = ['101', '011', '110', '101', '011', '111'];
+  for (const [index, id] of chapters.entries()) {
+    await page.goto(url(id));
+    const lab = page.locator('[data-lab]');
+    await lab.locator('button').click();
+    await expect(lab.locator('[data-hint]:visible').first()).toBeVisible();
+    await expect(lab.locator('[data-pass]')).toBeHidden();
+    for (const [i, bit] of [...targets[index]].entries()) {
+      if (bit === '1') await lab.getByRole('checkbox').nth(i).check();
+    }
+    await lab.locator('button').click();
+    await expect(lab.locator('[data-pass]')).toBeVisible();
+    await expect(page.locator('[data-count]')).toHaveText(`${index + 1} / 6`);
+  }
+  await page.goto('/start-here/');
+  await expect(page.locator('[data-step].done')).toHaveCount(6);
+  await page.locator('[data-step="photo"]').click();
+  await expect(page.locator('[data-lab] input:checked')).toHaveCount(2);
+});
+
+test('assessment saves partial answers, explains mistakes and supports a retake', async ({ page }) => {
+  await page.goto('/start-here/assessment/');
+  const fields = page.locator('[data-quiz] fieldset');
+  await fields.first().getByRole('radio').first().check();
+  await page.reload();
+  await expect(fields.first().getByRole('radio').first()).toBeChecked();
+  const choices = [1, 0, 2, 0, 1, 2];
+  for (const index of [1, 2, 3, 4, 5]) {
+    await fields.nth(index).getByRole('radio').nth(choices[index]).check();
+  }
+  await page.locator('[data-quiz] [type=submit]').click();
+  await expect(page.locator('[data-score]')).toHaveText('5 / 6');
+  await expect(page.locator('[data-wrong]:visible')).toHaveCount(1);
+  await fields.first().getByRole('radio').nth(1).check();
+  await page.locator('[data-quiz] [type=submit]').click();
+  await page.reload();
+  await expect(page.locator('[data-score]')).toHaveText('6 / 6');
+  await page.locator('[data-quiz] [type=reset]').click();
+  await expect(page.locator('[data-result]')).toBeHidden();
+  await expect(page.locator('[data-quiz] input:checked')).toHaveCount(0);
+  await page.goto('/start-here/');
+  await expect(page.locator('[data-saved]')).toContainText('6 / 6');
+});
+
+test('motion can be replayed or disabled, and practice works without storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new Error('unavailable'); } });
+  });
+  await page.goto(url('photo'));
+  await expect(page.locator('[data-volatile]')).toBeVisible();
+  const replay = page.locator('.diagram .replay');
+  await replay.click();
+  await expect.poll(() => page.locator('.path:visible .packet').evaluate(node => node.getAnimations().length)).toBe(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(replay).toBeHidden();
+  await expect.poll(() => page.locator('.path:visible .packet').evaluate(node => node.getAnimations().length)).toBe(0);
+  await page.locator('[data-lab] input').first().check();
+  await page.locator('[data-lab] input').last().check();
+  await page.locator('[data-lab] button').click();
+  await expect(page.locator('[data-count]')).toHaveText('1 / 6');
+});
+
+test('ten AI lessons include exercises, an agent example and a separate OS pilot', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const section of [1, 2, 3, 4, 5]) {
+    for (const part of [1, 2]) {
+      await page.goto(`/tracks/ai-security-adoption/asa-${section}-l${part}/`);
+      const guide = page.locator('#walkthrough');
+      await expect(guide).toBeVisible();
+      expect(await guide.locator('li').count()).toBeGreaterThanOrEqual(3);
+      if (section === 4 && part === 1) await expect(guide).toContainText('cloudflare/agents-starter');
+      if (section === 5 && part === 2) await expect(guide).toContainText('pnpm cf-os check');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    }
+  }
+});

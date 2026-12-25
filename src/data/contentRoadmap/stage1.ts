@@ -6,11 +6,11 @@ export const stage1: ContentRoadmapStage = {
   titleVi: 'DNS & tên miền cơ bản',
   titleEn: 'DNS & Domain Basics',
   descriptionVi:
-    'Hiểu domain, bản ghi DNS và cách traffic tìm đến server — nền tảng bắt buộc trước khi onboard zone lên Cloudflare.',
+    'Hiểu tên miền, bản ghi DNS và cách lưu lượng tìm đến server — nền tảng bắt buộc trước khi onboard zone lên Cloudflare.',
   descriptionEn:
     'Domains, DNS records, and how traffic reaches servers — required before onboarding a zone to Cloudflare.',
   learnerOutcomeVi:
-    'Đọc được bảng DNS, chọn đúng loại record, hiểu propagation/TTL và phân biệt DNS-only vs proxied trên Cloudflare.',
+    'Đọc được bảng DNS, chọn đúng loại bản ghi, hiểu propagation/TTL và phân biệt DNS-only vs proxied trên Cloudflare.',
   learnerOutcomeEn:
     'Read DNS tables, pick the right record types, understand propagation/TTL, and distinguish DNS-only vs proxied on Cloudflare.',
   suggestedRoleIds: ['student', 'it-admin', 'solution-engineer'],
@@ -42,7 +42,7 @@ export const stage1: ContentRoadmapStage = {
         relatedExistingRoutes: ['/glossary/', '/products/cdn'],
         relatedCloudflareProducts: ['DNS'],
         prerequisites: ['domain-basics'],
-        suggestedExerciseVi: 'Dùng `dig` hoặc dnschecker.org xem A record của một domain bạn biết.',
+        suggestedExerciseVi: 'Dùng `dig` hoặc dnschecker.org xem A bản ghi của một tên miền bạn biết.',
         commonMistakesVi: ['Sửa DNS rồi kỳ vọng thay đổi tức thì trên mọi máy.'],
       },
     ),
@@ -137,7 +137,7 @@ export const stage1: ContentRoadmapStage = {
         relatedExistingRoutes: ['/tracks/application-services', '/cloudflare-101'],
         relatedCloudflareProducts: ['DNS'],
         prerequisites: ['recursive-vs-authoritative'],
-        suggestedExerciseVi: 'So sánh NS hiện tại tại registrar với NS Cloudflare cung cấp khi add site.',
+        suggestedExerciseVi: 'So sánh NS hiện tại tại nhà đăng ký tên miền với NS Cloudflare cung cấp khi add website.',
         commonMistakesVi: ['Chỉ add zone Cloudflare mà chưa đổi NS tại registrar.'],
       },
     ),
@@ -179,7 +179,7 @@ export const stage1: ContentRoadmapStage = {
         relatedCloudflareProducts: ['DNS'],
         prerequisites: ['dns-only-vs-proxied', 'dns-propagation'],
         commonMistakesVi: ['Sửa DNS production không chụp screenshot trước — khó rollback.'],
-        suggestedExerciseVi: 'Review bảng DNS một domain thật và ghi 3 record nên proxy vs DNS only.',
+        suggestedExerciseVi: 'Review bảng DNS một tên miền thật và ghi 3 bản ghi nên proxy vs DNS only.',
       },
     ),
   ],

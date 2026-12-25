@@ -54,9 +54,9 @@ export const planTierCards: {
   {
     id: 'pro',
     name: { vi: 'Pro', en: 'Pro' },
-    tagline: { vi: 'Website production nhỏ', en: 'Small production sites' },
+    tagline: { vi: 'Website môi trường chính thức nhỏ', en: 'Small production sites' },
     typicalBuyer: {
-      vi: 'Startup / team nhỏ có domain production, cần WAF managed rules và SSL đầy đủ.',
+      vi: 'Startup / team nhỏ có tên miền môi trường chính thức, cần WAF managed rules và SSL đầy đủ.',
       en: 'Startups or small teams with production domains needing managed WAF rules and full SSL.',
     },
     pricingHint: {
@@ -82,7 +82,7 @@ export const planTierCards: {
     name: { vi: 'Enterprise', en: 'Enterprise' },
     tagline: { vi: 'Quy mô lớn, compliance, kiểm soát sâu', en: 'Scale, compliance, deep control' },
     typicalBuyer: {
-      vi: 'Tổ chức cần custom cache keys, Enterprise DDoS, Access/SWG/Zero Trust quy mô, hỗ trợ 24/7 named, hợp đồng và roadmap riêng. Purge theo URL, hostname, tag và prefix có trên mọi gói.',
+      vi: 'Tổ chức cần custom cache keys, Enterprise DDoS, Access/SWG/Zero Trust quy mô, hỗ trợ 24/7 named, hợp đồng và roadmap riêng. Purge theo URL, tên máy, tag và prefix có trên mọi gói.',
       en: 'Organizations needing custom cache keys, Enterprise DDoS, scaled Access/SWG/Zero Trust, 24/7 named support, and custom contracts. Purge by URL, hostname, tag, and prefix is on every plan.',
     },
     pricingHint: {
@@ -104,7 +104,7 @@ export const smeDecisionGuide: {
         en: 'You need custom WAF rules, committed uptime SLA, and flexible cache rules (for example bypass on cookie) but not custom cache keys or prioritized IPs.',
       },
       {
-        vi: 'Team vận hành nhỏ (1–5 người) quản lý vài zone production, ngân sách cố định hơn Enterprise.',
+        vi: 'Team vận hành nhỏ (1–5 người) quản lý vài zone môi trường chính thức, ngân sách cố định hơn Enterprise.',
         en: 'A small ops team (1–5) manages a few production zones with more predictable spend than Enterprise.',
       },
       {
@@ -117,11 +117,11 @@ export const smeDecisionGuide: {
     title: { vi: 'Chọn Enterprise khi…', en: 'Choose Enterprise when…' },
     bullets: [
       {
-        vi: 'Cần Enterprise DDoS, custom cache keys, hoặc routing IP ưu tiên cho traffic quan trọng. Purge theo tag và hostname không phải lý do chọn Enterprise.',
+        vi: 'Cần Enterprise DDoS, custom cache keys, hoặc routing IP ưu tiên cho lưu lượng quan trọng. Purge theo tag và tên máy không phải lý do chọn Enterprise.',
         en: 'You need Enterprise DDoS, custom cache keys, or prioritized IP routing for critical traffic. Purge by tag and hostname is not a reason to choose Enterprise.',
       },
       {
-        vi: 'Triển khai Zero Trust rộng: Access Premium, Gateway/SWG, Browser Isolation, nhiều identity provider — vượt gói “50 users” của Business.',
+        vi: 'Triển khai Zero Trust rộng: Access Premium, Gateway/SWG, Browser Isolation, nhiều danh tính nhà cung cấp — vượt gói “50 người dùng” của Business.',
         en: 'Broad Zero Trust: Access Premium, Gateway/SWG, Browser Isolation, many IdPs — beyond Business “50 users” style limits.',
       },
       {

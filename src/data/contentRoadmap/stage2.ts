@@ -6,11 +6,11 @@ export const stage2: ContentRoadmapStage = {
   titleVi: 'Cơ bản về phân phối website',
   titleEn: 'Website Delivery Basics',
   descriptionVi:
-    'Hosting, origin, CDN, cache và phân phối nội dung — hiểu website được phục vụ nhanh và ổn định như thế nào.',
+    'Hosting, máy chủ gốc, CDN, cache và phân phối nội dung — hiểu website được phục vụ nhanh và ổn định như thế nào.',
   descriptionEn:
     'Hosting, origin, CDN, cache, and content delivery — how websites are served fast and reliably.',
   learnerOutcomeVi:
-    'Giải thích được vai trò origin vs edge, cache hit/miss, static/dynamic content và khi nào cần CDN hay load balancing.',
+    'Giải thích được vai trò máy chủ gốc vs edge, cache hit/miss, static/dynamic content và khi nào cần CDN hay load balancing.',
   learnerOutcomeEn:
     'Explain origin vs edge, cache hit/miss, static vs dynamic content, and when CDN or load balancing is needed.',
   suggestedRoleIds: ['student', 'sales'],
@@ -54,7 +54,7 @@ export const stage2: ContentRoadmapStage = {
         sourceUrls: [SRC.learningCdn, SRC.cache],
         relatedExistingRoutes: ['/products/cdn', '/glossary/', '/tracks/application-services'],
         relatedCloudflareProducts: ['CDN'],
-        suggestedExerciseVi: 'So sánh thời gian tải một asset lớn qua CDN vs trực tiếp origin (nếu có).',
+        suggestedExerciseVi: 'So sánh thời gian tải một asset lớn qua CDN vs trực tiếp máy chủ gốc (nếu có).',
       },
     ),
     topic(
@@ -128,7 +128,7 @@ export const stage2: ContentRoadmapStage = {
         relatedExistingRoutes: ['/tracks/application-services', '/glossary/'],
         relatedCloudflareProducts: ['Cache'],
         prerequisites: ['static-vs-dynamic'],
-        suggestedExerciseVi: 'Reload cùng URL hai lần và xem CF-Cache-Status trong response header.',
+        suggestedExerciseVi: 'Reload cùng URL hai lần và xem CF-Cache-Status trong phản hồi header.',
       },
     ),
     topic(

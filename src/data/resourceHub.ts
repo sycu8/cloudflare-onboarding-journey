@@ -17,7 +17,7 @@ export type ResourceHubItem = {
 };
 
 export const resourceHubIntro: LocalizedString = {
-  vi: 'Chỉ mục tài nguyên chính thức từ Cloudflare Resource Hub — docs, blog, community, case studies và nhiều hơn. Hub này tổ chức lại theo lộ trình beginner.',
+  vi: 'Chỉ mục tài nguyên chính thức từ Cloudflare Resource Hub — tài liệu, blog, community, case studies và nhiều hơn. Hub này tổ chức lại theo lộ trình beginner.',
   en: 'Official index from the Cloudflare Resource Hub — docs, blog, community, case studies, and more. This hub reorganizes them for a beginner journey.',
 };
 
@@ -35,7 +35,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'ai-gateway',
     title: { vi: 'AI Gateway', en: 'AI Gateway' },
     description: {
-      vi: 'Quản trị request AI đa provider — observability, cache và kiểm soát chi phí.',
+      vi: 'Quản trị yêu cầu AI đa nhà cung cấp — observability, cache và kiểm soát chi phí.',
       en: 'Govern multi-provider AI requests — observability, caching, and cost control.',
     },
     href: 'https://developers.cloudflare.com/ai-gateway/',
@@ -47,7 +47,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'developer-docs',
     title: { vi: 'Developer Documentation', en: 'Developer Documentation' },
     description: {
-      vi: 'Tài liệu sản phẩm, tutorial và ví dụ cho mọi dịch vụ Cloudflare.',
+      vi: 'Tài liệu sản phẩm, bài hướng dẫn và ví dụ cho mọi dịch vụ Cloudflare.',
       en: 'Product docs, tutorials, and examples for every Cloudflare service.',
     },
     href: 'https://developers.cloudflare.com/',
@@ -131,7 +131,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'case-studies',
     title: { vi: 'Case Studies', en: 'Case Studies' },
     description: {
-      vi: 'Cách các team dùng Cloudflare production trên nhiều ngành.',
+      vi: 'Cách các team dùng Cloudflare môi trường chính thức trên nhiều ngành.',
       en: 'How teams use Cloudflare in production across industries.',
     },
     href: 'https://www.cloudflare.com/case-studies/',
@@ -165,7 +165,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'radar',
     title: { vi: 'Cloudflare Radar', en: 'Cloudflare Radar' },
     description: {
-      vi: 'Xu hướng traffic Internet và bảo mật theo thời gian thực.',
+      vi: 'Xu hướng lưu lượng Internet và bảo mật theo thời gian thực.',
       en: 'Internet traffic and security trends in near real time.',
     },
     href: 'https://radar.cloudflare.com/',
@@ -187,7 +187,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'status',
     title: { vi: 'System status', en: 'System status' },
     description: {
-      vi: 'Trạng thái dịch vụ và incident — live từ new.cloudflarestatus.com.',
+      vi: 'Trạng thái dịch vụ và sự cố — live từ new.cloudflarestatus.com.',
       en: 'Service status and incidents — live from new.cloudflarestatus.com.',
     },
     href: '/status',
@@ -222,7 +222,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'startups',
     title: { vi: 'Startups', en: 'Startups' },
     description: {
-      vi: 'Chương trình và tài nguyên cho startup build trên Cloudflare.',
+      vi: 'Chương trình và tài nguyên cho startup xây dựng trên Cloudflare.',
       en: 'Programs and resources for startups building on Cloudflare.',
     },
     href: 'https://www.cloudflare.com/startups/',
@@ -233,7 +233,7 @@ export const resourceHubItems: ResourceHubItem[] = [
     id: 'developer-labs',
     title: { vi: 'Developer Labs', en: 'Developer Labs' },
     description: {
-      vi: 'Lab guided chính thức: Workers, MCP, Agents SDK, Sandbox SDK — đọc từng bước trên hub.',
+      vi: 'Lab guided chính thức: Workers, MCP, Agents SDK, Sandbox SDK — đọc từng bước trên trang này.',
       en: 'Official guided labs: Workers, MCP, Agents SDK, Sandbox SDK — follow each step on this hub.',
     },
     href: '/tracks/developer-platform/labs/',

@@ -21,12 +21,12 @@ export const siteFaq: SiteFaqItem[] = [
   },
   {
     question: {
-      vi: 'Học trên hub có mất phí không?',
+      vi: 'Học trên trang này có mất phí không?',
       en: 'Does studying on this hub cost anything?',
       km: 'ការរៀនលើ hub នេះមានតម្លៃទេ?',
     },
     answer: {
-      vi: 'Bài trên site này miễn phí: lộ trình, checklist và bài kiểm tra. Khi bạn vào dashboard Cloudflare để làm theo, tài khoản và các gói trả phí là phần của Cloudflare, tách khỏi hub.',
+      vi: 'Bài trên website này miễn phí: lộ trình, danh sách kiểm tra và bài kiểm tra. Khi bạn vào bảng điều khiển Cloudflare để làm theo, tài khoản và các gói trả phí là phần của Cloudflare, tách khỏi hub.',
       en: 'The material on this site is free: tracks, checklists, and the quiz. When you follow along in the Cloudflare dashboard, the account and any paid plans belong to Cloudflare, separate from this hub.',
       km: 'មេរៀនលើគេហទំព័រនេះឥតគិតថ្លៃ៖ ផ្លូវសិក្សា checklist និង quiz។ គណនី Cloudflare និងគម្រោងបង់ប្រាក់គឺផ្នែករបស់ Cloudflare ដាច់ដោយឡែកពី hub។',
     },

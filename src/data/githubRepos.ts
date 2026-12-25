@@ -26,7 +26,7 @@ export type GitHubRepo = {
 };
 
 export const githubIntro: LocalizedString = {
-  vi: 'Cloudflare open source trên GitHub — repo chính thức để học qua code, README và ví dụ. Chọn repo theo lộ trình hoặc chủ đề bên dưới.',
+  vi: 'Cloudflare mã nguồn mở trên GitHub — repo chính thức để học qua code, README và ví dụ. Chọn repo theo lộ trình hoặc chủ đề bên dưới.',
   en: 'Official Cloudflare open source on GitHub — learn from code, READMEs, and examples. Pick a repo by track or topic below.',
 };
 
@@ -37,14 +37,14 @@ export const githubCategories: Record<
   workers: {
     label: { vi: 'Workers & Platform', en: 'Workers & Platform' },
     description: {
-      vi: 'Runtime, CLI Wrangler, SDK và framework deploy lên edge.',
+      vi: 'Runtime, CLI Wrangler, SDK và framework triển khai lên edge.',
       en: 'Runtime, Wrangler CLI, SDKs, and deploy-to-edge frameworks.',
     },
   },
   'zero-trust': {
     label: { vi: 'Zero Trust & Tunnel', en: 'Zero Trust & Tunnel' },
     description: {
-      vi: 'Kết nối an toàn, WARP client, tunnel tới app nội bộ.',
+      vi: 'Kết nối an toàn, WARP client, tunnel tới ứng dụng nội bộ.',
       en: 'Secure connectivity, WARP client, tunnels to internal apps.',
     },
   },
@@ -58,7 +58,7 @@ export const githubCategories: Record<
   docs: {
     label: { vi: 'Tài liệu', en: 'Documentation' },
     description: {
-      vi: 'Nguồn docs chính thức — đối chiếu khi học trong hub.',
+      vi: 'Nguồn tài liệu chính thức — đối chiếu khi học trong bộ hướng dẫn.',
       en: 'Official docs source — cross-check while learning in the hub.',
     },
   },
@@ -84,11 +84,11 @@ export const githubRepos: GitHubRepo[] = [
     name: 'workers-sdk',
     href: `${CLOUDFLARE_GITHUB_ORG}/workers-sdk`,
     description: {
-      vi: 'Home của Wrangler — CLI deploy và dev Workers, Pages, D1, R2.',
+      vi: 'Home của Wrangler — CLI triển khai và dev Workers, Pages, D1, R2.',
       en: 'Home of Wrangler — CLI to develop and deploy Workers, Pages, D1, R2.',
     },
     exampleUse: {
-      vi: 'Clone repo → đọc README Wrangler → chạy `npm create cloudflare@latest` theo hướng dẫn trong docs.',
+      vi: 'Clone repo → đọc README Wrangler → chạy `npm create cloudflare@latest` theo hướng dẫn trong tài liệu.',
       en: 'Clone the repo → read the Wrangler README → run `npm create cloudflare@latest` as documented.',
     },
     stars: 4100,
@@ -103,7 +103,7 @@ export const githubRepos: GitHubRepo[] = [
     name: 'workerd',
     href: `${CLOUDFLARE_GITHUB_ORG}/workerd`,
     description: {
-      vi: 'JavaScript/Wasm runtime chạy Cloudflare Workers — V8 isolates tại edge.',
+      vi: 'JavaScript/Wasm runtime chạy Cloudflare Workers — V8 isolates tại điểm biên.',
       en: 'The JavaScript/Wasm runtime behind Cloudflare Workers — V8 isolates at the edge.',
     },
     exampleUse: {
@@ -176,7 +176,7 @@ export const githubRepos: GitHubRepo[] = [
       en: 'Rust service foundations — operational patterns inside Cloudflare services.',
     },
     exampleUse: {
-      vi: 'Tham khảo cách tổ chức config, logging, health check cho service Rust production.',
+      vi: 'Tham khảo cách tổ chức config, logging, health check cho service Rust môi trường chính thức.',
       en: 'Reference config, logging, and health-check patterns for production Rust services.',
     },
     stars: 1600,
@@ -193,7 +193,7 @@ export const githubRepos: GitHubRepo[] = [
       en: 'Source for developers.cloudflare.com — MDX, examples, changelog.',
     },
     exampleUse: {
-      vi: 'Tìm ví dụ wrangler.jsonc và snippet API đúng version khi làm lab trong lộ trình Developer Platform.',
+      vi: 'Tìm ví dụ wrangler.jsonc và snippet API đúng version khi làm bài thực hành trong lộ trình Developer Platform.',
       en: 'Find wrangler.jsonc examples and API snippets for Developer Platform labs.',
     },
     stars: 4780,
@@ -207,11 +207,11 @@ export const githubRepos: GitHubRepo[] = [
     name: 'agents',
     href: `${CLOUDFLARE_GITHUB_ORG}/agents`,
     description: {
-      vi: 'Build và deploy AI Agents trên Cloudflare (Durable Objects, WebSocket, tools).',
+      vi: 'Build và triển khai AI Agents trên Cloudflare (Durable Objects, WebSocket, công cụ).',
       en: 'Build and deploy AI Agents on Cloudflare (Durable Objects, WebSocket, tools).',
     },
     exampleUse: {
-      vi: 'Fork template agents → thêm 1 tool gọi D1 → deploy lên Workers — bài lab AI cơ bản.',
+      vi: 'Fork template agents → thêm 1 công cụ gọi D1 → triển khai lên Workers — bài thực hành AI cơ bản.',
       en: 'Fork the agents template → add one D1 tool → deploy to Workers — basic AI lab.',
     },
     stars: 5000,
@@ -225,11 +225,11 @@ export const githubRepos: GitHubRepo[] = [
     name: 'vibesdk',
     href: `${CLOUDFLARE_GITHUB_ORG}/vibesdk`,
     description: {
-      vi: 'Nền tảng vibe coding open source trên full Cloudflare stack (Workers AI, R2, D1…).',
+      vi: 'Nền tảng vibe coding mã nguồn mở trên full Cloudflare stack (Workers AI, R2, D1…).',
       en: 'Open-source vibe coding platform on the full Cloudflare stack (Workers AI, R2, D1…).',
     },
     exampleUse: {
-      vi: 'Deploy bản demo → so sánh kiến trúc với use case “build serverless app” trong hub.',
+      vi: 'Deploy bản demo → so sánh kiến trúc với tình huống “build serverless ứng dụng” trong bộ hướng dẫn.',
       en: 'Deploy the demo → compare architecture with the hub’s “build serverless app” use case.',
     },
     stars: 5050,
@@ -243,7 +243,7 @@ export const githubRepos: GitHubRepo[] = [
     name: 'vinext',
     href: `${CLOUDFLARE_GITHUB_ORG}/vinext`,
     description: {
-      vi: 'Vite plugin tái hiện API Next.js — deploy full-stack app lên Workers.',
+      vi: 'Vite plugin tái hiện API Next.js — triển khai full-stack ứng dụng lên Workers.',
       en: 'Vite plugin reimplementing the Next.js API — deploy full-stack apps on Workers.',
     },
     exampleUse: {
@@ -264,7 +264,7 @@ export const githubRepos: GitHubRepo[] = [
       en: 'Self-hosted email client with an AI agent entirely on Workers.',
     },
     exampleUse: {
-      vi: 'Study bindings: IMAP Worker, R2 attachments, D1 threads, Workers AI classify — map vào lộ trình storage.',
+      vi: 'Study bindings: IMAP Worker, R2 attachments, D1 threads, Workers AI classify — map vào lộ trình lưu trữ.',
       en: 'Study bindings: IMAP Worker, R2 attachments, D1 threads, Workers AI classify — map to the storage track.',
     },
     stars: 3827,
@@ -277,7 +277,7 @@ export const githubRepos: GitHubRepo[] = [
     name: 'mcp',
     href: `${CLOUDFLARE_GITHUB_ORG}/mcp`,
     description: {
-      vi: 'MCP server cho Cloudflare API — tích hợp tooling với AI assistant.',
+      vi: 'máy chủ MCP cho Cloudflare API — tích hợp tooling với AI assistant.',
       en: 'MCP server for the Cloudflare API — integrate tooling with AI assistants.',
     },
     exampleUse: {
@@ -298,7 +298,7 @@ export const githubRepos: GitHubRepo[] = [
       en: 'Streaming HTML parser/rewriter with CSS selectors — used in Workers.',
     },
     exampleUse: {
-      vi: 'Thử rewrite HTML tại edge (nonce CSP, inject analytics) — liên kết bài CloudSecOp lol-html.',
+      vi: 'Thử rewrite HTML tại điểm biên (nonce CSP, inject analytics) — liên kết bài CloudSecOp lol-html.',
       en: 'Try edge HTML rewrite (CSP nonce, analytics inject) — pairs with the CloudSecOp lol-html post.',
     },
     stars: 2006,
@@ -327,7 +327,7 @@ export const githubRepos: GitHubRepo[] = [
     name: 'speedtest',
     href: `${CLOUDFLARE_GITHUB_ORG}/speedtest`,
     description: {
-      vi: 'Component đo tốc độ mạng tới edge Cloudflare.',
+      vi: 'Component đo tốc độ mạng tới mạng biên Cloudflare.',
       en: 'Component to measure network speed against Cloudflare’s edge.',
     },
     exampleUse: {
@@ -365,7 +365,7 @@ export const githubRepos: GitHubRepo[] = [
       en: 'Prometheus rule linter and validator.',
     },
     exampleUse: {
-      vi: 'Dùng khi thiết lập alert cho Workers/logs — liên kết observability trong lộ trình dev.',
+      vi: 'Dùng khi thiết lập cảnh báo cho Workers/logs — liên kết observability trong lộ trình dev.',
       en: 'Use when setting alerts for Workers/logs — ties to observability in the dev track.',
     },
     stars: 1023,
@@ -390,7 +390,7 @@ export const githubLearningPaths: GitHubLearningPath[] = [
     id: 'first-worker',
     title: { vi: 'Ví dụ 1: Worker đầu tiên với Wrangler', en: 'Example 1: First Worker with Wrangler' },
     description: {
-      vi: 'Bắt đầu từ workers-sdk và cloudflare-docs — tạo project, dev local, deploy.',
+      vi: 'Bắt đầu từ workers-sdk và cloudflare-docs — tạo project, dev local, triển khai.',
       en: 'Start with workers-sdk and cloudflare-docs — create a project, dev locally, deploy.',
     },
     repoNames: ['workers-sdk', 'cloudflare-docs', 'workerd'],
@@ -408,9 +408,9 @@ export const githubLearningPaths: GitHubLearningPath[] = [
   },
   {
     id: 'ai-agents',
-    title: { vi: 'Ví dụ 3: AI Agents trên edge', en: 'Example 3: AI Agents on the edge' },
+    title: { vi: 'Ví dụ 3: AI Agents tại điểm biên', en: 'Example 3: AI Agents on the edge' },
     description: {
-      vi: 'Fork agents hoặc vibesdk — thêm tool, binding D1/R2, deploy production nhỏ.',
+      vi: 'Fork agents hoặc vibesdk — thêm công cụ, binding D1/R2, triển khai môi trường chính thức nhỏ.',
       en: 'Fork agents or vibesdk — add a tool, D1/R2 bindings, deploy a small production app.',
     },
     repoNames: ['agents', 'vibesdk', 'agentic-inbox', 'mcp'],
@@ -418,7 +418,7 @@ export const githubLearningPaths: GitHubLearningPath[] = [
   },
   {
     id: 'edge-html',
-    title: { vi: 'Ví dụ 4: Transform HTML tại edge', en: 'Example 4: Transform HTML at the edge' },
+    title: { vi: 'Ví dụ 4: Transform HTML tại điểm biên', en: 'Example 4: Transform HTML at the edge' },
     description: {
       vi: 'lol-html + Workers — CSP nonce, rewrite URL — bảo mật Application Services.',
       en: 'lol-html + Workers — CSP nonce, URL rewrite — Application Services security.',

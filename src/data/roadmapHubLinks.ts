@@ -19,7 +19,7 @@ export const roadmapHubLinks: Record<string, LocalizedString> = {
   '/use-cases/secure-api/': { vi: 'Bảo mật API', en: 'Secure API' },
   '/use-cases/build-serverless-app/': { vi: 'Build serverless app', en: 'Build serverless app' },
   '/use-cases/replace-vpn/': { vi: 'Thay VPN', en: 'Replace VPN' },
-  '/use-cases/secure-remote-users/': { vi: 'Bảo mật remote users', en: 'Secure remote users' },
+  '/use-cases/secure-remote-users/': { vi: 'Bảo mật remote người dùng', en: 'Secure remote users' },
   '/use-cases/secure-saas-access/': { vi: 'Truy cập SaaS an toàn', en: 'Secure SaaS access' },
   '/products/': { vi: 'Sản phẩm', en: 'Products' },
   '/glossary/': { vi: 'Thuật ngữ', en: 'Glossary' },

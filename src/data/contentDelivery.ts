@@ -10,12 +10,12 @@ export type DeliveryTopic = {
 };
 
 export const contentDeliveryIntro: LocalizedString = {
-  vi: 'Hướng dẫn tăng tốc website với Cloudflare: CDN, cache rules, tối ưu delivery, Zaraz/Fonts và đo lường — song song bảo mật trên cùng proxy (orange cloud). Phù hợp SME, marketing/growth và Web Ops sau khi đã onboard DNS/SSL — phần lớn chỉnh từ dashboard, không cần sửa code app.',
+  vi: 'Hướng dẫn tăng tốc website với Cloudflare: CDN, cache rules, tối ưu delivery, Zaraz/Fonts và đo lường — song song bảo mật trên cùng proxy (orange cloud). Phù hợp SME, marketing/growth và Web Ops sau khi đã onboard DNS/SSL — phần lớn chỉnh từ dashboard, không cần sửa code ứng dụng.',
   en: 'Speed up websites with Cloudflare: CDN, cache rules, delivery optimizations, Zaraz/Fonts, and measurement — on the same proxied (orange cloud) path as security. Ideal for SMEs, marketing/growth, and Web Ops after DNS/SSL onboarding — mostly dashboard toggles, no app code changes.',
 };
 
 export const contentDeliveryMentalModel: LocalizedString = {
-  vi: 'Static/cacheable → phục vụ từ PoP gần user (HIT). Dynamic/personalized → forward origin (MISS) nhưng vẫn được bảo vệ WAF/Bot tại edge. Mục tiêu: giảm byte và round-trip tới origin mà không cache nhầm session/cart.',
+  vi: 'Static/cacheable → phục vụ từ PoP gần người dùng (HIT). Dynamic/personalized → forward máy chủ gốc (MISS) nhưng vẫn được bảo vệ WAF/Bot tại điểm biên. Mục tiêu: giảm byte và round-trip tới máy chủ gốc mà không cache nhầm session/cart.',
   en: 'Static/cacheable → served from a nearby PoP (HIT). Dynamic/personalized → forwarded to origin (MISS) but still protected by edge WAF/Bot. Goal: fewer bytes and round trips to origin without caching sessions or carts by mistake.',
 };
 
@@ -24,12 +24,12 @@ export const deliveryTopics: DeliveryTopic[] = [
     id: 'cdn-basics',
     title: { vi: 'CDN & cache mặc định', en: 'CDN & default caching' },
     summary: {
-      vi: 'Cloudflare cache theo extension file; HTML thường không cache mặc định. Bật proxy (orange cloud) để traffic đi qua edge.',
+      vi: 'Cloudflare cache theo extension tệp; HTML thường không cache mặc định. Bật proxy (orange cloud) để lưu lượng đi qua edge.',
       en: 'Cloudflare caches by file extension; HTML is not cached by default. Enable proxy (orange cloud) so traffic hits the edge.',
     },
     steps: [
       {
-        vi: 'Xác nhận record website/API đã proxied',
+        vi: 'Xác nhận bản ghi website/API đã proxied',
         en: 'Confirm website/API records are proxied',
       },
       {
@@ -41,7 +41,7 @@ export const deliveryTopics: DeliveryTopic[] = [
         en: 'Cache static assets: CSS, JS, fonts, images — sensible TTL (e.g. 1 day–1 week)',
       },
       {
-        vi: 'Không cache trang có cookie session, cart, admin đã đăng nhập',
+        vi: 'Không cache trang có cookie phiên, cart, admin đã đăng nhập',
         en: 'Do not cache pages with session cookies, cart, or logged-in admin',
       },
     ],
@@ -52,7 +52,7 @@ export const deliveryTopics: DeliveryTopic[] = [
     id: 'cache-rules',
     title: { vi: 'Cache Rules (thay Page Rules cũ)', en: 'Cache Rules (replaces legacy Page Rules)' },
     summary: {
-      vi: 'Điều kiện theo host, path, cookie, header — action: Bypass, Eligible, TTL custom, Serve stale.',
+      vi: 'Điều kiện theo host, đường dẫn, cookie, header — action: Bypass, Eligible, TTL custom, Serve stale.',
       en: 'Match on host, path, cookie, header — actions: Bypass, Eligible, custom TTL, Serve stale.',
     },
     steps: [
@@ -61,15 +61,15 @@ export const deliveryTopics: DeliveryTopic[] = [
         en: 'Rule 1: Bypass cache for /admin, /api/user, /checkout*',
       },
       {
-        vi: 'Rule 2: Cache Everything (cẩn thận) chỉ cho path tĩnh đã kiểm tra',
+        vi: 'Rule 2: Cache Everything (cẩn thận) chỉ cho đường dẫn tĩnh đã kiểm tra',
         en: 'Rule 2: Cache Everything (carefully) only for verified static paths',
       },
       {
-        vi: 'Cookie bypass: cache key tách theo session khi cần (Business+)',
+        vi: 'Cookie bypass: cache key tách theo phiên khi cần (Business+)',
         en: 'Cookie bypass: separate cache keys by session when needed (Business+)',
       },
       {
-        vi: 'Sau deploy: purge cache hoặc purge by URL khi đổi asset',
+        vi: 'Sau triển khai: purge cache hoặc purge by URL khi đổi asset',
         en: 'After deploy: purge cache or purge by URL when assets change',
       },
     ],
@@ -80,20 +80,20 @@ export const deliveryTopics: DeliveryTopic[] = [
     id: 'tiered-argo',
     title: { vi: 'Tiered Cache & Argo Smart Routing', en: 'Tiered Cache & Argo Smart Routing' },
     summary: {
-      vi: 'Tiered Cache giảm request tới origin (upper-tier PoP). Argo chọn đường mạng nhanh nhất tới origin — add-on, hữu ích user xa origin.',
+      vi: 'Tiered Cache giảm yêu cầu tới máy chủ gốc (upper-tier PoP). Argo chọn đường mạng nhanh nhất tới máy chủ gốc — add-on, hữu ích người dùng xa máy chủ gốc.',
       en: 'Tiered Cache reduces origin requests (upper-tier PoP). Argo picks the fastest path to origin — add-on, helps users far from origin.',
     },
     steps: [
       {
-        vi: 'Bật Tiered Cache (thường kèm Argo) nếu hit ratio thấp và origin tải cao',
+        vi: 'Bật Tiered Cache (thường kèm Argo) nếu hit ratio thấp và máy chủ gốc tải cao',
         en: 'Enable Tiered Cache (often with Argo) if hit ratio is low and origin load is high',
       },
       {
-        vi: 'Theo dõi origin bandwidth trước/sau trong Analytics',
+        vi: 'Theo dõi máy chủ gốc bandwidth trước/sau trong Analytics',
         en: 'Monitor origin bandwidth before/after in Analytics',
       },
       {
-        vi: 'Argo: cân nhắc chi phí vs latency cho API động (Argo không cache response)',
+        vi: 'Argo: cân nhắc chi phí vs độ trễ cho API động (Argo không cache phản hồi)',
         en: 'Argo: weigh cost vs latency for dynamic APIs (Argo does not cache responses)',
       },
     ],
@@ -109,7 +109,7 @@ export const deliveryTopics: DeliveryTopic[] = [
     },
     steps: [
       {
-        vi: 'Speed > Optimization: bật Auto Minify (test staging trước — có thể break inline JS)',
+        vi: 'Speed > Optimization: bật Auto Minify (test môi trường thử nghiệm trước — có thể break inline JS)',
         en: 'Speed > Optimization: enable Auto Minify (test in staging first — can break inline JS)',
       },
       {
@@ -128,12 +128,12 @@ export const deliveryTopics: DeliveryTopic[] = [
     id: 'zaraz-tags',
     title: { vi: 'Zaraz — tag manager phía edge', en: 'Zaraz — edge tag manager' },
     summary: {
-      vi: 'Zaraz là tag manager của Cloudflare: tool analytics/ads (GA, Meta…) chạy phía server/edge thay vì nhồi GTM + pixel trên browser. Giữ tracking cho marketing, giảm JS → LCP/INP tốt hơn.',
+      vi: 'Zaraz là tag manager của Cloudflare: công cụ analytics/ads (GA, Meta…) chạy phía server/edge thay vì nhồi GTM + pixel trên trình duyệt. Giữ tracking cho marketing, giảm JS → LCP/INP tốt hơn.',
       en: 'Zaraz is Cloudflare’s tag manager: analytics/ads tools (GA, Meta…) run server/edge-side instead of dumping GTM + pixels in the browser. Keep marketing tracking with less JS → better LCP/INP.',
     },
     steps: [
       {
-        vi: 'Tag Administration / Zaraz: thêm tool cần thiết (Google Analytics, Meta Pixel…)',
+        vi: 'Tag Administration / Zaraz: thêm công cụ cần thiết (Google Analytics, Meta Pixel…)',
         en: 'Tag Administration / Zaraz: add the tools you need (Google Analytics, Meta Pixel…)',
       },
       {
@@ -145,7 +145,7 @@ export const deliveryTopics: DeliveryTopic[] = [
         en: 'Enable consent where GDPR/PDPA applies — then gradually remove GTM/pixel scripts from HTML',
       },
       {
-        vi: 'So sánh trước/sau: số request third-party và LCP trên Web Analytics / Observatory',
+        vi: 'So sánh trước/sau: số yêu cầu third-party và LCP trên Web Analytics / Observatory',
         en: 'Compare before/after: third-party request count and LCP in Web Analytics / Observatory',
       },
     ],
@@ -156,7 +156,7 @@ export const deliveryTopics: DeliveryTopic[] = [
     id: 'cloudflare-fonts',
     title: { vi: 'Cloudflare Fonts', en: 'Cloudflare Fonts' },
     summary: {
-      vi: 'Phục vụ font (ví dụ Google Fonts) qua Cloudflare thay third-party font CDN — ít kết nối phụ, cache tại edge, giảm rủi ro privacy khi browser gọi thẳng Google.',
+      vi: 'Phục vụ font (ví dụ Google Fonts) qua Cloudflare thay third-party font CDN — ít kết nối phụ, cache tại điểm biên, giảm rủi ro privacy khi trình duyệt gọi thẳng Google.',
       en: 'Serve fonts (e.g. Google Fonts) through Cloudflare instead of a third-party font CDN — fewer extra connections, edge cache, less privacy risk from browsers calling Google directly.',
     },
     steps: [
@@ -169,7 +169,7 @@ export const deliveryTopics: DeliveryTopic[] = [
         en: 'Keep existing font link/CSS tags — Cloudflare rewrites so fonts load from the edge when applicable',
       },
       {
-        vi: 'Kiểm tra Network tab: font về từ domain của bạn / Cloudflare, không còn fonts.googleapis.com nếu đã rewrite',
+        vi: 'Kiểm tra Network tab: font về từ tên miền của bạn / Cloudflare, không còn fonts.googleapis.com nếu đã rewrite',
         en: 'Check the Network tab: fonts from your domain / Cloudflare, not fonts.googleapis.com when rewritten',
       },
     ],
@@ -180,7 +180,7 @@ export const deliveryTopics: DeliveryTopic[] = [
     id: 'images',
     title: { vi: 'Cloudflare Images & resize', en: 'Cloudflare Images & resizing' },
     summary: {
-      vi: 'Transform ảnh tại edge (format WebP/AVIF, resize) — giảm payload và tải origin.',
+      vi: 'Transform ảnh tại điểm biên (format WebP/AVIF, resize) — giảm payload và tải máy chủ gốc.',
       en: 'Transform images at the edge (WebP/AVIF, resize) — smaller payloads and less origin load.',
     },
     steps: [
@@ -213,7 +213,7 @@ export const deliveryTopics: DeliveryTopic[] = [
         en: 'Speed > Observatory or Web Analytics for LCP/FCP/CLS',
       },
       {
-        vi: 'So sánh origin request rate trước và sau tối ưu cache',
+        vi: 'So sánh máy chủ gốc yêu cầu rate trước và sau tối ưu cache',
         en: 'Compare origin request rate before and after cache tuning',
       },
     ],
@@ -226,7 +226,7 @@ export const deliveryChecklist: { vi: string; en: string }[] = [
   { vi: 'Proxy đúng bản ghi A/AAAA/CNAME cho website', en: 'Proxy the correct A/AAAA/CNAME records for the site' },
   { vi: 'SSL Full (strict) + HTTP→HTTPS redirect', en: 'SSL Full (strict) + HTTP→HTTPS redirect' },
   { vi: 'Cache rules: bypass dynamic, cache static assets', en: 'Cache rules: bypass dynamic paths, cache static assets' },
-  { vi: 'Purge khi release: URL, hostname, tag hoặc prefix — có trên mọi gói', en: 'Purge on release: URL, hostname, tag, or prefix — available on every plan' },
+  { vi: 'Purge khi bản phát hành: URL, tên máy, tag hoặc prefix — có trên mọi gói', en: 'Purge on release: URL, hostname, tag, or prefix — available on every plan' },
   { vi: 'Bật Brotli + HTTP/3', en: 'Enable Brotli + HTTP/3' },
   { vi: 'Review Zaraz: migrate tag nặng khỏi HTML (GTM/pixel)', en: 'Review Zaraz: migrate heavy tags off HTML (GTM/pixels)' },
   { vi: 'Bật Cloudflare Fonts nếu đang dùng Google Fonts / third-party font CDN', en: 'Enable Cloudflare Fonts if you use Google Fonts / a third-party font CDN' },
@@ -238,14 +238,14 @@ export const deliveryMistakes: { title: LocalizedString; detail: LocalizedString
   {
     title: { vi: 'Cache trang đã đăng nhập', en: 'Caching logged-in pages' },
     detail: {
-      vi: 'User A thấy nội dung user B — bypass cache khi có session cookie.',
+      vi: 'User A thấy nội dung người dùng B — bypass cache khi có phiên cookie.',
       en: 'User A sees User B’s content — bypass cache when session cookies are present.',
     },
   },
   {
-    title: { vi: 'Quên purge sau deploy', en: 'Forgetting purge after deploy' },
+    title: { vi: 'Quên purge sau triển khai', en: 'Forgetting purge after deploy' },
     detail: {
-      vi: 'CSS/JS cũ vẫn phục vụ từ edge — purge by URL hoặc toàn zone sau release.',
+      vi: 'CSS/JS cũ vẫn phục vụ từ edge — purge by URL hoặc toàn zone sau bản phát hành.',
       en: 'Old CSS/JS still served from edge — purge by URL or whole zone after release.',
     },
   },
