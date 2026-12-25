@@ -50,7 +50,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             pro: 'Pro',
             business: 'Business',
             enterprise: 'Enterprise',
-            note: 'Notes',
           }
         : {
             search: 'Tìm tính năng…',
@@ -62,7 +61,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             pro: 'Pro',
             business: 'Business',
             enterprise: 'Enterprise',
-            note: 'Ghi chú',
           },
     [lang],
   );
@@ -144,7 +142,7 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             {filtered.map(({ category, feature }) => {
               const rowKey = `${category.id}:${feature.id}`;
               const expanded = expandedId === rowKey;
-              const hasNote = Boolean(feature.note);
+              const detailId = `plan-detail-${category.id}-${feature.id}`;
               return (
                 <Fragment key={rowKey}>
                   <tr
@@ -154,14 +152,20 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
                     <th scope="row" className="px-3 py-2.5">
                       <button
                         type="button"
-                        className={`text-left font-medium ${hasNote ? 'link' : ''}`}
-                        disabled={!hasNote}
-                        aria-expanded={hasNote ? expanded : undefined}
-                        onClick={() => hasNote && setExpandedId(expanded ? null : rowKey)}
+                        className="group flex w-full cursor-pointer items-center justify-between gap-2 rounded text-left font-medium"
+                        aria-expanded={expanded}
+                        aria-controls={expanded ? detailId : undefined}
+                        aria-describedby={expanded ? detailId : undefined}
+                        onClick={() => setExpandedId(expanded ? null : rowKey)}
                       >
-                        {label(feature.name, lang)}
+                        <span className="min-w-0">
+                          <span className="block underline-offset-4 group-hover:underline">{label(feature.name, lang)}</span>
+                          <span className="text-muted block text-[0.65rem] font-normal" aria-hidden="true">{label(category.title, lang)}</span>
+                        </span>
+                        <svg aria-hidden="true" className="size-4 shrink-0 group-aria-expanded:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="m4 6 4 4 4-4" />
+                        </svg>
                       </button>
-                      <div className="text-muted text-[0.65rem]">{label(category.title, lang)}</div>
                     </th>
                     {(['free', 'pro', 'business', 'enterprise'] as const).map((tier) => {
                       const val = feature[tier];
@@ -178,11 +182,11 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
                       );
                     })}
                   </tr>
-                  {expanded && feature.note ? (
-                    <tr key={`${rowKey}-note`} className="border-b" style={{ borderColor: 'var(--cf-border)' }}>
-                      <td colSpan={5} className="text-muted px-3 py-2 text-xs leading-relaxed">
-                        <span className="font-medium">{ui.note}: </span>
-                        {label(feature.note, lang)}
+                  {expanded ? (
+                    <tr className="border-b" style={{ borderColor: 'var(--cf-border)' }}>
+                      <td id={detailId} colSpan={5} className="text-sm leading-relaxed">
+                        <p>{label(feature.explanation, lang)}</p>
+                        {feature.note && <p className="text-muted mt-1 text-xs">{label(feature.note, lang)}</p>}
                       </td>
                     </tr>
                   ) : null}
