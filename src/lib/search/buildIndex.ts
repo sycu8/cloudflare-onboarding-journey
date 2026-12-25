@@ -2,6 +2,7 @@ import { blogIntro, blogPosts } from '../../data/blog';
 import { cf101TerminologySections } from '../../data/cf101Terminology';
 import { getAllFlatTrackLessons } from '../../data/trackLessons';
 import { glossary } from '../../data/glossary';
+import { newsroomExamples } from '../../data/newsroom';
 import { mobileNavMore, primaryNavItems } from '../../data/navigation';
 import { productPages } from '../../data/productPages';
 import { resources } from '../../data/resources';
@@ -158,6 +159,19 @@ export function buildSearchDocuments(): SearchDocument[] {
 
   for (const page of staticPages) {
     out.push(doc(page.href, page.href, page.title, page.description, page.category));
+  }
+
+  for (const example of newsroomExamples) {
+    out.push(
+      doc(
+        `newsroom-${example.id}`,
+        `/start-here/#${example.id}`,
+        example.title,
+        example.explanation,
+        'Learning',
+        `${example.reference} ${Object.values(example.question).join(' ')}`,
+      ),
+    );
   }
 
   for (const item of [...primaryNavItems, ...mobileNavMore]) {

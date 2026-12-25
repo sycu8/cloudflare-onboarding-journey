@@ -4,75 +4,99 @@ import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
 import CTASection from '../components/content/CTASection.astro';
 import ReferenceDiagramFigure from '../components/content/ReferenceDiagramFigure.astro';
+import { newsroomExamples } from '../data/newsroom';
 import { getDiagramsForHubPage, REF_ARCH_DIAGRAMS_URL } from '../data/referenceDiagrams';
 
 const startDiagrams = getDiagramsForHubPage('/start-here');
 ---
 
 <BaseLayout
-  title={{ vi: 'Bắt đầu tại đây: hiểu Cloudflare trong 30 phút', en: 'Start here: understand Cloudflare in 30 minutes', km: 'Start here: understand Cloudflare in 30 minutes' }}
+  title={{ vi: 'Bắt đầu tại đây: hiểu Cloudflare trong 30 phút', en: 'Start here: understand Cloudflare in 30 minutes', km: 'ចាប់ផ្តើមនៅទីនេះ៖ យល់ពី Cloudflare ក្នុង ៣០ នាទី' }}
   description={{
-    vi: 'Bắt đầu học Cloudflare trong 30 phút: mental model user → edge → origin, 3 câu hỏi chọn track, lộ trình 7 ngày và Resource Hub.',
-    en: 'Start learning Cloudflare in 30 minutes: user → edge → origin mental model, three questions to pick a track, 7-day path, and Resource Hub.',
+    vi: 'Theo chân một tòa soạn qua sáu tình huống để hiểu cách Cloudflare phân phối nội dung, chạy trợ lý AI, kiểm soát truy cập và xử lý dữ liệu.',
+    en: 'Follow a newsroom through six examples of how Cloudflare delivers content, runs an AI assistant, controls access and handles data.',
+    km: 'ស្វែងយល់ពីរបៀបដែល Cloudflare ចែកចាយមាតិកា ដំណើរការជំនួយការ AI គ្រប់គ្រងការចូល និងដំណើរការទិន្នន័យ តាមឧទាហរណ៍ប្រាំមួយនៅក្នុងបន្ទប់ព័ត៌មាន។',
   }}
   canonicalPath="/start-here"
   showProgressBar
 >
-  <Breadcrumbs items={[{ href: '/start-here', label: { vi: 'Bắt đầu', en: 'Start Here' , km: 'Start Here' } }]} />
+  <Breadcrumbs items={[{ href: '/start-here', label: { vi: 'Bắt đầu', en: 'Start Here' , km: 'ចាប់ផ្តើមនៅទីនេះ' } }]} />
 
   <header class="mb-6">
-    <LangText as="h1" class="text-2xl font-semibold md:text-3xl" text={{ vi: 'Bắt đầu tại đây: hiểu Cloudflare trong 30 phút', en: 'Start here: understand Cloudflare in 30 minutes', km: 'Start here: understand Cloudflare in 30 minutes' }} />
+    <LangText as="h1" class="text-2xl font-semibold md:text-3xl" text={{ vi: 'Bắt đầu tại đây: hiểu Cloudflare trong 30 phút', en: 'Start here: understand Cloudflare in 30 minutes', km: 'ចាប់ផ្តើមនៅទីនេះ៖ យល់ពី Cloudflare ក្នុង ៣០ នាទី' }} />
     <LangText
       as="p"
       class="text-muted mt-2 max-w-3xl text-sm"
       text={{
-        vi: 'Cloudflare có rất nhiều sản phẩm, nhưng người mới không nên bắt đầu bằng cách học thuộc từng tên sản phẩm. Hãy bắt đầu bằng việc hiểu các vấn đề Cloudflare giải quyết: giúp application nhanh hơn và an toàn hơn, giúp developer build trên edge, và giúp doanh nghiệp bảo vệ users, devices, SaaS apps và private networks.',
-        en: 'Cloudflare has many products, but beginners should not start by memorizing product names. Start by understanding the problems Cloudflare solves: making applications faster and safer, helping developers build on the edge, and securing users, devices, SaaS apps, and private networks.',
+        vi: 'Một tòa soạn ở TP.HCM vừa đăng tin về một tuyến đường bị đóng. Độc giả mở ảnh hiện trường, còn biên tập viên đăng nhập để sửa bản thảo. Cả hai yêu cầu đều có thể đi qua Cloudflare. Điều gì xảy ra trước khi chúng đến máy chủ của tòa soạn?',
+        en: 'A newsroom in Ho Chi Minh City reports a road closure. A reader opens a photo while an editor signs in to update a draft. Both requests can pass through Cloudflare. What happens before they reach the newsroom’s server?',
+        km: 'ក្រុមព័ត៌មាននៅទីក្រុងហូជីមិញរាយការណ៍ពីការបិទផ្លូវមួយ។ អ្នកអានបើករូបថត ខណៈអ្នកកែសម្រួលចូលដើម្បីកែអត្ថបទព្រាង។ សំណើទាំងពីរអាចឆ្លងកាត់ Cloudflare។ តើមានអ្វីកើតឡើងមុនពេលសំណើទៅដល់ម៉ាស៊ីនមេរបស់ក្រុមព័ត៌មាន?',
       }}
     />
   </header>
 
-  <section class="grid gap-4 md:grid-cols-3">
-    <div class="card md:col-span-2">
-      <LangText as="h2" class="text-lg font-semibold" text={{ vi: 'Mental model', en: 'Mental model', km: 'Mental model' }} />
-      <div class="text-muted mt-3 space-y-3 text-sm">
-        <p>
-          <span class="lang-vi">• “Với public apps: User → Cloudflare edge → website/app/API origin”</span>
-          <span class="lang-en">• “For public apps: User → Cloudflare edge → website/app/API origin”</span>
-          <span class="lang-km">• “For public apps: User → Cloudflare edge → website/app/API origin”</span>
-        </p>
-        <p>
-          <span class="lang-vi">• “Với developer apps: User → Cloudflare edge → Worker/Pages/R2/D1/KV”</span>
-          <span class="lang-en">• “For developer apps: User → Cloudflare edge → Worker/Pages/R2/D1/KV”</span>
-          <span class="lang-km">• “For developer apps: User → Cloudflare edge → Worker/Pages/R2/D1/KV”</span>
-        </p>
-        <p>
-          <span class="lang-vi">• “Với workforce security: User/device → Cloudflare Zero Trust → SaaS/private app/Internet”</span>
-          <span class="lang-en">• “For workforce security: User/device → Cloudflare Zero Trust → SaaS/private app/Internet”</span>
-          <span class="lang-km">• “For workforce security: User/device → Cloudflare Zero Trust → SaaS/private app/Internet”</span>
-        </p>
-      </div>
-    </div>
+  <section id="newsroom" class="mb-8 scroll-mt-24">
+    <LangText as="h2" class="text-xl font-semibold md:text-2xl" text={{
+      vi: 'Điểm khác biệt của Cloudflare qua sáu tình huống',
+      en: 'What sets Cloudflare apart? Six newsroom examples',
+      km: 'តើ Cloudflare មានអ្វីប្លែក? ឧទាហរណ៍ប្រាំមួយពីបន្ទប់ព័ត៌មាន',
+    }} />
+    <LangText as="p" class="text-muted mt-2 max-w-3xl text-sm leading-relaxed" text={{
+      vi: 'Mạng biên là nơi Cloudflare tiếp nhận yêu cầu. Trên cùng mạng này, tòa soạn có thể đặt quy tắc bảo mật, lưu bản sao nội dung và chạy mã ứng dụng. Có yêu cầu được xử lý ngay tại biên, có yêu cầu phải đi tiếp. Thử đoán kết quả trước khi mở từng câu trả lời.',
+      en: 'The edge is where requests enter Cloudflare’s network. The newsroom can use that same network to apply security rules, store copies of content and run application code. Some requests finish at the edge. Others travel farther. Try answering each question before opening it.',
+      km: 'គែមបណ្តាញជាកន្លែងដែលសំណើចូលទៅក្នុងបណ្តាញ Cloudflare។ ក្រុមព័ត៌មានអាចប្រើបណ្តាញដដែលដើម្បីអនុវត្តច្បាប់សុវត្ថិភាព រក្សាច្បាប់ចម្លងមាតិកា និងដំណើរការកូដកម្មវិធី។ សំណើខ្លះបញ្ចប់នៅគែម ឯសំណើខ្លះត្រូវបន្តទៅមុខទៀត។ សាកល្បងឆ្លើយមុននឹងបើកមើលចម្លើយ។',
+    }} />
+    <ol class="mt-5 grid items-start gap-4 lg:grid-cols-2">
+      {newsroomExamples.map((example, index) => (
+        <li class="card min-w-0 scroll-mt-24 [overflow-wrap:anywhere]" id={example.id}>
+          <h3 class="flex items-baseline gap-3 text-lg font-semibold">
+            <span aria-hidden="true" class="text-sm tabular-nums text-[var(--cf-accent)]">{String(index + 1).padStart(2, '0')}</span>
+            <LangText text={example.title} />
+          </h3>
+          <LangText as="p" class="text-muted mt-3 text-sm leading-relaxed" text={example.explanation} />
+          <details class="mt-4 border-t border-[var(--cf-border)] pt-3 text-sm leading-relaxed">
+            <summary class="cursor-pointer font-medium hover:underline">
+              <LangText text={example.question} />
+            </summary>
+            <LangText as="p" class="mt-2" text={example.answer} />
+            <a href={example.docs} class="link mt-2 inline-block">{example.reference} ↗</a>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-    <div class="card">
-      <LangText as="h2" class="text-lg font-semibold" text={{ vi: 'Ba câu hỏi cho người mới', en: 'Three beginner questions', km: 'Three beginner questions' }} />
-      <ul class="text-muted mt-3 space-y-3 text-sm">
-        <li>
-          <span class="lang-vi">1) Bạn đã có website, app hoặc API chưa? → Application Services</span>
-          <span class="lang-en">1) Do you already have a website, app, or API? → Application Services</span>
-          <span class="lang-km">1) Do you already have a website, app, or API? → Application Services</span>
-        </li>
-        <li>
-          <span class="lang-vi">2) Bạn muốn build app, API hoặc backend mới? → Developer Platform</span>
-          <span class="lang-en">2) Do you want to build a new app, API, or backend? → Developer Platform</span>
-          <span class="lang-km">2) Do you want to build a new app, API, or backend? → Developer Platform</span>
-        </li>
-        <li>
-          <span class="lang-vi">3) Bạn muốn bảo vệ nhân viên, SaaS, VPN hoặc private access? → Cloudflare One</span>
-          <span class="lang-en">3) Do you want to secure employees, SaaS, VPN, or private access? → Cloudflare One</span>
-          <span class="lang-km">3) Do you want to secure employees, SaaS, VPN, or private access? → Cloudflare One</span>
-        </li>
-      </ul>
+  <section>
+    <LangText as="h2" class="text-xl font-semibold" text={{
+      vi: 'Bạn muốn tìm hiểu kỹ hơn bước nào?',
+      en: 'Which part would you like to explore?',
+      km: 'តើអ្នកចង់ស្វែងយល់បន្ថែមអំពីផ្នែកណា?',
+    }} />
+    <div class="mt-4 grid gap-4 md:grid-cols-3">
+      <a class="card group" href="/tracks/application-services/">
+        <h3 class="font-semibold group-hover:underline">Application Services</h3>
+        <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={{
+          vi: 'Theo dõi yêu cầu tải ảnh qua WAF. Khi nào Cloudflare cần lấy ảnh từ máy chủ gốc?',
+          en: 'Follow the photo request through the WAF. When does Cloudflare need to fetch the image from the origin server?',
+          km: 'តាមដានសំណើរូបថតតាម WAF។ តើនៅពេលណា Cloudflare ត្រូវយករូបភាពពីម៉ាស៊ីនមេដើម?',
+        }} />
+      </a>
+      <a class="card group" href="/tracks/developer-platform/">
+        <h3 class="font-semibold group-hover:underline">Developer Platform</h3>
+        <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={{
+          vi: 'Thử xây dựng trợ lý với Workers. Trợ lý cần lưu gì để trả lời câu hỏi tiếp theo?',
+          en: 'Build an assistant with Workers. What must it store to answer the next question?',
+          km: 'បង្កើតជំនួយការជាមួយ Workers។ តើវាត្រូវរក្សាទុកអ្វីដើម្បីឆ្លើយសំណួរបន្ទាប់?',
+        }} />
+      </a>
+      <a class="card group" href="/tracks/cloudflare-one/">
+        <h3 class="font-semibold group-hover:underline">Cloudflare One</h3>
+        <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={{
+          vi: 'Đặt quy tắc truy cập cho trang duyệt bài. Nếu biên tập viên đổi thiết bị, cần kiểm tra lại điều gì?',
+          en: 'Set an access policy for the review app. What should you check when the editor changes devices?',
+          km: 'កំណត់គោលការណ៍ចូលប្រើកម្មវិធីពិនិត្យអត្ថបទ។ តើត្រូវពិនិត្យអ្វីខ្លះពេលអ្នកកែសម្រួលប្តូរឧបករណ៍?',
+        }} />
+      </a>
     </div>
   </section>
 
@@ -102,18 +126,6 @@ const startDiagrams = getDiagramsForHubPage('/start-here');
       </div>
     </section>
   ) : null}
-
-  <section class="mt-6 card">
-    <LangText as="h2" class="text-lg font-semibold" text={{ vi: 'What not to do first', en: 'What not to do first', km: 'What not to do first' }} />
-    <LangText
-      as="p"
-      class="text-muted mt-2 text-sm"
-      text={{
-        vi: 'Không nên bắt đầu bằng việc học từng product rời rạc như WAF, Workers, R2, D1, Access, Gateway hay Cloudflare WAN (trước đây là Magic WAN). Người mới nên bắt đầu từ use case và vấn đề thực tế.',
-        en: 'Do not start by learning isolated product names such as WAF, Workers, R2, D1, Access, Gateway, or Cloudflare WAN (formerly Magic WAN). Beginners should start with use cases and practical problems.',
-      }}
-    />
-  </section>
 
   <section class="mt-6 card">
     <LangText as="h2" class="text-lg font-semibold" text={{ vi: 'Lộ trình 7 ngày (gợi ý)', en: 'Suggested 7-day path', km: 'Suggested 7-day path' }} />
