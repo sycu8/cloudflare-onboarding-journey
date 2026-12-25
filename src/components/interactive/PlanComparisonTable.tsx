@@ -51,7 +51,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             business: 'Business',
             enterprise: 'Enterprise',
             note: 'Notes',
-            rows: 'rows',
           }
         : {
             search: 'Tìm tính năng…',
@@ -64,7 +63,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             business: 'Business',
             enterprise: 'Enterprise',
             note: 'Ghi chú',
-            rows: 'dòng',
           },
     [lang],
   );
@@ -90,16 +88,17 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <input
           type="search"
-          className="cf-input max-w-md flex-1 text-sm"
+          className="cf-input min-w-0 text-sm"
+          aria-label={ui.search}
           placeholder={ui.search}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <select
-          className="cf-input text-sm"
+          className="cf-input min-w-0 text-sm"
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
           aria-label={ui.all}
@@ -111,7 +110,7 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             </option>
           ))}
         </select>
-        <div className="flex flex-wrap gap-1">
+        <div className="col-span-full flex flex-wrap gap-1">
           {(
             [
               ['sme', ui.viewSme],
@@ -128,9 +127,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             </button>
           ))}
         </div>
-        <span className="text-muted text-xs">
-          {filtered.length} {ui.rows}
-        </span>
       </div>
 
       <div className="table-frame">

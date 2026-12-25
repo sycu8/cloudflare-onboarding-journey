@@ -85,6 +85,22 @@
   background: var(--table-head);
 }
 
+/* Clip rounded corners without creating a scroll container for the sticky header. */
+@container comparison (width >= 39rem) {
+  #full-comparison .feature-matrix {
+    overflow: clip;
+  }
+  #full-comparison .feature-matrix thead {
+    position: sticky;
+    top: var(--field-bar-height);
+    z-index: 1;
+    box-shadow: 0 1px var(--line-color);
+  }
+  #full-comparison .feature-matrix tbody button {
+    scroll-margin-top: calc(var(--field-bar-height) + 3rem);
+  }
+}
+
 /* Keep the header in the accessibility tree. Each value repeats its own label on small screens. */
 @container comparison (width < 39rem) {
   .table-frame table,
