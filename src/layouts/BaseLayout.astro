@@ -16,6 +16,7 @@ type Props = {
   canonicalPath?: string;
   showProgressBar?: boolean;
   fieldGuide?: boolean;
+  guideFooter?: boolean;
   /** Optional art-directed 1200 × 630 JPEG in place of the generated card. */
   ogImage?: { src: string; alt: string };
   noindex?: boolean;
@@ -29,6 +30,7 @@ const {
   canonicalPath,
   showProgressBar = false,
   fieldGuide = false,
+  guideFooter = false,
   ogImage,
   noindex = false,
   ogType = 'website',
@@ -201,7 +203,7 @@ const imageUrl = new URL(card?.src ?? siteSeo.defaultImage, siteOrigin).href;
         <slot />
       </main>
       <BackToTop client:load />
-      {!fieldGuide && <Footer />}
+      {(!fieldGuide || guideFooter) && <Footer />}
     </div>
 
     <script>
@@ -227,7 +229,7 @@ const imageUrl = new URL(card?.src ?? siteSeo.defaultImage, siteOrigin).href;
 
         function init() {
           var main = document.querySelector('main');
-          if (!main || main.closest('.field-page')) return;
+          if (!main || (main.closest('.field-page') && !main.querySelector('.course'))) return;
 
           var used = new Set();
           document.querySelectorAll('[id]').forEach(function (el) {

@@ -42,3 +42,49 @@ for (const sector of sectorKeys) {
   }
 }
 console.log('✓ Platform Lab · bilingual agent tools and 96 design combinations');
+
+import { migration, providers, stages } from '../src/components/platform/migration.ts';
+import { advance, initial, workspace } from '../src/components/platform/os.ts';
+for (const cloud of providers)
+  for (const phase of stages)
+    for (const sector of sectorKeys)
+      for (const enabled of [[], ['private']]) {
+        const config = { sector, enabled, cloud, phase };
+        assert.deepEqual(parseConfig(query(config)), config);
+        for (const lang of ['vi', 'en']) {
+          const { routes, checks, report } = migration(config, lang);
+          assert.equal(routes.length, phase === 'pilot' ? 2 : 1);
+          assert.equal(routes.flat().includes('Cloudflare'), phase === 'pilot' || phase === 'live');
+          assert.equal(
+            routes.flat().includes('Tunnel'),
+            enabled.length > 0 && (phase === 'pilot' || phase === 'live'),
+          );
+          assert.ok(report.join(' ').includes(routes.at(-1).join(' → ')));
+          assert.equal(checks.length, 3);
+        }
+      }
+assert.equal(parseConfig('?cloud=constructor').cloud, undefined);
+assert.equal(parseConfig('?cloud=gcp&phase=other').phase, 'current');
+for (const scenario of ['private', 'conflict', 'match']) {
+  let state = initial(scenario);
+  assert.deepEqual(advance(state, 'review'), state);
+  state = advance(state, 'read');
+  if (scenario === 'private') assert.equal(state.stage, 'blocked');
+  state = advance(state, 'verify');
+  if (scenario !== 'match') {
+    assert.equal(state.stage, 'blocked');
+    assert.equal(workspace(state, 'vi').brief, null);
+    assert.deepEqual(advance(state, 'review'), state);
+  } else {
+    state = advance(state, 'draft');
+    assert.equal(state.stage, 'review');
+    assert.match(workspace(state, 'vi').brief, /08:35/);
+    const held = advance(state, 'reject');
+    assert.equal(held.stage, 'rejected');
+    assert.deepEqual(advance(held, 'review'), held);
+    const sent = advance(state, 'review');
+    assert.equal(sent.stage, 'sent');
+    assert.deepEqual(advance(sent, 'review'), sent);
+  }
+}
+console.log('✓ Cloud migration · 72 plans in two languages and all local OS transitions');

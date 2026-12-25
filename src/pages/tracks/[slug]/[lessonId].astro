@@ -1,7 +1,7 @@
 ---
+import LearningGuide from '../../../components/content/LearningGuide.astro';
 import AiWalkthrough from '../../../components/content/AiWalkthrough.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../../components/ui/LangText.astro';
 import ReferenceDiagramFigure from '../../../components/content/ReferenceDiagramFigure.astro';
 import CloudflareResourceCard from '../../../components/content/CloudflareResourceCard.astro';
@@ -26,7 +26,6 @@ import { getFollowAlongLesson } from '../../../data/followAlongLessons';
 import { getDeploymentExamplesForLesson } from '../../../data/cloudflareResources';
 import { getProductBySlug } from '../../../data/productPages';
 import { tracks } from '../../../data/tracks';
-import TrackContextBanner from '../../../components/content/TrackContextBanner.astro';
 import TrackSwitcher from '../../../components/content/TrackSwitcher.astro';
 import TrackToc from '../../../components/interactive/TrackToc';
 import TrackLessonDone from '../../../components/interactive/TrackLessonDone';
@@ -72,6 +71,8 @@ const tocItems = flow.map((item) => ({
 ---
 
 <BaseLayout
+  fieldGuide
+  guideFooter
   title={{
     vi: `${lesson.title.vi} · ${track.title.vi}`,
     en: `${lesson.title.en} · ${track.title.en}`,
@@ -80,19 +81,10 @@ const tocItems = flow.map((item) => ({
   canonicalPath={`/tracks/${track.slug}/${lesson.id}`}
   showProgressBar
 >
-  <Breadcrumbs
-    items={[
-      { href: `/tracks/${track.slug}`, label: track.title },
-      { href: `/tracks/${track.slug}/${lesson.id}`, label: lesson.title },
-    ]}
-  />
-
-  <TrackContextBanner track={track} />
-
-  <div class="track-layout">
+  <LearningGuide track={track}>
+    <Fragment slot="contents">
     <TrackToc client:load trackSlug={track.slug} items={tocItems} currentKey={lesson.id} />
-    <div class="min-w-0">
-
+    </Fragment>
   <header class="mb-6">
     <p class="text-muted mb-2 text-xs font-medium uppercase tracking-wide">
       <LangText text={lesson.moduleTitle} />
@@ -338,6 +330,5 @@ const tocItems = flow.map((item) => ({
   />
 
   <TrackSwitcher current={track} />
-    </div>
-  </div>
+  </LearningGuide>
 </BaseLayout>

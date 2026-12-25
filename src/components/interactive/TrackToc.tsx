@@ -20,6 +20,7 @@ export type TrackTocItem = {
   minutes?: number;
 };
 
+const normalize = (s:string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 type Filter = 'all' | 'knowledge' | 'lab';
 
 const kindLabel: Record<LessonKind, { vi: string; en: string }> = {
@@ -39,6 +40,7 @@ export default function TrackToc({
   currentKey?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [search,setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [progress, setProgress] = useState<TrackProgressMap>({});
 
@@ -56,11 +58,12 @@ export default function TrackToc({
   const visible = useMemo(
     () =>
       items.filter((item) => {
+        if (search.trim() && !normalize([item.key,...Object.values(item.title),...Object.values(item.moduleTitle)].join(' ')).includes(normalize(search.trim()))) return false;
         if (filter === 'knowledge') return item.kind === 'knowledge';
         if (filter === 'lab') return item.kind === 'lab-hub' || item.kind === 'lab-official';
         return true;
       }),
-    [items, filter],
+    [items, filter, search],
   );
 
   const doneCount = items.filter((item) => progress[item.key]).length;
@@ -131,6 +134,12 @@ export default function TrackToc({
           </p>
         </div>
 
+        <label className="lesson-filter mb-3 block text-xs">
+          <span className="lang-vi">Tìm bài trong lộ trình</span>
+          <span className="lang-en">Find a lesson</span>
+          <span className="lang-km">ស្វែងរកមេរៀន</span>
+          <input type="search" className="block w-full rounded border p-2" value={search} onChange={event=>setSearch(event.currentTarget.value)} />
+        </label>
         <div className="mb-3 flex flex-wrap gap-1" role="group" aria-label="Filter">
           {(
             [
@@ -153,6 +162,11 @@ export default function TrackToc({
           ))}
         </div>
 
+        {visible.length===0 && <button type="button" className="text-left text-sm underline" onClick={()=>{setFilter('all');setSearch('')}}>
+          <span className="lang-vi">Không có bài phù hợp. Xóa bộ lọc</span>
+          <span className="lang-en">No matches. Clear filters</span>
+          <span className="lang-km">Clear filters</span>
+        </button>}
         <ol className="space-y-3">
           {groups.map((group) => (
             <li key={group.moduleId}>

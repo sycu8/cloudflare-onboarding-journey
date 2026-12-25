@@ -114,6 +114,7 @@ test('compact layouts, navigation and language switching', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   for (const path of [
     'agent-playground',
+    'cloudflare-os-playground',
     'unified-platform',
     'unified-platform/commerce',
     'unified-platform/saas',
@@ -143,7 +144,7 @@ test('compact layouts, navigation and language switching', async ({ page }) => {
 test('all platform guides are discoverable from home and search', async ({ page, request }) => {
   await page.goto('/');
   const index = await (await request.get('/search-index.json')).json();
-  for (const href of ['/agent-playground/', '/unified-platform/', '/architecture-builder/']) {
+  for (const href of ['/agent-playground/', '/cloudflare-os-playground/', '/unified-platform/', '/architecture-builder/']) {
     await expect(page.locator('main a[href="' + href + '"]').first()).toBeVisible();
     expect(index.documents.some((d: { href: string }) => d.href === href)).toBeTruthy();
   }

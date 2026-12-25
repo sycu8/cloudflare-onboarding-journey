@@ -1,0 +1,68 @@
+---
+import L from '../ui/LangText.astro';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
+import ThemeToggle from '../ui/ThemeToggle';
+const { name } = Astro.props;
+const t = (vi: string, en: string) => ({ vi, en });
+---
+
+<header class="field-bar">
+  <button type="button" id="field-menu" aria-controls="field-nav" aria-expanded="false" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M2 5h18M2 11h18M2 17h18" />
+    </svg>
+  </button>
+  <a class="field-brand" href="/">
+    <svg width="44" height="32" viewBox="0 0 48 32" aria-hidden="true">
+      <path fill="#f6821f" d="M0 26a8 8 0 0 1 7-8 6 6 0 0 1 8-6 11 11 0 0 1 22 2l-3 6H13v1h18q3 0 2 5z" />
+      <path fill="#faae40" d="M34 26l2-4q1-2 4-2h4v-1h-5q-3 0-1-5a12 12 0 0 1 10 12z" />
+    </svg>
+    <span>
+      <small>Cloudflare</small>
+      {name}
+    </span>
+  </a>
+  <div class="field-tools">
+    <a class="lab-search" href="/search/" aria-label="Search">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 20 20"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <circle cx="8" cy="8" r="6" />
+        <path d="m13 13 5 5" />
+      </svg>
+      <L text={t('Tìm bài học', 'Search lessons')} />
+    </a>
+    <LanguageSwitcher client:load />
+    <ThemeToggle client:load />
+  </div>
+</header>
+<script>
+  const menu = document.getElementById('field-menu')!;
+  const sidebar = document.getElementById('field-nav')!;
+  function toggle(open: boolean) {
+    sidebar.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  sidebar.addEventListener('click', (e) => {
+    if (e.target instanceof Element && e.target.closest('a')) toggle(false);
+  });
+  menu.addEventListener('click', () => toggle(!sidebar.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target instanceof Node && !sidebar.contains(e.target) && !menu.contains(e.target)) toggle(false);
+  });
+  document.addEventListener('focusin', (e) => {
+    if (e.target instanceof Node && !sidebar.contains(e.target) && !menu.contains(e.target)) toggle(false);
+  });
+</script>

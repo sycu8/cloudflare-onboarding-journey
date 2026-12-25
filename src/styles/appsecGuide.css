@@ -55,7 +55,7 @@
   & p {
     color: var(--body);
   }
-  & section {
+  &:not(.course):not(.lab) section {
     max-width: 78ch;
     padding: 21px 0 0;
     border: 0;

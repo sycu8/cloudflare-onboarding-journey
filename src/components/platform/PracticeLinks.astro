@@ -9,10 +9,10 @@ import { guides, t } from '../../data/platform';
     class="text-xl font-semibold"
     text={t('Thực hành trên nền tảng Cloudflare', 'Cloudflare Platform Lab')}
   />
-  <div class="mt-4 grid gap-3 md:grid-cols-3">
+  <div class="mt-4 grid gap-3 md:grid-cols-2">
     {Object.values(guides).map((item, i) => (
       <a class="card block hover:border-orange-500" href={item.href}>
-        <small class="font-mono text-muted">0{i + 1} / 03</small>
+        <small class="font-mono text-muted">0{i + 1} / 0{Object.keys(guides).length}</small>
         <div class="mt-2 font-semibold">
           <L text={item.name} /> ↗
         </div>

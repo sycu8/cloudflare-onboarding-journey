@@ -1,3 +1,4 @@
+import { providers, stages, type Cloud, type Phase } from './migration.ts';
 import { sectors, sectorFrom, t, type Sector, type Text, type docs } from '../../data/platform.ts';
 import type { IconName } from './common';
 
@@ -11,6 +12,8 @@ export const options = {
 export type Option = keyof typeof options;
 export const keys = Object.keys(options) as Option[];
 export interface Config {
+  cloud?: Cloud;
+  phase?: Phase;
   sector: Sector;
   enabled: Option[];
 }
@@ -23,12 +26,19 @@ export const preset = (sector: Sector): Config => ({ sector, enabled: defaults[s
 export function parseConfig(search: string): Config {
   const params = new URLSearchParams(search);
   const sector = sectorFrom(params.get('sector'));
-  if (!params.has('with')) return preset(sector);
+  const cloud = providers.find((k) => k === params.get('cloud'));
+  const phase = stages.find((k) => k === params.get('phase')) ?? 'current';
+  const extra = cloud ? { cloud, phase } : {};
+  if (!params.has('with')) return { ...preset(sector), ...extra };
   const chosen = params.get('with')!.split(',');
-  return { sector, enabled: keys.filter((k) => chosen.includes(k)) };
+  return { ...extra, sector, enabled: keys.filter((k) => chosen.includes(k)) };
 }
 export const query = (config: Config) =>
-  '?sector=' + config.sector + '&with=' + keys.filter((k) => config.enabled.includes(k)).join(',');
+  '?sector=' +
+  config.sector +
+  '&with=' +
+  keys.filter((k) => config.enabled.includes(k)).join(',') +
+  (config.cloud ? '&cloud=' + config.cloud + '&phase=' + (config.phase ?? 'current') : '');
 export interface Step {
   id: string;
   icon: IconName;
