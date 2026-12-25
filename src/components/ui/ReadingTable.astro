@@ -1,0 +1,5 @@
+---
+import { readingTables } from '../../lib/readingTables';
+const markup = readingTables(await Astro.slots.render('default'));
+---
+<Fragment set:html={markup} />

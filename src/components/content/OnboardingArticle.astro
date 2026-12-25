@@ -1,4 +1,5 @@
 ---
+import { readingTables } from '../../lib/readingTables';
 import type { LocalizedString } from '../../i18n/types';
 import { ZT_ONBOARDING_SOURCE } from '../../data/zeroTrustOnboarding';
 
@@ -12,8 +13,8 @@ const nestHeadings = (markup: string) => markup.replace(/<(\/?)h([1-5])(?=[\s>])
 ---
 
 <section class="onboarding-article mb-8">
-  <div class="lang-vi prose-learn onboarding-md" set:html={nestHeadings(html.vi ?? '')} />
-  <div class="lang-en prose-learn onboarding-md" set:html={nestHeadings(html.en ?? '')} />
+  <div class="lang-vi prose-learn onboarding-md" set:html={readingTables(nestHeadings(html.vi ?? ''))} />
+  <div class="lang-en prose-learn onboarding-md" set:html={readingTables(nestHeadings(html.en ?? ''))} />
   <p class="text-muted mt-6 text-xs leading-relaxed">
     <span class="lang-vi">
       Nguồn cộng đồng — không phải tài liệu chính thức của Cloudflare:{' '}

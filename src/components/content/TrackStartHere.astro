@@ -7,6 +7,7 @@ type Props = {
 };
 
 const { startHere } = Astro.props;
+const { columns, note, rows } = startHere.plans;
 ---
 
 <section class="track-start card mb-8">
@@ -25,34 +26,28 @@ const { startHere } = Astro.props;
   </ul>
 
   <LangText as="h3" class="mt-6 text-base font-semibold" text={{ vi: 'Gói nào cần cho từng lớp?', en: 'Which plan for each layer?', km: 'Plan មួយណាសម្រាប់ស្រទាប់នីមួយៗ?' }} />
-  <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={startHere.planNote} />
-  <table class="plan-comparison mt-4 text-sm">
-    <thead>
-      <tr>
-        <th scope="col"><LangText text={{ vi: 'Khả năng', en: 'Capability', km: 'សមត្ថភាព' }} /></th>
-        <th scope="col">Free</th>
-        <th scope="col">Pro / Business / Enterprise</th>
-      </tr>
-    </thead>
-    <tbody>
-      {startHere.planRows.map((row) => (
+  <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={note} />
+  <div class="table-frame mt-4">
+    <table class="plan-comparison">
+      <thead>
         <tr>
-          <th scope="row"><LangText text={row.capability} /></th>
-          <td>
-            <span class="plan-label" aria-hidden="true">Free</span>
-            <LangText text={row.free} />
-          </td>
-          <td>
-            <span class="plan-label" aria-hidden="true">Pro / Business / Enterprise</span>
-            <LangText text={row.paid} />
-          </td>
+          <th scope="col"><LangText text={{ vi: 'Khả năng', en: 'Capability', km: 'សមត្ថភាព' }} /></th>
+          {columns.map((name) => <th scope="col">{name}</th>)}
         </tr>
-      ))}
-    </tbody>
-  </table>
-  {startHere.planFootnote ? (
-    <p class="text-muted mt-3 text-xs leading-relaxed">
-      <LangText text={startHere.planFootnote} />
-    </p>
-  ) : null}
+      </thead>
+      <tbody>
+        {rows.map(({feature, values, href}) => (
+          <tr>
+            <th scope="row"><a class="link" href={href}><LangText text={feature} /></a></th>
+            {values.map((value, i) => (
+              <td>
+                <span class="plan-label" aria-hidden="true">{columns[i]}</span>
+                <LangText text={value} />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 </section>

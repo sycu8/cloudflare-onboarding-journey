@@ -62,7 +62,7 @@ function downloadCsv(filename: string, content: string) {
 }
 
 export default function WorkshopSignupsAdmin({ active }: Props) {
-  const lang = usePageLang();
+  const lang = usePageLang() === 'vi' ? 'vi' : 'en';
   const [signups, setSignups] = useState<WorkshopSignup[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -148,37 +148,37 @@ export default function WorkshopSignupsAdmin({ active }: Props) {
       {error ? <p className="text-sm text-red-400">{error}</p> : null}
 
       {signups.length > 0 ? (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-sm">
+        <div className="card table-frame">
+          <table>
             <thead>
               <tr className="text-muted border-b border-[var(--cf-border)]">
-                <th className="py-2 pr-3">
+                <th scope="col" className="py-2 pr-3">
                   <span className="lang-vi">Thời gian</span>
                   <span className="lang-en">When</span>
                   <span className="lang-km">When</span>
                 </th>
-                <th className="py-2 pr-3">
+                <th scope="col" className="py-2 pr-3">
                   <span className="lang-vi">Họ tên</span>
                   <span className="lang-en">Name</span>
                   <span className="lang-km">Name</span>
                 </th>
-                <th className="py-2 pr-3">Email</th>
-                <th className="py-2 pr-3">
+                <th scope="col" className="py-2 pr-3">Email</th>
+                <th scope="col" className="py-2 pr-3">
                   <span className="lang-vi">Công ty</span>
                   <span className="lang-en">Company</span>
                   <span className="lang-km">Company</span>
                 </th>
-                <th className="py-2 pr-3">
+                <th scope="col" className="py-2 pr-3">
                   <span className="lang-vi">Vị trí</span>
                   <span className="lang-en">Job title</span>
                   <span className="lang-km">Job title</span>
                 </th>
-                <th className="py-2 pr-3">
+                <th scope="col" className="py-2 pr-3">
                   <span className="lang-vi">Mối quan tâm</span>
                   <span className="lang-en">Interest</span>
                   <span className="lang-km">Interest</span>
                 </th>
-                <th className="py-2">
+                <th scope="col" className="py-2">
                   <span className="lang-vi">Sự kiện</span>
                   <span className="lang-en">Event</span>
                   <span className="lang-km">Event</span>
@@ -188,17 +188,29 @@ export default function WorkshopSignupsAdmin({ active }: Props) {
             <tbody>
               {signups.map((row) => (
                 <tr key={row.id} className="border-b border-[var(--cf-border)]/50 align-top">
-                  <td className="py-2 pr-3 whitespace-nowrap text-xs">{formatWhen(row.createdAt, lang)}</td>
-                  <td className="py-2 pr-3">{row.name}</td>
-                  <td className="py-2 pr-3">
+                  <td className="py-2 pr-3 text-xs"><span className="plan-label" aria-hidden="true"><span className="lang-vi">Thời gian</span>
+                  <span className="lang-en">When</span>
+                  <span className="lang-km">When</span></span>{formatWhen(row.createdAt, lang)}</td>
+                  <td className="py-2 pr-3"><span className="plan-label" aria-hidden="true"><span className="lang-vi">Họ tên</span>
+                  <span className="lang-en">Name</span>
+                  <span className="lang-km">Name</span></span>{row.name}</td>
+                  <td className="py-2 pr-3"><span className="plan-label" aria-hidden="true">Email</span>
                     <a className="link break-all" href={`mailto:${row.email}`}>
                       {row.email}
                     </a>
                   </td>
-                  <td className="py-2 pr-3">{row.company || '—'}</td>
-                  <td className="py-2 pr-3">{row.jobTitle || '—'}</td>
-                  <td className="py-2 pr-3 text-xs">{row.primaryInterest}</td>
-                  <td className="py-2 text-xs">
+                  <td className="py-2 pr-3"><span className="plan-label" aria-hidden="true"><span className="lang-vi">Công ty</span>
+                  <span className="lang-en">Company</span>
+                  <span className="lang-km">Company</span></span>{row.company || '—'}</td>
+                  <td className="py-2 pr-3"><span className="plan-label" aria-hidden="true"><span className="lang-vi">Vị trí</span>
+                  <span className="lang-en">Job title</span>
+                  <span className="lang-km">Job title</span></span>{row.jobTitle || '—'}</td>
+                  <td className="py-2 pr-3 text-xs"><span className="plan-label" aria-hidden="true"><span className="lang-vi">Mối quan tâm</span>
+                  <span className="lang-en">Interest</span>
+                  <span className="lang-km">Interest</span></span>{row.primaryInterest}</td>
+                  <td className="py-2 text-xs"><span className="plan-label" aria-hidden="true"><span className="lang-vi">Sự kiện</span>
+                  <span className="lang-en">Event</span>
+                  <span className="lang-km">Event</span></span>
                     {row.eventTitle ? (lang === 'en' ? row.eventTitle.en : row.eventTitle.vi) || row.eventId : '—'}
                   </td>
                 </tr>

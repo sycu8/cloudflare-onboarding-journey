@@ -574,37 +574,6 @@
   & .rate-example .notice {
     margin: 12px 0;
   }
-  & .field-table {
-    overflow-x: auto;
-    border: 1px solid var(--edge);
-    border-radius: 5px;
-    background: var(--sheet);
-    margin: 16px 0;
-  }
-  & .field-table table {
-    width: 100%;
-    text-align: left;
-    font-size: 14px;
-    border-collapse: collapse;
-    min-width: 450px;
-    overflow-wrap: normal;
-  }
-  & .field-table :is(th, td) {
-    padding: 12px;
-    border-bottom: 1px solid var(--edge);
-    vertical-align: top;
-  }
-  & .field-table thead {
-    background: var(--paper);
-    font-size: 12px;
-  }
-  & .field-table td {
-    color: var(--body);
-  }
-  & .field-table td.addon {
-    background: var(--wash);
-    color: var(--ink);
-  }
   & #compare,
   & #compare-settings {
     max-width: 75ch;
@@ -806,9 +775,6 @@
       gap: 12px;
       padding: 14px;
     }
-    & .field-table table {
-      font-size: 13px;
-    }
   }
 }
 @media (max-width: 400px) {
@@ -976,4 +942,24 @@
     font-size: 0.875rem;
     margin: 0.5rem 0;
   }
+}
+
+/* Keep headings and introductions consistent across the guides. */
+.field-page .appsec.course #reading h1,
+.field-page .appsec .field-hero h1 {
+  font-size: clamp(1.95rem, 3.1vw, 3.3rem);
+  letter-spacing: -0.042em;
+  line-height: 1.15;
+  @media (max-width: 1023px) {
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+  }
+}
+.field-page .appsec.course #reading :is(h2, h3),
+.field-page .appsec:not(.lab):not(.course) h2 {
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+.field-page .appsec.course #reading p,
+.field-page .appsec .field-lead {
+  line-height: 1.7;
 }

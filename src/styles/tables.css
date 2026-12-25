@@ -1,0 +1,152 @@
+/* The reading column can change width independently of the viewport and its sidebars. */
+.table-frame {
+  container: comparison / inline-size;
+  width: 100%;
+  min-width: 0;
+  --line-color: var(--edge, var(--cf-border));
+  --table-bg: var(--sheet, var(--cf-bg-elevated));
+  --table-head: var(--paper, var(--cf-bg));
+  --label-color: var(--accent, #8a4400);
+}
+.dark .table-frame {
+  --label-color: var(--accent, #ffc08a);
+}
+.onboarding-md .table-frame,
+.appsec:not(.course) .table-frame {
+  margin-block: 16px;
+}
+
+.table-frame table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line-color);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--body, var(--cf-text));
+  background: var(--table-bg);
+  overflow-wrap: anywhere;
+}
+.table-frame :is(th, td) {
+  padding: clamp(8px, 1.55cqi, 16px);
+  vertical-align: top;
+  white-space: normal;
+}
+.table-frame th {
+  font-weight: 600;
+  color: var(--type, var(--cf-text));
+}
+.table-frame thead {
+  background: var(--table-head);
+}
+.table-frame tbody tr + tr > *,
+.table-frame thead + tbody > tr:first-child > * {
+  border-top: 1px solid var(--line-color);
+}
+.table-frame tr > * + * {
+  border-left: 1px solid var(--line-color);
+}
+.table-frame td.addon {
+  background: var(--wash);
+  color: var(--ink);
+}
+.table-frame .plan-label {
+  display: none;
+}
+.table-frame .follow-along-meta th,
+.table-frame table:has(thead th:nth-child(2):last-child) thead th:first-child {
+  width: 30%;
+}
+.table-frame .plan-comparison thead th:first-child {
+  width: 23%;
+}
+.table-frame .plan-comparison:has(th:nth-child(5)) thead th:last-child {
+  width: 24%;
+}
+.table-frame .feature-matrix thead th:first-child {
+  width: 32%;
+}
+.table-frame .feature-matrix :is(td, th) {
+  padding: 10px;
+}
+.table-frame .feature-matrix th button {
+  max-width: 100%;
+  white-space: normal;
+}
+.table-frame .feature-matrix th button[aria-expanded='true'] {
+  color: var(--label-color);
+}
+.table-frame .feature-matrix td[colspan] {
+  background: var(--table-head);
+}
+
+/* Keep the header in the accessibility tree. Each value repeats its own label on small screens. */
+@container comparison (width < 39rem) {
+  .table-frame table,
+  .table-frame :is(tbody, tr, th, td) {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  .table-frame table {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .table-frame thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-frame tbody tr {
+    border: 1px solid var(--line-color);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--table-bg);
+  }
+  .table-frame tbody tr + tr {
+    margin-top: 12px;
+  }
+  .table-frame tbody tr > :is(th, td) {
+    padding: 10px 14px;
+    border: 0;
+    width: 100%;
+  }
+  .table-frame tbody tr > :first-child:not([colspan]) {
+    background: var(--table-head);
+    font-weight: 600;
+  }
+  .table-frame tbody tr > td + td,
+  .table-frame tbody tr > th + td {
+    border-top: 1px solid var(--line-color);
+  }
+  .table-frame .plan-label {
+    display: block;
+    color: var(--label-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .table-frame .feature-matrix tbody tr:has(th) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .table-frame .feature-matrix tbody th,
+  .table-frame .feature-matrix tbody td:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .table-frame .feature-matrix tbody td:nth-child(odd) {
+    border-left: 1px solid var(--line-color);
+  }
+  .table-frame .feature-matrix tbody tr:has(td[colspan]) {
+    margin-top: 3px;
+    border-color: var(--strong, var(--cf-border));
+  }
+}

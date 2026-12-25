@@ -19,14 +19,14 @@ function differsBusinessEnterprise(f: PlanFeature) {
 function cellDisplay(value: string, lang: 'vi' | 'en') {
   if (value === 'yes') return { symbol: '✓', className: 'text-emerald-600 dark:text-emerald-400' };
   if (value === 'no') return { symbol: '—', className: 'text-muted opacity-60' };
-  return { symbol: value, className: 'text-xs font-medium' };
+  return { symbol: value.replace(/^(\d+)\.0$/, '$1'), className: 'text-xs font-medium' };
 }
 
 export default function PlanComparisonTable(props: { categories: PlanCategory[] }) {
   const [lang, setLang] = useState<'vi' | 'en'>('vi');
   const [query, setQuery] = useState('');
   const [categoryId, setCategoryId] = useState<string>('all');
-  const [view, setView] = useState<ViewMode>('sme');
+  const [view, setView] = useState<ViewMode>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -141,15 +141,15 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--cf-border)' }}>
-        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+      <div className="table-frame">
+        <table className="feature-matrix">
           <thead>
             <tr className="border-b text-xs uppercase tracking-wide" style={{ borderColor: 'var(--cf-border)', background: 'var(--cf-surface)' }}>
-              <th className="px-3 py-3 font-semibold">{ui.feature}</th>
-              <th className="px-2 py-3 text-center font-semibold">{ui.free}</th>
-              <th className="px-2 py-3 text-center font-semibold">{ui.pro}</th>
-              <th className="bg-[rgba(255,140,56,0.08)] px-2 py-3 text-center font-semibold">{ui.business}</th>
-              <th className="bg-[rgba(255,140,56,0.14)] px-2 py-3 text-center font-semibold">{ui.enterprise}</th>
+              <th scope="col" className="px-3 py-3 font-semibold">{ui.feature}</th>
+              <th scope="col" className="px-2 py-3 text-center font-semibold">{ui.free}</th>
+              <th scope="col" className="px-2 py-3 text-center font-semibold">{ui.pro}</th>
+              <th scope="col" className="bg-[rgba(255,140,56,0.08)] px-2 py-3 text-center font-semibold">{ui.business}</th>
+              <th scope="col" className="bg-[rgba(255,140,56,0.14)] px-2 py-3 text-center font-semibold">{ui.enterprise}</th>
             </tr>
           </thead>
           <tbody>
@@ -163,17 +163,18 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
                     className="border-b align-top"
                     style={{ borderColor: 'var(--cf-border)' }}
                   >
-                    <td className="px-3 py-2.5">
+                    <th scope="row" className="px-3 py-2.5">
                       <button
                         type="button"
                         className={`text-left font-medium ${hasNote ? 'link' : ''}`}
                         disabled={!hasNote}
+                        aria-expanded={hasNote ? expanded : undefined}
                         onClick={() => hasNote && setExpandedId(expanded ? null : rowKey)}
                       >
                         {label(feature.name, lang)}
                       </button>
                       <div className="text-muted text-[0.65rem]">{label(category.title, lang)}</div>
-                    </td>
+                    </th>
                     {(['free', 'pro', 'business', 'enterprise'] as const).map((tier) => {
                       const val = feature[tier];
                       const { symbol, className } = cellDisplay(val, lang);
@@ -183,6 +184,7 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
                           key={tier}
                           className={`px-2 py-2.5 text-center ${highlight ? (tier === 'enterprise' ? 'bg-[rgba(255,140,56,0.06)]' : 'bg-[rgba(255,140,56,0.03)]') : ''}`}
                         >
+                          <span className="plan-label" aria-hidden="true">{ui[tier]}</span>
                           <span className={className}>{symbol}</span>
                         </td>
                       );

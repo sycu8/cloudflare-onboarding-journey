@@ -119,9 +119,6 @@
     pointer-events: none;
   }
   & #reading h1 {
-    font-size: clamp(1.95rem, 3.1vw, 3.3rem);
-    letter-spacing: -0.042em;
-    line-height: 1.15;
     text-wrap: balance;
     color: var(--type);
   }
@@ -139,18 +136,11 @@
   & #reading .card:hover {
     transform: none;
   }
-  & #reading p {
-    line-height: 1.7;
-  }
   & #reading .text-muted {
     color: var(--muted);
   }
   & #reading :is(h1, h2, h3, [id]) {
     scroll-margin-top: 88px;
-  }
-  & #reading :is(h2, h3) {
-    line-height: 1.35;
-    letter-spacing: -0.018em;
   }
   & #reading .card h2 {
     font-size: 1.18rem;
@@ -158,12 +148,9 @@
   & #reading .card h3 {
     font-size: 1rem;
   }
-  & #reading :is(pre, table) {
+  & #reading pre {
     max-width: 100%;
     overflow-x: auto;
-  }
-  & #reading table {
-    display: block;
   }
   & #reading :is(img, video, iframe) {
     max-width: 100%;
@@ -245,9 +232,6 @@
     }
     & .lesson-filter input {
       font-size: 16px;
-    }
-    & #reading h1 {
-      font-size: clamp(1.7rem, 5vw, 2.5rem);
     }
   }
 }
@@ -571,85 +555,12 @@
     background: var(--orange);
   }
 
-  /* Use the full reading column even when one or both sidebars are open. */
-  & .plan-comparison {
-    display: table;
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 1px solid var(--edge);
-    border-radius: 12px;
-    overflow: hidden;
-    text-align: left;
-    line-height: 1.6;
-    color: var(--body);
-  }
-  & .plan-comparison :is(th, td) {
-    padding: 13px 16px;
-    vertical-align: top;
-  }
-  & .plan-comparison th {
-    text-align: left;
-    font-weight: 600;
-    color: var(--type);
-  }
-  & .plan-comparison thead {
-    background: var(--paper);
-  }
-  & .plan-comparison tbody :is(th, td) {
-    border-top: 1px solid var(--edge);
-  }
-  & .plan-comparison td,
-  & .plan-comparison thead th + th {
-    border-left: 1px solid var(--edge);
-  }
-  & .plan-comparison thead th:first-child { width: 28%; }
-  & .plan-comparison thead th:nth-child(2) { width: 31%; }
-  & .plan-label { display: none; }
-
   @container start (min-width: 42rem) {
     & .start-checklist {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     & .start-checklist li:last-child:nth-child(odd) {
       grid-column: 1 / -1;
-    }
-  }
-
-  @container start (width < 36rem) {
-    & .plan-comparison,
-    & .plan-comparison :is(tbody, tr, th, td) {
-      display: block;
-    }
-    & .plan-comparison {
-      border: 0;
-      border-radius: 0;
-    }
-    & .plan-comparison thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    & .plan-comparison tbody tr {
-      border: 1px solid var(--edge);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    & .plan-comparison tbody tr + tr { margin-top: 14px; }
-    & .plan-comparison tbody th {
-      background: var(--paper);
-      border-top: 0;
-    }
-    & .plan-comparison td { border-left: 0; }
-    & .plan-label {
-      display: block;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.8rem;
-      margin-bottom: 3px;
     }
   }
 }
