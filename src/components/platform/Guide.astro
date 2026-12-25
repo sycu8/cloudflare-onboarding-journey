@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import L from '../ui/LangText.astro';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
+import ThemeToggle from '../ui/ThemeToggle';
+import { guides, sectors, sectorKeys, sectorPath, t, type Sector, type Page } from '../../data/platform';
+import '../../styles/appsecGuide.css';
+import '../../styles/platform.css';
+interface Props {
+  page: Page;
+  sector?: Sector;
+}
+const { page, sector } = Astro.props;
+const guide = guides[page];
+const canonicalPath = sector ? sectorPath(sector) : guide.href;
+const title = sector
+  ? t(
+      'Cloudflare Unified Platform · ' + sectors[sector].label.vi,
+      'Cloudflare Unified Platform · ' + sectors[sector].label.en,
+    )
+  : guide.name;
+---
+
+<BaseLayout
+  fieldGuide
+  title={title}
+  description={sector ? sectors[sector].story : guide.description}
+  canonicalPath={canonicalPath}
+>
+  <div class="appsec lab">
+    <header class="field-bar">
+      <button type="button" id="field-menu" aria-controls="field-nav" aria-expanded="false" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 5h18M2 11h18M2 17h18" />
+        </svg>
+      </button>
+      <a class="field-brand" href="/">
+        <svg width="44" height="32" viewBox="0 0 48 32" aria-hidden="true">
+          <path fill="#f6821f" d="M0 26a8 8 0 0 1 7-8 6 6 0 0 1 8-6 11 11 0 0 1 22 2l-3 6H13v1h18q3 0 2 5z" />
+          <path fill="#faae40" d="M34 26l2-4q1-2 4-2h4v-1h-5q-3 0-1-5a12 12 0 0 1 10 12z" />
+        </svg>
+        <span>
+          <small>Cloudflare</small>Platform Lab
+        </span>
+      </a>
+      <div class="field-tools">
+        <a class="lab-search" href="/search/" aria-label="Search">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="8" cy="8" r="6" />
+            <path d="m13 13 5 5" />
+          </svg>
+          <L text={t('Tìm bài học', 'Search lessons')} />
+        </a>
+        <LanguageSwitcher client:load />
+        <ThemeToggle client:load />
+      </div>
+    </header>
+    <div class="guide-layout">
+      <aside id="field-nav">
+        <nav aria-label="Platform Lab">
+          <div>
+            <L class="field-eyebrow" text={t('Thực hành', 'Practice')} />
+            {Object.entries(guides).map(([id, item], i) => (
+              <a href={item.href} aria-current={page === id ? 'page' : undefined}>
+                <span class="field-index">0{i + 1}</span>
+                <L text={item.name} />
+              </a>
+            ))}
+          </div>
+          <div>
+            <L class="field-eyebrow" text={t('Kiến trúc theo ngành', 'Industry guides')} />
+            {sectorKeys.map((k) => (
+              <a href={sectorPath(k)} aria-current={sector === k ? 'location' : undefined}>
+                <L text={sectors[k].label} />
+              </a>
+            ))}
+          </div>
+          <div>
+            <L class="field-eyebrow" text={t('Học tiếp', 'Keep learning')} />
+            <a href="/tracks/ai-security-adoption/asa-4-l1/#architecture">AI Agents</a>
+            <a href="/tracks/ai-security-adoption/asa-5-l1/#architecture">Cloudflare OS</a>
+            <a href="/best-practices/">AppSec Best Practices</a>
+            <a href="/start-here/">
+              <L text={t('Sáu bài học từ tòa soạn', 'Six newsroom lessons')} />
+            </a>
+          </div>
+        </nav>
+        <div class="field-foot">
+          <L text={t('Hướng dẫn độc lập', 'Independent guide')} />
+          <a href="/">← Starter Hub</a>
+        </div>
+      </aside>
+      <div class="guide-body">
+        <div class="lab-intro">
+          <L class="field-eyebrow" text={t('Thực hành Cloudflare  /  ', 'Cloudflare practice  /  ')} />
+          <L class="field-eyebrow" text={guide.name} />
+          <h1>
+            {(['vi', 'en', 'km'] as const).map((lang) => {
+              const text = guide.title[lang === 'vi' ? 'vi' : 'en'];
+              const split = text.split(' ');
+              const lead = split.splice(0, split.length - { agent: 2, platform: 3, builder: 3 }[page]);
+              return (
+                <span class={'lang-' + lang}>
+                  {lead.join(' ')} <em>{split.join(' ')}</em>
+                </span>
+              );
+            })}
+          </h1>
+          <L as="p" text={guide.description} />
+        </div>
+        <slot />
+        <nav class="lab-next" aria-label="Platform Lab">
+          {Object.entries(guides)
+            .filter(([k]) => k !== page)
+            .map(([, g]) => (
+              <a href={g.href}>
+                <L text={g.name} /> ↗
+              </a>
+            ))}
+        </nav>
+        <noscript>
+          <L
+            text={t(
+              'Bật JavaScript để thay đổi tình huống và chạy thử.',
+              'Enable JavaScript to change scenarios and run the lab.',
+            )}
+          />
+        </noscript>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  const menu = document.getElementById('field-menu')!;
+  const sidebar = document.getElementById('field-nav')!;
+  function toggle(open: boolean) {
+    sidebar.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => toggle(!sidebar.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target instanceof Node && !sidebar.contains(e.target) && !menu.contains(e.target)) toggle(false);
+  });
+  document.addEventListener('focusin', (e) => {
+    if (e.target instanceof Node && !sidebar.contains(e.target) && !menu.contains(e.target)) toggle(false);
+  });
+</script>

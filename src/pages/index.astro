@@ -1,4 +1,5 @@
 ---
+import PracticeLinks from '../components/platform/PracticeLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/content/HeroSection.astro';
 import ConceptCard from '../components/content/ConceptCard.astro';
@@ -98,6 +99,7 @@ const featuredBlogPosts = blogPosts.slice(0, 3);
     </div>
     <ConnectivityCloudFigure />
   </section>
+  <PracticeLinks />
 
   <section class="mt-10">
     <div class="card mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
