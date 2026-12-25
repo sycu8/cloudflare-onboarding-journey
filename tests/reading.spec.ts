@@ -132,3 +132,31 @@ test('checklist has stable links before hydration and retains saved progress', a
   await expect(page.locator('[id="2-neu-ban-protect-applications"]')).toBeInViewport();
   expect(errors).toEqual([]);
 });
+
+test('late guide scripts preserve old blog fragments regardless of execution order', async ({ page }) => {
+  const path = '/blog/waf-bao-ve-website-cho-nguoi-moi/';
+  const slug = 'vi-sao-website-can-nguoi-gac-cong-khong-chi-mat-khau-admin';
+  const scripts: string[] = [];
+  await page.route('**' + path, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /<script type="module">([\s\S]*?)<\/script>/g,
+      (original, code: string) => {
+        if (!code.includes('data-anchors-ready')) return original;
+        scripts.push(code);
+        return '';
+      },
+    );
+    await route.fulfill({ response, body });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(path + '#' + slug);
+  expect(scripts).toHaveLength(2);
+  for (const code of scripts.sort(
+    (a, b) => Number(b.includes('guide-section-')) - Number(a.includes('guide-section-')),
+  )) {
+    await page.addScriptTag({ type: 'module', content: code });
+  }
+  await expect(page.locator('.field-toc [data-chapters] a').nth(1)).toHaveAttribute('href', '#' + slug);
+  await expect(page.locator('#' + slug)).toBeInViewport();
+});
