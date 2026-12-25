@@ -130,6 +130,17 @@ jobs:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL_UAT || 'https://uat.onboarding.orangecloud.vn' }}
         run: npm run build
 
+      - name: Smoke test the UAT build before upload
+        run: |
+          set -euo pipefail
+          # Use the same dist directory for this test and the subsequent upload.
+          cp wrangler.ci.toml wrangler.toml
+          ./node_modules/.bin/wrangler pages dev dist --ip 127.0.0.1 --port 4321 > wrangler-uat.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; rm -f wrangler.toml' EXIT
+          node scripts/wait-for-deploy.mjs http://127.0.0.1:4321 || { tail -n 60 wrangler-uat.log; exit 1; }
+          npm run test:smoke
+
       - name: Deploy to Cloudflare Pages (UAT)
         id: deploy
         env:
@@ -143,7 +154,7 @@ jobs:
           fi
           PROJECT="${{ vars.CF_PAGES_PROJECT_UAT || 'cloudflare-starter-hub-uat' }}"
           # pull_request github.sha is the merge commit. The preview is built from the PR head.
-          HEAD_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          HEAD_SHA=$(git rev-parse HEAD)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BRANCH="pr-${{ github.event.pull_request.number }}"
           else
@@ -173,22 +184,23 @@ jobs:
           echo "Deployed UAT: $URL"
           echo "UAT deployment hash: $HASH"
           echo "UAT commit: $HEAD_SHA (branch $BRANCH)"
+          node scripts/check-pages-deployment.mjs "$PROJECT" "$URL" preview "$BRANCH"
 
-      - name: Smoke test UAT
+      - name: Check UAT preview access
         if: steps.deploy.outputs.deployment-url != ''
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.deployment-url }}
         run: |
-          URL="${{ steps.deploy.outputs.deployment-url }}"
-          node scripts/wait-for-deploy.mjs "$URL"
-          for attempt in 1 2 3 4 5; do
-            if node scripts/smoke-test.mjs "$URL"; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 5 ]; then
-              exit 1
-            fi
-            echo "Smoke test attempt $attempt failed; waiting 15s for CDN propagation..."
-            sleep 15
-          done
+          # A protected preview serves a login screen to an anonymous runner.
+          # Accept only a redirect to Access for this exact deployment.
+          redirect=$(curl -fsS --max-time 20 -o /dev/null -w '%{redirect_url}' "$PREVIEW_URL/")
+          case "${redirect%%\?*}" in
+            https://cloudspacevn.cloudflareaccess.com/cdn-cgi/access/login/"${PREVIEW_URL#https://}")
+              echo "Access protects the verified Pages upload. Open the preview with your authorized account." ;;
+            *)
+              node scripts/wait-for-deploy.mjs "$PREVIEW_URL"
+              node scripts/smoke-test.mjs "$PREVIEW_URL" ;;
+          esac
 
       - name: Comment UAT URL on PR
         if: github.event_name == 'pull_request' && steps.deploy.outputs.deployment-url != ''
@@ -268,6 +280,7 @@ jobs:
           npx wrangler pages deploy dist \
             --project-name="$PROJECT" \
             --branch=main \
+            --commit-hash="$(git rev-parse HEAD)" \
             --commit-dirty=true 2>&1 | tee "$LOG"
           URL=$(grep 'Deployment complete' "$LOG" | grep -oE 'https://[a-z0-9-]+\.[a-z0-9.-]+\.pages\.dev' | head -1)
           if [ -z "$URL" ]; then
@@ -278,6 +291,7 @@ jobs:
             exit 1
           fi
           echo "deployment-url=$URL" >> "$GITHUB_OUTPUT"
+          node scripts/check-pages-deployment.mjs "$PROJECT" "$URL" production main
           echo "Deployed production Pages URL: $URL"
           echo "Custom domain: ${{ env.PUBLIC_SITE_URL_PROD }}"
 
@@ -287,8 +301,9 @@ jobs:
           DEPLOY_WAIT_MS: '5000'
           SMOKE_SKIP_LINK_CRAWL: '1'
         run: |
-          URL="${{ steps.deploy.outputs.deployment-url }}"
-          echo "Smoke test deployment URL: $URL"
+          # Production hash URLs also require Access. Check the live Pages site.
+          URL="https://${{ vars.CF_PAGES_PROJECT_PROD || 'cloudflare-starter-hub' }}.pages.dev"
+          echo "Smoke test live Pages URL: $URL"
           echo "Custom domain (manual check): ${{ env.PUBLIC_SITE_URL_PROD }}"
           node scripts/wait-for-deploy.mjs "$URL" || echo "Readiness wait incomplete; continuing with smoke retries..."
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
