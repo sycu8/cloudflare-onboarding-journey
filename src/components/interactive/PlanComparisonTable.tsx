@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { PlanCategory, PlanFeature } from '../../data/cloudflarePlans';
 
-type ViewMode = 'all' | 'sme' | 'business-only' | 'enterprise-only';
+type ViewMode = 'all' | 'sme';
 
 function getLang(): 'vi' | 'en' {
   if (typeof document === 'undefined') return 'vi';
@@ -45,8 +45,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             all: 'All categories',
             viewAll: 'All rows',
             viewSme: 'Business vs Enterprise',
-            viewBus: 'Business highlights',
-            viewEnt: 'Enterprise-only wins',
             feature: 'Feature',
             free: 'Free',
             pro: 'Pro',
@@ -60,8 +58,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             all: 'Tất cả nhóm',
             viewAll: 'Tất cả dòng',
             viewSme: 'Business vs Enterprise',
-            viewBus: 'Điểm mạnh Business',
-            viewEnt: 'Chỉ Enterprise',
             feature: 'Tính năng',
             free: 'Free',
             pro: 'Pro',
@@ -86,8 +82,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
     return flat.filter(({ category, feature }) => {
       if (categoryId !== 'all' && category.id !== categoryId) return false;
       if (view === 'sme' && !differsBusinessEnterprise(feature)) return false;
-      if (view === 'business-only' && feature.business !== 'yes') return false;
-      if (view === 'enterprise-only' && feature.enterprise !== 'yes') return false;
       if (!q) return true;
       const name = `${feature.name.vi} ${feature.name.en}`.toLowerCase();
       return name.includes(q);
@@ -122,8 +116,6 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
             [
               ['sme', ui.viewSme],
               ['all', ui.viewAll],
-              ['business-only', ui.viewBus],
-              ['enterprise-only', ui.viewEnt],
             ] as const
           ).map(([id, text]) => (
             <button
