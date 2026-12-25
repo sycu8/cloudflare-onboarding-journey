@@ -278,6 +278,13 @@ const imageUrl = new URL(card?.src ?? siteSeo.defaultImage, siteOrigin).href;
             heading.insertBefore(anchor, heading.firstChild);
           });
 
+          // A deferred reader may execute before or after this script on Pages.
+          const course = main.querySelector('.course');
+          if (course) {
+            course.setAttribute('data-anchors-ready', '');
+            course.dispatchEvent(new Event('guide-anchors'));
+          }
+
           // IDs are assigned at runtime, so resolve any incoming deep link manually.
           if (location.hash && location.hash.length > 1) {
             try {

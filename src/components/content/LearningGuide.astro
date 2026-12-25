@@ -110,6 +110,7 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
       .replace(/\s+/g, ' ')
       .trim();
   function populate() {
+    if (!root.hasAttribute('data-anchors-ready')) return;
     const seen = new Set<string>();
     headings = targets.filter((h) => {
       if (
@@ -173,7 +174,15 @@ const all = { vi: 'Tất cả lộ trình', en: 'All tracks', km: 'គ្រប�
     attributeFilter: ['data-lang'],
   });
   reading.addEventListener('toggle', populate, true);
-  // Let BaseLayout assign its existing section slugs before adding fallback IDs.
-  if (document.readyState === 'complete') populate();
-  else window.addEventListener('DOMContentLoaded', populate, { once: true });
+  // Rocket Loader can defer both scripts until after DOMContentLoaded.
+  // Keep previously shared numeric fragments usable if a heading now has a slug.
+  function initOutline() {
+    populate();
+    const legacy = /^#guide-section-(\d+)$/.exec(location.hash);
+    if (legacy && !document.getElementById(location.hash.slice(1))) {
+      targets[Number(legacy[1])]?.scrollIntoView({ block: 'start' });
+    }
+  }
+  if (root.hasAttribute('data-anchors-ready')) initOutline();
+  else root.addEventListener('guide-anchors', initOutline, { once: true });
 </script>
