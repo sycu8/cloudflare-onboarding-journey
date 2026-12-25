@@ -1,4 +1,5 @@
 ---
+import TrackCardGrid from './TrackCardGrid.astro';
 import TrackCard from './TrackCard.astro';
 import TrackIcon from '../ui/TrackIcon.astro';
 import LangText from '../ui/LangText.astro';
@@ -15,7 +16,7 @@ import {
 } from '../../data/useCases';
 ---
 
-<section class="mb-6 grid gap-4">
+<TrackCardGrid as="section" class="mb-6">
   {
     useCaseTrackOrder.map((trackKey) => {
       const meta = useCaseTrackLabels[trackKey];
@@ -34,7 +35,7 @@ import {
       );
     })
   }
-</section>
+</TrackCardGrid>
 
 {
   useCaseHubCategoryOrder.map((categoryKey) => {

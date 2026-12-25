@@ -1,4 +1,5 @@
 ---
+import TrackCardGrid from '../../components/content/TrackCardGrid.astro';
 import TrackCard from '../../components/content/TrackCard.astro';
 import TrackIcon from '../../components/ui/TrackIcon.astro';
 import LearningGuide from '../../components/content/LearningGuide.astro';
@@ -80,7 +81,7 @@ const courseLd = courseJsonLd(
     </ul>
   </section>
 
-  <ol class="grid gap-4">
+  <TrackCardGrid as="ol">
     {ordered.map((track, index) => {
       const meta = trackIndexMeta[track.slug];
       const flow = getTrackFlow(track.slug);
@@ -151,7 +152,7 @@ const courseLd = courseJsonLd(
         </TrackCard>
       );
     })}
-  </ol>
+  </TrackCardGrid>
 
   <p class="text-muted mt-8 text-center text-sm">
     <LangText
