@@ -1,4 +1,5 @@
 ---
+import ReadingTable from '../../components/ui/ReadingTable.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
@@ -132,19 +133,21 @@ import {
       class="mb-4 text-xl font-semibold"
       text={{ vi: 'Khác biệt then chốt: Pay-as-you-go vs Enterprise', en: 'Key differences: Pay-as-you-go vs Enterprise' }}
     />
-    <div class="overflow-x-auto rounded-xl border" style="border-color: var(--cf-border)">
-      <table class="w-full min-w-[640px] border-collapse text-sm">
+    <ReadingTable>
+      <table>
         <thead>
           <tr class="border-b text-left text-xs uppercase tracking-wide" style="border-color: var(--cf-border); background: var(--cf-surface)">
             <th class="px-4 py-3">
               <span class="lang-vi">Tính năng</span>
               <span class="lang-en">Feature</span>
+                  <span class="lang-km">Feature</span>
             </th>
             <th class="px-4 py-3">Pay-as-you-go</th>
             <th class="px-4 py-3">Enterprise</th>
             <th class="px-4 py-3">
               <span class="lang-vi">Bước này giúp ích gì?</span>
               <span class="lang-en">Why it matters</span>
+                  <span class="lang-km">Why it matters</span>
             </th>
           </tr>
         </thead>
@@ -155,25 +158,29 @@ import {
                 <td class="px-4 py-3 font-medium">
                   <span class="lang-vi">{row.feature.vi}</span>
                   <span class="lang-en">{row.feature.en}</span>
+                  <span class="lang-km">{row.feature.en}</span>
                 </td>
                 <td class="text-muted px-4 py-3">
                   <span class="lang-vi">{row.paygo.vi}</span>
                   <span class="lang-en">{row.paygo.en}</span>
+                  <span class="lang-km">{row.paygo.en}</span>
                 </td>
                 <td class="px-4 py-3">
                   <span class="lang-vi">{row.enterprise.vi}</span>
                   <span class="lang-en">{row.enterprise.en}</span>
+                  <span class="lang-km">{row.enterprise.en}</span>
                 </td>
                 <td class="text-muted px-4 py-3 text-xs leading-relaxed">
                   <span class="lang-vi">{row.whyItMatters.vi}</span>
                   <span class="lang-en">{row.whyItMatters.en}</span>
+                  <span class="lang-km">{row.whyItMatters.en}</span>
                 </td>
               </tr>
             ))
           }
         </tbody>
       </table>
-    </div>
+    </ReadingTable>
   </section>
 
   <section id="full-comparison" class="scroll-mt-24">

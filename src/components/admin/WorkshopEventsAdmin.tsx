@@ -220,28 +220,28 @@ export default function WorkshopEventsAdmin({ events, onCreated }: Props) {
       </form>
 
       {events.length > 0 ? (
-        <div className="card overflow-x-auto">
+        <div className="card table-frame">
           <h2 className="mb-3 font-semibold">
             <span className="lang-vi">Tất cả sự kiện</span>
             <span className="lang-en">All events</span>
             <span className="lang-km">All events</span>
           </h2>
-          <table className="w-full text-left text-sm">
+          <table>
             <thead>
               <tr className="text-muted border-b border-[var(--cf-border)]">
-                <th className="py-2 pr-4">ID</th>
-                <th className="py-2 pr-4">Title</th>
-                <th className="py-2 pr-4">Starts</th>
-                <th className="py-2">Status</th>
+                <th scope="col" className="py-2 pr-4">ID</th>
+                <th scope="col" className="py-2 pr-4">Title</th>
+                <th scope="col" className="py-2 pr-4">Starts</th>
+                <th scope="col" className="py-2">Status</th>
               </tr>
             </thead>
             <tbody>
               {events.map((ev) => (
                 <tr key={ev.id} className="border-b border-[var(--cf-border)]/50">
-                  <td className="py-2 pr-4 font-mono text-xs">{ev.id}</td>
-                  <td className="py-2 pr-4">{ev.title.vi}</td>
-                  <td className="py-2 pr-4 text-xs">{ev.startsAt}</td>
-                  <td className="py-2">
+                  <td className="py-2 pr-4 font-mono text-xs"><span className="plan-label" aria-hidden="true">ID</span>{ev.id}</td>
+                  <td className="py-2 pr-4"><span className="plan-label" aria-hidden="true">Title</span>{ev.title.vi}</td>
+                  <td className="py-2 pr-4 text-xs"><span className="plan-label" aria-hidden="true">Starts</span>{ev.startsAt}</td>
+                  <td className="py-2"><span className="plan-label" aria-hidden="true">Status</span>
                     <span className="badge">{ev.status}</span>
                   </td>
                 </tr>

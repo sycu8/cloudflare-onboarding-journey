@@ -574,37 +574,6 @@
   & .rate-example .notice {
     margin: 12px 0;
   }
-  & .field-table {
-    overflow-x: auto;
-    border: 1px solid var(--edge);
-    border-radius: 5px;
-    background: var(--sheet);
-    margin: 16px 0;
-  }
-  & .field-table table {
-    width: 100%;
-    text-align: left;
-    font-size: 14px;
-    border-collapse: collapse;
-    min-width: 450px;
-    overflow-wrap: normal;
-  }
-  & .field-table :is(th, td) {
-    padding: 12px;
-    border-bottom: 1px solid var(--edge);
-    vertical-align: top;
-  }
-  & .field-table thead {
-    background: var(--paper);
-    font-size: 12px;
-  }
-  & .field-table td {
-    color: var(--body);
-  }
-  & .field-table td.addon {
-    background: var(--wash);
-    color: var(--ink);
-  }
   & #compare,
   & #compare-settings {
     max-width: 75ch;
@@ -805,9 +774,6 @@
       grid-template-columns: 32px 1fr;
       gap: 12px;
       padding: 14px;
-    }
-    & .field-table table {
-      font-size: 13px;
     }
   }
 }

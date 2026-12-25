@@ -1,3 +1,4 @@
+import { websitePlans, developerPlans, onePlans } from './trackPlans';
 import { aiJourney } from './aiJourney';
 import type { LocalizedString } from '../i18n/types';
 import type { LessonKind } from './lessonKind';
@@ -80,14 +81,7 @@ export type TrackStartHere = {
   intro: LocalizedString;
   checklistTitle: LocalizedString;
   checklist: { vi: string[]; en: string[]; km?: string[] };
-  planNote: LocalizedString;
-  /** Shown under the plan table. Not a price quote. */
-  planFootnote?: LocalizedString;
-  planRows: {
-    capability: LocalizedString;
-    free: LocalizedString;
-    paid: LocalizedString;
-  }[];
+  plans: typeof websitePlans | typeof developerPlans | typeof onePlans;
 };
 
 export type TrackTool = {
@@ -239,31 +233,7 @@ export const tracks: Track[] = [
         'Decide: full setup (change nameservers) or CNAME setup (Business or Enterprise only — not Custom Hostnames)',
       ],
       },
-      planNote: {
-        vi: 'Số trong bảng lấy từ tài liệu ngày 2026-11-11. Mỗi dòng là một sản phẩm. Giá add-on xem trên bảng điều khiển, không chép ở đây.',
-        en: 'The numbers in the table are from the docs on 2026-11-11. Each row is one product. Add-on prices are on the dashboard, not copied here.',
-        km: 'The numbers in the table are from the docs on 2026-11-11. Each row is one product. Add-on prices are on the dashboard, not copied here.',
-      },
-      planFootnote: {
-        vi: 'Không phải báo giá; đối chiếu Cloudflare Plans / product tài liệu và dashboard. Kiểm tra lần cuối: 2026-11-11.',
-        en: 'Not a price quote; check Cloudflare Plans / product docs and the dashboard. Last checked: 2026-11-11.',
-      },
-      planRows: [
-        { capability: { vi: 'Full setup (đổi máy chủ DNS), proxy, Universal SSL cho tên máy Proxied', en: 'Full setup (nameserver change), proxy, Universal SSL for Proxied hostnames' }, free: { vi: 'Có', en: 'Yes' }, paid: { vi: 'Có', en: 'Yes' } },
-        { capability: { vi: 'CNAME setup (partial)', en: 'CNAME setup (partial)' }, free: { vi: 'Không. Free và Pro chỉ full setup', en: 'No. Free and Pro are full setup only' }, paid: { vi: 'Business và Enterprise', en: 'Business and Enterprise' } },
-        { capability: { vi: 'WAF managed rules', en: 'WAF managed rules' }, free: { vi: 'Chỉ Free Managed Ruleset', en: 'Free Managed Ruleset only' }, paid: { vi: 'Pro trở lên: Cloudflare Managed Ruleset', en: 'Pro and above: Cloudflare Managed Ruleset' } },
-        { capability: { vi: 'Custom rules (số luật)', en: 'Custom rules (count)' }, free: { vi: '5', en: '5' }, paid: { vi: 'Pro 20, Business 100, Enterprise 1.000', en: 'Pro 20, Business 100, Enterprise 1,000' } },
-        { capability: { vi: 'Rate limiting rules (số luật)', en: 'Rate limiting rules (count)' }, free: { vi: '1 luật, kỳ đếm 10 giây. Action xem dashboard — bảng tài liệu không ghi Block là action duy nhất', en: '1 rule, 10-second counting period. Check the action in the dashboard — the docs table does not list Block as the only action' }, paid: { vi: 'Pro 2, Business 5. Enterprise: bảng tài liệu ghi 100 nếu hợp đồng có ứng dụng security; footnote nói số phụ thuộc hợp đồng', en: 'Pro 2, Business 5. Enterprise: the docs table shows 100 when the contract includes application security; a footnote says the count depends on the contract' } },
-        { capability: { vi: 'Bot', en: 'Bots' }, free: { vi: 'Bot Fight Mode', en: 'Bot Fight Mode' }, paid: { vi: 'Super Bot Fight Mode trên Pro/Business/Enterprise. Bot Management là add-on Enterprise', en: 'Super Bot Fight Mode on Pro/Business/Enterprise. Bot Management is an Enterprise add-on' } },
-        { capability: { vi: 'Cache Rules (số rule)', en: 'Cache Rules (count)' }, free: { vi: '10', en: '10' }, paid: { vi: 'Pro 25, Business 50, Enterprise 300', en: 'Pro 25, Business 50, Enterprise 300' } },
-        { capability: { vi: 'Argo Smart Routing', en: 'Argo Smart Routing' }, free: { vi: 'Add-on, không nằm trong gói zone. Giá trên bảng điều khiển', en: 'Add-on, not part of the zone plan. Price on the dashboard' }, paid: { vi: 'Cùng vậy (nay gắn với Smart Shield)', en: 'Same (now offered with Smart Shield)' } },
-        { capability: { vi: 'Cloudflare Images', en: 'Cloudflare Images' }, free: { vi: 'Sản phẩm riêng. Xem tài liệu và dashboard, bài này không kết luận gói', en: 'A separate product. See the docs and dashboard; this table does not assign a plan' }, paid: { vi: 'Xem tài liệu Images và dashboard', en: 'See the Images docs and the dashboard' } },
-        { capability: { vi: 'API Shield', en: 'API Shield' }, free: { vi: 'Bộ sản phẩm API Security là Enterprise. Bộ đầy đủ là add-on', en: 'API Security products are Enterprise. The full suite is an add-on' }, paid: { vi: 'Enterprise add-on. Xem trang plans trước khi làm', en: 'Enterprise add-on. Read the plans page before you build' } },
-        { capability: { vi: 'mTLS (CA do Cloudflare quản lý)', en: 'mTLS (Cloudflare-managed CA)' }, free: { vi: 'Docs nói ai cũng dựng được. Đối chiếu trang API Shield', en: 'Docs say anyone can set it up. Check the API Shield page' }, paid: { vi: 'Cùng câu đó. Không suy ra từ gói zone', en: 'Same sentence. Do not infer it from the zone plan' } },
-        { capability: { vi: 'Load Balancing', en: 'Load Balancing' }, free: { vi: 'Add-on, không nằm trong gói zone', en: 'Add-on, not part of the zone plan' }, paid: { vi: 'Add-on. Giá trên bảng điều khiển', en: 'Add-on. Price on the dashboard' } },
-        { capability: { vi: 'Waiting Room', en: 'Waiting Room' }, free: { vi: 'Không', en: 'No' }, paid: { vi: 'Không trên Pro. Business và Enterprise: 1 phòng cơ bản. Nâng cao là add-on Enterprise', en: 'Not on Pro. Business and Enterprise: 1 basic room. Advanced is an Enterprise add-on' } },
-        { capability: { vi: 'DDoS (HTTP và mạng) khi đã proxy', en: 'DDoS (HTTP and network) once proxied' }, free: { vi: 'Luôn bật, mọi gói', en: 'Always on, every plan' }, paid: { vi: 'Luôn bật. DDoS cho DNS authoritative chỉ có ở full setup', en: 'Always on. Authoritative DNS DDoS is full setup only' } },
-      ],
+      plans: websitePlans,
     },
     modules: [
       {
@@ -793,30 +763,7 @@ export const tracks: Track[] = [
         'បើនឹងភ្ជាប់ domain៖ zone មានរួចលើ account (track Application Services)',
       ],
       },
-      planNote: {
-        vi: 'Số trong bảng lấy từ tài liệu ngày 2026-11-15. Mỗi dòng là một sản phẩm. Với phần lớn sản phẩm, vượt hạn Free thì lời gọi lỗi. R2 cần bật gói R2 qua checkout trong dashboard, và phần vượt hạn mức miễn phí bị tính phí. Giá gói Paid xem trang pricing, không chép ở đây.',
-        en: 'The numbers in the table are from the docs on 2026-11-15. Each row is one product. For most products, past a Free cap the call fails. R2 is turned on through an R2 subscription checkout in the dashboard and bills usage above its free tier. Paid prices are on the pricing page, not copied here.',
-        km: 'លេខក្នុងតារាងយកពី docs ថ្ងៃ 2026-11-15។ មួយជួរគឺផលិតផលមួយ។ សម្រាប់ផលិតផលភាគច្រើន លើសដែន Free នោះការហៅបរាជ័យ។ R2 ត្រូវបើកតាម checkout ជាវ R2 ក្នុង dashboard ហើយគិតថ្លៃផ្នែកលើស free tier។ តម្លៃ Paid មើលទំព័រ pricing មិនចម្លងនៅទីនេះ។',
-      },
-      planFootnote: {
-        vi: 'Không phải báo giá; đối chiếu Cloudflare Plans / product tài liệu và dashboard. Kiểm tra lần cuối: 2026-11-15.',
-        en: 'Not a price quote; check Cloudflare Plans / product docs and the dashboard. Last checked: 2026-11-15.',
-        km: 'មិនមែនការដេញថ្លៃ។ ផ្ទៀង Cloudflare Plans / product docs និង dashboard។ ពិនិត្យចុងក្រោយ: 2026-11-15។',
-      },
-      planRows: [
-        { capability: { vi: 'Workers (yêu cầu và CPU)', en: 'Workers (requests and CPU)' }, free: { vi: '100.000 request/ngày, 10 ms CPU', en: '100,000 requests/day, 10 ms CPU' }, paid: { vi: 'Bảng limits: không trần yêu cầu, CPU tới 5 phút. Mức phí trên trang pricing', en: 'Limits table: no request cap, CPU up to 5 min. The fee is on the pricing page' } },
-        { capability: { vi: 'KV', en: 'KV' }, free: { vi: '100.000 đọc/ngày, 1.000 ghi/ngày, 1 GB', en: '100,000 reads/day, 1,000 writes/day, 1 GB' }, paid: { vi: 'Hạn mức tháng cao hơn, xem pricing', en: 'Higher monthly allowance, see pricing' } },
-        { capability: { vi: 'D1', en: 'D1' }, free: { vi: '5 triệu dòng đọc/ngày, 100.000 dòng ghi/ngày, 5 GB, 10 cơ sở dữ liệu', en: '5 million rows read/day, 100,000 rows written/day, 5 GB, 10 databases' }, paid: { vi: 'Hạn mức tháng cao hơn, xem pricing', en: 'Higher monthly allowance, see pricing' } },
-        { capability: { vi: 'R2', en: 'R2' }, free: { vi: '10 GB-tháng, 1 triệu Class A và 10 triệu Class B mỗi tháng. Bật qua checkout gói R2 trong dashboard', en: '10 GB-months, 1 million Class A and 10 million Class B per month. Turned on through the R2 subscription checkout in the dashboard' }, paid: { vi: 'Phần vượt hạn mức miễn phí tính theo dung lượng và thao tác. Xem pricing', en: 'Usage above the free tier is billed on storage and operations. See pricing' } },
-        { capability: { vi: 'Pages Functions', en: 'Pages Functions' }, free: { vi: 'Tính vào 100.000 yêu cầu Workers/ngày. File tĩnh không tính', en: 'Counts toward 100,000 Worker requests/day. Static files do not count' }, paid: { vi: 'Cùng cách tính Workers Paid', en: 'Same meter as Workers Paid' } },
-        { capability: { vi: 'Workers AI', en: 'Workers AI' }, free: { vi: '10.000 neuron/ngày. Vài mô hình lớn không có trên Free', en: '10,000 neurons/day. A few large models are not on Free' }, paid: { vi: 'Cùng 10.000 neuron/ngày, phần vượt tính phí. Xem pricing', en: 'Same 10,000 neurons/day, usage above that is billed. See pricing' } },
-        { capability: { vi: 'AI Gateway', en: 'AI Gateway' }, free: { vi: 'Tính năng lõi (analytics, cache, giới hạn tần suất) miễn phí trên mọi gói', en: 'Core features (analytics, cache, rate limiting) are free on all plans' }, paid: { vi: 'Cùng tính năng lõi. Log theo Workers Logs hoặc Legacy Logs. Quét DLP miễn phí trên mọi gói', en: 'Same core features. Logs follow Workers Logs or Legacy Logs. DLP scanning is free on all plans' } },
-        { capability: { vi: 'Durable Objects', en: 'Durable Objects' }, free: { vi: 'Có, chỉ SQLite. 5 triệu dòng đọc/ngày, 100.000 dòng ghi/ngày, 5 GB tổng. Một object ngừng ghi ở 1 GB', en: 'Yes, SQLite only. 5 million rows read/day, 100,000 rows written/day, 5 GB total. One object stops writes at 1 GB' }, paid: { vi: 'SQLite. Backend khóa và giá trị chỉ với tài khoản đã có sẵn. Xem pricing', en: 'SQLite. The key-value backend is only for accounts that already have one. See pricing' } },
-        { capability: { vi: 'Queues', en: 'Queues' }, free: { vi: 'Pricing: 10.000 thao tác/ngày, giữ tin 24 giờ. Tutorial khác nói cần Paid để bật — xem dashboard', en: 'Pricing: 10,000 operations/day, 24-hour retention. Another tutorial says Paid is required to enable it. Check the dashboard' }, paid: { vi: '1 triệu thao tác/tháng rồi tính thêm. Giữ tin tới 14 ngày', en: '1 million operations/month, then more. Retention up to 14 days' } },
-        { capability: { vi: 'Workflows', en: 'Workflows' }, free: { vi: 'Có. 3.000 step/ngày, CPU 10 ms, yêu cầu dùng chung Workers', en: 'Yes. 3,000 steps/day, 10 ms CPU, requests shared with Workers' }, paid: { vi: 'Hạn mức tháng cao hơn, xem pricing', en: 'Higher monthly allowance, see pricing' } },
-        { capability: { vi: 'Hyperdrive', en: 'Hyperdrive' }, free: { vi: '100.000 query/ngày', en: '100,000 queries/day' }, paid: { vi: 'Không trần truy vấn trên bảng pricing', en: 'No query cap on the pricing table' } },
-        { capability: { vi: 'Vectorize', en: 'Vectorize' }, free: { vi: 'Không gán gói: một câu nói chỉ Paid, một bảng có dòng Free', en: 'No plan assigned: one sentence says Paid only, a table still has a Free row' }, paid: { vi: 'Xem tài liệu Vectorize và dashboard', en: 'See the Vectorize docs and the dashboard' } },
-      ],
+      plans: developerPlans,
     },
     modules: [
       {
@@ -1358,43 +1305,7 @@ export const tracks: Track[] = [
           'រួចរាល់បញ្ចូល payment details។ គម្រោង Free នៅតែត្រូវការជំហាននេះ ហើយមិនគិតថ្លៃ',
         ],
       },
-      planNote: {
-        vi: 'Số và câu trong bảng lấy từ tài liệu ngày 2026-11-14. Ô không có câu trích thì để trống ý “xem dashboard”, không bịa hạn mức. Đây không phải báo giá.',
-        en: 'The sentences in the table come from the docs on 2026-11-14. A cell without a quote says to check the dashboard. Nothing here is a price quote.',
-        km: 'ប្រយោគក្នុងតារាងយកពី docs ថ្ងៃ 2026-11-14។ ប្រអប់គ្មានសម្រង់ នោះសុំមើល dashboard។ នេះមិនមែនការដេញថ្លៃ។',
-      },
-      planFootnote: {
-        vi: 'Không phải báo giá. Đối chiếu product tài liệu và dashboard. Kiểm tra lần cuối: 2026-11-14.',
-        en: 'Not a price quote. Check the product docs and the dashboard. Last checked: 2026-11-14.',
-        km: 'មិនមែនការដេញថ្លៃ។ ផ្ទៀង product docs និង dashboard។ ពិនិត្យចុងក្រោយ: 2026-11-14។',
-      },
-      planRows: [
-        {
-          capability: { vi: 'Tổ chức Zero Trust', en: 'Zero Trust organization' },
-          free: { vi: 'Chọn gói và nhập payment details. Free không bị tính phí', en: 'Select a plan and enter payment details. Free is not charged' },
-          paid: { vi: 'Pay-as-you-go hoặc Contract. Xem trang plans', en: 'Pay-as-you-go or Contract. See the plans page' },
-        },
-        {
-          capability: { vi: 'DLP', en: 'DLP' },
-          free: { vi: 'Hai profile sẵn: Financial Information, và Social Security, Insurance, Tax, and Identifier Numbers', en: 'Two predefined profiles: Financial Information, and Social Security, Insurance, Tax, and Identifier Numbers' },
-          paid: { vi: 'Bộ đầy đủ là add-on của Zero Trust Enterprise', en: 'The full set is an add-on to Zero Trust Enterprise' },
-        },
-        {
-          capability: { vi: 'Browser Isolation', en: 'Browser Isolation' },
-          free: { vi: 'Trang sản phẩm không nói có trên Free', en: 'The product page does not say it is included on Free' },
-          paid: { vi: 'Add-on của Pay-as-you-go và Enterprise', en: 'Add-on to Pay-as-you-go and Enterprise' },
-        },
-        {
-          capability: { vi: 'Cloudflare WAN', en: 'Cloudflare WAN' },
-          free: { vi: 'Không. Sản phẩm Enterprise-only', en: 'No. The product is Enterprise-only' },
-          paid: { vi: 'Enterprise-only. Liên hệ Cloudflare', en: 'Enterprise-only. Contact Cloudflare' },
-        },
-        {
-          capability: { vi: 'Số chỗ ngồi', en: 'Seats' },
-          free: { vi: 'Không chép số. Một seat bị dùng khi người dùng đăng nhập hoặc enroll client', en: 'No number copied here. A seat is used when a user signs in or enrolls the client' },
-          paid: { vi: 'Xem trang plans và dashboard', en: 'See the plans page and the dashboard' },
-        },
-      ],
+      plans: onePlans,
     },
     modules: [
       {

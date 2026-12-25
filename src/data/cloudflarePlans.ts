@@ -21,17 +21,44 @@ export type PlanCategory = {
   features: PlanFeature[];
 };
 
-export const planCategories = plansData.categories as PlanCategory[];
-export const businessEnterpriseHighlights = plansData.highlights as (PlanFeature & { categoryId: string })[];
+// Keep the source spreadsheet intact. Its section labels have no plan values.
+const tiers: PlanTier[] = ['free', 'pro', 'business', 'enterprise'];
+const reviewed: Record<string, Partial<PlanFeature>> = {
+  // https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits
+  'cache-purge-by-tag': { free: 'yes', pro: 'yes', business: 'yes' },
+  'cache-purge-by-host': { free: 'yes', pro: 'yes', business: 'yes' },
+  // https://developers.cloudflare.com/waiting-room/plans/
+  'waiting-room': { business: '1 Basic', enterprise: '1 Basic' },
+  // https://developers.cloudflare.com/waf/rate-limiting-rules/
+  'rate-limiting-rules': {
+    free: '1', pro: '2', business: '5', enterprise: '100*',
+    note: {
+      vi: '* Gói Enterprise cần có Application Security. Hạn mức thực tế phụ thuộc hợp đồng.',
+      en: '* Enterprise requires Application Security. The actual limit depends on your contract.',
+    },
+  },
+};
+
+export const planCategories: PlanCategory[] = plansData.categories.map((category) => ({
+  ...category,
+  features: category.features
+    .filter((feature) => tiers.some((tier) => feature[tier].trim()))
+    .map((feature) => ({ ...feature, ...reviewed[feature.id] })),
+}));
+export const businessEnterpriseHighlights = planCategories.flatMap((category) =>
+  category.features.filter((feature) => feature.business !== feature.enterprise)
+    .map((feature) => ({ ...feature, categoryId: category.id })),
+);
+export const planFeatureCount = planCategories.reduce((sum, category) => sum + category.features.length, 0);
 
 export const PLANS_SOURCE_NOTE: LocalizedString = {
-  vi: 'Bảng tính năng mang tính “snapshot”. Dữ liệu ban đầu dựa trên so sánh nội bộ 2025 (Free / Pro / Business / Enterprise) và được rà soát lại cách diễn giải trong 2026. Giá/tên tính năng thay đổi thường xuyên — luôn đối chiếu cloudflare.com/plans và developers.cloudflare.com trước khi ra quyết định.',
-  en: 'This feature matrix is a “snapshot”. The baseline originated from a 2025 internal comparison (Free / Pro / Business / Enterprise) and the wording was re-reviewed in 2026. Pricing and feature names change frequently — always cross-check cloudflare.com/plans and developers.cloudflare.com before purchasing decisions.',
+  vi: 'Bảng dựa trên dữ liệu năm 2025 và cập nhật một số hạn mức trong năm 2026. Giá và quyền sử dụng có thể thay đổi theo hợp đồng.',
+  en: 'This comparison uses 2025 data with selected limits updated in 2026. Pricing and entitlements can vary by contract.',
 };
 
 export const plansPageIntro: LocalizedString = {
-  vi: 'Hướng dẫn chọn gói Cloudflare cho doanh nghiệp vừa và nhỏ (SME) đang cân nhắc nâng từ Pro lên Business hoặc Enterprise — kèm bảng so sánh 124 tính năng theo nhóm.',
-  en: 'Guide for SMEs evaluating Cloudflare plans — especially upgrading from Pro to Business or Enterprise — with a 124-row feature comparison by category.',
+  vi: 'Chọn tính năng bạn cần rồi so sánh bốn gói trên cùng một dòng. Nếu chỉ muốn xem điểm khác nhau giữa Business và Enterprise, hãy dùng bộ lọc ngay trên bảng.',
+  en: 'Find a feature and compare all four plans side by side. Use the filter to focus on differences between Business and Enterprise.',
 };
 
 export const planTierCards: {

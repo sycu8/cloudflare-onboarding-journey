@@ -1,4 +1,5 @@
 ---
+import ReadingTable from '../components/ui/ReadingTable.astro';
 import HubLayout from '../layouts/HubLayout.astro';
 import Breadcrumbs from '../components/chrome/Breadcrumbs.astro';
 import LangText from '../components/ui/LangText.astro';
@@ -6,6 +7,7 @@ import CTASection from '../components/content/CTASection.astro';
 import PlanComparisonTable from '../components/interactive/PlanComparisonTable';
 import {
   planCategories,
+  planFeatureCount,
   planTierCards,
   plansPageIntro,
   PLANS_SOURCE_NOTE,
@@ -22,8 +24,8 @@ import {
     en: 'Cloudflare plan comparison: Free, Pro, Business, Enterprise for SMEs',
   }}
   description={{
-    vi: 'Bảng so sánh 124 tính năng và hướng chọn Business hoặc Enterprise cho doanh nghiệp vừa và nhỏ.',
-    en: '124-feature comparison matrix and guidance for SMEs choosing Business or Enterprise.',
+    vi: 'So sánh các tính năng của Free, Pro, Business và Enterprise theo nhu cầu của website.',
+    en: 'Compare features across Free, Pro, Business and Enterprise for your website.',
   }}
   canonicalPath="/plans"
   showProgressBar
@@ -108,8 +110,8 @@ import {
       class="mb-4 text-xl font-semibold"
       text={{ vi: 'Khác biệt then chốt: Business vs Enterprise', en: 'Key differences: Business vs Enterprise', km: 'Key differences: Business vs Enterprise' }}
     />
-    <div class="overflow-x-auto rounded-xl border" style="border-color: var(--cf-border)">
-      <table class="w-full min-w-[640px] border-collapse text-sm">
+    <ReadingTable>
+      <table>
         <thead>
           <tr class="border-b text-left text-xs uppercase tracking-wide" style="border-color: var(--cf-border); background: var(--cf-surface)">
             <th class="px-4 py-3">
@@ -155,21 +157,21 @@ import {
           }
         </tbody>
       </table>
-    </div>
+    </ReadingTable>
   </section>
 
   <section id="full-comparison" class="scroll-mt-24">
     <LangText
       as="h2"
       class="mb-2 text-xl font-semibold"
-      text={{ vi: 'Bảng so sánh đầy đủ (124 tính năng)', en: 'Full comparison (124 features)', km: 'Full comparison (124 features)' }}
+      text={{ vi: `Bảng so sánh đầy đủ (${planFeatureCount} tính năng)`, en: `Full comparison (${planFeatureCount} features)`, km: `Full comparison (${planFeatureCount} features)` }}
     />
     <LangText
       as="p"
       class="text-muted mb-4 max-w-3xl text-sm"
       text={{
-        vi: 'Mặc định lọc các dòng khác nhau giữa Business và Enterprise. Bấm tên tính năng để xem ghi chú (nếu có).',
-        en: 'Defaults to rows where Business and Enterprise differ. Click a feature name to expand notes when available.',
+        vi: 'Nhập tên tính năng hoặc chọn một nhóm để thu gọn bảng. Bấm vào tên có liên kết để đọc ghi chú.',
+        en: 'Search for a feature or select a category. Choose a highlighted feature to read its notes.',
       }}
     />
     <PlanComparisonTable client:load categories={planCategories} />

@@ -153,13 +153,13 @@ export default function EnterpriseSuccessPackagesTable(props: { categories: Succ
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--cf-border)' }}>
-        <table className="w-full min-w-[900px] border-collapse text-left text-sm">
+      <div className="table-frame">
+        <table className="feature-matrix">
           <thead>
             <tr className="border-b text-xs uppercase tracking-wide" style={{ borderColor: 'var(--cf-border)', background: 'var(--cf-surface)' }}>
-              <th className="px-3 py-3 font-semibold">{ui.feature}</th>
+              <th scope="col" className="px-3 py-3 font-semibold">{ui.feature}</th>
               {tiers.map((tier) => (
-                <th
+                <th scope="col"
                   key={tier}
                   className={`px-2 py-3 text-center font-semibold ${tier === 'standard' ? 'bg-[rgba(255,140,56,0.08)]' : 'bg-[rgba(255,140,56,0.12)]'}`}
                 >
@@ -176,17 +176,18 @@ export default function EnterpriseSuccessPackagesTable(props: { categories: Succ
               return (
                 <Fragment key={rowKey}>
                   <tr className="border-b align-top" style={{ borderColor: 'var(--cf-border)' }}>
-                    <td className="px-3 py-2.5">
+                    <th scope="row" className="px-3 py-2.5">
                       <button
                         type="button"
                         className={`text-left font-medium ${hasNote ? 'link' : ''}`}
                         disabled={!hasNote}
+                        aria-expanded={hasNote ? expanded : undefined}
                         onClick={() => hasNote && setExpandedId(expanded ? null : rowKey)}
                       >
                         {label(feature.name, lang)}
                       </button>
                       <div className="text-muted text-[0.65rem]">{label(category.title, lang)}</div>
-                    </td>
+                    </th>
                     {tiers.map((tier) => {
                       const val = feature[tier];
                       const { symbol, className } = cellDisplay(val);
@@ -196,6 +197,7 @@ export default function EnterpriseSuccessPackagesTable(props: { categories: Succ
                           key={tier}
                           className={`px-2 py-2.5 text-center ${highlight ? (tier === 'standard' ? 'bg-[rgba(255,140,56,0.03)]' : 'bg-[rgba(255,140,56,0.05)]') : ''}`}
                         >
+                          <span className="plan-label" aria-hidden="true">{tierLabels[tier]}</span>
                           <span className={className}>{symbol}</span>
                         </td>
                       );

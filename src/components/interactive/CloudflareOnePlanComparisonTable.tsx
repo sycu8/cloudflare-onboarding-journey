@@ -139,14 +139,14 @@ export default function CloudflareOnePlanComparisonTable(props: { categories: Cl
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border" style={{ borderColor: 'var(--cf-border)' }}>
-        <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+      <div className="table-frame">
+        <table className="feature-matrix">
           <thead>
             <tr className="border-b text-xs uppercase tracking-wide" style={{ borderColor: 'var(--cf-border)', background: 'var(--cf-surface)' }}>
-              <th className="px-3 py-3 font-semibold">{ui.feature}</th>
-              <th className="px-2 py-3 text-center font-semibold">{ui.free}</th>
-              <th className="bg-[rgba(255,140,56,0.08)] px-2 py-3 text-center font-semibold">{ui.paygo}</th>
-              <th className="bg-[rgba(255,140,56,0.14)] px-2 py-3 text-center font-semibold">{ui.enterprise}</th>
+              <th scope="col" className="px-3 py-3 font-semibold">{ui.feature}</th>
+              <th scope="col" className="px-2 py-3 text-center font-semibold">{ui.free}</th>
+              <th scope="col" className="bg-[rgba(255,140,56,0.08)] px-2 py-3 text-center font-semibold">{ui.paygo}</th>
+              <th scope="col" className="bg-[rgba(255,140,56,0.14)] px-2 py-3 text-center font-semibold">{ui.enterprise}</th>
             </tr>
           </thead>
           <tbody>
@@ -157,17 +157,18 @@ export default function CloudflareOnePlanComparisonTable(props: { categories: Cl
               return (
                 <Fragment key={rowKey}>
                   <tr className="border-b align-top" style={{ borderColor: 'var(--cf-border)' }}>
-                    <td className="px-3 py-2.5">
+                    <th scope="row" className="px-3 py-2.5">
                       <button
                         type="button"
                         className={`text-left font-medium ${hasNote ? 'link' : ''}`}
                         disabled={!hasNote}
+                        aria-expanded={hasNote ? expanded : undefined}
                         onClick={() => hasNote && setExpandedId(expanded ? null : rowKey)}
                       >
                         {label(feature.name, lang)}
                       </button>
                       <div className="text-muted text-[0.65rem]">{label(category.title, lang)}</div>
-                    </td>
+                    </th>
                     {(['free', 'paygo', 'enterprise'] as const).map((tier) => {
                       const val = feature[tier];
                       const { symbol, className } = cellDisplay(val);
@@ -177,6 +178,7 @@ export default function CloudflareOnePlanComparisonTable(props: { categories: Cl
                           key={tier}
                           className={`px-2 py-2.5 text-center ${highlight ? (tier === 'enterprise' ? 'bg-[rgba(255,140,56,0.06)]' : 'bg-[rgba(255,140,56,0.03)]') : ''}`}
                         >
+                          <span className="plan-label" aria-hidden="true">{ui[tier]}</span>
                           <span className={className}>{symbol}</span>
                         </td>
                       );

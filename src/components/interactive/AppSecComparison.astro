@@ -1,4 +1,5 @@
 ---
+import ReadingTable from '../ui/ReadingTable.astro';
 import L from '../ui/LangText.astro';
 import AppSecZeroWire from './AppSecZeroWire.astro';
 import { t, link, stages, docs } from '../../data/appsec/guide';
@@ -119,7 +120,7 @@ const settings = [
 </section>
 <section id="assumptions">
   <L as="h2" text={t('So sánh các giai đoạn', 'Stage assumptions')} />
-  <div class="field-table" tabindex="0">
+  <ReadingTable>
     <table>
       <thead>
         <tr>
@@ -172,7 +173,7 @@ const settings = [
         ))}
       </tbody>
     </table>
-  </div>
+  </ReadingTable>
 </section>
 <section id="matrix">
   <L as="h2" text={t('Tính năng và quyền sử dụng', 'Capability and entitlement')} />
@@ -183,7 +184,7 @@ const settings = [
       'Columns describe a suggested rollout. A plus marks an add-on to verify in your contract. Check the minimum plan on each example.',
     )}
   />
-  <div class="field-table" tabindex="0">
+  <ReadingTable>
     <table>
       <thead>
         <tr>
@@ -210,7 +211,7 @@ const settings = [
         ))}
       </tbody>
     </table>
-  </div>
+  </ReadingTable>
 </section>
 <section id="compare">
   <L as="h2" text={t('SBFM và Bot Management', 'SBFM vs. Bot Management')} />
@@ -294,7 +295,7 @@ const settings = [
           )}
         />
       )}
-      <div class="field-table" tabindex="0">
+      <ReadingTable>
         <table>
           <thead>
             <tr>
@@ -319,7 +320,7 @@ const settings = [
             ))}
           </tbody>
         </table>
-      </div>
+      </ReadingTable>
       {i === 0 && (
         <div id="bot-management">
           <h3>Bot Management</h3>
