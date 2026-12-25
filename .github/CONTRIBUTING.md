@@ -6,20 +6,21 @@ Cảm ơn bạn muốn đóng góp **Cloudflare Starter Hub** / **cloudflare-onb
 
 - Read [README](../README.md) and [CONTRIBUTION_MAP.md](../docs/CONTRIBUTION_MAP.md) — know which folders are high-risk.
 - Use **Node ≥ 22.12** (`package.json` `engines`).
-- Copy `.env.example` → `.env` locally only — never commit secrets.
+- Use the [development guide](../docs/DEVELOPMENT.md) for local configuration and optional services. Keep secrets out of Git.
 
 ## Workflow
 
 1. **Fork** [github.com/sycu8/cloudflare-onboarding-journey](https://github.com/sycu8/cloudflare-onboarding-journey)
 2. **Branch** from `main`: `feat/short-description` or `fix/issue-topic`
 3. **Change** the smallest area that solves the issue (content → `src/data/`; UI → `src/components/` + pages)
-4. **Verify** locally:
+4. **Verify** locally. For the [Pages preview](../docs/DEVELOPMENT.md#pages-preview-and-tests), copy `wrangler.ci.toml` to `wrangler.toml` in a clean checkout. Keep any existing local configuration.
    ```bash
    npm ci
    npm run build
-   npm run preview -- --port 4321 --host 127.0.0.1
+   npx wrangler pages dev dist --ip 127.0.0.1 --port 4321
    # other terminal:
    npm run test:smoke
+   npx playwright install chromium  # once for browser tests
    npm run test:e2e    # if you changed UI / language switcher / nav
    ```
 5. **Open a PR** into `main` — fill the PR template checklist.
@@ -48,8 +49,8 @@ If you change `scripts/sync-*.mjs` or catalog scrapers, mention it in the PR and
 
 - Every PR is **reviewed and approved by the maintainer** ([@sycu8](https://github.com/sycu8)) before merge.
 - You may get **request changes** comments — please update the branch and re-run CI.
-- **Stage 1 (UAT):** maintainer approves GitHub Environment `uat` → PR deploys to UAT for preview.
-- **Stage 2 (production):** after UAT OK and merge to `main`, maintainer approves environment `production` → live site updates.
+- **Stage 1 (UAT)** deploys a preview for the PR when configured. Review the latest commit's preview.
+- **Stage 2 (production)** runs after merge to `main`. GitHub environment settings determine whether either stage needs manual approval.
 
 See [UAT-DEPLOYMENT.md](../docs/UAT-DEPLOYMENT.md) and [MAINTAINER_REVIEW.md](../docs/MAINTAINER_REVIEW.md).
 
