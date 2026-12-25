@@ -6,7 +6,7 @@ export const postSslTlsHttpsCloudflareChoNguoiMoi: BlogPost = {
   date: '2026-09-06',
   topic: 'security',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'Hai chặng HTTPS khi website đi qua Cloudflare',
     en: 'HTTPS and SSL on Cloudflare: locking your website door, explained for beginners',
@@ -135,14 +135,12 @@ export const postSslTlsHttpsCloudflareChoNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — SSL topics',
-      href: 'https://blog.cloudflare.com/tag/ssl/',
-    },
-    {
-      title: 'The Cloudflare Blog — Security topics',
-      href: 'https://blog.cloudflare.com/tag/security/',
-    },
+    { title: 'SSL/TLS · Encryption modes', href: 'https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/' },
+    { title: 'SSL/TLS · Flexible', href: 'https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/' },
+    { title: 'SSL/TLS · Full (strict)', href: 'https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/' },
+    { title: 'SSL/TLS · ERR_TOO_MANY_REDIRECTS', href: 'https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/' },
+    { title: 'SSL/TLS · Universal SSL', href: 'https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/' },
+    { title: 'SSL/TLS · Cloudflare origin CA', href: 'https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['ssl'],

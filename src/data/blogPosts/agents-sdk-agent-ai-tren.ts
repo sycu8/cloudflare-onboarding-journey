@@ -6,7 +6,7 @@ export const postAgentsSdkAgentAiTrenCloudflare: BlogPost = {
   date: '2026-09-02',
   topic: 'ai',
   level: 'intermediate',
-  readingMinutes: 9,
+  readingMinutes: 3,
   title: {
     vi: 'Trợ lý AI nhớ cuộc trò chuyện và gọi công cụ ra sao?',
     en: 'AI Agents on Cloudflare: more than one chatbot call',
@@ -131,14 +131,11 @@ export const postAgentsSdkAgentAiTrenCloudflare: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Agents topics',
-      href: 'https://blog.cloudflare.com/tag/agents/',
-    },
-    {
-      title: 'Powering the agents: Workers AI large models (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/workers-ai-large-models/',
-    },
+    { title: 'Agents · Build Agents on Cloudflare', href: 'https://developers.cloudflare.com/agents/' },
+    { title: 'Agents · What are agents?', href: 'https://developers.cloudflare.com/agents/concepts/what-are-agents/' },
+    { title: 'Workflows · Cloudflare Workflows', href: 'https://developers.cloudflare.com/workflows/' },
+    { title: 'Workflows · Workers API', href: 'https://developers.cloudflare.com/workflows/build/workers-api/' },
+    { title: 'Workers AI · Cloudflare Workers AI', href: 'https://developers.cloudflare.com/workers-ai/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['agents', 'workers-ai', 'durable-objects'],

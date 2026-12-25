@@ -6,7 +6,7 @@ export const postAiGateway: BlogPost = {
   date: '2026-08-09',
   topic: 'ai',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 3,
   title: {
     vi: 'Theo dõi lượt gọi mô hình bằng AI Gateway',
     en: 'What is AI Gateway? Control, observe, and protect AI traffic on Cloudflare',
@@ -119,19 +119,11 @@ export const postAiGateway: BlogPost = {
     },
   ],
   sources: [
-    { title: 'Cloudflare official docs (verified 2026-11-22)', href: 'https://developers.cloudflare.com/ai-gateway/changelog/' },
-    {
-      title: 'Cloudflare’s AI Platform (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/ai-platform/',
-    },
-    {
-      title: 'The Cloudflare Blog — AI Gateway topics',
-      href: 'https://blog.cloudflare.com/tag/ai-gateway/',
-    },
-    {
-      title: 'The Cloudflare Blog — AI topics',
-      href: 'https://blog.cloudflare.com/tag/ai/',
-    },
+    { title: 'AI Gateway · Changelog', href: 'https://developers.cloudflare.com/ai-gateway/changelog/' },
+    { title: 'AI Gateway · Authenticated Gateway', href: 'https://developers.cloudflare.com/ai-gateway/configuration/authentication/' },
+    { title: 'AI Gateway · Logging', href: 'https://developers.cloudflare.com/ai-gateway/observability/logging/' },
+    { title: 'AI Gateway · Caching', href: 'https://developers.cloudflare.com/ai-gateway/features/caching/' },
+    { title: 'AI Gateway · Cloudflare AI Gateway', href: 'https://developers.cloudflare.com/ai-gateway/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['ai-gateway', 'workers-ai', 'waf'],

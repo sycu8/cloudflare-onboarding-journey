@@ -1,0 +1,54 @@
+{
+  "slug": "r2-luu-file-khong-phi-egress-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "R2 offers an S3-compatible interface.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/api/s3/api/",
+      "quote": "R2 implements the S3 API"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "R2 does not charge for egress.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/pricing/",
+      "quote": "There are no charges for egress"
+    },
+    {
+      "id": "C3",
+      "location": "faq2.a",
+      "text": "R2 does not charge for egress.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/pricing/",
+      "quote": "There are no charges for egress"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Free allowances apply to Standard storage.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/pricing/",
+      "quote": "The free tier only applies to Standard storage"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p1",
+      "text": "Operations fall into two billing classes.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/pricing/",
+      "quote": "two classes of operations"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p1",
+      "text": "Presigned URLs grant time-limited access.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/api/s3/presigned-urls/",
+      "quote": "temporary access to objects without exposing your API credentials"
+    },
+    {
+      "id": "C7",
+      "location": "s3.p1",
+      "text": "Public buckets expose objects to internet users.",
+      "sourceUrl": "https://developers.cloudflare.com/r2/buckets/public-buckets/",
+      "quote": "expose the contents of their R2 buckets directly to the Internet"
+    }
+  ]
+}

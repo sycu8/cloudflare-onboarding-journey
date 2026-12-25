@@ -1,0 +1,40 @@
+{
+  "slug": "ddos-la-gi-cloudflare-bao-ve-the-nao",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s1.p0",
+      "text": "Cloudflare automates DDoS mitigation.",
+      "sourceUrl": "https://developers.cloudflare.com/ddos-protection/",
+      "quote": "Detect and mitigate distributed denial-of-service (DDoS) attacks automatically"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p1",
+      "text": "Cloudflare automates DDoS mitigation.",
+      "sourceUrl": "https://developers.cloudflare.com/ddos-protection/",
+      "quote": "Detect and mitigate distributed denial-of-service (DDoS) attacks automatically"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p2",
+      "text": "Cloudflare analyzes traffic at the edge and centrally.",
+      "sourceUrl": "https://developers.cloudflare.com/ddos-protection/about/how-ddos-protection-works/",
+      "quote": "autonomous edge and centralized DDoS systems analyze traffic samples"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p0",
+      "text": "DDoS managed rulesets span network and application attacks.",
+      "sourceUrl": "https://developers.cloudflare.com/ddos-protection/managed-rulesets/",
+      "quote": "attacks across L3/4 (network layer) and L7 (application layer)"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p1",
+      "text": "The WAF also provides managed rules.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/managed-rules/",
+      "quote": "pre-configured managed rulesets"
+    }
+  ]
+}

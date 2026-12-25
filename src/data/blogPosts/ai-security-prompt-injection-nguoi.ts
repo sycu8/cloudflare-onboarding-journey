@@ -6,7 +6,7 @@ export const postAiSecurityPromptInjectionNguoi: BlogPost = {
   date: '2026-09-10',
   topic: 'ai',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 4,
   title: {
     vi: 'Khi tài liệu chứa chỉ dẫn đánh lừa trợ lý AI',
     en: 'What is prompt injection? Basic AI app protection for intermediate learners',
@@ -139,14 +139,10 @@ export const postAiSecurityPromptInjectionNguoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — AI topics',
-      href: 'https://blog.cloudflare.com/tag/ai/',
-    },
-    {
-      title: 'The Cloudflare Blog — Security topics',
-      href: 'https://blog.cloudflare.com/tag/security/',
-    },
+    { title: 'WAF · Prompt injection detection', href: 'https://developers.cloudflare.com/waf/detections/ai-security-for-apps/prompt-injection/' },
+    { title: 'WAF · AI Security for Apps', href: 'https://developers.cloudflare.com/waf/detections/ai-security-for-apps/' },
+    { title: 'AI Gateway · Guardrails', href: 'https://developers.cloudflare.com/ai-gateway/features/guardrails/' },
+    { title: 'AI Gateway · Logging', href: 'https://developers.cloudflare.com/ai-gateway/observability/logging/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['ai-gateway', 'waf'],

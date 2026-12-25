@@ -139,18 +139,11 @@ export const postTurnstileThayCaptchaBaoVeForm: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare Docs — Turnstile',
-      href: 'https://developers.cloudflare.com/turnstile/',
-    },
-    {
-      title: 'Cloudflare Docs — Server-side validation',
-      href: 'https://developers.cloudflare.com/turnstile/get-started/server-side-validation/',
-    },
-    {
-      title: 'The Cloudflare changelog — Turnstile Spin is generally available',
-      href: 'https://developers.cloudflare.com/changelog/post/2026-08-10-turnstile-spin-ga/',
-    },
+    { title: 'Turnstile · Cloudflare Turnstile', href: 'https://developers.cloudflare.com/turnstile/' },
+    { title: 'Turnstile widgets', href: 'https://developers.cloudflare.com/turnstile/concepts/widget/' },
+    { title: 'Changelog · Turnstile Spin is now generally available', href: 'https://developers.cloudflare.com/changelog/post/2026-08-10-turnstile-spin-ga/' },
+    { title: 'Turnstile · Embed the widget', href: 'https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/' },
+    { title: 'Turnstile · Validate the token', href: 'https://developers.cloudflare.com/turnstile/get-started/server-side-validation/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['turnstile', 'waf'],

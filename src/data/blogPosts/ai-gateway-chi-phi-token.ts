@@ -6,7 +6,7 @@ export const postAiGatewayChiPhiToken: BlogPost = {
   date: '2026-09-18',
   topic: 'ai',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 4,
   title: {
     vi: 'Một câu trả lời AI thực sự tốn bao nhiêu?',
     en: 'Controlling LLM cost with AI Gateway (practical for small teams)',
@@ -135,18 +135,11 @@ export const postAiGatewayChiPhiToken: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare’s AI Platform (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/ai-platform/',
-    },
-    {
-      title: 'The Cloudflare Blog — AI Gateway topics',
-      href: 'https://blog.cloudflare.com/tag/ai-gateway/',
-    },
-    {
-      title: 'The Cloudflare Blog — AI topics',
-      href: 'https://blog.cloudflare.com/tag/ai/',
-    },
+    { title: 'AI Gateway · Analytics', href: 'https://developers.cloudflare.com/ai-gateway/observability/analytics/' },
+    { title: 'AI Gateway · Costs', href: 'https://developers.cloudflare.com/ai-gateway/observability/costs/' },
+    { title: 'AI Gateway · Logging', href: 'https://developers.cloudflare.com/ai-gateway/observability/logging/' },
+    { title: 'AI Gateway · Rate limiting', href: 'https://developers.cloudflare.com/ai-gateway/features/rate-limiting/' },
+    { title: 'AI Gateway · Cloudflare AI Gateway', href: 'https://developers.cloudflare.com/ai-gateway/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['ai-gateway', 'workers-ai'],

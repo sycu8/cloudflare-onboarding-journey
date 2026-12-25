@@ -125,22 +125,11 @@ export const postStreamVideoCdnChoNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/pricing/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/get-started/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/stream/getting-analytics/fetching-bulk-analytics/',
-    },
+    { title: 'Stream · Cloudflare Stream', href: 'https://developers.cloudflare.com/stream/' },
+    { title: 'Stream · Pricing', href: 'https://developers.cloudflare.com/stream/pricing/' },
+    { title: 'Stream · Get started', href: 'https://developers.cloudflare.com/stream/get-started/' },
+    { title: 'Stream · Direct creator uploads', href: 'https://developers.cloudflare.com/stream/uploading-videos/direct-creator-uploads/' },
+    { title: 'Stream · Secure your Stream', href: 'https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: [

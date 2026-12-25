@@ -112,3 +112,52 @@ test('ten AI lessons include exercises, an agent example and a separate OS pilot
     }
   }
 });
+
+for (const [mode, section, count] of [['agent', 4, 4], ['os', 5, 5]] as const) {
+  test(`${mode} architecture responds to keyboard navigation and scenario changes`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    for (const part of [1, 2]) {
+      await page.goto(`/tracks/ai-security-adoption/asa-${section}-l${part}/#architecture`);
+      const flow = page.locator(`#architecture[data-flow="${mode}"]`);
+      const nodes = flow.locator('[data-node]');
+      const options = flow.getByRole('radio');
+      await expect(nodes).toHaveCount(count);
+      await expect(options).toHaveCount(3);
+      for (let i = 0; i < count; i++) {
+        await nodes.nth(i).press('Enter');
+        await expect(nodes.nth(i)).toHaveAttribute('aria-pressed', 'true');
+        await expect(flow.locator('[data-detail]:visible')).toHaveCount(1);
+        await expect(flow.locator('[data-detail]').nth(i)).toBeVisible();
+      }
+      for (let i = 0; i < 3; i++) {
+        if (i) await options.nth(i - 1).press('ArrowRight');
+        await expect(options.nth(i)).toBeChecked();
+        await expect(flow.locator('[data-outcome]:visible')).toHaveCount(1);
+        await expect(flow.locator('[data-outcome]').nth(i)).toBeVisible();
+        await expect(flow.locator('[data-node]:disabled')).toHaveCount(mode === 'agent' && i === 2 ? count - 1 : 0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+      }
+      await options.first().check();
+      await expect(nodes.last()).toBeEnabled();
+    }
+  });
+}
+
+test('blog citations link to the relevant sources in context and in the bibliography', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/blog/rate-limiting-bao-ve-form-login/');
+  const bibliography = await page.locator('[aria-labelledby="sources-heading"] ol a').evaluateAll(
+    links => links.map(link => link.getAttribute('href')),
+  );
+  for (const selector of ['article section p + [data-citations]', '.blog-faq [data-citations]']) {
+    const links = page.locator(selector + ' a');
+    await expect(links.first()).toBeVisible();
+    for (const link of await links.all()) {
+      const href = await link.getAttribute('href');
+      expect(href).toMatch(/^https:\/\/developers\.cloudflare\.com\//);
+      expect(bibliography).toContain(href);
+      await expect(link).toContainText(`[${bibliography.indexOf(href) + 1}]`);
+    }
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});

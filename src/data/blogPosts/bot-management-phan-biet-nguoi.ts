@@ -6,7 +6,7 @@ export const postBotManagementPhanBietNguoiVaBot: BlogPost = {
   date: '2026-08-29',
   topic: 'security',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 3,
   title: {
     vi: 'Phân biệt bot và người dùng thật trên website',
     en: 'Website bots: telling real visitors from bad bots on Cloudflare',
@@ -135,14 +135,12 @@ export const postBotManagementPhanBietNguoiVaBot: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Bots topics',
-      href: 'https://blog.cloudflare.com/tag/bots/',
-    },
-    {
-      title: 'The Cloudflare Blog — Security topics',
-      href: 'https://blog.cloudflare.com/tag/security/',
-    },
+    { title: 'Bots · Cloudflare bot solutions', href: 'https://developers.cloudflare.com/bots/' },
+    { title: 'Turnstile · Validate the token', href: 'https://developers.cloudflare.com/turnstile/get-started/server-side-validation/' },
+    { title: 'Bots · Bot scores', href: 'https://developers.cloudflare.com/bots/concepts/bot-score/' },
+    { title: 'Bots · Bot detection engines', href: 'https://developers.cloudflare.com/bots/concepts/bot-detection-engines/' },
+    { title: 'Bots · Bot Management', href: 'https://developers.cloudflare.com/bots/get-started/bot-management/' },
+    { title: 'Bots · Verified bots', href: 'https://developers.cloudflare.com/bots/concepts/bot/verified-bots/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['bots', 'turnstile', 'waf'],

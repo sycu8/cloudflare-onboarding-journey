@@ -6,7 +6,7 @@ export const postWorkersAi: BlogPost = {
   date: '2026-08-08',
   topic: 'ai',
   level: 'entry',
-  readingMinutes: 8,
+  readingMinutes: 3,
   title: {
     vi: 'Gọi mô hình AI ngay từ Worker',
     en: 'What is Workers AI? Run AI models on Cloudflare without managing GPUs yourself',
@@ -119,18 +119,9 @@ export const postWorkersAi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Powering the agents: Workers AI large models (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/workers-ai-large-models/',
-    },
-    {
-      title: 'Cloudflare’s AI Platform (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/ai-platform/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers AI tag',
-      href: 'https://blog.cloudflare.com/tag/workers-ai/',
-    },
+    { title: 'Workers AI · Cloudflare Workers AI', href: 'https://developers.cloudflare.com/workers-ai/' },
+    { title: 'Workers AI · Workers Bindings', href: 'https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/' },
+    { title: 'AI Gateway · Analytics', href: 'https://developers.cloudflare.com/ai-gateway/observability/analytics/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['workers-ai', 'workers', 'ai-gateway'],

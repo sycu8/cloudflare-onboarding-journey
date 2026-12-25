@@ -139,18 +139,10 @@ export const postDurableObjectsPhoiHopTrangThaiEdge: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare Docs — What are Durable Objects?',
-      href: 'https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/',
-    },
-    {
-      title: 'Cloudflare Docs — Rules of Durable Objects',
-      href: 'https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/',
-    },
-    {
-      title: 'The Cloudflare Blog — Introducing Durable Objects',
-      href: 'https://blog.cloudflare.com/introducing-workers-durable-objects/',
-    },
+    { title: 'Durable Objects · What are Durable Objects?', href: 'https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/' },
+    { title: 'Durable Objects · Rules of Durable Objects', href: 'https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/' },
+    { title: 'Durable Objects · Access Durable Objects Storage', href: 'https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/' },
+    { title: 'Durable Objects · Use WebSockets', href: 'https://developers.cloudflare.com/durable-objects/best-practices/websockets/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['durable-objects', 'workers'],

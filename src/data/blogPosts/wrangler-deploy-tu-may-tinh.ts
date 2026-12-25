@@ -6,7 +6,7 @@ export const postWranglerDeployTuMayTinhLenEdge: BlogPost = {
   date: '2026-09-04',
   topic: 'developer-platform',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'Triển khai Worker từ máy tính bằng Wrangler',
     en: 'What is Wrangler? From laptop code to running globally at the edge',
@@ -135,14 +135,11 @@ export const postWranglerDeployTuMayTinhLenEdge: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Developer Platform topics',
-      href: 'https://blog.cloudflare.com/tag/developer-platform/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
+    { title: 'Workers · Wrangler', href: 'https://developers.cloudflare.com/workers/wrangler/' },
+    { title: 'Workers · CLI', href: 'https://developers.cloudflare.com/workers/get-started/guide/' },
+    { title: 'Workers · Secrets', href: 'https://developers.cloudflare.com/workers/configuration/secrets/' },
+    { title: 'Workers · Real-time logs', href: 'https://developers.cloudflare.com/workers/observability/logs/real-time-logs/' },
+    { title: 'Pages · Direct Upload', href: 'https://developers.cloudflare.com/pages/get-started/direct-upload/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['workers'],

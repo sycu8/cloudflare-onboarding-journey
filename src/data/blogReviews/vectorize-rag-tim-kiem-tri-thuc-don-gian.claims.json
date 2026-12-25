@@ -1,0 +1,33 @@
+{
+  "slug": "vectorize-rag-tim-kiem-tri-thuc-don-gian",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s2.p0",
+      "text": "Vectorize stores vectors.",
+      "sourceUrl": "https://developers.cloudflare.com/vectorize/",
+      "quote": "Vectorize, Cloudflare's powerful vector database"
+    },
+    {
+      "id": "C2",
+      "location": "s2.p1",
+      "text": "Metadata can narrow matches.",
+      "sourceUrl": "https://developers.cloudflare.com/vectorize/reference/metadata-filtering/",
+      "quote": "filter by vector metadata"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p0",
+      "text": "A model creates embeddings.",
+      "sourceUrl": "https://developers.cloudflare.com/vectorize/get-started/embeddings/",
+      "quote": "generate vector embeddings using a machine-learning model"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Vectorize accepts new vectors after index creation.",
+      "sourceUrl": "https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/",
+      "quote": "insert vectors at any point"
+    }
+  ]
+}

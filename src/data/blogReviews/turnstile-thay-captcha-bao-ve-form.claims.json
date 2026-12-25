@@ -1,0 +1,75 @@
+{
+  "slug": "turnstile-thay-captcha-bao-ve-form",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p2",
+      "text": "Cloudflare documents WCAG 2.2 AA compliance for Turnstile.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/",
+      "quote": "Turnstile is WCAG 2.2 AA compliant"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Widget mode determines the user experience.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/concepts/widget/",
+      "quote": "Each widget has a mode"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p2",
+      "text": "Turnstile Spin is generally available.",
+      "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-08-10-turnstile-spin-ga/",
+      "quote": "Turnstile Spin is now generally available"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Developers can choose how to render the widget.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/",
+      "quote": "implicit or explicit rendering methods"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p0",
+      "text": "Use Siteverify for server validation.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "using the Siteverify API"
+    },
+    {
+      "id": "C6",
+      "location": "faq0.a",
+      "text": "Use Siteverify for server validation.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "using the Siteverify API"
+    },
+    {
+      "id": "C7",
+      "location": "s2.p1",
+      "text": "A token expires after five minutes.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "Each token is valid for 300 seconds"
+    },
+    {
+      "id": "C8",
+      "location": "faq2.a",
+      "text": "A token expires after five minutes.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "Each token is valid for 300 seconds"
+    },
+    {
+      "id": "C9",
+      "location": "s2.p1",
+      "text": "A token cannot be reused.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "Tokens are intended for single use"
+    },
+    {
+      "id": "C10",
+      "location": "faq2.a",
+      "text": "A token cannot be reused.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "Tokens are intended for single use"
+    }
+  ]
+}

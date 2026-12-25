@@ -6,7 +6,7 @@ export const postD1SqliteEdgeChoAppNho: BlogPost = {
   date: '2026-08-31',
   topic: 'workers',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'Dùng D1 cho ứng dụng cần truy vấn SQL',
     en: 'What is D1? Lightweight SQL for small apps on Workers',
@@ -131,15 +131,11 @@ export const postD1SqliteEdgeChoAppNho: BlogPost = {
     },
   ],
   sources: [
-    { title: 'Cloudflare official docs (verified 2026-11-22)', href: 'https://developers.cloudflare.com/d1/best-practices/read-replication/' },
-    {
-      title: 'The Cloudflare Blog — D1 topics',
-      href: 'https://blog.cloudflare.com/tag/d1/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
+    { title: 'D1 · Cloudflare D1', href: 'https://developers.cloudflare.com/d1/' },
+    { title: 'D1 · Migrations', href: 'https://developers.cloudflare.com/d1/reference/migrations/' },
+    { title: 'D1 · Use indexes', href: 'https://developers.cloudflare.com/d1/best-practices/use-indexes/' },
+    { title: 'D1 · Global read replication', href: 'https://developers.cloudflare.com/d1/best-practices/read-replication/' },
+    { title: 'Workers KV · How KV works', href: 'https://developers.cloudflare.com/kv/concepts/how-kv-works/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['d1', 'workers'],

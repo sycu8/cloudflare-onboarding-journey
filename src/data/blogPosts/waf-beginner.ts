@@ -6,7 +6,7 @@ export const postWafBeginner: BlogPost = {
   date: '2026-08-06',
   topic: 'security',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'WAF chặn yêu cầu nào và vì sao?',
     en: 'What is a WAF? Cloudflare website protection explained for non-specialists',
@@ -119,14 +119,11 @@ export const postWafBeginner: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — WAF topics',
-      href: 'https://blog.cloudflare.com/tag/waf/',
-    },
-    {
-      title: 'The Cloudflare Blog — Security topics',
-      href: 'https://blog.cloudflare.com/tag/security/',
-    },
+    { title: 'WAF · Managed Rules', href: 'https://developers.cloudflare.com/waf/managed-rules/' },
+    { title: 'WAF · Custom rules', href: 'https://developers.cloudflare.com/waf/custom-rules/' },
+    { title: 'WAF · Rate limiting rules', href: 'https://developers.cloudflare.com/waf/rate-limiting-rules/' },
+    { title: 'WAF · Security Events', href: 'https://developers.cloudflare.com/waf/analytics/security-events/' },
+    { title: 'WAF · Create exceptions', href: 'https://developers.cloudflare.com/waf/managed-rules/waf-exceptions/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['waf'],

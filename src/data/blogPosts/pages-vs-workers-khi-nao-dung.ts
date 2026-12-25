@@ -6,7 +6,7 @@ export const postPagesVsWorkersKhiNaoDungGi: BlogPost = {
   date: '2026-08-21',
   topic: 'workers',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'Chọn Pages hay Workers cho website của bạn?',
     en: 'Pages vs Workers: when to use which?',
@@ -143,15 +143,10 @@ export const postPagesVsWorkersKhiNaoDungGi: BlogPost = {
     },
   ],
   sources: [
-    { title: 'Cloudflare official docs (verified 2026-11-22)', href: 'https://developers.cloudflare.com/workers/best-practices/workers-best-practices/' },
-    {
-      title: 'The Cloudflare Blog — Pages topics',
-      href: 'https://blog.cloudflare.com/tag/cloudflare-pages/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
+    { title: 'Pages · Cloudflare Pages', href: 'https://developers.cloudflare.com/pages/' },
+    { title: 'Pages · Functions', href: 'https://developers.cloudflare.com/pages/functions/' },
+    { title: 'Pages · Preview deployments', href: 'https://developers.cloudflare.com/pages/configuration/preview-deployments/' },
+    { title: 'Workers · Static Assets', href: 'https://developers.cloudflare.com/workers/static-assets/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['pages', 'workers'],

@@ -6,7 +6,7 @@ export const postWorkflowsTacVuDaiTren: BlogPost = {
   date: '2026-09-16',
   topic: 'workers',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 4,
   title: {
     vi: 'Chạy tác vụ nhiều bước bằng Workflows',
     en: 'Workflows on Cloudflare: long-running jobs on the Workers platform',
@@ -139,14 +139,9 @@ export const postWorkflowsTacVuDaiTren: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Workflows topics',
-      href: 'https://blog.cloudflare.com/tag/workflows/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
+    { title: 'Workflows · Cloudflare Workflows', href: 'https://developers.cloudflare.com/workflows/' },
+    { title: 'Workflows · Rules of Workflows', href: 'https://developers.cloudflare.com/workflows/build/rules-of-workflows/' },
+    { title: 'Workflows · Sleeping and retrying', href: 'https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['workflows', 'workers'],

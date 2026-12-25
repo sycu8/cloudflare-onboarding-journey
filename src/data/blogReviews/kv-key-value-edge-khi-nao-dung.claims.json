@@ -1,0 +1,61 @@
+{
+  "slug": "kv-key-value-edge-khi-nao-dung",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Workers KV is distributed key-value storage.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/",
+      "quote": "global, low-latency, key-value data storage"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p1",
+      "text": "The KV binding supports writes through put().",
+      "sourceUrl": "https://developers.cloudflare.com/kv/api/write-key-value-pairs/",
+      "quote": "put() method of the KV binding"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "The binding can retrieve a value by key.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/api/read-key-value-pairs/",
+      "quote": "get() method of the KV binding"
+    },
+    {
+      "id": "C4",
+      "location": "s2.p0",
+      "text": "D1 implements SQLite SQL semantics.",
+      "sourceUrl": "https://developers.cloudflare.com/d1/",
+      "quote": "SQLite's SQL semantics"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p1",
+      "text": "Changes can take a minute or longer to propagate.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+      "quote": "Changes may take up to 60 seconds or more to be visible"
+    },
+    {
+      "id": "C6",
+      "location": "faq1.a",
+      "text": "Changes can take a minute or longer to propagate.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+      "quote": "Changes may take up to 60 seconds or more to be visible"
+    },
+    {
+      "id": "C7",
+      "location": "s2.p1",
+      "text": "The minimum cache TTL is 30 seconds.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/platform/limits/",
+      "quote": "Minimum cacheTtl 2 30 seconds"
+    },
+    {
+      "id": "C8",
+      "location": "s3.p2",
+      "text": "A single key supports one write per second.",
+      "sourceUrl": "https://developers.cloudflare.com/kv/platform/limits/",
+      "quote": "Writes to same key 1 per second"
+    }
+  ]
+}

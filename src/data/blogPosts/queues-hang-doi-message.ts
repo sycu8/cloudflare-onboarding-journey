@@ -9,7 +9,7 @@ export const postQueuesHangDoiMessageTrenWorkers: BlogPost = {
   readingMinutes: 8,
   title: {
     vi: 'Đưa công việc chạy nền vào Cloudflare Queues',
-    en: 'What are Cloudflare Queues? A message line so a Worker does not do everything in one request',
+    en: 'Cloudflare Queues for reliable background jobs and retries',
   },
   description: {
     vi: 'Khi đơn đã được ghi nhận, ứng dụng có thể đưa việc gửi thư vào hàng đợi. Hãy chuẩn bị cách nhận diện một công việc đã xử lý để tránh gửi thư hai lần.',
@@ -96,8 +96,8 @@ export const postQueuesHangDoiMessageTrenWorkers: BlogPost = {
           en: 'One: start with one queue, one producer, one push consumer. Name the message clearly (`signup.created`) and keep the payload small, with an id you can look up in D1. Two: make the consumer idempotent — running twice must not send two emails or charge twice. Three: configure a dead-letter queue before production, then inspect what lands there instead of letting messages disappear after the last retry.',
         },
         {
-          vi: 'Bốn: nhớ hạn giữ message. Bạn có thể chỉnh retention từ 60 giây đến 14 ngày. Trên gói Workers Free, hạn giữ tối đa là 24 giờ chứ không phải 14 ngày; free cũng gồm tới 10.000 queue và 10.000 operations mỗi ngày (đọc, ghi, xóa). Đừng thiết kế luồng “để message nằm hàng tuần” trên free. Năm: log lỗi consumer bằng Workers Logs — bài observability trên trang này giải thích vì sao nhìn lỗi sớm quan trọng hơn chờ người dùng báo.',
-          en: 'Four: remember retention. You can set it from 60 seconds up to 14 days. On the Workers Free plan the maximum retention is 24 hours, not 14 days; Free also includes up to 10,000 queues and 10,000 operations per day (reads, writes, and deletes). Do not design a flow that leaves messages sitting for weeks on Free. Five: log consumer failures with Workers Logs — the observability post on this hub explains why seeing errors early matters more than waiting for a user report.',
+          vi: 'Nếu hệ thống nhận việc tạm dừng, tin nhắn có thể hết hạn trước khi được xử lý. Workers Free giữ tin nhắn cố định 24 giờ và có 10.000 thao tác mỗi ngày. Với gói trả phí, bạn có thể đặt thời gian lưu tới 14 ngày. Hãy dự trù cả thao tác đọc, ghi và xóa.',
+          en: 'When a consumer stops, queued messages can expire before it catches up. Workers Free fixes retention at 24 hours and includes 10,000 operations per day. On the paid plan you can set retention up to 14 days. Count writes, reads and deletes when estimating operations.',
         },
         {
           vi: 'Câu hỏi tự kiểm tra: “Nếu message này được giao hai lần, hệ thống có làm hại người dùng không?” Nếu có, bạn chưa xong phần idempotency — đó không phải lỗi của Queues. Đọc trang sản phẩm Queues, lộ trình Developer Platform, và bài gốc trên blog.cloudflare.com khi bạn cần giới hạn kích thước message hoặc event subscriptions mới nhất.',
@@ -139,18 +139,12 @@ export const postQueuesHangDoiMessageTrenWorkers: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare Docs — Queues',
-      href: 'https://developers.cloudflare.com/queues/',
-    },
-    {
-      title: 'Cloudflare Docs — Pull consumers',
-      href: 'https://developers.cloudflare.com/queues/configuration/pull-consumers/',
-    },
-    {
-      title: 'The Cloudflare Blog — Queues on the Workers Free plan',
-      href: 'https://developers.cloudflare.com/changelog/post/2026-02-04-queues-free-plan/',
-    },
+    { title: 'Queues · Delivery guarantees', href: 'https://developers.cloudflare.com/queues/reference/delivery-guarantees/' },
+    { title: 'Queues · Batching, Retries and Delays', href: 'https://developers.cloudflare.com/queues/configuration/batching-retries/' },
+    { title: 'Queues · Dead Letter Queues', href: 'https://developers.cloudflare.com/queues/configuration/dead-letter-queues/' },
+    { title: 'Queues · Pull consumers', href: 'https://developers.cloudflare.com/queues/configuration/pull-consumers/' },
+    { title: 'Queues · Limits', href: 'https://developers.cloudflare.com/queues/platform/limits/' },
+    { title: 'Queues · Pricing', href: 'https://developers.cloudflare.com/queues/platform/pricing/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['queues', 'workers'],

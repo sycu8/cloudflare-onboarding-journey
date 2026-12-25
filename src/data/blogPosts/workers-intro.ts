@@ -6,7 +6,7 @@ export const postWorkersIntro: BlogPost = {
   date: '2026-08-07',
   topic: 'workers',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'Một Worker làm gì khi có người mở website?',
     en: 'What are Cloudflare Workers? Serverless at the edge, explained simply',
@@ -119,14 +119,12 @@ export const postWorkersIntro: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
-    {
-      title: 'The Cloudflare Blog — Developer Platform topics',
-      href: 'https://blog.cloudflare.com/tag/developer-platform/',
-    },
+    { title: 'Workers · Cloudflare Workers', href: 'https://developers.cloudflare.com/workers/' },
+    { title: 'Workers · How Workers works', href: 'https://developers.cloudflare.com/workers/reference/how-workers-works/' },
+    { title: 'Workers · Fetch Handler', href: 'https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/' },
+    { title: 'Workers · CLI', href: 'https://developers.cloudflare.com/workers/get-started/guide/' },
+    { title: 'Workers · Pricing', href: 'https://developers.cloudflare.com/workers/platform/pricing/' },
+    { title: 'Workers · Static Assets', href: 'https://developers.cloudflare.com/workers/static-assets/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['workers'],

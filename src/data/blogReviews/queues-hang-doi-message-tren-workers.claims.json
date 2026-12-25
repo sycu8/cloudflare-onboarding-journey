@@ -1,0 +1,61 @@
+{
+  "slug": "queues-hang-doi-message-tren-workers",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "A consumer should anticipate duplicate deliveries.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+      "quote": "Queues provides at least once delivery by default"
+    },
+    {
+      "id": "C2",
+      "location": "faq0.a",
+      "text": "A consumer should anticipate duplicate deliveries.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+      "quote": "Queues provides at least once delivery by default"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "Queue consumers can configure batches.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/configuration/batching-retries/",
+      "quote": "define how messages are batched"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p2",
+      "text": "Failed messages can be routed to a dead letter queue.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/",
+      "quote": "A Dead Letter Queue (DLQ)"
+    },
+    {
+      "id": "C5",
+      "location": "faq1.a",
+      "text": "An HTTP consumer can pull messages.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/configuration/pull-consumers/",
+      "quote": "pull from a queue over HTTP"
+    },
+    {
+      "id": "C6",
+      "location": "s3.p1",
+      "text": "Free retention is fixed at one day.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/platform/limits/",
+      "quote": "non-configurable at 24 hours for the Workers Free plan"
+    },
+    {
+      "id": "C7",
+      "location": "s3.p1",
+      "text": "Paid queues can retain messages for up to two weeks.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/platform/limits/",
+      "quote": "Configurable up to 14 days"
+    },
+    {
+      "id": "C8",
+      "location": "s3.p1",
+      "text": "The free allowance counts operations.",
+      "sourceUrl": "https://developers.cloudflare.com/queues/platform/pricing/",
+      "quote": "10,000 operations/day included"
+    }
+  ]
+}

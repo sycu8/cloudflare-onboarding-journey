@@ -6,10 +6,10 @@ export const postDeveloperPlatform: BlogPost = {
   date: '2026-08-10',
   topic: 'developer-platform',
   level: 'intermediate',
-  readingMinutes: 9,
+  readingMinutes: 3,
   title: {
     vi: 'Chọn dịch vụ Cloudflare cho ứng dụng đầu tiên',
-    en: 'Cloudflare Developer Platform: build global apps without managing servers yourself',
+    en: 'Cloudflare Developer Platform for your first web application',
   },
   description: {
     vi: 'Vẽ đường đi của một lượt đăng ký trước khi chọn dịch vụ. Bạn sẽ thấy phần nào có thể trả về dưới dạng tệp tĩnh và phần nào cần mã chạy trên máy chủ.',
@@ -119,18 +119,13 @@ export const postDeveloperPlatform: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Developer Platform',
-      href: 'https://blog.cloudflare.com/tag/developer-platform/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
-    {
-      title: 'Cloudflare’s AI Platform (Cloudflare Blog)',
-      href: 'https://blog.cloudflare.com/ai-platform/',
-    },
+    { title: 'Workers · Cloudflare Workers', href: 'https://developers.cloudflare.com/workers/' },
+    { title: 'Workers · Static Assets', href: 'https://developers.cloudflare.com/workers/static-assets/' },
+    { title: 'D1 · Cloudflare D1', href: 'https://developers.cloudflare.com/d1/' },
+    { title: 'Workers KV · Cloudflare Workers KV', href: 'https://developers.cloudflare.com/kv/' },
+    { title: 'R2 · Cloudflare R2', href: 'https://developers.cloudflare.com/r2/' },
+    { title: 'Pages · Cloudflare Pages', href: 'https://developers.cloudflare.com/pages/' },
+    { title: 'Workers AI · Cloudflare Workers AI', href: 'https://developers.cloudflare.com/workers-ai/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['workers', 'cdn'],

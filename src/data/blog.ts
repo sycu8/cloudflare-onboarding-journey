@@ -137,8 +137,9 @@ export const blogIntro: LocalizedString = {
 };
 
 export const blogSourceNote: LocalizedString = {
-  vi: 'Các bài viết diễn giải tài liệu và bài đăng của Cloudflare bằng ví dụ thực tế. Bạn có thể đối chiếu từng chủ đề với các nguồn ở cuối bài.',
-  en: 'Content is rewritten for clarity; always read the original posts on blog.cloudflare.com and official docs for technical detail or the latest updates.',
+  vi: 'Bạn có thể mở tài liệu ngay dưới đoạn đang đọc. Khi áp dụng cho hệ thống của mình, hãy kiểm tra hạn mức và tính năng của gói đang dùng.',
+  en: 'Links below each passage open the supporting documentation. Check the limits and features for your plan before applying the example.',
+  km: 'តំណក្រោមកថាខណ្ឌនីមួយៗបើកឯកសារយោង។ ពិនិត្យកម្រិត និងមុខងារនៃគម្រោងអ្នកមុនពេលអនុវត្ត។',
 };
 
 /** All published blog posts (6 seed + cadence posts from the editorial queue). */

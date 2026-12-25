@@ -1,0 +1,47 @@
+{
+  "slug": "tunnel-cloudflared-khong-mo-port",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Tunnel does not require a public origin IP.",
+      "sourceUrl": "https://developers.cloudflare.com/tunnel/",
+      "quote": "no public IPs required"
+    },
+    {
+      "id": "C2",
+      "location": "s0.p2",
+      "text": "Check outbound firewall access on port 7844.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/",
+      "quote": "Ensure port 7844 is allowed for both TCP and UDP"
+    },
+    {
+      "id": "C3",
+      "location": "faq1.a",
+      "text": "Check outbound firewall access on port 7844.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/",
+      "quote": "Ensure port 7844 is allowed for both TCP and UDP"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p1",
+      "text": "Cloudflare stores a remotely managed configuration.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/",
+      "quote": "Remotely-managed tunnels store their configuration on Cloudflare"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p1",
+      "text": "Locally managed configurations live on the host.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/",
+      "quote": "stored in your local cloudflared directory"
+    },
+    {
+      "id": "C6",
+      "location": "s0.p2",
+      "text": "A connector opens four outbound connections.",
+      "sourceUrl": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-availability/",
+      "quote": "establishes four outbound-only connections"
+    }
+  ]
+}

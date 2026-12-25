@@ -9,7 +9,7 @@ export const postTunnelCloudflaredKhongMoPort: BlogPost = {
   readingMinutes: 8,
   title: {
     vi: 'Kết nối ứng dụng nội bộ qua Cloudflare Tunnel',
-    en: 'What is Cloudflare Tunnel? Publishing an internal app without opening inbound ports',
+    en: 'Cloudflare Tunnel for publishing an internal app without a public IP',
   },
   description: {
     vi: 'Tiến trình cloudflared chủ động mở kết nối ra mạng Cloudflare. Sau khi có đường kết nối, bạn vẫn cần quy định ai được phép dùng trang quản trị.',
@@ -56,8 +56,8 @@ export const postTunnelCloudflaredKhongMoPort: BlogPost = {
           en: 'The dashboard start: Networking → Tunnels → Create, pick the OS, run the install and token on the server. When status is Healthy, add a Published application route: hostname `grafana.example.com` to Service URL `http://localhost:3000` (or `http://192.0.2.1:3000` if the app is on another machine). Cloudflare creates the record so that name enters the tunnel, typically a CNAME to `<UUID>.cfargotunnel.com`.',
         },
         {
-          vi: 'Tunnel quản lý từ xa (remotely managed) giữ cấu hình ingress trên Cloudflare — hợp khi nhiều người sửa route trên bảng điều khiển. Tunnel quản lý local giữ `config.yml` trên máy chạy `cloudflared`, hợp khi bạn muốn tệp cấu hình nằm trong repo vận hành. Cùng một tunnel có thể publish nhiều ứng dụng. Tài liệu routing nói một tunnel remotely managed chịu khoảng 5.000–10.000 published ứng dụng, vì cấu hình ingress tối đa khoảng 1 MB; mỗi tài khoản gồm 1.000 tunnel.',
-          en: 'A remotely managed tunnel stores ingress config on Cloudflare — a fit when several people edit routes in the dashboard. A locally managed tunnel keeps `config.yml` on the machine running `cloudflared`, a fit when that file should live in an ops repo. One tunnel can publish many apps. Routing docs put a remotely managed tunnel at roughly 5,000–10,000 published applications, because the ingress config tops out around 1 MB; each account includes 1,000 tunnels.',
+          vi: 'Với tunnel quản lý từ xa, Cloudflare lưu cấu hình. Cách này tiện khi nhiều người cùng quản trị trên dashboard. Với tunnel quản lý cục bộ, tệp cấu hình nằm trên máy chạy cloudflared. Khi xử lý sự cố, hãy xác định nơi lưu cấu hình trước khi sửa.',
+          en: 'A remotely managed tunnel stores configuration on Cloudflare. That is useful when several people administer routes in the dashboard. A locally managed tunnel keeps the configuration on the host running cloudflared. Identify which copy controls the route before editing it.',
         },
         {
           vi: 'Ngoài HTTP, Tunnel còn đưa TCP, SSH, RDP và một số giao thức khác qua Cloudflare, tùy cách bạn gắn route. Điều cần nhớ: Tunnel là off-ramp. Nó không dành cho giao thức do server chủ động gọi ra như VoIP hay SIP. Với HTTP, máy chủ gốc thấy IP của `cloudflared` chứ không thấy IP khách — hãy đọc header `CF-Connecting-IP`. Với SSH hay RDP, IP nguồn gốc không có sẵn tại máy chủ gốc.',
@@ -139,18 +139,10 @@ export const postTunnelCloudflaredKhongMoPort: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare Docs — Cloudflare Tunnel',
-      href: 'https://developers.cloudflare.com/tunnel/',
-    },
-    {
-      title: 'Cloudflare Docs — Create a tunnel',
-      href: 'https://developers.cloudflare.com/tunnel/get-started/',
-    },
-    {
-      title: 'Cloudflare Docs — Tunnel connectivity options',
-      href: 'https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/',
-    },
+    { title: 'Tunnel · Cloudflare Tunnel', href: 'https://developers.cloudflare.com/tunnel/' },
+    { title: 'Cloudflare One · Tunnel with firewall', href: 'https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/' },
+    { title: 'Cloudflare One · Locally-managed tunnels', href: 'https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/' },
+    { title: 'Cloudflare One · Tunnel availability and failover', href: 'https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-availability/' },
   ],
   relatedTrack: 'cloudflare-one',
   relatedProductSlugs: ['tunnel', 'access'],

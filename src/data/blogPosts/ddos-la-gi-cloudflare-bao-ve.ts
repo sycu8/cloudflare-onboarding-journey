@@ -97,8 +97,8 @@ export const postDdosLaGiCloudflareBaoVeTheNao: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Dấu hiệu: trang timeout đồng loạt, CPU máy chủ gốc 100% dù ít người dùng thực, băng thông tăng đột biến, log đầy yêu cầu giống nhau từ nhiều IP. Có thể là DDoS, crawler hung, hoặc lỗi triển khai — cần nhìn dashboard trước khi kết luận.',
-          en: 'Signs: widespread timeouts, origin CPU at 100% with few real users, bandwidth spikes, logs full of similar requests from many IPs. Could be DDoS, an aggressive crawler, or a bad deploy — check the dashboard before concluding.',
+          vi: 'Khi nhiều người báo trang hết thời gian chờ, hãy so sánh tải CPU, băng thông và số yêu cầu tới máy chủ gốc. CPU gần quá tải dù ít người dùng có thể do lưu lượng bất thường, trình thu thập dữ liệu hoặc một bản cập nhật vừa phát hành.',
+          en: 'Look for widespread timeouts, an origin CPU near saturation with few real users, bandwidth spikes and clusters of similar requests. Compare the traffic timeline with deployments and crawler activity before attributing the problem to a DDoS attack.',
         },
         {
           vi: 'Bước đầu: xác nhận proxy đang bật; bật “Under Attack Mode” tạm thời nếu Cloudflare gợi ý trong sự cố lớn (có thể thêm challenge cho khách truy cập); siết giới hạn tần suất đường dẫn bị nhắm; purge cache nếu nội dung tĩnh bị lạm dụng. Đọc bài WAF và CDN trên trang này để hiểu lớp kế tiếp.',
@@ -144,14 +144,10 @@ export const postDdosLaGiCloudflareBaoVeTheNao: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — DDoS topics',
-      href: 'https://blog.cloudflare.com/tag/ddos/',
-    },
-    {
-      title: 'The Cloudflare Blog — Security topics',
-      href: 'https://blog.cloudflare.com/tag/security/',
-    },
+    { title: 'DDoS · Cloudflare DDoS Protection', href: 'https://developers.cloudflare.com/ddos-protection/' },
+    { title: 'DDoS · How DDoS protection works', href: 'https://developers.cloudflare.com/ddos-protection/about/how-ddos-protection-works/' },
+    { title: 'DDoS · Managed rulesets', href: 'https://developers.cloudflare.com/ddos-protection/managed-rulesets/' },
+    { title: 'WAF · Managed Rules', href: 'https://developers.cloudflare.com/waf/managed-rules/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['ddos', 'waf'],

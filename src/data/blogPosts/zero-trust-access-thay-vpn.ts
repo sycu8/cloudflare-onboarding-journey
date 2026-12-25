@@ -9,7 +9,7 @@ export const postZeroTrustAccessThayVpn: BlogPost = {
   readingMinutes: 7,
   title: {
     vi: 'Cấp quyền vào từng ứng dụng bằng Cloudflare Access',
-    en: 'Cloudflare Access: reach internal apps without the old VPN — a gentle Zero Trust start',
+    en: 'Cloudflare Access for identity-based access to internal apps',
   },
   description: {
     vi: 'Hãy xác định đúng ứng dụng, nhóm người dùng và thời hạn truy cập. Sau khi đăng nhập thành công, quyền xem hay sửa bài vẫn do ứng dụng quyết định.',
@@ -139,14 +139,9 @@ export const postZeroTrustAccessThayVpn: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Cloudflare One topics',
-      href: 'https://blog.cloudflare.com/tag/cloudflare-one/',
-    },
-    {
-      title: 'The Cloudflare Blog — Zero Trust topics',
-      href: 'https://blog.cloudflare.com/tag/zero-trust/',
-    },
+    { title: 'Cloudflare One · Add web applications', href: 'https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/' },
+    { title: 'Cloudflare One · Policies', href: 'https://developers.cloudflare.com/cloudflare-one/access-controls/policies/' },
+    { title: 'Cloudflare One · Publish a self-hosted application to the Internet', href: 'https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/' },
   ],
   relatedTrack: 'cloudflare-one',
   relatedProductSlugs: ['access', 'zero-trust'],

@@ -92,8 +92,8 @@ export const postCdnCache: BlogPost = {
           en: 'For beginners: prefer clearly static assets; verify login and cart pages still behave after enabling cache; learn how to purge when you deploy. Read the Content Delivery page and the CDN product explainer on this hub, then open the original Cloudflare Blog posts when you want deeper edge mechanics.',
         },
         {
-          vi: 'Câu hỏi tự kiểm tra: “Nếu Cloudflare giữ bản sao này 1 giờ, có ai bị lộ dữ liệu riêng không?” Nếu câu trả lời là có hoặc “không chắc”, hãy để nội dung đó ở chế độ không cache hoặc dùng quy tắc chặt hơn trước khi tối ưu thêm.',
-          en: 'Self-check question: “If Cloudflare kept this copy for an hour, could someone see private data?” If the answer is yes or “not sure,” leave that content uncached or use stricter rules before you optimize further.',
+          vi: 'Nếu hai người cùng mở liên kết này, người sau có thể thấy dữ liệu riêng của người trước không? Khi chưa chắc câu trả lời, hãy loại đường dẫn đó khỏi bộ nhớ đệm dùng chung và kiểm tra bằng hai tài khoản thử nghiệm.',
+          en: 'Could a shared cache show one visitor the private details of another visitor who opened the same link? If you are unsure, keep that response out of the shared cache and test it with two separate accounts.',
         },
       ],
     },
@@ -131,14 +131,11 @@ export const postCdnCache: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — CDN & performance topics',
-      href: 'https://blog.cloudflare.com/tag/cdn/',
-    },
-    {
-      title: 'The Cloudflare Blog — Cache topics',
-      href: 'https://blog.cloudflare.com/tag/cache/',
-    },
+    { title: 'Cache · Cloudflare Cache', href: 'https://developers.cloudflare.com/cache/' },
+    { title: 'Cache · Cloudflare cache responses', href: 'https://developers.cloudflare.com/cache/concepts/cache-responses/' },
+    { title: 'Cache · Default cache behavior', href: 'https://developers.cloudflare.com/cache/concepts/default-cache-behavior/' },
+    { title: 'Cache · Origin Cache Control', href: 'https://developers.cloudflare.com/cache/concepts/cache-control/' },
+    { title: 'Images · Features', href: 'https://developers.cloudflare.com/images/optimization/features/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['cdn'],

@@ -6,10 +6,10 @@ export const postLoadBalancingHaWebsiteDon: BlogPost = {
   date: '2026-09-12',
   topic: 'cdn',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 4,
   title: {
     vi: 'Website chuyển sang máy chủ dự phòng như thế nào?',
-    en: 'Cloudflare Load Balancing: when one origin is not enough — simple High Availability (H/A) for small ops',
+    en: 'Cloudflare Load Balancing and failover when an origin goes offline',
   },
   description: {
     vi: 'Nếu chỉ kiểm tra trang chủ, hệ thống cân bằng tải có thể bỏ qua sự cố. Hãy chọn đường dẫn kiểm tra phản ánh chức năng người dùng thật sự cần.',
@@ -72,8 +72,8 @@ export const postLoadBalancingHaWebsiteDon: BlogPost = {
       },
       paragraphs: [
         {
-          vi: 'Cân nhắc khi: (1) thời gian gián đoạn 30 phút đã gây thiệt hại doanh thu hoặc uy tín; (2) bạn có thể chạy hai máy chủ gốc (hai VM, hai region, hoặc primary + standby); (3) triển khai rolling cần một máy chủ gốc nhận lưu lượng trong khi máy chủ gốc kia cập nhật. Chưa cần khi: website tĩnh hoàn toàn, lưu lượng thấp, và bạn chấp nhận restore từ backup trong vài giờ.',
-          en: 'Consider it when: (1) 30 minutes of downtime hurts revenue or reputation; (2) you can run two origins (two VMs, two regions, or primary + standby); (3) rolling deploys need one origin serving while the other updates. You may skip it when: the site is fully static, traffic is low, and you accept hours to restore from backup.',
+          vi: 'Nếu máy chủ ngừng hoạt động trong chốc lát, khách có bỏ dở đơn hàng không? Cân bằng tải hữu ích khi bạn có máy chủ dự phòng đủ sức nhận thêm lưu lượng. Nếu chỉ có một máy chủ, hãy xác định phương án khôi phục trước.',
+          en: 'Would even a short outage interrupt checkout? Load balancing helps when another origin is ready to serve that traffic. If you have only one server, decide how you will restore service first. A backup that has never been started is a poor failover target.',
         },
         {
           vi: 'Load Balancing không thay thế backup cơ sở dữ liệu hay kiểm thử triển khai — nó chỉ giúp lưu lượng không đổ vào server chết. Kết hợp với CDN (cache tĩnh), WAF (lọc yêu cầu xấu), và giám sát (biết pool nào unhealthy) để có kiến trúc Application Services cân bằng.',
@@ -100,8 +100,8 @@ export const postLoadBalancingHaWebsiteDon: BlogPost = {
           en: 'Five: document session affinity — if the app needs sticky sessions, understand how Cloudflare and origin handle cookies on failover. Six: pair with Page Rules or Cache Rules so dynamic pages are not wrongly cached. Read the CDN/cache posts on this hub if needed — High Availability (H/A) cannot fix wrongly cached dynamic pages.',
         },
         {
-          vi: 'Mở bài gốc trên blog.cloudflare.com về load balancing để cập nhật tính năng mới (active giám sát, spectrum, multi-cloud). Câu hỏi tự kiểm tra: “Nếu máy chủ gốc A chết lúc 2 giờ sáng, ai thức dậy và quy trình gì?” Nếu chưa có câu trả lời, H/A kỹ thuật chưa đủ — cần quy trình xử lý con người.',
-          en: 'Open original blog.cloudflare.com load balancing posts for newer features (active monitoring, Spectrum, multi-cloud). Self-check: “If origin A dies at 2 a.m., who wakes up and what is the process?” If there is no answer, technical High Availability (H/A) is incomplete — you need a human runbook.',
+          vi: 'Nếu máy chủ chính mất kết nối giữa đêm, hãy kiểm tra lưu lượng có chuyển theo chính sách đã đặt không. Ai sẽ nhận cảnh báo, kiểm tra giao dịch trên máy chủ dự phòng và quyết định khi nào cho máy chủ chính nhận khách trở lại?',
+          en: 'If a server goes offline overnight, check that traffic moves according to your steering policy. Who gets the alert, tests a transaction on the standby origin and decides when to bring the first server back into rotation?',
         },
       ],
     },
@@ -139,14 +139,9 @@ export const postLoadBalancingHaWebsiteDon: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Load Balancing topics',
-      href: 'https://blog.cloudflare.com/tag/loadbalancing/',
-    },
-    {
-      title: 'The Cloudflare Blog — CDN topics',
-      href: 'https://blog.cloudflare.com/tag/cdn/',
-    },
+    { title: 'Load Balancing · Traffic steering', href: 'https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/' },
+    { title: 'Load Balancing · How endpoints and pools become unhealthy', href: 'https://developers.cloudflare.com/load-balancing/understand-basics/health-details/' },
+    { title: 'Load Balancing · Global traffic steering', href: 'https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['load-balancing', 'cdn'],

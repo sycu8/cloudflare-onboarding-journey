@@ -111,8 +111,8 @@ export const postZarazThirdPartyScriptGonHon: BlogPost = {
         en: 'Is Zaraz available to all Cloudflare users?',
       },
       answer: {
-        vi: 'Có, Zaraz được cung cấp cho mọi tài khoản, bất kể cấp độ.',
-        en: 'Yes, Zaraz is available to all Cloudflare users, across all tiers.',
+        vi: 'Có. Zaraz có mặt trên các gói Cloudflare. Mỗi tài khoản được tính hạn mức một triệu sự kiện miễn phí mỗi tháng. Hãy xem số sự kiện thực tế vì một lượt mở trang có thể phát sinh nhiều sự kiện.',
+        en: 'Yes. Zaraz is available across plans. Each account includes a monthly allowance of one million free events. Check the actual event count because a single page visit can produce multiple events.',
       },
       location: 'faq0.q',
       text: 'Zaraz is available to all Cloudflare users, across all tiers.',
@@ -125,8 +125,8 @@ export const postZarazThirdPartyScriptGonHon: BlogPost = {
         en: 'Do I need to proxy my site through Cloudflare to use Zaraz?',
       },
       answer: {
-        vi: 'Nếu không muốn proxy, có hướng dẫn riêng cho miền không được proxy.',
-        en: 'If you don’t want to proxy, there’s a separate guide for non‑proxied domains.',
+        vi: 'Zaraz có thể tự chèn mã vào HTML đi qua proxy của Cloudflare. Với trang không đi qua proxy, bạn cần chọn cách nạp thủ công và kiểm tra để mã chỉ chạy một lần.',
+        en: 'Zaraz can inject its script into HTML passing through the Cloudflare proxy. For a site outside that proxy, use manual loading and check that the script runs only once.',
       },
       location: 'faq1.q',
       text: 'Before being able to use Zaraz, it is recommended that you proxy your website through Cloudflare.',
@@ -149,18 +149,11 @@ export const postZarazThirdPartyScriptGonHon: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/zaraz/get-started/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/zaraz/pricing-info/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/zaraz/reference/context/',
-    },
+    { title: 'Zaraz · Get started', href: 'https://developers.cloudflare.com/zaraz/get-started/' },
+    { title: 'Zaraz · Pricing', href: 'https://developers.cloudflare.com/zaraz/pricing-info/' },
+    { title: 'Zaraz Context', href: 'https://developers.cloudflare.com/zaraz/reference/context/' },
+    { title: 'Zaraz · Load Zaraz manually', href: 'https://developers.cloudflare.com/zaraz/advanced/load-zaraz-manually/' },
+    { title: 'Zaraz · Consent management', href: 'https://developers.cloudflare.com/zaraz/consent-management/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: [

@@ -6,7 +6,7 @@ export const postCacheRulesVsPageRulesNguoiMoi: BlogPost = {
   date: '2026-08-27',
   topic: 'cdn',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 3,
   title: {
     vi: 'Chuyển quy tắc lưu đệm từ Page Rules sang Cache Rules',
     en: 'Cache Rules: control caching without breaking carts',
@@ -143,14 +143,11 @@ export const postCacheRulesVsPageRulesNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Cache topics',
-      href: 'https://blog.cloudflare.com/tag/cache/',
-    },
-    {
-      title: 'The Cloudflare Blog — CDN topics',
-      href: 'https://blog.cloudflare.com/tag/cdn/',
-    },
+    { title: 'Cache Rules', href: 'https://developers.cloudflare.com/cache/how-to/cache-rules/' },
+    { title: 'Rules · Page Rules', href: 'https://developers.cloudflare.com/rules/page-rules/' },
+    { title: 'Cache · Migration from Page Rules', href: 'https://developers.cloudflare.com/cache/how-to/cache-rules/page-rules-migration/' },
+    { title: 'Cache · Default cache behavior', href: 'https://developers.cloudflare.com/cache/concepts/default-cache-behavior/' },
+    { title: 'Cache · Purge cache', href: 'https://developers.cloudflare.com/cache/how-to/purge-cache/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['cdn', 'cache'],

@@ -6,7 +6,7 @@ export const postR2LuuFileKhongPhiEgressChoNguoiMoi: BlogPost = {
   date: '2026-08-25',
   topic: 'developer-platform',
   level: 'entry',
-  readingMinutes: 7,
+  readingMinutes: 3,
   title: {
     vi: 'Lưu tệp trên R2 và đọc đúng các khoản chi phí',
     en: 'What is R2? Object storage on Cloudflare without egress sticker shock',
@@ -144,14 +144,10 @@ export const postR2LuuFileKhongPhiEgressChoNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — R2 topics',
-      href: 'https://blog.cloudflare.com/tag/r2/',
-    },
-    {
-      title: 'The Cloudflare Blog — Storage topics',
-      href: 'https://blog.cloudflare.com/tag/storage/',
-    },
+    { title: 'R2 · S3 API compatibility', href: 'https://developers.cloudflare.com/r2/api/s3/api/' },
+    { title: 'R2 · Pricing', href: 'https://developers.cloudflare.com/r2/pricing/' },
+    { title: 'R2 · Presigned URLs', href: 'https://developers.cloudflare.com/r2/api/s3/presigned-urls/' },
+    { title: 'R2 · Public buckets', href: 'https://developers.cloudflare.com/r2/buckets/public-buckets/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['r2', 'workers'],

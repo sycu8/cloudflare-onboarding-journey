@@ -147,14 +147,9 @@ export const postDnsProxyDamMayCamChoNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — DNS topics',
-      href: 'https://blog.cloudflare.com/tag/dns/',
-    },
-    {
-      title: 'The Cloudflare Blog — CDN topics',
-      href: 'https://blog.cloudflare.com/tag/cdn/',
-    },
+    { title: 'DNS · Proxy status', href: 'https://developers.cloudflare.com/dns/proxy-status/' },
+    { title: 'DNS · Use cases', href: 'https://developers.cloudflare.com/dns/proxy-status/use-cases/' },
+    { title: 'Cache · Default cache behavior', href: 'https://developers.cloudflare.com/cache/concepts/default-cache-behavior/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['dns', 'cdn', 'proxy'],

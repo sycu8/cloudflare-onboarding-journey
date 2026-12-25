@@ -1,0 +1,40 @@
+{
+  "slug": "image-optimization-cdn-toc-do",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Cloudflare can resize and crop images.",
+      "sourceUrl": "https://developers.cloudflare.com/images/optimization/features/",
+      "quote": "resize, crop, manipulate"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Cloudflare can resize and crop images.",
+      "sourceUrl": "https://developers.cloudflare.com/images/optimization/features/",
+      "quote": "resize, crop, manipulate"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p1",
+      "text": "Caching can serve a stored asset.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/",
+      "quote": "Cache content across Cloudflare's global server network"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p0",
+      "text": "Caching can serve a stored asset.",
+      "sourceUrl": "https://developers.cloudflare.com/cache/",
+      "quote": "Cache content across Cloudflare's global server network"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p1",
+      "text": "Cloudflare Images supports image processing pipelines.",
+      "sourceUrl": "https://developers.cloudflare.com/images/",
+      "quote": "Create scalable and reliable image pipelines"
+    }
+  ]
+}

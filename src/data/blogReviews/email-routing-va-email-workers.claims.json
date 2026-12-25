@@ -1,0 +1,68 @@
+{
+  "slug": "email-routing-va-email-workers",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "Email Routing can forward mail or invoke a Worker.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/get-started/route-emails/",
+      "quote": "forward incoming emails to existing mailboxes or process them with Workers"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Email Routing can forward mail or invoke a Worker.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/get-started/route-emails/",
+      "quote": "forward incoming emails to existing mailboxes or process them with Workers"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p1",
+      "text": "The paid sending quota includes 3,000 emails per month, with metered overages.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/platform/pricing/",
+      "quote": "3,000 included per month, then $0.35 per 1,000 emails"
+    },
+    {
+      "id": "C4",
+      "location": "s0.p2",
+      "text": "Email routing DNS propagation can take up to a day.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/get-started/route-emails/",
+      "quote": "DNS changes can take up to 24 hours"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p0",
+      "text": "The Worker handler can act on inbound email.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/api/route-emails/email-handler/",
+      "quote": "Forward, reply, reject, or process emails programmatically"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p2",
+      "text": "Replies require a valid DMARC result.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/api/route-emails/email-handler/",
+      "quote": "must have a valid DMARC result"
+    },
+    {
+      "id": "C7",
+      "location": "s2.p2",
+      "text": "Only one reply is allowed per event.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/api/route-emails/email-handler/",
+      "quote": "only be replied to once"
+    },
+    {
+      "id": "C8",
+      "location": "faq3.q",
+      "text": "Email Routing works on both Workers plans.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/platform/pricing/",
+      "quote": "both the Workers Free and Workers Paid plans"
+    },
+    {
+      "id": "C9",
+      "location": "faq3.a",
+      "text": "Email Routing works on both Workers plans.",
+      "sourceUrl": "https://developers.cloudflare.com/email-service/platform/pricing/",
+      "quote": "both the Workers Free and Workers Paid plans"
+    }
+  ]
+}

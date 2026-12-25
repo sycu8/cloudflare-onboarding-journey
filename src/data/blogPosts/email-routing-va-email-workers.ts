@@ -9,11 +9,11 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
   readingMinutes: 8,
   title: {
     vi: 'Chuyển tiếp thư hay xử lý bằng Email Workers?',
-    en: 'Email Routing and Email Workers: receive mail for your domain, then handle it in code',
+    en: 'Email Routing and Workers for incoming mail on your domain',
   },
   description: {
     vi: 'Email Routing có thể chuyển thư đến địa chỉ đã xác minh. Khi cần đọc thông tin của thư để chọn cách xử lý, bạn có thể thêm Email Worker.',
-    en: 'A beginner guide to Email Routing: forward domain mail to an inbox you already have, how that differs from Email Sending, and when a Worker should read the sender and recipient and then forward, reply, or reject.',
+    en: 'Follow an incoming message from DNS to a mailbox or Worker, check the rules for replies and distinguish routing from outbound email.',
   },
   excerpt: {
     vi: 'Bạn muốn chuyển thư từ địa chỉ hỗ trợ về hộp thư chung hay cần phân loại từng thư?',
@@ -79,8 +79,8 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
           en: 'Cloudflare checks the message before the Worker runs. Since July 2025, mail must pass SPF or carry a valid DKIM signature. If both fail, it is rejected and not forwarded. Mail is also rejected when it fails the sender domain DMARC policy, or when the IP is on a block list. The Worker should read the first `Authentication-Results` header whose server is `mx.cloudflare.net`. A header with the same name added by the sender is not one to trust. Forwarded mail gets an ARC seal, and the envelope sender is rewritten with SRS, so the destination inbox can still see the original authentication result.',
         },
         {
-          vi: 'Trả lời từ Worker có vài ràng buộc trong tài liệu: thư đến phải có DMARC hợp lệ, mỗi sự kiện chỉ `reply` một lần, người nhận của thư trả lời phải là người gửi ban đầu, và miền người gửi đi phải trùng miền vừa nhận thư. Nếu chuỗi `References` dài quá 100 mục, `reply` ném lỗi, để tránh vòng lặp. Thư lớn hơn 25 MiB bị từ chối từ lúc nhận SMTP. Trên gói Workers Free, handler email dùng chung hạn mức CPU và bộ nhớ. Hết CPU thì nhật ký Worker báo `EXCEEDED_CPU`. Lúc đó nên đơn giản hóa code hoặc lên gói Paid. Đừng nhìn nhầm số liệu: thư gửi bằng binding `send_email` có thể hiện là dropped trong phần Routing dù đã gửi được. Muốn biết thư đi có tới không, xem số liệu Email Sending.',
-          en: 'A reply from a Worker has a few limits in the docs: the incoming mail needs valid DMARC, you may call `reply` only once per event, the reply recipient must be the original sender, and the outgoing sender domain must be the domain that just received the mail. If the `References` list is longer than 100 entries, `reply` throws, which stops loops. Messages larger than 25 MiB are rejected at SMTP receipt. On the Workers Free plan, an email handler shares the CPU and memory limits. When CPU runs out, Workers logs show `EXCEEDED_CPU`. Simplify the code or move to Paid. Do not misread the counters: mail sent with the `send_email` binding can show as dropped in the Routing summary even when it was delivered. To see whether outbound mail arrived, use Email Sending metrics.',
+          vi: 'Muốn trả lời thư bằng Worker, trước tiên hãy kiểm tra kết quả DMARC của thư đến. Mỗi sự kiện chỉ được gọi reply một lần. Nếu nhiều nhánh cùng có thể trả lời, hãy gom quyết định vào một chỗ và thử cả trường hợp thư không qua xác thực.',
+          en: 'A Worker needs a valid DMARC result on incoming mail to send a reply. An event can receive only one reply. If several branches in your handler could answer, decide which message to send first, then call reply once. Test with mail that fails authentication as well.',
         },
       ],
     },
@@ -142,32 +142,15 @@ export const postEmailRoutingVaEmailWorkers: BlogPost = {
         en: 'Can the Workers Free plan process mail?',
       },
       answer: {
-        vi: 'Có. Routing dùng được trên Free và Paid. Handler phức tạp có thể hết CPU trên Free và lỗi `EXCEEDED_CPU`. Khi đó hãy rút gọn code hoặc nâng gói.',
-        en: 'Yes. Routing works on Free and Paid. A heavy handler can run out of CPU on Free and fail with `EXCEEDED_CPU`. Simplify the code or upgrade the plan when that happens.',
+        vi: 'Có. Email Routing dùng được với Workers Free và Workers Paid. Nếu cần gửi thư mới đến người nhận bất kỳ, hãy kiểm tra riêng điều kiện của Email Sending.',
+        en: 'Yes. Email Routing works with Workers Free and Workers Paid. Check the separate Email Sending requirements if your application needs to send a new message to an arbitrary recipient.',
       },
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Email Routing',
-      href: 'https://blog.cloudflare.com/tag/email-routing/',
-    },
-    {
-      title: 'Cloudflare Docs — Email Service',
-      href: 'https://developers.cloudflare.com/email-service/',
-    },
-    {
-      title: 'Cloudflare Docs — Route emails',
-      href: 'https://developers.cloudflare.com/email-service/get-started/route-emails/',
-    },
-    {
-      title: 'Cloudflare Docs — Email handler',
-      href: 'https://developers.cloudflare.com/email-service/api/route-emails/email-handler/',
-    },
-    {
-      title: 'Cloudflare Docs — Email Service limits',
-      href: 'https://developers.cloudflare.com/email-service/platform/limits/',
-    },
+    { title: 'Email Service · Route emails', href: 'https://developers.cloudflare.com/email-service/get-started/route-emails/' },
+    { title: 'Email Service · Pricing', href: 'https://developers.cloudflare.com/email-service/platform/pricing/' },
+    { title: 'Email Service · Workers API', href: 'https://developers.cloudflare.com/email-service/api/route-emails/email-handler/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['workers'],

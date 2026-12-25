@@ -6,7 +6,7 @@ export const postVectorizeRagTimKiemTriThucDonGian: BlogPost = {
   date: '2026-08-23',
   topic: 'ai',
   level: 'intermediate',
-  readingMinutes: 8,
+  readingMinutes: 3,
   title: {
     vi: 'Tìm đúng tài liệu cho trợ lý AI bằng Vectorize',
     en: 'RAG and Vectorize: teaching a chatbot your documents, explained simply',
@@ -143,14 +143,10 @@ export const postVectorizeRagTimKiemTriThucDonGian: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Vectorize topics',
-      href: 'https://blog.cloudflare.com/tag/vectorize/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers AI topics',
-      href: 'https://blog.cloudflare.com/tag/workers-ai/',
-    },
+    { title: 'Vectorize · Cloudflare Vectorize', href: 'https://developers.cloudflare.com/vectorize/' },
+    { title: 'Vectorize · Metadata filtering', href: 'https://developers.cloudflare.com/vectorize/reference/metadata-filtering/' },
+    { title: 'Vectorize and Workers AI', href: 'https://developers.cloudflare.com/vectorize/get-started/embeddings/' },
+    { title: 'Vectorize · Insert vectors', href: 'https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/' },
   ],
   relatedTrack: 'ai-security-adoption',
   relatedProductSlugs: ['vectorize', 'workers-ai'],

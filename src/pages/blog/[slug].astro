@@ -1,4 +1,5 @@
 ---
+import BlogCitations from '../../components/content/BlogCitations.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
@@ -36,6 +37,15 @@ const faqs = post.faq ?? [];
 const sections = post.sections ?? [];
 const hubLinks = post.hubLinks ?? [];
 const sources = post.sources ?? [];
+// Resolve claim locations at build time. Never send the evidence files to the browser.
+type Ledger = { claims: { location: string; sourceUrl: string }[] };
+const ledgers = import.meta.glob<Ledger>('../../data/blogReviews/*.claims.json', { eager: true, import: 'default' });
+const claims = ledgers[`../../data/blogReviews/${post.slug}.claims.json`]?.claims ?? [];
+const numberedSources = sources.map((source, index) => ({ ...source, number: index + 1 }));
+function citationsFor(...locations: string[]) {
+  const urls = new Set(claims.filter(c => locations.includes(c.location)).map(c => c.sourceUrl));
+  return numberedSources.filter(s => urls.has(s.href));
+}
 const related = getRelatedBlogPosts(post, 3);
 const hubHrefs = new Set(hubLinks.map((l) => l.href.replace(/\/$/, '')));
 const track = tracks.find((t) => t.slug === post.relatedTrack);
@@ -188,13 +198,16 @@ const breadcrumbJsonLd = {
 
     <div class="mx-auto max-w-3xl space-y-8">
       {
-        sections.map((section) => {
+        sections.map((section, si) => {
           const sectionDiagram = section.diagramSlug ? getDiagramBySlug(section.diagramSlug) : undefined;
           return (
             <section>
               <LangText as="h2" class="text-xl font-semibold" text={section.heading ?? { vi: '', en: '' }} />
-              {section.paragraphs?.map((paragraph) => (
-                <LangText as="p" class="text-muted mt-3 text-sm leading-relaxed md:text-base" text={paragraph ?? { vi: '', en: '' }} />
+              {section.paragraphs?.map((paragraph, pi) => (
+                <Fragment>
+                  <LangText as="p" class="text-muted mt-3 text-sm leading-relaxed md:text-base" text={paragraph ?? { vi: '', en: '' }} />
+                  <BlogCitations citations={citationsFor(`s${si}.p${pi}`)} />
+                </Fragment>
               ))}
               {sectionDiagram ? (
                 <div class="mt-5">
@@ -249,10 +262,11 @@ const breadcrumbJsonLd = {
         />
         <div class="mt-4 space-y-4">
           {
-            faqs.map((item) => (
+            faqs.map((item, index) => (
               <div class="border-t border-[var(--cf-border)] pt-4">
                 <LangText as="h3" class="text-base font-semibold" text={item.question ?? { vi: '', en: '' }} />
                 <LangText as="p" class="text-muted mt-2 text-sm leading-relaxed" text={item.answer ?? { vi: '', en: '' }} />
+                <BlogCitations citations={citationsFor(`faq${index}.q`, `faq${index}.a`)} />
               </div>
             ))
           }
@@ -264,7 +278,7 @@ const breadcrumbJsonLd = {
           as="h2"
           id="learn-more-heading"
           class="text-xl font-semibold"
-          text={{ vi: 'Học tiếp trên trang này (on-page backlinks)', en: 'Keep learning on this hub (on-page links)' }}
+          text={{ vi: 'Bài học liên quan', en: 'Related lessons' }}
         />
         <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
           {showAppSecGuide && <li><AppSecGuideLink /></li>}
@@ -313,10 +327,10 @@ const breadcrumbJsonLd = {
           as="h2"
           id="sources-heading"
           class="text-xl font-semibold"
-          text={{ vi: 'Nguồn tham khảo (blog.cloudflare.com)', en: 'Sources (blog.cloudflare.com)' }}
+          text={{ vi: 'Tài liệu đối chiếu', en: 'References', km: 'ឯកសារយោង' }}
         />
         <LangText as="p" class="text-muted mt-2 text-xs" text={blogSourceNote} />
-        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm">
           {
             sources.map((source) => (
               <li>
@@ -326,7 +340,7 @@ const breadcrumbJsonLd = {
               </li>
             ))
           }
-        </ul>
+        </ol>
       </section>
     </div>
   </article>

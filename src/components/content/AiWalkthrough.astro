@@ -1,10 +1,12 @@
 ---
+import AiArchitecture from './AiArchitecture.astro';
 import LangText from '../ui/LangText.astro';
 import { aiPractice } from '../../data/aiPractice';
 const { id } = Astro.props;
 const lesson = aiPractice[id];
 const os = id === 'asa-5-l2';
 ---
+{(id.startsWith('asa-4-') || id.startsWith('asa-5-')) && <AiArchitecture mode={id.startsWith('asa-4-') ? 'agent' : 'os'} />}
 {lesson && <section class="card mb-6 [overflow-wrap:anywhere]" id="walkthrough">
   <LangText as="h2" class="text-lg font-semibold" text={{vi:'Cùng làm từng bước',en:'Walk through the example'}} />
   <ol class="my-4 list-decimal space-y-4 pl-5 leading-relaxed">

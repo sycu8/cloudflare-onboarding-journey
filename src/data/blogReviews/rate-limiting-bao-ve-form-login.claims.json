@@ -1,0 +1,89 @@
+{
+  "slug": "rate-limiting-bao-ve-form-login",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Free uses a ten-second counting period.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Counting periods 10 s"
+    },
+    {
+      "id": "C2",
+      "location": "s3.p0",
+      "text": "Free uses a ten-second counting period.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Counting periods 10 s"
+    },
+    {
+      "id": "C3",
+      "location": "faq2.q",
+      "text": "Free uses a ten-second counting period.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Counting periods 10 s"
+    },
+    {
+      "id": "C4",
+      "location": "faq2.a",
+      "text": "Free uses a ten-second counting period.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Counting periods 10 s"
+    },
+    {
+      "id": "C5",
+      "location": "s0.p1",
+      "text": "Free includes one rate limiting rule.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Number of rules 1 2 5 100"
+    },
+    {
+      "id": "C6",
+      "location": "s3.p0",
+      "text": "Free includes one rate limiting rule.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Number of rules 1 2 5 100"
+    },
+    {
+      "id": "C7",
+      "location": "faq2.q",
+      "text": "Free includes one rate limiting rule.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Number of rules 1 2 5 100"
+    },
+    {
+      "id": "C8",
+      "location": "faq2.a",
+      "text": "Free includes one rate limiting rule.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "Number of rules 1 2 5 100"
+    },
+    {
+      "id": "C9",
+      "location": "s0.p1",
+      "text": "Free expressions can use the path field.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "in rule expression Path, Verified Bot"
+    },
+    {
+      "id": "C10",
+      "location": "faq2.a",
+      "text": "Free expressions can use the path field.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+      "quote": "in rule expression Path, Verified Bot"
+    },
+    {
+      "id": "C11",
+      "location": "s1.p0",
+      "text": "Login endpoints are a rate limiting use case.",
+      "sourceUrl": "https://developers.cloudflare.com/waf/rate-limiting-rules/best-practices/",
+      "quote": "rate of requests to the /login endpoint"
+    },
+    {
+      "id": "C12",
+      "location": "faq0.a",
+      "text": "The application must verify tokens server-side.",
+      "sourceUrl": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+      "quote": "validate Turnstile tokens on your server"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "pages-vs-workers-khi-nao-dung-gi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "Pages supports static sites and full-stack applications.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/",
+      "quote": "Deploy static and full-stack applications"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Pages supports static sites and full-stack applications.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/",
+      "quote": "Deploy static and full-stack applications"
+    },
+    {
+      "id": "C3",
+      "location": "s0.p1",
+      "text": "Cloudflare recommends Workers with static assets for new full-stack projects.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/functions/",
+      "quote": "For new full-stack applications and APIs, use Cloudflare Workers with Workers Static Assets"
+    },
+    {
+      "id": "C4",
+      "location": "s3.p1",
+      "text": "Cloudflare recommends Workers with static assets for new full-stack projects.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/functions/",
+      "quote": "For new full-stack applications and APIs, use Cloudflare Workers with Workers Static Assets"
+    },
+    {
+      "id": "C5",
+      "location": "s1.p2",
+      "text": "Pages Functions can run server-side logic.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/functions/",
+      "quote": "Pages Functions allows you to build full-stack applications"
+    },
+    {
+      "id": "C6",
+      "location": "s1.p0",
+      "text": "Pages offers previews before release.",
+      "sourceUrl": "https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+      "quote": "Preview deployments allow you to preview new versions"
+    },
+    {
+      "id": "C7",
+      "location": "s2.p0",
+      "text": "Workers can serve uploaded assets.",
+      "sourceUrl": "https://developers.cloudflare.com/workers/static-assets/",
+      "quote": "upload static assets (HTML, CSS, images and other files)"
+    }
+  ]
+}

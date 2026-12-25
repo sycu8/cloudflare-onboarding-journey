@@ -141,22 +141,11 @@ export const postHyperdriveKetNoiPostgresNhanhHon: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/hyperdrive/get-started/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/hyperdrive/platform/pricing/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/hyperdrive/platform/limits/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/hyperdrive/reference/cli-commands/',
-    },
+    { title: 'Hyperdrive · Connection pooling', href: 'https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/' },
+    { title: 'Hyperdrive · Getting started', href: 'https://developers.cloudflare.com/hyperdrive/get-started/' },
+    { title: 'Hyperdrive · Query caching', href: 'https://developers.cloudflare.com/hyperdrive/concepts/query-caching/' },
+    { title: 'Hyperdrive · Pricing', href: 'https://developers.cloudflare.com/hyperdrive/platform/pricing/' },
+    { title: 'Hyperdrive · CLI commands', href: 'https://developers.cloudflare.com/hyperdrive/reference/cli-commands/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: [

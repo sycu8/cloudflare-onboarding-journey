@@ -177,22 +177,10 @@ export const postWaitingRoomBaoVeKhiTrafficBung: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/plans/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/get-started/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/reference/best-practices/',
-    },
-    {
-      title: 'Cloudflare documentation',
-      href: 'https://developers.cloudflare.com/waiting-room/reference/configuration-settings/',
-    },
+    { title: 'Waiting Room · Cloudflare Waiting Room', href: 'https://developers.cloudflare.com/waiting-room/' },
+    { title: 'Waiting Room · Plans', href: 'https://developers.cloudflare.com/waiting-room/plans/' },
+    { title: 'Waiting Room · Best practices', href: 'https://developers.cloudflare.com/waiting-room/reference/best-practices/' },
+    { title: 'Waiting Room · Configuration settings', href: 'https://developers.cloudflare.com/waiting-room/reference/configuration-settings/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: [

@@ -1,0 +1,33 @@
+{
+  "slug": "workflows-tac-vu-dai-tren-workers",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p1",
+      "text": "Workflows coordinates durable steps.",
+      "sourceUrl": "https://developers.cloudflare.com/workflows/",
+      "quote": "Build durable multi-step applications"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "A step can be retried separately.",
+      "sourceUrl": "https://developers.cloudflare.com/workflows/build/rules-of-workflows/",
+      "quote": "individually retryable component"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "Retry backoff is configurable.",
+      "sourceUrl": "https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/",
+      "quote": "What backoff algorithm to apply between each attempt"
+    },
+    {
+      "id": "C4",
+      "location": "faq1.a",
+      "text": "Workflow state can outlast an individual request.",
+      "sourceUrl": "https://developers.cloudflare.com/workflows/",
+      "quote": "persist state for minutes, hours, or even weeks"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "ssl-tls-https-cloudflare-cho-nguoi-moi",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p2",
+      "text": "TLS spans two separate connections.",
+      "sourceUrl": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/",
+      "quote": "how Cloudflare manages two connections"
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Flexible handles client HTTPS on the default port.",
+      "sourceUrl": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/",
+      "quote": "Flexible , HTTPS requests on the default port"
+    },
+    {
+      "id": "C3",
+      "location": "s1.p1",
+      "text": "Full strict checks the origin certificate.",
+      "sourceUrl": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/",
+      "quote": "validates the origin certificate"
+    },
+    {
+      "id": "C4",
+      "location": "s1.p2",
+      "text": "Flexible may cause redirect loops with forced HTTPS at the origin.",
+      "sourceUrl": "https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/",
+      "quote": "Cloudflare sends unencrypted requests to your origin server over HTTP"
+    },
+    {
+      "id": "C5",
+      "location": "s2.p0",
+      "text": "Cloudflare manages Universal SSL renewal.",
+      "sourceUrl": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/",
+      "quote": "Cloudflare issues — and renews"
+    },
+    {
+      "id": "C6",
+      "location": "s2.p1",
+      "text": "Origin CA certificates are usable on the origin.",
+      "sourceUrl": "https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/",
+      "quote": "use Cloudflare origin CA certificates"
+    }
+  ]
+}

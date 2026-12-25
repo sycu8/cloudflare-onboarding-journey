@@ -139,15 +139,12 @@ export const postKvKeyValueEdgeKhi: BlogPost = {
     },
   ],
   sources: [
-    { title: 'Cloudflare official docs (verified 2026-11-22)', href: 'https://developers.cloudflare.com/kv/concepts/how-kv-works/' },
-    {
-      title: 'Cloudflare Workers KV (Cloudflare Docs)',
-      href: 'https://developers.cloudflare.com/kv/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
+    { title: 'Workers KV · Cloudflare Workers KV', href: 'https://developers.cloudflare.com/kv/' },
+    { title: 'Workers KV · Write key-value pairs', href: 'https://developers.cloudflare.com/kv/api/write-key-value-pairs/' },
+    { title: 'Workers KV · Read key-value pairs', href: 'https://developers.cloudflare.com/kv/api/read-key-value-pairs/' },
+    { title: 'D1 · Cloudflare D1', href: 'https://developers.cloudflare.com/d1/' },
+    { title: 'Workers KV · How KV works', href: 'https://developers.cloudflare.com/kv/concepts/how-kv-works/' },
+    { title: 'Workers KV · Limits', href: 'https://developers.cloudflare.com/kv/platform/limits/' },
   ],
   relatedTrack: 'developer-platform',
   relatedProductSlugs: ['kv', 'workers'],

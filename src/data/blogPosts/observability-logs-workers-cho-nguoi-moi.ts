@@ -67,8 +67,8 @@ export const postObservabilityLogsWorkersChoNguoiMoi: BlogPost = {
     },
     {
       heading: {
-        vi: 'Kịch bản đời thực: từ “không biết lỗi” đến “sửa trong 10 phút”',
-        en: 'Real scenario: from “no idea what failed” to “fixed in ten minutes”',
+        vi: 'Tìm nguyên nhân khi ứng dụng chạy chậm hoặc báo lỗi',
+        en: 'Finding the cause of slow requests and application errors',
       },
       paragraphs: [
         {
@@ -135,18 +135,10 @@ export const postObservabilityLogsWorkersChoNguoiMoi: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Observability topics',
-      href: 'https://blog.cloudflare.com/tag/observability/',
-    },
-    {
-      title: 'The Cloudflare Blog — Workers topics',
-      href: 'https://blog.cloudflare.com/tag/workers/',
-    },
-    {
-      title: 'Workers Observability (Cloudflare Docs)',
-      href: 'https://developers.cloudflare.com/workers/observability/',
-    },
+    { title: 'Workers Logs', href: 'https://developers.cloudflare.com/workers/observability/logs/workers-logs/' },
+    { title: 'Workers · Real-time logs', href: 'https://developers.cloudflare.com/workers/observability/logs/real-time-logs/' },
+    { title: 'Workers · Traces', href: 'https://developers.cloudflare.com/workers/observability/traces/' },
+    { title: 'Workers · Metrics and analytics', href: 'https://developers.cloudflare.com/workers/observability/metrics-and-analytics/' },
   ],
   relatedTrack: 'operational-excellence',
   relatedProductSlugs: ['workers'],

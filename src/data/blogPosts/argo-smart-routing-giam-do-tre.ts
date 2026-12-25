@@ -13,7 +13,7 @@ export const postArgoSmartRoutingGiamDoTre: BlogPost = {
   },
   description: {
     vi: 'Yêu cầu tra cứu thường phải về máy chủ gốc. Hãy đo thời gian trên chặng mạng đó và thời gian máy chủ xử lý riêng để biết Argo có thể giúp ở đâu.',
-    en: 'A beginner guide to Argo Smart Routing: why the public Internet is sometimes slow, how Argo differs from cache and Tiered Cache, when to turn it on inside Smart Shield, and how to measure before and after.',
+    en: 'See when Argo Smart Routing can reduce the wait for an origin response and how to compare latency before and after a change.',
   },
   excerpt: {
     vi: 'Ảnh đã lưu trong bộ nhớ đệm tải nhanh, nhưng trang tra cứu đơn hàng vẫn chậm.',
@@ -119,12 +119,12 @@ export const postArgoSmartRoutingGiamDoTre: BlogPost = {
     },
     {
       question: {
-        vi: 'Mọi website đều nhanh hơn khoảng 30 phần trăm à?',
-        en: 'Does every site get about 30 percent faster?',
+        vi: 'Mọi website có cải thiện tốc độ như nhau không?',
+        en: 'Will every site see the same improvement?',
       },
       answer: {
-        vi: 'Không. Tài liệu nói mức giảm độ trễ trung bình khoảng 30 phần trăm. Đó là số trung bình, rõ nhất khi người dùng ở xa máy chủ gốc. Hãy đo website của bạn trước và sau.',
-        en: 'No. The docs say latency drops by an average of about 30 percent. That is an average, clearest when visitors are far from the origin. Measure your own site before and after.',
+        vi: 'Không. Đường truyền đến máy chủ gốc và tỷ lệ phản hồi từ bộ nhớ đệm đều ảnh hưởng tới kết quả. Hãy so sánh thời gian nhận byte đầu tiên cho cùng một nhóm yêu cầu trước và sau khi bật Argo.',
+        en: 'No. Results depend on the network path and how often requests reach the origin. Compare time to first byte for the same mix of requests, regions and times of day before and after enabling Argo.',
       },
     },
     {
@@ -149,22 +149,12 @@ export const postArgoSmartRoutingGiamDoTre: BlogPost = {
     },
   ],
   sources: [
-    {
-      title: 'The Cloudflare Blog — Argo',
-      href: 'https://blog.cloudflare.com/tag/argo/',
-    },
-    {
-      title: 'Cloudflare Docs — Argo Smart Routing',
-      href: 'https://developers.cloudflare.com/argo-smart-routing/',
-    },
-    {
-      title: 'Cloudflare Docs — Smart Shield get started',
-      href: 'https://developers.cloudflare.com/smart-shield/get-started/',
-    },
-    {
-      title: 'Cloudflare Docs — Slow website troubleshooting',
-      href: 'https://developers.cloudflare.com/speed/troubleshooting/slow-website/',
-    },
+    { title: 'Argo Smart Routing', href: 'https://developers.cloudflare.com/argo-smart-routing/' },
+    { title: 'Smart Shield · Cloudflare Smart Shield', href: 'https://developers.cloudflare.com/smart-shield/' },
+    { title: 'Smart Shield · Get started', href: 'https://developers.cloudflare.com/smart-shield/get-started/' },
+    { title: 'Fundamentals · Cloudflare HTTP headers', href: 'https://developers.cloudflare.com/fundamentals/reference/http-headers/' },
+    { title: 'Argo Smart Routing · Analytics', href: 'https://developers.cloudflare.com/argo-smart-routing/analytics/' },
+    { title: 'DNS · Cloudflare Services for Private Origins', href: 'https://developers.cloudflare.com/dns/private-origins/' },
   ],
   relatedTrack: 'application-services',
   relatedProductSlugs: ['cdn'],
