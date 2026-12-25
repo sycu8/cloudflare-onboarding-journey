@@ -1,5 +1,13 @@
+import FeatureIcon, { type IconName } from '../ui/FeatureIcon';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { PlanCategory, PlanFeature } from '../../data/cloudflarePlans';
+
+const categoryIcons: Record<string, IconName> = {
+  performance: 'performance',
+  security: 'security',
+  reliability: 'reliability',
+  support: 'support',
+};
 
 type ViewMode = 'all' | 'sme';
 
@@ -160,7 +168,10 @@ export default function PlanComparisonTable(props: { categories: PlanCategory[] 
                       >
                         <span className="min-w-0">
                           <span className="block underline-offset-4 group-hover:underline">{label(feature.name, lang)}</span>
-                          <span className="text-muted block text-[0.65rem] font-normal" aria-hidden="true">{label(category.title, lang)}</span>
+                          <span className="plan-category" aria-hidden="true">
+                            <FeatureIcon name={categoryIcons[category.id] ?? 'boxes'} size={15} />
+                            {label(category.title, lang)}
+                          </span>
                         </span>
                         <svg aria-hidden="true" className="size-4 shrink-0 group-aria-expanded:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                           <path d="m4 6 4 4 4-4" />

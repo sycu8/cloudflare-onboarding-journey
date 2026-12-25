@@ -21,6 +21,13 @@ html {
 /* --- Design tokens --- */
 :root {
   color-scheme: light;
+  --type-title: clamp(1.95rem, 3.1vw, 3rem);
+  --type-section: clamp(1.25rem, 1.1rem + .45vw, 1.5rem);
+  --type-card: 1.125rem;
+  --type-body: 1rem;
+  --type-detail: .875rem;
+  --type-meta: .8125rem;
+  --leading-body: 1.7;
 
   --cf-bg: #f8fafc;
   --cf-bg-elevated: #ffffff;
@@ -235,6 +242,62 @@ main :where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+
+@media (max-width: 1023px) {
+  :root { --type-title: clamp(1.75rem, 5vw, 2.375rem); }
+}
+
+main {
+  font-size: var(--type-body);
+}
+main :where(h1, h2, h3, h4) {
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+main :where(h1) {
+  font-size: var(--type-title);
+  letter-spacing: -.03em;
+  line-height: 1.22;
+}
+main :where(h2) { font-size: var(--type-section); }
+main :where(h3) { font-size: var(--type-card); }
+main :where(p) { line-height: var(--leading-body); }
+html[data-lang="km"] main :is(h1, h2, h3, h4) {
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+
+.feature-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+.feature-heading {
+  display: flex;
+  gap: .625rem;
+  align-items: center;
+}
+.feature-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.125rem;
+  height: 2.125rem;
+  border-radius: .625rem;
+  color: var(--accent, var(--cf-accent));
+  background: var(--wash, var(--cf-glow-orange));
+}
+.plan-category {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  margin-top: .25rem;
+  color: var(--cf-text-muted);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.plan-category .feature-icon { color: var(--accent, var(--cf-accent)); }
 
 /* Buttons */
 .btn {

@@ -1,4 +1,5 @@
 ---
+import FeatureIcon from '../components/ui/FeatureIcon';
 import LearningOverview from '../components/content/LearningOverview.astro';
 import TrackCardGrid from '../components/content/TrackCardGrid.astro';
 import Anycast from '../components/platform/Anycast';
@@ -32,6 +33,7 @@ const openTrack = { vi: 'Vào lộ trình', en: 'Open track', km: 'ចូលម�
 // Keep shared links to these sections stable when the visible titles change.
 const homeActions = [
   {
+    icon: 'search',
     id: 'tim-cau-tra-loi-cho-van-de-ban-dang-gap',
     title: { vi: 'Gỡ lỗi thường gặp', en: 'Troubleshooting', km: 'ដោះស្រាយបញ្ហា' },
     description: {
@@ -43,6 +45,7 @@ const homeActions = [
     label: { vi: 'Đọc bài viết', en: 'Read posts', km: 'អានអត្ថបទ' },
   },
   {
+    icon: 'clock',
     id: 'bat-dau-trong-30-phut',
     title: { vi: '30 phút đầu tiên', en: 'First 30 minutes', km: '៣០ នាទីដំបូង' },
     description: {
@@ -54,6 +57,7 @@ const homeActions = [
     label: { vi: 'Bắt đầu học', en: 'Start here', km: 'ចាប់ផ្តើម' },
   },
   {
+    icon: 'quiz',
     id: 'san-sang-chua',
     title: { vi: 'Ôn lại kiến thức', en: 'Quick review', km: 'រំលឹកមេរៀន' },
     description: {
@@ -64,7 +68,7 @@ const homeActions = [
     href: '/quiz/beginner-readiness',
     label: { vi: 'Làm bài', en: 'Take quiz', km: 'ធ្វើតេស្ត' },
   },
-];
+] as const;
 ---
 
 <HubLayout
@@ -356,10 +360,13 @@ const homeActions = [
     </div>
 
     <div class="home-actions @container grid min-w-0 auto-rows-fr gap-4">
-      {homeActions.map(({ id, title, description, href, label }) => (
+      {homeActions.map(({ icon, id, title, description, href, label }) => (
         <section class="card grid grid-rows-[1fr_auto] gap-4 @min-[25rem]:grid-cols-[minmax(0,1fr)_8rem] @min-[25rem]:grid-rows-1 @min-[25rem]:items-center">
           <div>
-            <LangText as="h2" id={id} class="font-semibold" text={title} />
+            <div class="feature-heading">
+              <span class="feature-tile"><FeatureIcon name={icon} size={20} /></span>
+              <LangText as="h2" id={id} class="font-semibold" text={title} />
+            </div>
             <LangText as="p" class="text-muted mt-2 text-sm text-balance" text={description} />
           </div>
           <a class="btn btn-primary min-h-11 w-full" href={href}>
@@ -402,8 +409,13 @@ const homeActions = [
 </HubLayout>
 
 <style>
+  .home-actions .feature-heading {
+    position: relative;
+  }
   .home-actions :global(.heading-anchor) {
     position: absolute;
-    margin-left: -1em;
+    left: -1em;
+    top: 50%;
+    transform: translateY(-50%);
   }
 </style>

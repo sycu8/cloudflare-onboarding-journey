@@ -1,4 +1,5 @@
 ---
+import FeatureIcon, { productIcon } from '../../components/ui/FeatureIcon';
 import HubLayout from '../../layouts/HubLayout.astro';
 import Breadcrumbs from '../../components/chrome/Breadcrumbs.astro';
 import LangText from '../../components/ui/LangText.astro';
@@ -44,7 +45,10 @@ import { productPages, productCategoryOrder } from '../../data/productPages';
             {items.map((p) => (
               <li>
                 <a href={`/products/${p.slug}`} class="card flex h-full flex-col p-4 transition hover:border-[var(--cf-accent)]">
-                  <LangText as="span" class="font-semibold" text={p.name} />
+                  <span class="feature-heading">
+                    <span class="feature-tile"><FeatureIcon name={productIcon(p.slug)} size={20} /></span>
+                    <LangText as="span" class="font-semibold" text={p.name} />
+                  </span>
                   <LangText as="p" class="text-muted mt-2 line-clamp-3 flex-1 text-sm" text={p.summary} />
                   <span class="link mt-3 text-xs">
                     <span class="lang-vi">Đọc giải thích →</span>

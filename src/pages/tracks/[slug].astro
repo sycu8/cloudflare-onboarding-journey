@@ -253,7 +253,7 @@ const courseLd = courseJsonLd(Astro.site ?? siteSeo.origin, `/tracks/${track.slu
 
   <section class="mb-8">
     <LangText as="h2" class="mb-4 text-xl font-semibold" text={{ vi: 'Kiến thức và lab', en: 'Knowledge and labs', km: 'Knowledge and labs' }} />
-    <div class="space-y-4">
+    <div class="space-y-4" data-modules={track.slug}>
       {track.modules.map((mod) => (
         <TrackModuleCard module={mod} flow={flow} />
       ))}
@@ -530,5 +530,23 @@ const courseLd = courseJsonLd(Astro.site ?? siteSeo.origin, `/tracks/${track.slu
       if (!root || !location.hash) return;
       if (root.querySelector(location.hash)) root.setAttribute('open', '');
     })();
+  </script>
+
+  <script>
+    import { learningSummary, loadTrackProgress, onProgressChange } from '../../lib/trackProgress';
+
+    const modules = document.querySelector<HTMLElement>('[data-modules]')!;
+    const lessons = Array.from(modules.querySelectorAll<HTMLElement>('[data-lesson-key]'), (card) => ({
+      card,
+      key: card.dataset.lessonKey!,
+      href: card.querySelector<HTMLAnchorElement>('.lesson-link')!.href,
+    }));
+    onProgressChange(() => {
+      const done = loadTrackProgress();
+      const { resume } = learningSummary([{ slug: modules.dataset.modules!, items: lessons }]);
+      for (const { key, card } of lessons) {
+        card.dataset.progress = done[key] ? 'done' : key === resume?.next?.key ? 'resume' : 'pending';
+      }
+    });
   </script>
 </BaseLayout>

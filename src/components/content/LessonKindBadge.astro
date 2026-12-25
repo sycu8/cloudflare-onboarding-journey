@@ -1,4 +1,5 @@
 ---
+import FeatureIcon from '../ui/FeatureIcon';
 import type { LessonKind } from '../../data/lessonKind';
 
 type Props = {
@@ -16,6 +17,7 @@ const label: Record<LessonKind, { vi: string; en: string }> = {
 ---
 
 <span class:list={['badge', kind === 'lab-hub' || kind === 'lab-official' ? 'badge-accent' : '']} data-lesson-kind={kind}>
+  <FeatureIcon name={kind} size={16} />
   <span class="lang-vi">{label[kind].vi}</span>
   <span class="lang-en">{label[kind].en}</span>
   <span class="lang-km">{label[kind].en}</span>
