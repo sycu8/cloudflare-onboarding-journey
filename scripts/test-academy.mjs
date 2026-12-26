@@ -64,3 +64,31 @@ await call({op:'list'},user.cookie,false,401);
 await call({op:'enter',key:user.login},'',false,401);
 assert.equal((await call({op:'list'},'',true)).partners.length,2);
 console.log('PASS 1,000 items, 200 balanced exams, invite, logout, tenant boundaries, grading, thresholds and revocation');
+
+// Exercise the Pages entry point against an isolated test issuer key. No network or real identity.
+import {generateKeyPair,exportJWK,SignJWT} from 'jose';
+const adminBundle=await build({entryPoints:['functions/admin/api/academy.js'],bundle:true,platform:'browser',format:'esm',write:false});
+const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(adminBundle.outputFiles[0].contents).toString('base64'));
+const issuer='https://cloudspacevn.cloudflareaccess.com';
+const audience='e550515fd0f5064bc42998e8f6236f3da6376d7aaf2d41916e5e37c8d1180c98';
+const {privateKey,publicKey}=await generateKeyPair('RS256');
+const originalFetch=globalThis.fetch;
+const url='https://onboarding.orangecloud.vn/admin/api/academy';
+const fetches=[];
+try {
+ globalThis.fetch=async input=>{
+  fetches.push(String(input));
+  return Response.json({keys:[{...await exportJWK(publicKey),kid:'test',alg:'RS256',use:'sig'}]});
+ };
+ const check=async(status,{iss=issuer,aud=audience,email='owner@class.example',exp='5m',target=url}={})=>{
+  const token=await new SignJWT({email}).setProtectedHeader({alg:'RS256',kid:'test'}).setSubject('test-admin').setIssuer(iss).setAudience(aud).setExpirationTime(exp).sign(privateKey);
+  const request=new Request(target,{method:'POST',headers:{'content-type':'application/json','X-OC-Academy':'1',origin:new URL(target).origin,'Cf-Access-Jwt-Assertion':token},body:JSON.stringify({op:'list'})});
+  const result=await onRequest({request,env:{WORKSHOP_ADMIN_EMAILS:'owner@class.example',ACADEMY:db}});
+  assert.equal(result.status,status);
+  if(status===200)assert.equal((await result.json()).partners.length,2);
+ };
+ await check(200);
+ assert.deepEqual(fetches,[issuer+'/cdn-cgi/access/certs']);
+ for(const opts of [{aud:'other'},{iss:'https://other.example'},{email:'user@class.example'},{target:origin+'/admin/api/academy'},{exp:1}])await check(403,opts);
+ console.log('PASS Academy admin Access issuer, certificate URL, audience, email, hostname and expiration');
+} finally {globalThis.fetch=originalFetch}

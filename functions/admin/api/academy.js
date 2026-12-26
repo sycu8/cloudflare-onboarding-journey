@@ -1,7 +1,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { parseAdminEmails } from '../../../src/lib/server/adminAuth';
 import { academy } from '../../../src/lib/server/academy.js';
-const issuer='https://undefined';
+const issuer='https://cloudspacevn.cloudflareaccess.com';
 const keys=createRemoteJWKSet(new URL(issuer+'/cdn-cgi/access/certs'));
 export async function onRequest({request,env}){
  const deny=()=>new Response(null,{status:403,headers:{'cache-control':'private, no-store'}});
