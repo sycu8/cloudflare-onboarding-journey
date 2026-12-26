@@ -1,64 +1,53 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import HubLayout from '../../layouts/HubLayout.astro';
+import Exam from '../../components/academy/Exam.jsx';
+import lessons from '../../components/academy/lessons.json';
+const modules=[
+ ['01','Application Services',0,3],['02','Developer Platform & AI',3,6],['03','Zero Trust & AI Security',6,9],['04','Operations & Automation',9,12],
+ ['05E','Essentials / Dự án ứng dụng',12,15],['05P','Professional / Chuyên sâu',15,21],['06P','Professional / Dự án doanh nghiệp',21,23],['+','Sau khóa / Quản trị, kiến trúc và đào tạo',23,26]
+] as const;
 ---
-<BaseLayout
- title={{vi:'Quản trị Cloudflare Enterprise và thi thử',en:'Cloudflare Enterprise training and practice exams'}}
- description={{vi:'16 buổi Application Services và Zero Trust, hai đề thi thử tiếng Anh có giải thích tiếng Việt.',en:'16 Vietnamese study sessions with timed English practice tests and explanations in Vietnamese.'}}
- canonicalPath="/enterprise-training"
->
-<article id="oc-course" lang="vi">
-  <nav><a href="/tracks/">Lộ trình học</a> / Đào tạo đối tác</nav>
-  <header><p class="oc-mark">8 TUẦN &nbsp; / &nbsp; 16 BUỔI &nbsp; / &nbsp; 48 GIỜ</p>
-    <h1>Quản trị Cloudflare Enterprise</h1>
-    <p>Học cách đưa ứng dụng qua Cloudflare và cấp quyền truy cập nội bộ cho đúng người, đúng thiết bị. Mỗi buổi có một tình huống, một phép thử và câu hỏi tự kiểm tra.</p>
-    <div class="oc-row"><a href="#study">Xem bài học</a><a href="#exam">Thi thử</a><a href="https://learn.cloudflare.com/pages/certifications">Cloudflare University ↗</a></div>
-  </header>
-  <section id="study"><h2>Ghi chú tự học</h2><p>Đọc trước 15 phút, thử lại sau buổi học và tự giải thích quyết định của mình. Chỉ thực hành trong môi trường lab được cấp. Không nhập thông tin tài khoản hoặc dữ liệu khách hàng.</p><p id="oc-progress" aria-live="polite"></p><div id="oc-units"></div></section>
-  <section id="exam"><h2>Thi thử theo thời gian thực</h2>
-    <p>Bộ đề độc lập bằng tiếng Anh. Chọn một đáp án hoặc ghép đầy đủ các cặp. Hết giờ, hệ thống tự chấm. Sau khi nộp, bạn sẽ thấy giải thích tiếng Việt và bài nên ôn lại.</p>
-    <p>Mốc 80% áp dụng cho từng đề của khóa học. Cloudflare tổ chức thi chính thức riêng tại các sự kiện có giám thị. Hãy kiểm tra lịch và trạng thái beta trước khi đăng ký.</p>
-    <p id="oc-local" role="status">Bài làm, điểm và tiến độ chỉ lưu trên trình duyệt này. Đồng hồ vẫn chạy khi bạn đóng trang. Dữ liệu có thể mất khi xóa bộ nhớ trình duyệt.</p>
-    <div id="oc-launch"></div><div id="oc-quiz" tabindex="-1"></div>
-    <p><a href="https://learn.cloudflare.com/pages/certifications">Xem hướng dẫn và đăng ký quan tâm đến kỳ thi chính thức</a></p>
-  </section>
-</article>
+<HubLayout title={{vi:'Cloudflare NextGen Bootcamp 2027 và thi thử',en:'Cloudflare NextGen Bootcamp 2027 and practice exams'}} description={{vi:'Giáo trình Essentials, Professional và 1.000 câu luyện thi Application Security và Zero Trust.',en:'Essentials, Professional and 1,000 practice items for Application Security and Zero Trust.'}} canonicalPath="/enterprise-training" noindex={false}>
+<article class="academy" id="oc-course" lang="vi">
+<header class="ac-cover">
+ <div class="ac-index">Orange Cloud　 /　 Partner Academy　 /　 2027</div>
+ <h1>Cloudflare NextGen<br/>Bootcamp</h1>
+ <p>Từ lần đầu đưa website qua Cloudflare đến lúc tự xử lý sự cố và bàn giao cho ca trực.</p>
+ <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="#exam">Thi thử</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
+</header>
+<div class="ac-tracks">
+ {['Essentials','Professional'].map((t,i)=><div><span class="ac-index">{i?'20 buổi / 50 giờ':'15 buổi / 37,5 giờ'}</span><h2>{t}</h2><p>{i?'Học thêm sáu buổi chuyên sâu. Kiểm tra kiến trúc và bảo vệ giải pháp doanh nghiệp trong hai buổi cuối.':'Thực hành bốn module chung. Dành ba buổi cuối để triển khai, kiểm thử và bảo vệ ứng dụng.'}</p><a href={i?'#bai-P13':'#bai-E13'}>Xem phần riêng →</a></div>)}
+</div>
+<section id="study">
+ <h2>Ghi chú và bài thực hành</h2>
+ <p>Hai lộ trình học chung 12 buổi. Mỗi buổi 150 phút, dành khoảng 105 phút để thao tác và kiểm chứng. Chỉ dùng tài khoản lab có MFA và dữ liệu giả. Kiểm tra quyền, chi phí và đường khôi phục trước khi thay đổi.</p>
+ <p id="oc-progress" aria-live="polite"></p>
+ {modules.map(([id,title,start,end])=><section class="ac-module">
+ <div class="ac-index">{id==='+'?'Chuyên đề tự chọn':'Module '+id}</div><h3>{title}</h3>
+ {lessons.slice(start,end).map(l=><details id={'bai-'+l.id}>
+ <summary><span class="ac-index">{l.id}</span> {l.title}</summary>
+ <div class="ac-read">
+ <p><strong>{l.sector}.</strong> {l.case}</p><h4>{l.h1}</h4><p>{l.c1}</p><h4>{l.h2}</h4><p>{l.c2}</p>
+ <h4>Thực hành từng bước</h4><ol>{l.steps.map(s=><li>{s}</li>)}</ol>
+ <h4>Minh chứng</h4><p>{l.result}</p><h4>Khi kết quả khác dự kiến</h4><p>{l.diag}</p><h4>Hoàn tác</h4><p>{l.undo}</p>
+ <details><summary>{l.ask}</summary><p>{l.why}</p></details>
+ <label><input type="checkbox" data-check={l.id}/> Đánh dấu đã ôn trên máy này</label>
+ </div></details>)}</section>)}
+</section>
+<section id="exam"><h2>Thi thử chứng chỉ</h2>
+ <p>1.000 câu tiếng Anh với giải thích tiếng Việt. Hệ thống chọn đề mới theo nhóm năng lực. Câu ghép phải đúng toàn bộ. Đạt từ 80% trên từng đề theo chuẩn nội bộ.</p>
+ <p>Đây là bài tự luyện. Điểm chỉ lưu trên trình duyệt và đồng hồ vẫn chạy khi đóng trang. Để lưu kết quả vào lớp, hãy <a href="/academy/">đăng nhập trước khi thi</a>.</p>
+ <Exam client:load />
+ <h3>Kỳ thi chính thức</h3><p>Orange Cloud biên soạn độc lập. Xem lịch thi trực tiếp có giám thị và đăng ký quan tâm tại <a href="https://learn.cloudflare.com/pages/certifications">Cloudflare University ↗</a>. Đăng ký quan tâm chưa xác nhận chỗ thi.</p>
+</section></article>
+</HubLayout>
 <script>
-  import "../../components/enterprise/course.js";
+ const nodes=[...document.querySelectorAll<HTMLInputElement>('[data-check]')];
+ function count(){document.getElementById('oc-progress')!.textContent='Đã ôn '+nodes.filter(e=>e.checked).length+' mục trên thiết bị này.'}
+ nodes.forEach(n=>{const key='oc-2027-'+n.dataset.check;try{n.checked=localStorage.getItem(key)==='1'}catch{}
+ n.addEventListener('change',()=>{try{localStorage.setItem(key,n.checked?'1':'0')}catch{}count()})});count();
+ function jump(){const m=location.hash.match(/^#(?:buoi-(\d+)|bai-([A-Z0-9]+))$/);if(!m)return;
+ const id=m[2]||['11','02','03','03','03','P13','11','12','07','08','07','P14','08','09','P14','P18'][+m[1]-1];
+ const e=document.getElementById('bai-'+id);if(e instanceof HTMLDetailsElement){e.open=true;e.scrollIntoView()}}
+ window.addEventListener('hashchange',jump);jump();
 </script>
-<style is:global>
-#oc-course{max-width:920px;margin:0 auto;line-height:1.68;font-size:1rem;overflow-wrap:anywhere;--oc:#b7450a;--oc-border:color-mix(in srgb,currentColor 19%,transparent);padding:0 4px 4rem}
-#oc-course :is(section,details,#oc-quiz){scroll-margin-top:110px}
-#oc-course header{margin:24px 0;background:#0a1c36;color:#f7fbff;border-radius:18px;padding:clamp(22px,4vw,46px)}
-#oc-course h1{font-size:clamp(1.85rem,5vw,2.9rem);font-weight:760;line-height:1.14;letter-spacing:-.035em;color:inherit}
-#oc-course .oc-mark,#oc-course header a{color:#ffb16b}
-#oc-course .oc-mark{font-size:.8rem;letter-spacing:.08em;font-weight:750}
-#oc-course :is(h2,h3,h4){font-weight:700;line-height:1.32;color:inherit}
-#oc-course h2{font-size:1.65rem;margin:38px 0 10px}
-#oc-course h3{font-size:1.25rem;margin:25px 0 12px}
-#oc-course h4{font-size:1.05rem;margin:18px 0 6px}
-#oc-course p{margin:10px 0 14px}
-#oc-course a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
-#oc-course details{border-top:1px solid var(--oc-border);padding:15px 0}
-#oc-course details[open]{border-left:3px solid #ea7926;padding-left:17px}
-#oc-course summary{cursor:pointer;font-weight:650}
-#oc-course .oc-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin:14px 0}
-#oc-course :is(button,select){font:inherit;color:inherit;border:1px solid var(--oc-border);background:transparent;max-width:100%;padding:9px 14px;border-radius:9px;cursor:pointer}
-#oc-course select{background:#fff;color:#0a1c36;width:100%;white-space:normal}
-#oc-course button.oc-main{background:var(--oc);color:white;border-color:var(--oc);font-weight:650}
-#oc-course button:disabled{opacity:.42;cursor:default}
-#oc-course :is(button,summary,a):focus-visible,#oc-course label:focus-within{outline:3px solid #2685ee;outline-offset:3px}
-#oc-course .oc-opt{display:block;padding:13px;margin:9px 0;border:1px solid var(--oc-border);border-radius:10px;cursor:pointer}
-#oc-course .oc-opt:has(input:checked){border-color:#e87523;background:rgba(235,126,38,.1)}
-#oc-course input{accent-color:var(--oc);margin-right:8px;width:18px;height:18px;vertical-align:middle}
-#oc-course #oc-quiz{outline:none}
-#oc-course .oc-time{font-variant-numeric:tabular-nums;font-weight:bold}
-#oc-course .oc-stat{border-top:1px solid var(--oc-border);margin-top:18px;padding:12px 0}
-#oc-course small{font-size:.9rem}
-#oc-course .oc-sub{font-weight:400;opacity:.85}
-#oc-course .oc-list{margin:10px 0 18px;padding-left:1.4em;list-style:disc}
-#oc-course .oc-pick{max-width:190px}
-#oc-course .oc-flag{font-weight:bold;text-decoration:underline}
-@media(prefers-color-scheme:dark){#oc-course{--oc:#a8420e}}
-@media print{#oc-course button,#oc-launch{display:none}#oc-course details{break-inside:avoid}}
-</style>
-</BaseLayout>

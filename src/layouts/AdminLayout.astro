@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/field2027.css';
 import { assetUrl } from '../lib/assets';
 import { siteSeo, formatTitle } from '../lib/seo';
 import NonAffiliationNote from '../components/chrome/NonAffiliationNote.astro';
@@ -7,8 +8,9 @@ import NonAffiliationNote from '../components/chrome/NonAffiliationNote.astro';
 const faviconHref = assetUrl('favicon.svg');
 const siteName = siteSeo.name;
 const siteOrigin = Astro.site ?? siteSeo.origin;
-const titleVi = formatTitle('Quản trị', siteName);
-const titleEn = formatTitle('Admin', siteName);
+const { title, canonicalPath='/admin/' }=Astro.props;
+const titleVi = formatTitle(title || 'Quản trị', siteName);
+const titleEn = formatTitle(title || 'Admin', siteName);
 ---
 
 <html lang="vi" data-lang="vi" data-seo-title-vi={titleVi} data-seo-title-en={titleEn}>
@@ -26,8 +28,8 @@ const titleEn = formatTitle('Admin', siteName);
       html:not([data-lang='km']) .lang-km{display:none!important}
     </style>
     <title>{titleVi}</title>
-    <meta name="description" content="Khu vực quản trị workshop — Cloudflare Access." />
-    <link rel="canonical" href={new URL('/admin/', siteOrigin).href} />
+    <meta name="description" content={title || "Khu vực quản trị workshop — Cloudflare Access."} />
+    <link rel="canonical" href={new URL(canonicalPath, siteOrigin).href} />
     <script is:inline>
       (function () {
         try {
