@@ -1,0 +1,9 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import Academy from '../../components/academy/Academy.jsx';
+---
+<AdminLayout title="Partner Academy" canonicalPath="/academy/">
+<main class="academy school"><nav><a href="/">← Field Guide</a><a href="/enterprise-training/">Học và thi thử</a></nav>
+<header class="ac-cover"><div class="ac-index">Orange Cloud / Đào tạo đối tác</div><h1>Partner Academy</h1></header>
+<Academy client:only="react"><p slot="fallback">Đang mở lớp…</p></Academy></main>
+</AdminLayout>

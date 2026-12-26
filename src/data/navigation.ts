@@ -18,6 +18,7 @@ export const primaryNavItems: NavItem[] = [
 
 /** Mobile drawer — main links (always visible) */
 export const mobileNavPrimary: NavItem[] = [
+  { href: "/enterprise-training/", label: { vi: "Đào tạo đối tác", en:"Partner Academy" } },
   { href: '/start-here', label: { vi: 'Bắt đầu', en: 'Start', km: 'ចាប់ផ្តើម' } },
   { href: '/cloudflare-101', label: { vi: 'Cloudflare 101', en: 'Cloudflare 101', km: 'Cloudflare 101' } },
   { href: '/tracks', label: { vi: 'Lộ trình học', en: 'Tracks', km: 'ផ្លូវសិក្សា' } },

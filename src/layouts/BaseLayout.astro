@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/field2027.css';
 import { createHash } from 'node:crypto';
 import Navbar from '../components/chrome/Navbar.astro';
 import Footer from '../components/chrome/Footer.astro';
@@ -76,7 +77,7 @@ const imageUrl = new URL(card?.src ?? siteSeo.defaultImage, siteOrigin).href;
 >
   <head>
     <meta charset="utf-8" />
-    {import.meta.env.PROD && new URL(siteOrigin).hostname === 'onboarding.orangecloud.vn' && !noindex && (
+    {import.meta.env.PROD && new URL(siteOrigin).hostname === 'onboarding.orangecloud.vn' && !noindex && canonicalPath !== '/enterprise-training' && (
       <script is:inline async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6538893349343636" crossorigin="anonymous"></script>
     )}
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
