@@ -42,6 +42,67 @@ const s=(await list(user.cookie)).me.id;
 assert.equal((await list(b.cookie)).students.length,0);
 await call({op:'progress',lesson:20,done:true},user.cookie);
 assert.deepEqual((await list(user.cookie)).done,['20']);
+
+// End-to-end practice with the same deterministic station fixtures served by Workers.
+sqlite.exec(readFileSync('migrations/0005_academy_studio.sql','utf-8'));
+sqlite.exec(readFileSync('migrations/0005_academy_studio.sql','utf-8'));
+const {experiments,run}=await import('../workers/learning-labs/cases.mjs');
+const oldFetch=globalThis.fetch;
+globalThis.fetch=async url=>{
+ const u=new URL(url);
+ const key=u.hostname.slice(4).split('.')[0].toUpperCase();
+ assert.ok(Object.hasOwn(experiments,key));assert.equal(u.hostname,'lab-'+key.toLowerCase()+'.orangecloud.vn');
+ const inputs=[...u.pathname.split('/').at(-1)].map(Number);
+ return Response.json({trace:{site:key,colo:'SGN'},inputs,sample:run(key,inputs)})
+};
+const timing=Date.now;
+let fake=Date.now();Date.now=()=>fake;
+const groupUser=async (org,group,label)=>enter((await call({op:'invite',label,cohort:group},org)).invite);
+await call({op:'class',track:'E',label:'Spring'},b.cookie);
+const bc=(await list(b.cookie)).classes[0].id,eu=(await groupUser(b.cookie,bc,'SV02')).cookie,pu=user.cookie;
+const stationCall=(c,s,status=200)=>call({op:'labOpen',station:s},c,false,status);
+const check=(c,row,values,target=0,status=200)=>call({op:'labCheck',station:row.station,rev:row.rev,lease:row.lease,values,target,score:100},c,false,status);
+await stationCall(pu,'E13',403);await stationCall(eu,'P13',403);await stationCall(pu,'__proto__',403);
+await call({op:'labReport',cohort:group},b.cookie,false,403);
+const p1=await stationCall(pu,'EDGE-A'),e1=await stationCall(eu,'EDGE-A');
+assert.notEqual(p1.lease,e1.lease);await check(eu,p1,'1111',0,409);await check(pu,p1,'00000',0,400);
+const wrong=await check(pu,p1,'0000');assert.ok(wrong.score<80);await check(pu,p1,'1111',0,409);
+await check(pu,wrong,'1111',0,429);fake+=1600;
+const right=await check(pu,wrong,'1111');assert.equal(right.score,100);
+const z=await stationCall(pu,'EDGE-Z');assert.equal((await check(pu,z,'1111')).score,100);
+const forgotten=await stationCall(eu,'01');
+const oldBefore=await stationCall(pu,'01');assert.equal((await stationCall(pu,'01')).lease,oldBefore.lease);
+fake+=14400005;await check(pu,oldBefore,'000',0,409);assert.notEqual((await stationCall(pu,'01')).lease,oldBefore.lease);
+for(const [id,params] of Object.entries(experiments)){
+ const actor=id.match(/^E\d/)?eu:pu;
+ let lab=await stationCall(actor,id);
+ const candidates=params.slice(2).reduce((acc,s)=>acc.flatMap(p=>s.split('|').slice(1).map((_,i)=>p+i)),['']);
+ assert.ok(lab.targets.length>=2);
+ for(let i=0;i<lab.targets.length;i++){
+  const key=candidates.find(v=>JSON.stringify(run(id,[...v].map(Number)))===JSON.stringify(lab.targets[i]));
+  fake+=1600;lab=await check(actor,lab,key,i);assert.ok(lab.last.pass)
+ }
+ assert.equal(lab.score,100,id);
+}
+const report=await call({op:'labReport',cohort:group},a.cookie);
+assert.ok(report.rows.every(r=>r.label==='L01'&&r.best===100));
+assert.ok(report.rows.length===27);
+const recover=await stationCall(pu,'02');
+await call({op:'labReset',station:'02',rev:recover.rev,lease:recover.lease},pu);
+assert.notEqual((await stationCall(pu,'02')).lease,recover.lease);
+const stale=await stationCall(pu,'08');
+const before=sqlite.prepare('SELECT COUNT(*) n FROM academy_sandbox WHERE class_id=?').get(bc).n;
+await call({op:'close',cohort:group},a.cookie);await stationCall(pu,'08',403);
+assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM academy_sandbox WHERE class_id=?').get(group).n,0);
+assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM academy_sandbox WHERE class_id=?').get(bc).n,before);
+await call({op:'close',cohort:group},a.cookie);await check(pu,stale,'000',0,409);
+assert.equal((await call({op:'labReport'},pu)).rows.length,27);
+const newtry=await stationCall(eu,'08');
+await call({op:'revoke',person:(await list(eu)).me.id},b.cookie);
+assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM academy_sandbox WHERE class_id=?').get(bc).n,0);
+Date.now=timing;globalThis.fetch=oldFetch;
+console.log('PASS 28 workshop stations, two policy apps, leases, bad configurations, server scoring, tenant isolation, reset, close and history');
+
 const marks={op:'marks',person:s,lab:80,quiz:80,incident:80,talk:80,project:80,mandatory:1,attendance:16,app:80,zt:80};
 for (const c of [b.cookie,user.cookie])await call(marks,c,false,403);
 await call({...marks,lab:101},a.cookie,false,400);

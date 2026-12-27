@@ -3,6 +3,7 @@ import {api} from './client';
 import {assess} from './paper';
 import foundation from './foundations.json';
 import lessons from './lessons.json';
+import Studio,{LabSummary} from './Studio';
 import Exam from './Exam.jsx';
 const tracks={E:'Essentials',P:'Advanced'};
 const fields={lab:'Lab',quiz:'Quiz',incident:'Xử lý sự cố',project:'Dự án',talk:'Thuyết trình và tài liệu',attendance:'Số buổi tham dự',app:'Thực hành Application Services',zt:'Thực hành Zero Trust'};
@@ -57,6 +58,7 @@ export default function Academy({admin=false}){
  {!admin&&<div className="ac-row"><div><span className="ac-index">{d.me.org}</span><h2>{student?d.me.label+' / '+d.track.label:'Quản lý lớp học'}</h2></div><button onClick={()=>run({op:'logout'})}>Đăng xuất</button></div>}
  {student?<><h3>{tracks[d.track.track]} · {d.done.length}/{full(d.track.track)} buổi đã ôn</h3>
  {gradeCard(d.student)}<p>Điểm đề là kết quả cao nhất của từng bài luyện trong lớp. Giảng viên xác minh kỹ năng trước khi cấp quyền.</p>
+ <Studio key={d.me.id} closed={!!d.track.closed}/>
  <details><summary>Tiến độ tự học</summary>{course(d.track.track).map((l,i)=><div className="ac-row" key={l.id}><a href={'/enterprise-training/#bai-'+l.id} target="_blank" rel="noopener">{l.id}　{foundation[l.id].name}</a><a href={foundation[l.id].url} target="_blank" rel="noopener noreferrer">Lab {l.id} ↗</a><label><input type="checkbox" disabled={busy||!!d.track.closed} checked={d.done.includes(String(i+1))} onChange={e=>run({op:'progress',lesson:i+1,done:e.target.checked})}/> Đã ôn</label></div>)}</details>
  <p><a href="/enterprise-training/#incident" target="_blank" rel="noopener">Bài thi thực hành cùng giảng viên ↗</a></p>
  <details><summary>Lịch sử 20 lượt gần nhất</summary>{d.history.length?d.history.map(x=><p key={x.started}>{new Date(x.started).toLocaleString('vi-VN')} · Đề {x.exam} · {x.score}/{x.exam==='A'?60:85}</p>):<p>Chưa nộp bài.</p>}</details>
@@ -67,7 +69,7 @@ export default function Academy({admin=false}){
  <form onSubmit={form('class')}>{nameField('Tên lớp mới')}<label>Chương trình<select name="track"><option value="E">Essentials</option><option value="P">Advanced</option></select></label><button className="primary" disabled={busy}>Tạo lớp</button></form></>}
  <h2>{admin?'Báo cáo theo đối tác':'Báo cáo lớp'}</h2>
  <select aria-label="Lọc báo cáo" value={focus} onChange={e=>choose(e.target.value)}><option value="">Tất cả</option>{(admin?d.partners:d.classes).map(c=><option key={c.id} value={c.id}>{c.label} {admin?'':tracks[c.track]+(c.closed?' (đã khóa)':'')}</option>)}</select>
- {current?<><button disabled={busy} onClick={()=>confirm('Đổi trạng thái lớp này?')&&run({op:'close',cohort:focus})}>{current.closed?'Mở lại lớp':'Khóa lớp'}</button>
+ {current?<><LabSummary group={current.id} key={current.id}/><button disabled={busy} onClick={()=>confirm(current.closed?'Mở lại lớp với môi trường lab mới?':'Khóa lớp và thu hồi mọi phiên lab đang chạy? Điểm đã lưu vẫn được giữ.')&&run({op:'close',cohort:focus})}>{current.closed?'Mở lại lớp':'Khóa lớp'}</button>
  {!current.closed&&<form onSubmit={form('invite',{cohort:focus})}>{nameField('Mã học viên trong lớp')}<button disabled={busy} className="primary">Tạo mã mời</button></form>}</>:!admin&&<p>Chọn một lớp để cấp mã cho từng học viên.</p>}
  <p>{rows.length} hồ sơ · {rows.filter(r=>r.active&&r.joined).length} đang hoạt động · {rows.filter(r=>status(r).complete).length} hoàn thành · {rows.filter(r=>status(r).ready).length} đủ điểm tiếp quản</p>
  <button disabled={!rows.length} onClick={()=>download(rows,admin?d.partners:[d.me])}>Xuất CSV</button><button onClick={refresh}>Cập nhật</button>
