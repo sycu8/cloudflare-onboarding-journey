@@ -2,6 +2,8 @@
 import HubLayout from '../../layouts/HubLayout.astro';
 import Exam from '../../components/academy/Exam.jsx';
 import lessons from '../../components/academy/lessons.json';
+import foundations from '../../components/academy/foundations.json';
+const prep=(id:string)=>foundations[id as keyof typeof foundations];
 const modules=[
  ['01','Application Services',0,3],['02','Developer Platform and AI',3,6],['03','Zero Trust and data protection',6,9],['04','Operations and automation',9,12],
  ['05E','Essentials project · Secure a retail application',12,15],['05A','Advanced · Security, AI and service recovery',15,21],['06A','Advanced project · Operate a regional enterprise',21,23],['+','Role clinics',23,26]
@@ -12,8 +14,8 @@ const modules=[
 <header class="ac-cover">
  <div class="ac-index">Orange Cloud　 /　 Partner Academy　 /　 English edition</div>
  <h1 lang="en">Cloudflare NextGen<br/>Bootcamp</h1>
- <p lang="en">A browser trusts your site, but customers see error 526. Which certificate would you inspect first? Learn to trace a request, test the diagnosis and leave the service safe for the next shift.</p>
- <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="#exam">Thi thử</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
+ <p lang="en">Learn how traffic reaches a service. Configure each product in a training account, verify its effect and apply what you learned to an enterprise request.</p>
+ <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="#labs">Danh sách lab</a><a href="#exam">Thi thử</a><a href="#incident">Thi xử lý sự cố</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
 </header>
 <div class="ac-tracks">
  {['Essentials','Advanced'].map((t,i)=><div><span class="ac-index">{i?'20 buổi / 50 giờ':'15 buổi / 37,5 giờ'}</span><h2>{t}</h2><p lang="en">{i?'Complete the shared core, then investigate failures across applications, private networks and identity systems. Defend a regional pilot in the final two sessions.':'Start with DNS, HTTP and TCP/IP. Complete the shared core, then spend three sessions designing, deploying and handing over a protected store.'}</p><a href={i?'#bai-P13':'#bai-E13'}>Xem phần riêng →</a></div>)}
@@ -25,26 +27,51 @@ const modules=[
  <h3>Before you change a setting</h3>
  <p>Use a dedicated Enterprise lab with MFA, a recovery administrator and synthetic records. Replace Z with your assigned lab zone. Names ending in .example and all case data are illustrative. Never publish a private hostname before protecting it.</p>
  <p>Ask the facilitator for the English Lab Kit and the assigned identity and device fixtures. Verify your role, product entitlements, cost limits and restoration target. A simulated test is useful for diagnosis but cannot prove a live deployment.</p>
- <p>Use the worked case for practice. Explain your prediction before opening the reasoning. For each change record UTC time, scope, a positive and a negative control, and how you restored the service. Remove secrets and customer identifiers.</p>
+ <p>Begin with the principle and product controls. Use the matching lab site to rehearse. Run the six steps in your separate Enterprise sandbox before opening the business case. Each hosted exercise has a reset button and a local evidence export. HTTP transport details are live. Customer transactions and policy outcomes are simulated. For each change record UTC time, scope, a positive and a negative control, and how you restored the service. Remove secrets and customer identifiers.</p>
  </div></details>
+ <details id="labs">
+ <summary>Chọn nhanh website thực hành</summary>
+ <p>Mỗi bài có website riêng. Chọn tên bài để đọc lý thuyết hoặc mở lab khi đã sẵn sàng. Kết quả thực hành chỉ lưu trong thẻ trình duyệt hiện tại.</p>
+ {modules.map(([,name,start,end])=><section class="oc-directory">
+ <h4 lang="en">{name}</h4>
+ {lessons.slice(start,end).map(l=><div><a href={'#bai-'+l.id} lang="en">{prep(l.id).name}</a><a href={prep(l.id).url} target="_blank" rel="noopener noreferrer">Lab {l.id} ↗</a></div>)}
+ </section>)}
+ <p><a href="#incident">Hai phòng thi thực hành xử lý sự cố →</a></p>
+ </details>
  <div class="oc-tabs" role="group" aria-label="Lọc lộ trình">{['Tất cả','Essentials','Advanced','Chuyên đề tự chọn'].map((name,i)=><button type="button" data-path={['all','E','P','role'][i]} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
  <p id="oc-progress" aria-live="polite"></p>
  {modules.map(([id,title,start,end])=><section class="ac-module" data-group={start<12?'core':start===12?'E':start>=23?'role':'P'}>
  <div class="ac-index">{id==='+'?'Chuyên đề tự chọn':'Module '+id}</div><h3 lang="en">{title}</h3>
  {lessons.slice(start,end).map(l=><details id={'bai-'+l.id}>
- <summary lang="en"><span class="ac-index">{l.id}</span><span><small class="oc-topic">{l.topic}</small>{l.title}</span></summary>
+ <summary lang="en"><span class="ac-index">{l.id}</span><span><small class="oc-topic">{l.topic}</small>{prep(l.id).name}</span></summary>
  <div class="ac-read" lang="en">
- <p><strong>{l.case}</strong></p><p>{l.goal}</p>
- {l.model.map(([title,lead,detail])=><Fragment><h4>{title}</h4><p><b>{lead}</b> {detail}</p></Fragment>)}
- <h4>{l.prompt}</h4><dl class="oc-trace">{l.signals.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
- <details><summary lang="vi">Xem phân tích tình huống</summary><p>{l.analysis}</p></details>
- <h4>Lab preparation</h4><p>{l.setup}</p>
+ <h4>1. Principle</h4><p>{prep(l.id).theory}</p><p><b>Your objective.</b> {l.goal}</p>
+ <h4>2. Product walkthrough</h4>
+ {prep(l.id).products.map(([name,definition,action])=><div class="oc-product"><strong>{name}</strong><p>{definition}</p><p><b>Try it.</b> {action}</p></div>)}
+ <h4>3. Guided practice</h4>
+ <p>{prep(l.id).exercise[0]}</p><p>{prep(l.id).exercise[1]}</p>
+ <a class="ac-go" data-lab={l.id} lang="vi" href={prep(l.id).url} target="_blank" rel="noopener noreferrer">Mở website lab {l.id} ↗</a>
+ <p class="oc-notice" lang="vi">Thông tin kết nối đến Worker là thật. Dữ liệu nghiệp vụ và kết quả chính sách là mô phỏng. Chọn Đặt lại để bắt đầu lại. Bài trên website không thay thế phần cấu hình tài khoản riêng.</p>
+ <h4>4. Enterprise configuration</h4><p>{l.setup}</p>
  <ol>{l.steps.map(([h,s])=><li><strong>{h}.</strong> {s}</li>)}</ol>
- <h4>Evidence to submit</h4><p>{l.evidence}</p><h4>Restore the environment</h4><p>{l.restore}</p>
+ <p><b>Evidence to submit.</b> {l.evidence}</p><p><b>Restore and verify.</b> {l.restore}</p>
+ <details class="oc-application"><summary lang="vi">5. Phân tích tình huống sau khi thực hành</summary>
+ <h4>{l.title}</h4><p>{l.case}</p>
+ <h4>{l.prompt}</h4><dl class="oc-trace">{l.signals.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+ <details><summary lang="vi">Xem phân tích tình huống</summary>
+ {l.model.map(([title,lead,detail])=><Fragment><h4>{title}</h4><p><b>{lead}</b> {detail}</p></Fragment>)}
+ <p>{l.analysis}</p></details>
  <h4>Try another case</h4><p>{l.transfer}</p><details><summary lang="vi">Kiểm tra lập luận</summary><p>{l.check}</p></details>
+ </details>
  <nav aria-label="Technical references">{l.refs.map(([name,url])=><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</nav>
  <label lang="vi"><input type="checkbox" data-check={l.id}/> Đánh dấu đã ôn trên máy này</label>
  </div></details>)}</section>)}
+</section>
+<section id="incident">
+ <h2>Thi thực hành xử lý sự cố</h2>
+ <div lang="en"><h3>Take the operator role</h3><p>The instructor acts as Incident Commander during each 180-minute practical. Start with your individual Enterprise deployment. At minute 70 the instructor assigns a simulated interruption. Select your assigned revision and collect the first records before proposing any change.</p>
+ <p>Report scope, evidence and the next reversible action. Obtain clearance from the Incident Commander, verify recovery and repeat the denial test with a second operator. Export the record for the assessor. Passing requires 80/100 on each practical and verified safety controls. A browser rehearsal alone cannot earn a pass.</p></div>
+ <nav><a class="ac-go" href="https://lab-exam-a.orangecloud.vn/" target="_blank" rel="noopener noreferrer">Thi Application Services ↗</a><a class="ac-go" href="https://lab-exam-z.orangecloud.vn/" target="_blank" rel="noopener noreferrer">Thi Zero Trust ↗</a></nav>
 </section>
 <section id="exam"><h2>Thi thử chứng chỉ</h2>
  <p lang="en">Practice with 500 questions in each subject. Each full paper draws a fresh mix by domain. A matching item earns one point only when every pair is correct. Check the reasoning after you submit.</p>
@@ -63,12 +90,31 @@ const modules=[
  controls.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.path||'all')));
  nodes.forEach(n=>{const key='oc-2027-'+n.dataset.check;try{n.checked=localStorage.getItem(key)==='1'}catch{}
  n.addEventListener('change',()=>{try{localStorage.setItem(key,n.checked?'1':'0')}catch{}count()})});count();
- function jump(){const m=location.hash.match(/^#(?:buoi-(\d+)|bai-([A-Z0-9]+))$/);if(!m)return;
+ function jump(){
+ if(location.hash==='#labs'){const dir=document.getElementById('labs');if(dir instanceof HTMLDetailsElement){dir.open=true;dir.scrollIntoView()}return}
+ const m=location.hash.match(/^#(?:buoi-(\d+)|bai-([A-Z0-9]+))$/);if(!m)return;
  const id=m[2]||['11','02','03','03','03','P13','11','12','07','08','07','P14','08','09','P14','P18'][+m[1]-1];
  const e=document.getElementById('bai-'+id);if(e instanceof HTMLDetailsElement){if(e.closest('[hidden]'))choose('all');e.open=true;e.scrollIntoView()}}
  window.addEventListener('hashchange',jump);jump();
 </script>
 <style>
+#oc-course .ac-module>details>summary>.ac-index{white-space:nowrap;flex:0 0 3.2ch}
+#oc-course .oc-directory>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:11px 0;border-bottom:1px solid var(--edge)}
+#oc-course .oc-directory>div>a:first-child{color:var(--type)}
+#oc-course .oc-directory>div>a:last-child{white-space:nowrap;text-decoration:underline}
+#oc-course .ac-read .oc-application>summary::after{display:none}
+#oc-course .ac-read .oc-application[open]>summary::before{content:'− '}
+#oc-course .ac-read a.ac-go{display:inline-block}
+
+.oc-product{border-left:2px solid var(--fg-orange);padding:2px 0 2px 18px;margin:20px 0}
+.oc-product p{margin:.45em 0}.oc-notice{font-size:.9rem;color:var(--muted)}
+#incident{scroll-margin-top:100px;border-block:1px solid var(--edge);padding:24px 0}
+#incident nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+#oc-course .ac-read .oc-application{margin:20px 0;padding:0 6px}
+#oc-course .ac-read .oc-application>summary{display:block;cursor:pointer}
+#oc-course .ac-read .oc-application>summary::before{content:'+ ';color:var(--fg-orange)}
+#oc-course .ac-read .oc-application[open]>summary::before{content:'− '}
+
 .oc-tabs{display:flex;flex-wrap:wrap;margin:20px 0 6px}
 #oc-course .oc-tabs button[aria-pressed=true]{background:var(--type);color:var(--paper)}
 #oc-course [hidden]{display:none}

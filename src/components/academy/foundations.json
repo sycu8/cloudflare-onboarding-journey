@@ -1,0 +1,678 @@
+{
+ "01": {
+  "name": "How a browser reaches Cloudflare",
+  "theory": "A hostname gives a service a stable name. Resolution, connection setup and HTTP are separate steps. A warm browser can skip some of them. Start with a single resource and account for the time spent at each step.",
+  "products": [
+   [
+    "Cloudflare DNS",
+    "The authoritative server publishes the zone’s records. A recursive resolver can answer from its own cache.",
+    "Open DNS > Records. Read the name, type and target. Ask the authoritative server for that name, then compare the answer from a recursive resolver."
+   ],
+   [
+    "Proxy status",
+    "The proxy places Cloudflare on the web request path. A DNS-only answer sends the client toward the published target.",
+    "Compare the Proxied and DNS only records assigned to you. At a proxied name the public answer can differ from the destination in the dashboard."
+   ],
+   [
+    "CDN",
+    "A local cache can serve an eligible object during its freshness period and avoid a trip to the origin.",
+    "In Network select the stylesheet, read its Timing tab and repeat the same URL. A cache hit can avoid the origin fetch even when the DNS answer is unchanged."
+   ]
+  ],
+  "exercise": [
+   "Run the default page request. Switch to DNS only. Compare the public answer and name the component that no longer handles HTTP.",
+   "Observe a real request in the live panel. Compare the serving location with a partner’s. Can the same address lead to two sites?"
+  ],
+  "url": "https://lab-01.orangecloud.vn/"
+ },
+ "02": {
+  "name": "How TLS authenticates a hostname",
+  "theory": "A certificate binds names to a public key. A verifier checks the requested identity, validity dates and a path to a trust anchor. Every new TLS connection has its own verifier. Map the two connections before inspecting a certificate.",
+  "products": [
+   [
+    "Edge Certificates",
+    "An edge certificate authenticates the requested public hostname to the browser.",
+    "In SSL/TLS > Edge Certificates, check coverage for the exact host. Compare the issuer and expiration with the leaf shown by the browser."
+   ],
+   [
+    "Full (strict)",
+    "Full (strict) also checks the certificate served on the connection from Cloudflare to an HTTPS origin.",
+    "In SSL/TLS > Overview, confirm the isolated zone validates the origin. Compare the active origin listener’s chain with its configured server name."
+   ],
+   [
+    "Origin CA",
+    "Origin CA issues certificates for origins behind Cloudflare. Public browsers do not normally trust this issuer.",
+    "Identify the issuer on the origin report. An Origin CA certificate can satisfy the Cloudflare connection while a direct browser connection reports an untrusted issuer."
+   ]
+  ],
+  "exercise": [
+   "Change the secondary certificate name. Keep the browser certificate valid. Identify the verifier that rejects the connection.",
+   "Restore the name, omit the intermediate and compare the result. Which extra observation distinguishes the two failures?"
+  ],
+  "url": "https://lab-02.orangecloud.vn/"
+ },
+ "03": {
+  "name": "How request rules and cache keys work",
+  "theory": "A rule tests a request and selects an action. A cache key groups requests that can use the same representation. Security and reuse answer different questions. Learn to describe the set of requests each configuration affects.",
+  "products": [
+   [
+    "WAF",
+    "A custom rule evaluates request fields. Its action determines whether processing continues or the request is terminated.",
+    "Open Security > Security rules. Match the exact test host, method and marker path. Observe a Log action in Security Events before considering Block."
+   ],
+   [
+    "Rate limiting rules",
+    "A rate limiting rule counts matching requests by selected characteristics during a period and mitigates excess activity.",
+    "Write down the counting characteristic and period before choosing a threshold. Two clients behind a shared address can contribute to the same counter."
+   ],
+   [
+    "Cache Rules",
+    "A cache rule controls eligibility or how long a response may be reused. Private data requires a separate policy.",
+    "Set the lab account path to Bypass cache. Request two private profiles in sequence, then repeat a public asset. Verify content as well as cache status."
+   ]
+  ],
+  "exercise": [
+   "Switch from a public asset to a private receipt. Repeat as a second buyer. Compare the response owner with the requesting buyer.",
+   "Try the marked form under Log and Block. Explain why the public stylesheet must continue to load."
+  ],
+  "url": "https://lab-03.orangecloud.vn/"
+ },
+ "04": {
+  "name": "How a Worker receives traffic",
+  "theory": "A request first matches a hostname and path. The selected service has a deployment that assigns traffic to a version. A successful build can coexist with an older live response because these decisions occur separately.",
+  "products": [
+   [
+    "Workers",
+    "A Worker runs application code on Cloudflare’s network. The handler chooses the response for an incoming request.",
+    "In Workers & Pages open the staging service. Inspect its entry point and return a build identifier on a dedicated health path."
+   ],
+   [
+    "Routes and domains",
+    "A route matches a URL pattern. A Custom Domain instead makes one Worker responsible for the whole hostname.",
+    "Compare the requested hostname and path with Settings > Domains & Routes. A Custom Domain makes the Worker the origin for its hostname."
+   ],
+   [
+    "Deployments",
+    "A version captures code and configuration. A deployment determines which versions receive traffic.",
+    "Open Deployments. Identify the version serving traffic and the last known good version. Verify a rollback with a fresh request and its build marker."
+   ]
+  ],
+  "exercise": [
+   "Save version 18, then compare preview and production. Send the reviewed release to production in the exercise.",
+   "Select the unrelated route and compare the build marker. Roll back and verify the same public path again."
+  ],
+  "url": "https://lab-04.orangecloud.vn/"
+ },
+ "05": {
+  "name": "Where application state belongs",
+  "theory": "A read can tolerate slightly old data when the object is a catalogue label. A reservation requires a single authoritative write with a unique identity. Choose the consistency requirement before choosing a storage product.",
+  "products": [
+   [
+    "D1",
+    "A relational database can enforce one row per business key with a unique constraint, even when a request is retried.",
+    "Open the bound database. Check the primary key on the reservation table. Submit the same identifier twice and confirm only one row exists."
+   ],
+   [
+    "Workers KV",
+    "KV distributes values to read locations. Updates can take time to become visible elsewhere.",
+    "Read a noncritical label through the CATALOG binding. Treat distributed reads as potentially stale. Do not use this label to decide whether a seat is free."
+   ],
+   [
+    "R2",
+    "An object store addresses complete objects by key. A stored file and a row describing who owns it are separate resources.",
+    "Look up the object through the FILES binding. Compare its key and size with the expected asset. Keep uploaded objects separate from transaction ownership."
+   ]
+  ],
+  "exercise": [
+   "Create a reservation, retry the same identifier and inspect the row count. Now change the identifier.",
+   "Remove the database binding in the exercise. Which of the other two reads should still succeed?"
+  ],
+  "url": "https://lab-05.orangecloud.vn/"
+ },
+ "06": {
+  "name": "How a frontend calls a model",
+  "theory": "A public page is delivered to a browser that can inspect every bundled value. A server-side handler decides whether to call a model. Separate public content, approved context and the budget for each invocation.",
+  "products": [
+   [
+    "Pages",
+    "Pages turns build output into a deployed site. Preview and production can serve different revisions.",
+    "Review the preview build and its public assets. Confirm that only the approved demonstration dataset and client configuration are visible."
+   ],
+   [
+    "Workers AI",
+    "A model binding lets a server-side handler request inference. Each call consumes resources, even if the user leaves.",
+    "Inspect the AI binding on the assigned Worker. Send one supported question only after confirming model access and the approved usage ceiling."
+   ],
+   [
+    "Worker secrets",
+    "Secrets provide values to the running Worker. A browser must never receive them in a bundle or diagnostic response.",
+    "Open Settings > Variables and Secrets. Check a secret by its presence and a bounded service result. Keep its value out of response bodies and logs."
+   ]
+  ],
+  "exercise": [
+   "Select a supported office and compare the result with an unlisted branch. Read the source and the simulated inference count.",
+   "Set the budget to zero and retry the supported question. Identify which component should stop the request."
+  ],
+  "url": "https://lab-06.orangecloud.vn/"
+ },
+ "07": {
+  "name": "How identity and device evidence combine",
+  "theory": "Authentication establishes who signed in. An application policy still needs a matching identity assertion and any required device evidence. A group name displayed in a directory may differ from the identifier received by a policy.",
+  "products": [
+   [
+    "Access identity providers",
+    "An identity provider authenticates a user. Access receives claims such as email or group membership and evaluates them for an application.",
+    "In Integrations > Identity providers, run Test for Entra ID and Google Workspace separately. Record the returned group identifier and provider for each user."
+   ],
+   [
+    "Cloudflare One Client",
+    "Enrollment associates an endpoint with the organization. A device profile governs how that client handles traffic.",
+    "Enroll the Windows and macOS pilots with the team name. Compare the device inventory entry with the client profile and last connection time."
+   ],
+   [
+    "Device posture",
+    "A posture check reports a device condition. Its freshness and the enforcing policy determine whether the evidence is usable.",
+    "Open the required posture check and note its last result and expiry. Retest a fresh and a stale result while keeping group membership fixed."
+   ]
+  ],
+  "exercise": [
+   "Keep the employee identity and change the device result. Next, restore device health and change the group.",
+   "Compare an eligible Google user with an eligible Entra user. What must the application policy recognize for each directory?"
+  ],
+  "url": "https://lab-07.orangecloud.vn/"
+ },
+ "08": {
+  "name": "How Access and Tunnel divide a request",
+  "theory": "An application request must pass an identity decision and reach its destination. A connector maintains outbound connections to Cloudflare, then opens a separate local connection to the configured service. Inspect the two results independently.",
+  "products": [
+   [
+    "Access",
+    "An Access application defines the protected resource. Policies decide which identities and conditions may reach it.",
+    "Create the self-hosted test application before publishing the route. Include only the assigned staff group. Check an employee and a guest in fresh sessions."
+   ],
+   [
+    "Cloudflare Tunnel",
+    "A connector opens outbound connections to Cloudflare and forwards eligible traffic to a local service.",
+    "In Networks > Connectors, verify the connector and the published route. Check the scheme and port from the connector machine itself."
+   ],
+   [
+    "Gateway",
+    "Gateway applies policy to traffic routed through it. The visible request fields depend on the traffic layer and inspection mode.",
+    "Compare a DNS policy with an HTTP policy for the same host. A path-specific decision on HTTPS requires approved inspection and client trust."
+   ]
+  ],
+  "exercise": [
+   "Request the maintenance page as staff, then as a contractor. Return to staff and change only the service port.",
+   "Compare the denial with the failed local connection. Which attempt generates an origin request?"
+  ],
+  "url": "https://lab-08.orangecloud.vn/"
+ },
+ "09": {
+  "name": "What an inspection policy can see",
+  "theory": "A DNS query carries a name. A network session carries addresses and ports. An HTTP request carries a path and a body, which are encrypted on HTTPS until an authorized inspection point can read them.",
+  "products": [
+   [
+    "Gateway HTTP",
+    "An HTTP policy can match a path or request method when the gateway can read the HTTP message.",
+    "In Traffic policies, limit the rule to the training device and destination. Check which earlier rules could exclude this traffic from inspection."
+   ],
+   [
+    "Data Loss Prevention",
+    "A profile identifies patterns in inspected content. A policy specifies what happens when a profile matches.",
+    "Use a custom profile with the supplied synthetic marker. Compare a clean body and a marked body of similar size. Never submit customer records."
+   ],
+   [
+    "Gateway logs",
+    "A traffic record describes the policy decision and matching context. A missing match needs an inspection check.",
+    "Match the observed device, destination and effective policy to the request time. Distinguish an inspection exclusion from a completed scan with no match."
+   ]
+  ],
+  "exercise": [
+   "Submit a clean upload and a marked upload. Keep the marker and change the path to Help.",
+   "Repeat with inspection excluded. Which claim about the body can the gateway still support?"
+  ],
+  "url": "https://lab-09.orangecloud.vn/"
+ },
+ "10": {
+  "name": "How to compare operational measurements",
+  "theory": "A count describes a population over a period. A rate divides a selected count by a compatible denominator. Align the time zone, filters, sampling assumptions and event unit before interpreting a change.",
+  "products": [
+   [
+    "HTTP Traffic",
+    "A request count needs a time range, hostname and filter. A percentage needs an explicit denominator.",
+    "Set one zone and UTC interval in Analytics & Logs. Record requests for the selected hostname, including the treatment of cached responses."
+   ],
+   [
+    "Security Events",
+    "One transaction may be associated with multiple security events. Decide which event represents your measurement.",
+    "Locate one blocked action. Identify the source and request. An event count and a unique-request count can differ when several events relate to a request."
+   ],
+   [
+    "Notifications",
+    "A notification joins a supported trigger with a recipient. A useful alert names an owner and an immediate check.",
+    "Choose an available alert type and assign a test destination. Confirm delivery with the receiver and specify what the on-call operator should do next."
+   ]
+  ],
+  "exercise": [
+   "Compare two windows. Compute the block rate manually before changing the traffic volume.",
+   "Switch the reporting offset. Identify which two periods can legitimately be compared."
+  ],
+  "url": "https://lab-10.orangecloud.vn/"
+ },
+ "11": {
+  "name": "How API changes and Terraform share ownership",
+  "theory": "An API operation changes one remote object. Terraform compares declared configuration, state and the remote object to propose a reconciliation. Assign a single owner for each managed resource before writing to it.",
+  "products": [
+   [
+    "API tokens",
+    "A token grants specific permissions over selected resources. Its holder should have only the access the task needs.",
+    "Create a short-lived token scoped to the lab zone and the required action. Read the record inventory first and confirm the target identifier."
+   ],
+   [
+    "Terraform provider",
+    "A provider maps configuration to remote resources. Terraform state tracks the objects the configuration manages.",
+    "Use the isolated tf-lab directory. Confirm the locked provider and check the proposed name, type and resource count in a saved plan."
+   ],
+   [
+    "Audit Logs",
+    "An audit event records a control-plane operation. A successful edit and the behavior seen by a user are separate facts.",
+    "After an approved change, locate the actor, action and resource in the audit history. Check the public result separately and account for resolver caching."
+   ]
+  ],
+  "exercise": [
+   "Review a create-only plan, then introduce a second owner. Identify the first proposed action outside the ticket.",
+   "Change the target zone. State why even a single addition can exceed the approval."
+  ],
+  "url": "https://lab-11.orangecloud.vn/"
+ },
+ "12": {
+  "name": "How to trace a request across services",
+  "theory": "A client-visible status is the final result of several decisions. Work backwards from a single transaction. A matching time is a search aid. A request identifier, action and origin record provide stronger evidence.",
+  "products": [
+   [
+    "Security Events",
+    "An edge action can stop a request before the application sees it. Correlate a decision with the exact request.",
+    "Filter by the recorded time, hostname and request identifier. Read the action and product that handled this request before proposing a rule change."
+   ],
+   [
+    "Access logs",
+    "The application authorization decision occurs before a protected backend transaction. These steps can fail independently.",
+    "Match the application and subject to the sign-in event. An Allow event records the access decision. The backend can still reject the operation."
+   ],
+   [
+    "Tunnel diagnostics",
+    "A reachable connector and a reachable application are different tests. The route tells the connector where to dial.",
+    "Compare the published service target with a local read on the connector host. Use a separate timeline for the private portal."
+   ]
+  ],
+  "exercise": [
+   "Submit the two transactions. Remove the checkout fault while leaving the portal target unchanged.",
+   "Change checkout from an edge denial to an application denial. Find the observation that moves responsibility to the application team."
+  ],
+  "url": "https://lab-12.orangecloud.vn/"
+ },
+ "E13": {
+  "name": "Design a store with separate privileges",
+  "theory": "A role is a set of permitted operations on specific resources. Separate public reading, controlled publication and changes to private records. Write both an allowed operation and a forbidden one for each actor.",
+  "products": [
+   [
+    "Account roles",
+    "An account permission governs who can change a resource. It is distinct from a shopper’s right to view an order.",
+    "Review Members and scope the release operator to the approved resources. Verify that the role cannot administer account membership."
+   ],
+   [
+    "Access",
+    "An application policy controls entry to the staff tool. It does not assign branch-level rights inside that tool.",
+    "Map the inventory application to staff. Test the contractor separately from the person who publishes approved media."
+   ],
+   [
+    "Workers",
+    "The handler must check the authenticated operator against the resource on every update, including updates submitted outside the browser.",
+    "Use the authenticated subject to authorize a branch operation in the backend. Validate ownership again when changing stock."
+   ]
+  ],
+  "exercise": [
+   "Switch the selected store role and test each action. Record a matrix of who can read, publish or write.",
+   "Compare a contractor’s approved publication with an inventory update. Which system should reject each unauthorized operation?"
+  ],
+  "url": "https://lab-e13.orangecloud.vn/"
+ },
+ "E14": {
+  "name": "Prove that two stores stay separate",
+  "theory": "An authorized write must change the expected record and preserve the neighboring record. Prove the rule with two independent identities. A successful response alone cannot show which row the application updated.",
+  "products": [
+   [
+    "Cache Rules",
+    "A shared cache is appropriate for identical public representations. A receipt must stay private across visits and users.",
+    "Verify private order paths bypass shared caching. Compare both the displayed subject and the assigned order identifier for two shoppers."
+   ],
+   [
+    "Workers",
+    "A request handler must validate who owns a record before returning it or changing it.",
+    "Apply the branch permission check before a read or a write. Log the operation and the result with synthetic subject codes."
+   ],
+   [
+    "D1",
+    "An independent read establishes what actually changed. A response message alone cannot prove that a neighboring row stayed intact.",
+    "Read inventory independently as each branch owner. Compare both starting quantities after a cross-branch write is refused."
+   ]
+  ],
+  "exercise": [
+   "Update A as operator A. Switch the target to B while retaining operator A. Compare both stock values.",
+   "Repeat in the opposite direction and reset. What evidence proves that the rejected operation left data unchanged?"
+  ],
+  "url": "https://lab-e14.orangecloud.vn/"
+ },
+ "E15": {
+  "name": "Hand a release to a second operator",
+  "theory": "Operational acceptance requires another person to repeat the critical tests using the delivered instructions. Decide which failures invalidate the handover before the demonstration starts.",
+  "products": [
+   [
+    "Worker deployments",
+    "A release is reproducible when another operator can identify the serving version and the approved recovery target.",
+    "Record the served build and the exact previous version. Have the receiver identify the rollback target without help."
+   ],
+   [
+    "Access",
+    "The negative control is a request that must fail. Restoring employee access is only half of a successful recovery.",
+    "Give the receiver a staff test identity and a separate guest. Require observed denial after the service has been restored."
+   ],
+   [
+    "Audit Logs",
+    "An audit trail lets a receiving operator connect a deployment with its actor, target and time.",
+    "Have the receiver find the latest approved deployment independently. Match the operation to the change owner and release time."
+   ]
+  ],
+  "exercise": [
+   "Compare a complete release with one missing its guest check. Then mark the rollback as unverified.",
+   "Ask a peer to repeat the transaction from the record. Which evidence remains mandatory before transfer?"
+  ],
+  "url": "https://lab-e15.orangecloud.vn/"
+ },
+ "P13": {
+  "name": "How an API survives origin failover",
+  "theory": "An API can satisfy its schema and still reject an unauthorized caller. A healthy monitor can test a different path from the business request. Validate input, identity and backend readiness as separate requirements.",
+  "products": [
+   [
+    "API Shield",
+    "A schema defines the shape of an operation. A valid order can still belong to a different customer.",
+    "Associate the lab OpenAPI operation with the intended path and method. Compare valid, malformed and unauthorized requests using the supplied fixtures."
+   ],
+   [
+    "Authenticated Origin Pulls",
+    "The origin checks a client certificate from Cloudflare. This is the reverse direction of the server check made in strict mode.",
+    "Confirm that each origin trusts the correct Cloudflare client certificate chain. Verify server certificate validation separately under Full (strict)."
+   ],
+   [
+    "Load Balancing",
+    "Monitors test selected conditions. Pool health can be green when a request with different host or authentication requirements fails.",
+    "Inspect pool membership and monitor configuration. Test the secondary with the business hostname and operation before relying on its health summary."
+   ]
+  ],
+  "exercise": [
+   "Submit a valid order, then a malformed one. Restore the payload and change only the secondary listener’s trust.",
+   "Check the monitor beside the transaction. Which check stays green while the order fails?"
+  ],
+  "url": "https://lab-p13.orangecloud.vn/"
+ },
+ "P14": {
+  "name": "How a managed device reaches a destination",
+  "theory": "An endpoint chooses which traffic enters the client tunnel. Private routing then selects the connector. For public SaaS traffic an egress policy can select a source address that a vendor must accept. Test each decision separately.",
+  "products": [
+   [
+    "Split Tunnels",
+    "Split Tunnel settings decide which IP traffic enters the client tunnel. A connector advertisement alone cannot make that decision.",
+    "Read the effective client profile and its Include or Exclude mode. Determine whether the reporting address enters the client tunnel."
+   ],
+   [
+    "Gateway network policies",
+    "Network policies evaluate eligible traffic at the connection layer, including destination address and port.",
+    "Test a permitted destination and port, then a forbidden port. Compare the network event with a separate private DNS lookup."
+   ],
+   [
+    "Dedicated egress",
+    "An egress policy can select a dedicated public source IP. A vendor enforcing a list must recognize each approved exit.",
+    "Inspect the policy and the approved primary and fallback addresses. Compare the vendor’s observed source on both paths with its allowlist."
+   ]
+  ],
+  "exercise": [
+   "Change the route between the private service and the vendor. Fail over to the alternate exit while preserving the employee identity.",
+   "Change the vendor approval list. Explain why changing the private connector cannot correct that vendor decision."
+  ],
+  "url": "https://lab-p14.orangecloud.vn/"
+ },
+ "P15": {
+  "name": "How retrieval respects tenant boundaries",
+  "theory": "A relevant document may belong to a different customer. Derive the permitted tenant from a trusted session, constrain retrieval, validate returned records and repeat the authorization check before reusing a saved answer.",
+  "products": [
+   [
+    "Vectorize",
+    "A vector index retrieves similar entries. Restrict the candidate set to documents the requester is entitled to see.",
+    "Check the metadata index and tenant filter against the two synthetic corpora. Review document ownership before adding text to model context."
+   ],
+   [
+    "Workers AI",
+    "A model can paraphrase any context it receives. Keep documents outside the entitlement boundary out of its input.",
+    "Pass only approved excerpts. For an empty authorized result, return an explicit no-answer outcome before invocation. Count model calls."
+   ],
+   [
+    "Queues",
+    "A delivered message can be retried. Make the durable business effect safe to repeat under the same operation identifier.",
+    "Deliver the same job identifier twice. Use a durable uniqueness check for the business effect and acknowledge only after the effect is recorded."
+   ]
+  ],
+  "exercise": [
+   "Select tenant B while requesting an A document. Retry an allowed B job with the same identifier.",
+   "Change the source revision. Identify why the result must be fresh even when the wording of the question is unchanged."
+  ],
+  "url": "https://lab-p15.orangecloud.vn/"
+ },
+ "P16": {
+  "name": "How log delivery differs from event time",
+  "theory": "One request can produce multiple events. A transport retry can deliver the same event twice. Define an event identity from the fields available in the chosen dataset before grouping observations or notifying responders.",
+  "products": [
+   [
+    "Logpush",
+    "A delivery is a batch of records. Delivery time and original event time describe two different stages.",
+    "Inspect the selected dataset, fields, timestamps and destination. Preserve the original delivery batch before creating a normalized view."
+   ],
+   [
+    "Security Events",
+    "A single request can produce separate rule actions. Keep their identifiers when counting distinct decisions.",
+    "Correlate a selected action with its request identifier, rule and timestamp. Different actions on one request can both be significant."
+   ],
+   [
+    "SIEM intake",
+    "A normalized event view supports alerting. Keeping the original records lets responders distinguish duplicates from new actions.",
+    "Group the classroom records by the supplied event identity and compare arrival time with event time. Keep duplicate evidence available for pipeline review."
+   ]
+  ],
+  "exercise": [
+   "Replay one event and compare received rows, distinct events and alert count. Add a different rule action on the same request.",
+   "Delay the new delivery. Which count should change on an event-time chart?"
+  ],
+  "url": "https://lab-p16.orangecloud.vn/"
+ },
+ "P17": {
+  "name": "How to test a redundant design",
+  "theory": "Two links may share power, routing, identity or a destination. Availability depends on the entire path required for a new transaction. List the shared dependencies before assigning an availability target.",
+  "products": [
+   [
+    "Cloudflare Tunnel",
+    "Additional connector replicas can keep a route available when one process fails. They can still share an upstream dependency.",
+    "Identify where each connector replica runs and what it can reach. Replicas that use one failing upstream dependency share that risk."
+   ],
+   [
+    "Cloudflare WAN",
+    "A branch can have multiple paths into a wide area network. Their value depends on which failures they can survive independently.",
+    "Map each approved branch connection, route preference and destination to a physical failure domain. Verify the alternate path with the owner."
+   ],
+   [
+    "Access",
+    "An existing session may remain usable while a fresh authentication fails. Test both when validating recovery.",
+    "Keep a current session and attempt a fresh login during the test. Compare the two experiences when the directory is unreachable."
+   ]
+  ],
+  "exercise": [
+   "Withdraw the primary link. Keep the alternate online and then remove its directory dependency in the exercise.",
+   "Compare a returning operator with a fresh login. Which availability statement can the service owner defend?"
+  ],
+  "url": "https://lab-p17.orangecloud.vn/"
+ },
+ "P18": {
+  "name": "How to prove recovery after rollback",
+  "theory": "A release changes executable code, routes and sometimes state. A rollback can reverse one of these changes while leaving another in place. Measure recovery at the point where a user can complete the original transaction.",
+  "products": [
+   [
+    "Worker versions",
+    "Rolling back code can restore a handler without reverting a database, service route or previously cached response.",
+    "Compare the active version with the previous deployment. Identify which external resources and data changes remain outside that deployment."
+   ],
+   [
+    "Tunnel route",
+    "A published service points to an address reachable from the connector. A healthy tunnel can point at the wrong application.",
+    "Compare the published service with the listener that accepts a new booking. Check the connector’s view independently of the public health page."
+   ],
+   [
+    "D1",
+    "A committed booking must be visible through the intended read path. A health endpoint cannot substitute for that check.",
+    "Create a uniquely tagged synthetic appointment. Read it back through an independent session and verify its owner before ending the incident."
+   ]
+  ],
+  "exercise": [
+   "Restore the deployment while the route still points at the retired listener. Compare health status with the write result.",
+   "Restore the route and repeat the read-back. Which timestamp belongs in the incident report?"
+  ],
+  "url": "https://lab-p18.orangecloud.vn/"
+ },
+ "P19": {
+  "name": "How to decide whether a pilot may launch",
+  "theory": "An acceptance test applies to a defined release, configuration and user population. A change after sign-off invalidates the evidence that depends on it. Preserve unaffected evidence and repeat the dependent checks.",
+  "products": [
+   [
+    "Deployments",
+    "Deployment evidence belongs to a specific release. Changes to a dependency may invalidate only part of the evidence.",
+    "Record versions, pool membership and the change freeze time. Identify any new artifact or rule since the tested candidate."
+   ],
+   [
+    "Access",
+    "A change in directory mapping can alter the identity set a policy admits even if the application code is unchanged.",
+    "Record the exact group mapping, device condition and alternate provider. Pair each required result with the configuration revision tested."
+   ],
+   [
+    "Logpush",
+    "Operational readiness requires current evidence at the receiving system. Delivery lag should be measured from the event time.",
+    "Trace a fresh pilot transaction to the receiver. Measure delivery lag against the pilot’s agreed five-minute target."
+   ]
+  ],
+  "exercise": [
+   "Review the frozen candidate. Change the group revision and observe which approval becomes stale.",
+   "Repeat the identity checks, then delay the log receipt. Separate a release defect from an unmet monitoring requirement."
+  ],
+  "url": "https://lab-p19.orangecloud.vn/"
+ },
+ "P20": {
+  "name": "How to authorize operational handover",
+  "theory": "A standby path must honor the same business permissions as the primary. Validate service continuity and least privilege together. Provide the receiving operator with the conditions under which they must halt the rollout.",
+  "products": [
+   [
+    "Load Balancing",
+    "Traffic steering chooses where the request goes. Each destination must provide the same business guarantees.",
+    "Switch only the approved trial service. Confirm which pool answered the synthetic transaction and verify committed order data independently."
+   ],
+   [
+    "Access",
+    "Equivalent applications on separate paths can have different policy definitions. Compare outcomes for each actor.",
+    "Run the same staff and contractor checks against both application paths. Compare the effective policy and the backend decision."
+   ],
+   [
+    "Account audit",
+    "A recorded change identifies the operator who acted. The handover also names the next person accountable for recovery.",
+    "Identify the actor who changed the alternate path. Record an owner for any remaining exception and a time for independent retest."
+   ]
+  ],
+  "exercise": [
+   "Switch between primary and secondary service. Compare staff and contractor requests under the same release.",
+   "Correct only the alternate policy. Have a different operator prove both paths still serve the intended users."
+  ],
+  "url": "https://lab-p20.orangecloud.vn/"
+ },
+ "ADM": {
+  "name": "How to rotate an integration identity",
+  "theory": "An interactive user can own credentials that a scheduled task still uses. Separate the human account from its dependent jobs. Use a supervised overlap to prove continuity before retiring the old authority.",
+  "products": [
+   [
+    "Account members",
+    "Removing a member affects a person’s authority. A dependent process may also lose its ability to run.",
+    "Record the departing operator’s role and resource scope. Confirm a second administrator can recover the service."
+   ],
+   [
+    "Account API tokens",
+    "An account-owned token can separate a supported integration from an individual’s employment lifecycle.",
+    "Use a scoped service credential where supported. Test the required read and a forbidden operation without exposing the value."
+   ],
+   [
+    "Audit Logs",
+    "A scheduled execution has its own actor and time. Verify these values after removing the old credential.",
+    "Match the next unattended invocation with its intended actor. A successful interactive call alone does not complete a rotation."
+   ]
+  ],
+  "exercise": [
+   "Rotate the credential while leaving the scheduler on its old reference. Observe the next run.",
+   "Change the job reference and disable the old identity. Which actor should appear on the next unattended request?"
+  ],
+  "url": "https://lab-adm.orangecloud.vn/"
+ },
+ "ARC": {
+  "name": "How to design a measurable pilot",
+  "theory": "Percentiles describe a distribution of observations. If timeouts are excluded from latency, a faster percentile can hide lower completion. Define both thresholds and a consistent denominator before starting a trial.",
+  "products": [
+   [
+    "HTTP Traffic",
+    "An attempt count and a successful response count define completion. A latency percentile may cover a smaller population.",
+    "Select equal workloads and windows at both comparison points. Record the number of attempts and successful responses."
+   ],
+   [
+    "Web Analytics",
+    "Browser measurements represent participating visits. A synthetic acceptance test starts from its own defined population.",
+    "Describe the page population that contributes browser measurements. Reconcile it with synthetic attempts before comparing performance."
+   ],
+   [
+    "Load Balancing",
+    "A change in serving location or pool membership can alter timings. Preserve the routing conditions used in the comparison.",
+    "Keep destination and traffic policy stable during the measured comparison. Record every change in pool health or serving location."
+   ]
+  ],
+  "exercise": [
+   "Compare the latency and success thresholds. Introduce timeouts while keeping completed requests fast.",
+   "Find the largest number of failures that still satisfies the agreed completion target."
+  ],
+  "url": "https://lab-arc.orangecloud.vn/"
+ },
+ "TTT": {
+  "name": "How to assess an operator consistently",
+  "theory": "An assessment awards credit for observable performance. Planning a control, executing it and verifying the result provide different evidence. Agree on the minimum proof for each mark before seeing the candidate.",
+  "products": [
+   [
+    "Access",
+    "A testable policy objective includes an actor who must succeed and another who must be denied.",
+    "Use one positive staff check and one refused guest request to define a reproducible assessment task."
+   ],
+   [
+    "Security Events",
+    "An event can support a conclusion about a specific action. A product name or status code alone is insufficient.",
+    "Show a controlled event to the learner. Ask which product made the decision and which evidence would support an alternative explanation."
+   ],
+   [
+    "Audit Logs",
+    "An audit entry records execution of a change. A planned step in a runbook only describes intent.",
+    "Match the change to the operator and time. Record hinting separately from the result so another assessor can reproduce the mark."
+   ]
+  ],
+  "exercise": [
+   "Select a completed staff test and a documented guest procedure. Compare the result when a guest denial is observed.",
+   "Add a coaching hint and decide which outcome now needs independent demonstration."
+  ],
+  "url": "https://lab-ttt.orangecloud.vn/"
+ }
+}

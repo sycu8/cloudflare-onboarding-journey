@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {api} from './client';
 import {assess} from './paper';
+import foundation from './foundations.json';
 import lessons from './lessons.json';
 import Exam from './Exam.jsx';
 const tracks={E:'Essentials',P:'Advanced'};
@@ -56,7 +57,8 @@ export default function Academy({admin=false}){
  {!admin&&<div className="ac-row"><div><span className="ac-index">{d.me.org}</span><h2>{student?d.me.label+' / '+d.track.label:'Quản lý lớp học'}</h2></div><button onClick={()=>run({op:'logout'})}>Đăng xuất</button></div>}
  {student?<><h3>{tracks[d.track.track]} · {d.done.length}/{full(d.track.track)} buổi đã ôn</h3>
  {gradeCard(d.student)}<p>Điểm đề là kết quả cao nhất của từng bài luyện trong lớp. Giảng viên xác minh kỹ năng trước khi cấp quyền.</p>
- <details><summary>Tiến độ tự học</summary>{course(d.track.track).map((l,i)=><div className="ac-row" key={l.id}><a href={'/enterprise-training/#bai-'+l.id} target="_blank" rel="noopener">{l.id}　{l.title}</a><label><input type="checkbox" disabled={busy||!!d.track.closed} checked={d.done.includes(String(i+1))} onChange={e=>run({op:'progress',lesson:i+1,done:e.target.checked})}/> Đã ôn</label></div>)}</details>
+ <details><summary>Tiến độ tự học</summary>{course(d.track.track).map((l,i)=><div className="ac-row" key={l.id}><a href={'/enterprise-training/#bai-'+l.id} target="_blank" rel="noopener">{l.id}　{foundation[l.id].name}</a><a href={foundation[l.id].url} target="_blank" rel="noopener noreferrer">Lab {l.id} ↗</a><label><input type="checkbox" disabled={busy||!!d.track.closed} checked={d.done.includes(String(i+1))} onChange={e=>run({op:'progress',lesson:i+1,done:e.target.checked})}/> Đã ôn</label></div>)}</details>
+ <p><a href="/enterprise-training/#incident" target="_blank" rel="noopener">Bài thi thực hành cùng giảng viên ↗</a></p>
  <details><summary>Lịch sử 20 lượt gần nhất</summary>{d.history.length?d.history.map(x=><p key={x.started}>{new Date(x.started).toLocaleString('vi-VN')} · Đề {x.exam} · {x.score}/{x.exam==='A'?60:85}</p>):<p>Chưa nộp bài.</p>}</details>
  {d.track.closed?<p>Lớp đã khóa.</p>:<><h2>Thi thử có lưu điểm</h2><p>Làm bài trên cùng trình duyệt và giữ trang mở. Đồng hồ tính cả khi đóng trang. Quá hạn nộp, lượt thi nhận 0 điểm. Đáp án tự chọn chỉ lưu trên máy đến khi gửi bài hoặc đăng xuất.</p><Exam key={d.me.id} member={d.me.id} onFinish={refresh}/></>}
  </>:<>
