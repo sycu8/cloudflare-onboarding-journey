@@ -1,0 +1,579 @@
+{
+ "schedule": [
+  [
+   0,
+   15,
+   "Product and request path",
+   "Predict the decision. Identify the actor, the active setting and the first observable result.",
+   "brief"
+  ],
+  [
+   15,
+   35,
+   "Live configuration demo",
+   "Watch the instructor capture a baseline, change one setting and restore the instructor fixture. Predict the control result before it is shown.",
+   "demo"
+  ],
+  [
+   35,
+   75,
+   "Build",
+   "Use your own sandbox. Save the baseline, configure the assigned scope and read back the effective change.",
+   "lab"
+  ],
+  [
+   75,
+   85,
+   "Break",
+   "Keep the test state intact. Lock the training device.",
+   "break"
+  ],
+  [
+   85,
+   110,
+   "Verify",
+   "Run a positive test and a contrasting control. Correlate both with event or application evidence.",
+   "lab"
+  ],
+  [
+   110,
+   135,
+   "Troubleshoot and restore",
+   "Work the session case or the closing incident. Reproduce the failure, repair the smallest scope and repeat both tests. Restore the fixture.",
+   "lab"
+  ],
+  [
+   135,
+   150,
+   "Handover",
+   "Show the change record, two outcomes, recovery evidence and the next owner. Explain which alternative cause you ruled out.",
+   "review"
+  ]
+ ],
+ "sessions": {
+  "01": [
+   "Open DNS → Records for the test zone. Compare two instructor-owned web names and record their proxy states.",
+   "Set the demonstration name to Proxied. Query the assigned nameserver and load the same asset on each host. Compare the answers and the response headers.",
+   "Restore the original state. Give the learner a different name and ask which observation proves HTTP reached the edge."
+  ],
+  "02": [
+   "Show the edge certificate SANs and the test origin’s served certificate side by side. Identify which hostname each one must cover.",
+   "On the isolated pilot, select Full (strict) with a valid upstream chain. Request the health path and correlate it with the upstream log.",
+   "Return to the approved baseline. Have the learner identify which connection they would examine for a 526."
+  ],
+  "03": [
+   "Open Security → Security rules. Select an unused path and a second path that must stay available. Save the baseline response for each.",
+   "Create an exact host and path custom rule. Observe Log where available, then change only the demonstration rule to Block. Compare the two actions in Security Events.",
+   "Remove the temporary rule. Request both paths again and give the learner a different host and a receipt control."
+  ],
+  "04": [
+   "Open a staging Worker. Check the route, active version and a harmless release marker on its health endpoint.",
+   "Change the marker in a new version and deploy to the staging route. Read the new marker over the route and compare it with the version list.",
+   "Roll back the staging deployment. Have the class prove which version the next request reached."
+  ],
+  "05": [
+   "Open the sandbox Worker bindings. Point out the isolated D1 database, the asset bucket and the test namespace.",
+   "Bind the training database to the demonstration Worker. Use the parcel fixture to submit the same synthetic reservation twice and count the resulting rows.",
+   "Remove the demonstration data and restore the binding. Hand off a new reservation ID and an expected row count."
+  ],
+  "06": [
+   "Open the Pages training project. Confirm preview settings and the default behavior when no approved evidence is available.",
+   "Connect the training preview to its approved test binding. Ask one answerable question and one outside the supplied material. Show the source used by the first answer.",
+   "Return to the bounded default. Ask learners to repeat with a different question and respect the lab usage limit."
+  ],
+  "07": [
+   "Use a separate recovery administrator. Open Zero Trust → Integrations → Identity providers and run Test against a prepared pilot provider.",
+   "Match the returned group in a test Access policy. Compare a member and a nonmember in fresh browser sessions. Show the registered device and effective profile.",
+   "Restore the pilot assignment. Learners repeat with Entra ID and Google Workspace and compare Windows with macOS."
+  ],
+  "08": [
+   "Verify the private listener from the connector host and protect the assigned name with Access before publication.",
+   "Publish a test hostname through the prepared tunnel. Show an employee reaching the service and a contractor being denied. Correlate the Access event and backend request.",
+   "Withdraw the test route before removing pilot protection. Give the learner a separate name and two synthetic identities."
+  ],
+  "09": [
+   "Confirm the managed endpoint trusts the pilot inspection CA. Select an isolated receiver that discards request bodies.",
+   "Create a synthetic DLP marker and bind its profile to a scoped Gateway HTTP Block rule. Compare a clean upload, a marked upload and the separate help page.",
+   "Remove the rule before the profile. Verify clean access. Assign a different marker and retain only the event metadata."
+  ],
+  "10": [
+   "Select a fixed UTC window in Analytics. Read the host, request count and matched action aloud.",
+   "Create an isolated notification for the approved test destination. Compare its scope with the filtered population. Use a test notification where supported.",
+   "Remove the temporary notification. Ask learners to show which evidence proves delivery and which proves business impact."
+  ],
+  "11": [
+   "Read one disposable DNS record through the scoped API client. Compare its ID with the change ticket.",
+   "Review the Terraform fixture plan. Apply only the single approved creation in the test zone. Read it back and run a second plan.",
+   "Review and apply removal of that fixture alone. Hand off a separate copy of state and an unused name."
+  ],
+  "12": [
+   "Show one successful portal transaction and one independent public request. Assign a different correlation label to each.",
+   "On an instructor-only route, point the test service at the prepared alternate listener. Match the resulting response to its connector and compare the public control.",
+   "Restore the mapping. Ask learners to identify one observation for each path before receiving the next ticket."
+  ],
+  "E13": [
+   "Draw the customer and staff paths for a sample catalog. Select one disposable staff hostname and a recovery owner.",
+   "Create a narrowly scoped pilot application with staff-only access. Have one staff user and one guest try the same page.",
+   "Return the test application to its baseline. Ask learners to specify which settings and tests belong to each owner."
+  ],
+  "E14": [
+   "Record an anonymous product response and two synthetic customer receipt markers. Show the exact URL and account alias.",
+   "Set the training receipt path to bypass shared cache while leaving the public asset eligible. Read the receipt with both identities in both orders.",
+   "Restore the demonstration rule. Learners repeat with new aliases and document the body markers before release."
+  ],
+  "E15": [
+   "In an unrelated practice tenant, show a change register and select one reversible response-header rule.",
+   "Activate a harmless release label on a demonstration host. Ask a second operator to verify the label and read the matching audit event.",
+   "Remove the label and retest. Close the example before opening sealed candidate tasks. No coaching during the defense."
+  ],
+  "P13": [
+   "Open Traffic → Load Balancing. Identify the pilot monitor path, expected result, pool and approved secondary.",
+   "Connect a test pool to a read-only readiness check. Compare the generic response with a synthetic order on each backend during a supervised failover.",
+   "Restore steering and verify a new order. Learners receive a different API operation and a negative contract test."
+  ],
+  "P14": [
+   "Select a managed test device and the approved supplier receiver. Record the applied profile and observed public source.",
+   "Show the narrow egress policy with the assigned primary and fallback addresses. Open a new connection through each approved path and compare receiver logs.",
+   "Restore the pilot path. Learners must distinguish a supplier denial from an Access decision."
+  ],
+  "P15": [
+   "Show synthetic records for two tenants with similar titles. Identify the authenticated tenant before querying the index.",
+   "Enable the supplied tenant filter before retrieval. Compare the permitted candidates, generated answer and a no-evidence request.",
+   "Restore the fixture. Learners change the document owner and verify that unsupported content never reaches the model."
+  ],
+  "P16": [
+   "Select the sandbox Logpush job. Show the dataset, UTC time, fields and approved destination. Keep credentials masked.",
+   "In the exercise receiver, read a duplicate delivery with the same event identity. Apply the documented deduplication key to a working view only.",
+   "Clear the temporary view. Learners receive a second export and must preserve all original records."
+  ],
+  "P17": [
+   "Draw the two training branch paths. Identify the connector, uplink and the approved return route behind each.",
+   "Select the alternate test path in the branch fixture. Run a new request and compare forward and reverse delivery while the primary is unavailable.",
+   "Restore the primary and retest. Hand off a second prefix and a different recovery target."
+  ],
+  "P18": [
+   "Show the incident timeline and a working synthetic appointment. Identify the route owner and last working version.",
+   "Deploy a labelled staging revision on the instructor host. Revert it under a change ticket. Verify the appointment and the denied-user control.",
+   "Restore the original revision. Give learners a fresh incident and require a timed update without a diagnosis from the instructor."
+  ],
+  "P19": [
+   "Open the regional pilot register. Show the approved build, allowed test region and one health endpoint.",
+   "Activate the separate canary route for a synthetic region. Compare the public request, protected request and an excluded control with their audit records.",
+   "Retire the canary. Learners freeze their own release candidate and identify an explicit condition that stops the rollout."
+  ],
+  "P20": [
+   "Use a separate demonstration account. Show a temporary resolver policy for a test-only name and a second unaffected name.",
+   "Apply the narrow change, run two fresh lookups and identify the effective decision in Gateway. Hand the register to another operator.",
+   "Restore service and remove the exercise. Begin the individual defense on unrelated fixtures with no further guidance."
+  ],
+  "ADM": [
+   "Inventory a disposable operator and the training job that uses a dedicated service credential. Keep all values hidden.",
+   "Introduce a scoped replacement in the approved store. Prove one fresh job succeeds before revoking the disposable credential.",
+   "Confirm a new call with the retired identity is denied. Hand off the audit record and remove temporary grants."
+  ],
+  "ARC": [
+   "Agree on an error threshold and a latency target. Capture the current synthetic transaction and its population.",
+   "Enable one approved pilot route for a representative cohort. Compare completed transactions, errors and tail latency with the same cohort before the change.",
+   "Remove the pilot route. Learners define the smallest repeat test that could change the recommendation."
+  ],
+  "TTT": [
+   "Show a pilot origin with a valid chain and ask two assessors to record the same baseline without seeing one another’s marks.",
+   "Demonstrate a scoped Full (strict) configuration. Present the supplied example of a certificate-name mismatch and ask observers to score only visible evidence.",
+   "Restore the lab baseline. Hand the next demonstration to a learner and require two independently justified scores."
+  ]
+ },
+ "products": {
+  "A01": [
+   "Add an instructor-owned TXT marker on the staged zone. Query the assigned authority while the public delegation still points to the original provider.",
+   "Compare the two answers. Remove only the marker and leave the registrar unchanged during the demo."
+  ],
+  "A02": [
+   "Switch the demonstration web name from DNS only to Proxied. Keep its sibling unchanged and load the same file from each hostname.",
+   "Compare the DNS answers and edge headers. Restore the demo record before transferring control."
+  ],
+  "A03": [
+   "In a prepared disposable zone, open the DNSSEC settings and show the generated DS fields alongside the registrar’s published values.",
+   "Compare the digest and key tag. Use the supplied mismatched example for the failure case. Do not interrupt a trusted chain."
+  ],
+  "A04": [
+   "Open the active edge certificate and select a covered training hostname. Compare its SANs with a second name one level deeper.",
+   "Inspect the certificate actually served for the first name and identify the coverage gap for the other."
+  ],
+  "A05": [
+   "Select Full (strict) for a prepared demonstration scope and request the known-good endpoint. Compare the separate upstream certificate report.",
+   "Show why the visitor chain can pass while origin validation fails. Keep strict verification in place."
+  ],
+  "A06": [
+   "Apply the prepared client trust chain to a test listener. Enable the approved Authenticated Origin Pulls scope before requiring a trusted client.",
+   "Compare the authorized edge request with the provided unauthenticated control. Restore the listener and pilot settings in safe order."
+  ],
+  "A07": [
+   "Set a temporary redirect for /old and inspect Location. Replace the demo rule with a path rewrite to /order on the same test host.",
+   "Compare the browser request count and effective backend path. Remove the demo rewrite."
+  ],
+  "A08": [
+   "Match only a lab host and path. Select the prepared alternate DNS target and the required upstream Host value.",
+   "Compare the backend label and virtual host, then reverse the override and repeat the request."
+  ],
+  "A09": [
+   "Rewrite /legacy/order to /api/order. Set the pilot custom rule to Log, then change that rule alone to Block.",
+   "Compare action and effective path. Show the last observed phase and restore the action and rewrite."
+  ],
+  "A10": [
+   "Open the pilot HTTP DDoS configuration and draft a tightly scoped override without deploying it. Select a matching synthetic incident window.",
+   "Compare path volume with upstream latency. Discard the draft and use the supplied trace for mitigation evidence."
+  ],
+  "A11": [
+   "Match one POST path and the lab hostname. Run a harmless request with Log where available and then Block.",
+   "Show the matching rule ID and the unaffected sibling path. Delete only the test rule."
+  ],
+  "A12": [
+   "Find the pilot signature ID on a repeatable benign false positive. Draft an exception restricted to that ID and operation.",
+   "Check the exception order and confirm unrelated inspection remains active. Revert any pilot edit."
+  ],
+  "A13": [
+   "Configure a counter for the test quote operation. Compare the source-address grouping with a synthetic user timeline.",
+   "Replay two users behind one NAT in the worksheet. Do not generate traffic bursts. Discard the pilot rule."
+  ],
+  "A14": [
+   "Create a pilot logging expression using bot classification and a specific path. Compare an approved API client with a browser.",
+   "Show classification, verified status and business result together. Remove the observation rule."
+  ],
+  "A15": [
+   "Configure a test widget on the demo form and enable server verification using approved test credentials.",
+   "Compare a fresh token with the supplied invalid test response. Show the order count and restore the form."
+  ],
+  "A16": [
+   "Select a pilot order operation and import its sample schema. Observe a valid order and one fixture missing a required field.",
+   "Show the schema event and a separate application authorization check. Restore the operation’s prior action."
+  ],
+  "A17": [
+   "Associate the prepared test CA with the API hostname. Scope the certificate verification rule to the assigned operation.",
+   "Compare a trusted client and the controlled missing-certificate case. Restore the test association."
+  ],
+  "A18": [
+   "Make the demonstration stylesheet eligible for reuse. Retain an explicit private-path bypass for receipts.",
+   "Read the public and private markers twice. Verify origin policy and cache status before restoring the pilot rule."
+  ],
+  "A19": [
+   "Include the normalized language selector in the public catalog key. Request English, French and English again.",
+   "Compare the body markers and effective key. Restore the setting and clear only the named test objects."
+  ],
+  "A20": [
+   "Deploy the prepared staging Worker version that uses fetch. Contrast its request with the direct-response version.",
+   "Correlate the subrequest with the upstream count. Return to the original version and confirm its response."
+  ],
+  "A21": [
+   "Attach the approved readiness monitor to a test pool and compare the static health path with a dependency-aware response.",
+   "Observe pool eligibility and one synthetic transaction. Return the pool to the saved monitor."
+  ],
+  "A22": [
+   "Set a demo Waiting Room on the exact sale route. Use the planned test window and the configured session duration.",
+   "Compare a new visitor and a returning session. End the pilot without changing the live store."
+  ],
+  "A23": [
+   "Select the prepared report-only CSP on a test checkout. Load the page with one controlled third-party dependency.",
+   "Read the reported source and console action. Restore the pilot policy and verify checkout remains usable."
+  ],
+  "A24": [
+   "Select the sandbox HTTP dataset and a minimal field set for Logpush. Validate the approved destination without projecting credentials.",
+   "Correlate one delivered request with an event and a business ID. Retire the temporary delivery job."
+  ],
+  "A25": [
+   "Read the disposable record, review a create-only plan and apply the one approved TXT change in the training zone.",
+   "Read it back, inspect Audit Logs and review a second plan. Remove only the managed fixture through its owner."
+  ],
+  "Z01": [
+   "Open the team configuration. Associate a prebuilt pilot policy with a test portal and visit a separate approved Internet destination.",
+   "Compare the portal’s Access decision with the outbound Gateway event. Restore the pilot association."
+  ],
+  "Z02": [
+   "Set Include for the approved group and Require for the pilot device check. Compare a member, a nonmember and a stale device.",
+   "Read the action order and effective rule for each user. Restore the previous application policy."
+  ],
+  "Z03": [
+   "In the pilot Entra integration, match the returned object ID to the test group selector. Run Test with the approved member.",
+   "Compare the actual claim and the nonmember decision. Restore the pilot selector and keep secrets off screen."
+  ],
+  "Z04": [
+   "Open the authorized Workspace integration and verify group lookup. Add the pilot group email to a disposable application policy.",
+   "Test a member and a nonmember from the same domain. Remove the demonstration association."
+  ],
+  "Z05": [
+   "Shorten only the lab application session and compare its expiry with the global session. Revoke the test user’s session.",
+   "Open an existing tab and a fresh session. Explain the different prompts, then restore the prior duration."
+  ],
+  "Z06": [
+   "Connect a prepared cloudflared instance to the training tunnel. Set the service URL for the protected demo hostname.",
+   "Test the listener from the connector host, then through Access. Retire only the demo mapping."
+  ],
+  "Z07": [
+   "Create the self-hosted app and bind the intended policy before publishing the training hostname through the tunnel.",
+   "Compare staff and guest results. Withdraw the route before removing its protection."
+  ],
+  "Z08": [
+   "Associate a distinct pilot prefix with the intended connector and virtual network. Verify the effective device route.",
+   "Connect to the test listener and inspect the destination marker. Restore the private route."
+  ],
+  "Z09": [
+   "Review the pilot enrollment rule and sign in from Windows using the assigned team name. Return to the client and connect.",
+   "Compare the registered device, active profile and one in-scope event. Remove the test registration at close."
+  ],
+  "Z10": [
+   "Open the managed macOS profile. Show the approved tunnel implementation and complete the required OS approval before enrollment.",
+   "Verify the organization, client status and a routed request. Restore the original pilot assignment."
+  ],
+  "Z11": [
+   "On the pilot profile only, adjust one test destination in the existing split tunnel mode. Refresh the client.",
+   "Compare the selected route and a fresh Gateway event with a local control. Restore the saved list."
+  ],
+  "Z12": [
+   "Add a current device posture requirement to the test application. Compare two devices with different sample times.",
+   "Read the check timestamp and repeat authentication after a fresh sample. Restore the original rule."
+  ],
+  "Z13": [
+   "Apply a DNS rule to one synthetic hostname for the pilot group. Use a fresh test name and an unaffected control.",
+   "Compare the resolver response with the Gateway action. Remove the demo rule and retest."
+  ],
+  "Z14": [
+   "Select the lab destination and one approved transport port in a network policy. Leave the control listener unchanged.",
+   "Create fresh connections to both listeners and read their network decisions. Restore the prior order."
+  ],
+  "Z15": [
+   "Verify the managed inspection trust chain. Match /send on the test host while preserving /help.",
+   "Show two HTTP events on the same hostname and restore the pilot rule without changing global inspection."
+  ],
+  "Z16": [
+   "Create the synthetic marker profile and select it in an HTTP Block policy for the test receiver only.",
+   "Compare a clean body, near-match and exact marker. Remove the rule before the temporary detector."
+  ],
+  "Z17": [
+   "Select the assigned egress addresses for a controlled supplier destination. Initiate a fresh request from the pilot device.",
+   "Read the supplier-side source for the two approved paths. Restore the test assignment."
+  ],
+  "Z18": [
+   "Bind a disposable service token to a Service Auth policy for one job. Keep the client secret out of the projection.",
+   "Compare the authorized task and a controlled request with no credential. Revoke the test token at close."
+  ],
+  "Z19": [
+   "Select a training target and limit the Infrastructure policy to the approved SSH user. Verify host trust with the server owner.",
+   "Observe one authorized session and the supplied denied-account control. Remove only the test target assignment."
+  ],
+  "Z20": [
+   "Open the pilot SaaS integration. Map the approved role attribute and initiate sign-in from the service provider.",
+   "Read the returned application role and compare the nonmember control. Restore the previous mapping."
+  ],
+  "Z21": [
+   "Apply isolation to the lab destination and set the approved clipboard direction for the pilot group.",
+   "Use synthetic text in both directions and verify browsing still works. Restore the original interaction policy."
+  ],
+  "Z22": [
+   "Connect the authorized test integration and share one synthetic object with the controlled test audience.",
+   "Find the matching object, correct sharing at its source and check the next scan. Remove the fixture."
+  ],
+  "Z23": [
+   "Select the prepared secondary branch path in the lab fixture. Confirm the test prefix and its return route.",
+   "Time a new transaction over the alternate path and after failback. Restore the original routing state."
+  ],
+  "Z24": [
+   "Set the same UTC interval and pilot actor in the relevant log views. Generate one fresh request to a known destination.",
+   "Compare DNS, network, HTTP and application evidence. Clear filters before a second learner repeats the test."
+  ],
+  "Z25": [
+   "Verify two pilot connectors and switch the isolated exercise to the standby. Leave the production routing table untouched.",
+   "Measure a fresh staff request, guest denial and failback. Ask the next operator to confirm restoration."
+  ]
+ },
+ "cases": {
+  "A05": [
+   "A1",
+   "Banking",
+   "A branch still gets 526",
+   "After a certificate rotation, customers can browse the bank at one site. A second site fails only when the load balancer selects pool B.",
+   "Edge certificate valid on both requests",
+   "Pool A returns 200. Pool B returns 526.",
+   "B serves a certificate for a retired host.",
+   "Compare the effective origin SNI and SANs for each pool."
+  ],
+  "A10": [
+   "A2",
+   "Airline",
+   "The old booking link returns 403",
+   "A booking client calls /legacy/hold after a route change. Support proposes an exception for the managed WAF.",
+   "Browser sends POST /legacy/hold.",
+   "A rewrite changes it to /api/hold.",
+   "The terminating event is a custom rule.",
+   "Reconstruct the effective path at the first terminating action."
+  ],
+  "A15": [
+   "A3",
+   "Ticketing",
+   "The office shares one quota",
+   "Two hundred agents use a common exit address. During a ticket release, a second agent is limited after one quote.",
+   "The two agents have distinct sessions.",
+   "The rule counts by source address.",
+   "Both use the same public address.",
+   "Rebuild the counter from the supplied synthetic timeline. Do not generate a burst."
+  ],
+  "A20": [
+   "A4",
+   "Retail",
+   "A French catalog serves English prices",
+   "One catalog URL returns regional terms chosen by the lang parameter. The French page is correct on the origin and intermittent at the edge.",
+   "The origin emits distinct EN and FR bodies.",
+   "The cache key omits the lang parameter.",
+   "FR after EN returns HIT with an EN body.",
+   "Prove which request input chooses the representation."
+  ],
+  "A25": [
+   "A5",
+   "Healthcare",
+   "Healthy pools lose appointments",
+   "The scheduler shows green health checks while patients cannot confirm a test appointment after failover.",
+   "The monitor reads a static /health file.",
+   "Pool B returns 200 on /health.",
+   "The booking dependency in B is unavailable.",
+   "Choose a read-only check that reflects the critical dependency."
+  ],
+  "Z05": [
+   "Z1",
+   "Accounting",
+   "A finance user loses access",
+   "An employee signs in to the intended tenant but a renamed directory group no longer matches the payroll policy.",
+   "The login provider returns group ID 82.",
+   "The policy still selects group ID 41.",
+   "The groups have the same display name.",
+   "Compare the actual returned group ID with the approved directory object."
+  ],
+  "Z10": [
+   "Z2",
+   "Manufacturing",
+   "A healthy tunnel returns 502",
+   "A plant portal fails intermittently after a second connector joins. Employees pass Access on both attempts.",
+   "Both connectors report healthy.",
+   "The service URL uses localhost on port 8080.",
+   "Only host A has a listener on port 8080.",
+   "Test the configured service from each connector host."
+  ],
+  "Z15": [
+   "Z3",
+   "Logistics",
+   "One upload has no HTTP event",
+   "Managed users can browse the freight site. A restricted test upload is permitted only on a single device profile.",
+   "Gateway logs a connection to port 443.",
+   "DNS resolves through the pilot resolver.",
+   "A Do Not Inspect rule applies to this profile.",
+   "Find the first missing layer of visibility and verify its scope."
+  ],
+  "Z20": [
+   "Z4",
+   "Insurance",
+   "Finance fails over to a 403",
+   "After failover, a settlement export reaches the supplier but is refused. The finance user still passes Access.",
+   "The supplier sees the secondary address.",
+   "An export from the primary address succeeds.",
+   "Only the primary address is registered.",
+   "Determine which service produced the 403 before changing Access."
+  ],
+  "Z25": [
+   "Z5",
+   "Industrial services",
+   "The standby shares the same fault",
+   "Two tunnel replicas pass health checks. A plant loses the portal when its primary site uplink fails.",
+   "The replicas run on different machines.",
+   "Both use the same upstream router.",
+   "The local app stays available in the plant.",
+   "Identify the shared dependency and the smallest independent path."
+  ],
+  "03": [
+   "01",
+   "E-commerce",
+   "A private order appears twice",
+   "Customer B sees an order belonging to customer A. Both reads use the same URL with different test identities.",
+   "Origin responses differ by identity.",
+   "The second response is a shared HIT.",
+   "The public catalog rule covers /orders.",
+   "Separate application identity from cache eligibility."
+  ],
+  "06": [
+   "02",
+   "Travel",
+   "A preview answers from the wrong index",
+   "An approved preview quotes a hotel policy from the wrong regional catalog even though the visible build label is current.",
+   "The preview has the correct build ID.",
+   "Its binding points to the other region.",
+   "The approved index lacks the cited clause.",
+   "Trace the resource binding before changing the prompt."
+  ],
+  "09": [
+   "03",
+   "Health insurance",
+   "A marked upload is accepted",
+   "A claims form passes sign-in and accepts a synthetic marker even though the DLP profile detects it in a standalone test.",
+   "The upload uses files.lab.example.",
+   "The rule selects portal.lab.example.",
+   "The upload appears in HTTP logs.",
+   "Compare the actual request destination with the policy match."
+  ],
+  "12": [
+   "04",
+   "Media",
+   "Block counts double after export",
+   "The SOC sees twice as many blocked requests after adding a second export. Editors report no new failures.",
+   "The two deliveries cover the same window.",
+   "The same event identities recur in each.",
+   "The application count stays constant.",
+   "Identify which unit should be counted before changing a rule."
+  ],
+  "E15": [
+   "05E",
+   "Retail",
+   "The staff handover fails",
+   "A relief operator can open the store and browse items. The stock console fails after the project team signs out.",
+   "The portal returns Access Allow.",
+   "The stock API returns an application 403.",
+   "The relief account lacks the stock role.",
+   "Locate the owner of the failed authorization boundary."
+  ],
+  "P15": [
+   "05A",
+   "Business software",
+   "Search returns another tenant’s article",
+   "Two clients use the same help article title. A preview cites a record owned by the other tenant.",
+   "The identity context names tenant A.",
+   "Retrieval includes a tenant B record.",
+   "A later display filter hides its title.",
+   "Identify the earliest stage at which ownership was lost."
+  ],
+  "P18": [
+   "05B",
+   "Logistics",
+   "The rollback misses one region",
+   "A rollback restores the booking service for one branch. A second branch still receives a response from the newer build.",
+   "Both branches resolve the public hostname.",
+   "The failing path uses a more specific route.",
+   "Its Worker still serves the new marker.",
+   "Match each failing URL to the deployed route and version."
+  ],
+  "P20": [
+   "06A",
+   "Financial services",
+   "A successful recovery admits a guest",
+   "A regional standby restores the staff service inside the target time. A fresh guest session can also open the recovery hostname.",
+   "Primary access refuses guests.",
+   "The standby uses a different hostname.",
+   "No matching policy protects the standby.",
+   "Contain exposure before declaring availability restored."
+  ],
+  "TTT": [
+   "07",
+   "Managed services",
+   "A rotated credential breaks a job",
+   "The handover report says rotation succeeded. The next scheduled inventory run fails while a manual test still works.",
+   "The manual test uses the replacement.",
+   "The job still holds its previous reference.",
+   "The previous credential is retired.",
+   "Map the active secret reference to the failing runtime."
+  ]
+ }
+}
