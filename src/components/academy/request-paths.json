@@ -1,0 +1,398 @@
+[
+  {
+    "s": "01",
+    "title": "The DNS-only comparison",
+    "brief": "GET /news on a DNS-only training record resolves to the web server. The zone uses Cloudflare nameservers.",
+    "prompt": "Which service receives the HTTP request?",
+    "options": [
+      "The origin",
+      "Cloudflare DNS",
+      "Cloudflare WAF"
+    ],
+    "answer": 0,
+    "steps": [
+      [
+        "Recursive resolver",
+        "The resolver asks for the record or reuses its cached answer."
+      ],
+      [
+        "Authoritative DNS",
+        "The DNS-only record publishes the training server address. DNS carries no /news path."
+      ],
+      [
+        "Browser and web server",
+        "The browser connects directly to the selected server. It validates that server’s certificate."
+      ],
+      [
+        "Origin",
+        "The server handles GET /news. This DNS configuration did not route the request through Cloudflare’s reverse proxy."
+      ]
+    ],
+    "proof": "Compare the final hostname and peer with the first DNS answer. A redirect to another host would start a different trace."
+  },
+  {
+    "s": "01",
+    "title": "A second stylesheet load",
+    "brief": "The browser cache is disabled. A proxied GET for an eligible stylesheet matches a fresh local CDN entry. No Worker is attached.",
+    "prompt": "Which request can the edge avoid?",
+    "options": [
+      "The browser request",
+      "An upstream HTTP fetch",
+      "The initial TLS handshake"
+    ],
+    "answer": 1,
+    "steps": [
+      [
+        "Client",
+        "The browser sends GET /public/logo.css over an existing or new connection."
+      ],
+      [
+        "Edge",
+        "Cloudflare terminates TLS. No matching security action ends this request."
+      ],
+      [
+        "Cache Rules",
+        "The effective policy permits storage. The key includes this exact asset variant."
+      ],
+      [
+        "Local cache",
+        "The selected object is fresh. The edge constructs the response from that object."
+      ],
+      [
+        "Browser",
+        "The browser receives the stylesheet. Edge response processing can adjust delivered headers."
+      ]
+    ],
+    "proof": "Inspect CF-Cache-Status and Age where present. Repeat the same URL from the same location. A Worker’s X-Lab-Cache measures a separate experiment."
+  },
+  {
+    "s": "02",
+    "title": "A valid certificate and a failed order",
+    "brief": "A browser validates shop.example. The payment route selects a backup origin with a certificate for a different name. Full (strict) is enabled.",
+    "prompt": "Where should the operator investigate a 526?",
+    "options": [
+      "Browser trust store",
+      "Authoritative DNS TTL",
+      "Origin TLS listener"
+    ],
+    "answer": 2,
+    "steps": [
+      [
+        "Browser TLS",
+        "The browser checks the certificate served for shop.example and sends the order."
+      ],
+      [
+        "Origin selection",
+        "An Origin Rule selects the backup listener. No security rule stops this request. The order cannot use a cached response."
+      ],
+      [
+        "Upstream handshake",
+        "The listener presents a certificate that fails the required name check."
+      ],
+      [
+        "Edge response",
+        "Cloudflare returns 526. The origin may have a TLS event but lacks a completed HTTP order."
+      ]
+    ],
+    "proof": "Compare the intended origin name, SNI and certificate names on primary and backup. Correct the binding and repeat with strict validation retained."
+  },
+  {
+    "s": "03",
+    "title": "One URL becomes two transactions",
+    "brief": "GET /old matches a Single Redirect to /new. A later rewrite would otherwise change /old to /internal.",
+    "prompt": "Which path can a later rule see on this first pass?",
+    "options": [
+      "/internal",
+      "/new",
+      "Neither"
+    ],
+    "answer": 2,
+    "steps": [
+      [
+        "Request 1",
+        "The client sends GET /old to the proxied site."
+      ],
+      [
+        "Single Redirects",
+        "A configured 301 response supplies Location /new. This terminates the first pass before the rewrite."
+      ],
+      [
+        "Client decision",
+        "A client can stop here. This browser chooses to follow the Location."
+      ],
+      [
+        "Request 2",
+        "The browser sends GET /new. Its applicable request phases run again."
+      ]
+    ],
+    "proof": "Preserve the Network log. Capture status and Location for the first row, then the URL and identifier for the second."
+  },
+  {
+    "s": "03",
+    "title": "The missing order",
+    "brief": "POST /legacy/order is rewritten to /api/order. A custom WAF rule blocks that effective path. A managed rule would also match the body.",
+    "prompt": "Which event explains this transaction?",
+    "options": [
+      "Custom rule Block",
+      "Managed rule Block",
+      "Application denial"
+    ],
+    "answer": 0,
+    "steps": [
+      [
+        "Edge TLS",
+        "Cloudflare accepts the host and decrypts the HTTP request. No Single Redirect applies."
+      ],
+      [
+        "Normalize and rewrite",
+        "The path becomes /api/order. The browser still displays the original URL."
+      ],
+      [
+        "Origin Rules",
+        "A destination may already be selected. Selection creates no upstream HTTP transaction."
+      ],
+      [
+        "WAF custom rules",
+        "The effective path matches a Block rule. The edge returns the configured denial."
+      ],
+      [
+        "Processing ends",
+        "Later rate limiting, API mitigation, managed rules and origin delivery are not reached on this pass."
+      ]
+    ],
+    "proof": "Correlate Security Events with UTC, hostname, request identifier and rule action. In a second paper run replace Block with Log and predict which later checks can now run."
+  },
+  {
+    "s": "03",
+    "title": "A shared office exceeds a counter",
+    "brief": "A rule counts matching requests by source IP. Two staff members use the same office egress. The counter is already over its configured threshold and mitigation is active.",
+    "prompt": "Who can receive the configured 429?",
+    "options": [
+      "Only the first employee",
+      "Either employee on a matching request",
+      "Every website visitor"
+    ],
+    "answer": 1,
+    "steps": [
+      [
+        "Custom rules",
+        "A matching Log action records the event and permits evaluation to continue."
+      ],
+      [
+        "Rate limiting",
+        "The counter key is the office address. The selected operation and current window match."
+      ],
+      [
+        "Mitigation",
+        "The active rule returns the configured 429 to a matching request from the shared address."
+      ],
+      [
+        "Application",
+        "The rejected operation does not reach the application. A different path outside the rule may still work."
+      ]
+    ],
+    "proof": "Use the simulated counter only. Compare characteristic, expression, time window and action. Do not infer an exact global quota from a single location."
+  },
+  {
+    "s": "P13",
+    "title": "An invalid API body",
+    "brief": "A registered POST endpoint receives a synthetic body missing a required field. Schema validation is set to block. The custom rule only logs it. The rate limit permits it.",
+    "prompt": "What can terminate this request before managed rules?",
+    "options": [
+      "The logging action",
+      "A cache hit",
+      "API Shield mitigation"
+    ],
+    "answer": 2,
+    "steps": [
+      [
+        "API Shield detection",
+        "Validation identifies the missing field early. Later rules can use that signal."
+      ],
+      [
+        "Custom WAF rule",
+        "Log records the observation. It does not finish the request."
+      ],
+      [
+        "Rate limiting",
+        "No active mitigation applies to this counter."
+      ],
+      [
+        "API Shield mitigation",
+        "The configured schema action blocks the request before managed WAF inspection."
+      ],
+      [
+        "Application",
+        "No application write is expected for this request. A valid body must still pass object-level authorization."
+      ]
+    ],
+    "proof": "Compare one conforming and one nonconforming synthetic request with the same caller, method, path and content type. Check the actual write separately."
+  },
+  {
+    "s": "03",
+    "title": "An empty lower tier",
+    "brief": "GET /assets/map.css is cacheable. The local tier lacks the object. The enabled upper tier has a fresh copy with the right key.",
+    "prompt": "What is the expected origin request count for this read?",
+    "options": [
+      "One",
+      "Zero",
+      "Two"
+    ],
+    "answer": 1,
+    "steps": [
+      [
+        "Security",
+        "No applicable rule terminates the request."
+      ],
+      [
+        "Cache policy",
+        "The selected representation is eligible and the key matches the expected variant."
+      ],
+      [
+        "Lower tier",
+        "The local lookup cannot satisfy this request."
+      ],
+      [
+        "Upper tier",
+        "The upper tier can reuse the fresh copy. No new origin fetch is necessary."
+      ],
+      [
+        "Response",
+        "The object returns through the delivery path. The browser receives a successful response."
+      ]
+    ],
+    "proof": "Compare the cache hierarchy with origin logs for the same interval. Never turn a local miss into an assertion that the origin was contacted."
+  },
+  {
+    "s": "04",
+    "title": "A Worker with a direct response",
+    "brief": "A route runs a Worker whose health handler constructs a JSON response directly. It calls neither fetch nor the Cache API.",
+    "prompt": "What upstream evidence should be present?",
+    "options": [
+      "A Worker invocation only",
+      "A mandatory origin HTTP request",
+      "A mandatory CDN hit"
+    ],
+    "answer": 0,
+    "steps": [
+      [
+        "Visitor",
+        "The request reaches the proxied hostname and passes the applicable checks."
+      ],
+      [
+        "Worker route",
+        "The URL selects the health handler in the deployed version."
+      ],
+      [
+        "Worker execution",
+        "The handler builds the response without issuing a fetch subrequest."
+      ],
+      [
+        "Visitor response",
+        "The browser receives JSON. An origin access log is not required for this response."
+      ]
+    ],
+    "proof": "Open the health URL. Compare it with the stylesheet handler, which uses the Cache API. Do not equate a Worker invocation with an upstream fetch."
+  },
+  {
+    "s": "08",
+    "title": "An authorized user gets 502",
+    "brief": "Access records Allow. A healthy Tunnel connector reports that the configured local port refused the connection.",
+    "prompt": "What is the narrowest next check?",
+    "options": [
+      "Grant a broader group",
+      "Rotate the identity provider",
+      "Validate the local listener and port"
+    ],
+    "answer": 2,
+    "steps": [
+      [
+        "Identity",
+        "The user authenticates with the selected directory. The required group is present."
+      ],
+      [
+        "Access",
+        "The policy permits the request. The application still needs a working delivery path."
+      ],
+      [
+        "Tunnel",
+        "Cloudflare uses a connected connector for the published service."
+      ],
+      [
+        "Local service",
+        "The connector cannot open the configured local socket. The expected HTTP transaction never starts."
+      ],
+      [
+        "Response",
+        "The visitor sees 502 even though Access allowed the session."
+      ]
+    ],
+    "proof": "Check the connector log and the intended service from the connector host. Test an authorized user and a denied user after repair."
+  },
+  {
+    "s": "09",
+    "title": "DNS succeeds and the upload fails",
+    "brief": "A managed client sends a synthetic upload through Gateway. DNS and network policies allow it. HTTPS inspection is configured, trusted and in scope. An HTTP policy blocks the DLP match.",
+    "prompt": "Which record best explains the refusal?",
+    "options": [
+      "A successful DNS response",
+      "The Gateway HTTP policy event",
+      "A Tunnel connection log"
+    ],
+    "answer": 1,
+    "steps": [
+      [
+        "Gateway DNS",
+        "The lookup is permitted. This decision concerns the name."
+      ],
+      [
+        "Gateway network",
+        "The network rule permits the connection to the destination."
+      ],
+      [
+        "TLS inspection",
+        "The managed device trusts the inspection certificate. This test path is eligible for inspection."
+      ],
+      [
+        "Gateway HTTP",
+        "A DLP detector identifies the synthetic pattern. The selected HTTP policy blocks the upload."
+      ],
+      [
+        "Control",
+        "The same user can still load the approved help page. Filename alone is insufficient evidence."
+      ]
+    ],
+    "proof": "Compare the HTTP decision with a harmless control. Repeat on paper with a Do Not Inspect policy. Payload inspection cannot be assumed on the excluded connection."
+  },
+  {
+    "s": "03",
+    "title": "HTML succeeds and a widget fails",
+    "brief": "The HTML document returns 200. An enforced Content Security Policy excludes a new script host. The browser has not sent the script request.",
+    "prompt": "Where is the most direct evidence?",
+    "options": [
+      "The browser console",
+      "A WAF block for the script",
+      "An origin TLS alert"
+    ],
+    "answer": 0,
+    "steps": [
+      [
+        "HTML response",
+        "The browser receives a successful document and an enforcement policy."
+      ],
+      [
+        "Browser parser",
+        "The document references an external script. The browser checks the applicable directive."
+      ],
+      [
+        "Policy enforcement",
+        "The script origin is disallowed. The browser refuses to load the dependency."
+      ],
+      [
+        "Application symptom",
+        "A widget stays empty even though the document loaded successfully."
+      ]
+    ],
+    "proof": "Compare the console violation, effective response policy and Network rows. Report-only would record a violation without enforcing this refusal."
+  }
+]

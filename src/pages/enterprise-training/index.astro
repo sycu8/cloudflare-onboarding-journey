@@ -1,5 +1,7 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
+import RequestWalk from '../../components/academy/RequestWalk.astro';
+import study from '../../components/academy/request-study.json';
 import Exam from '../../components/academy/Exam.jsx';
 import lessons from '../../components/academy/lessons.json';
 import foundations from '../../components/academy/foundations.json';
@@ -15,11 +17,12 @@ const modules=[
  <div class="ac-index">Orange Cloud　 /　 Partner Academy　 /　 English edition</div>
  <h1 lang="en">Cloudflare NextGen<br/>Bootcamp</h1>
  <p lang="en">Learn how traffic reaches a service. Configure each product in a training account, verify its effect and apply what you learned to an enterprise request.</p>
- <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="#labs">Danh sách lab</a><a href="#exam">Thi thử</a><a href="#incident">Thi xử lý sự cố</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
+ <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="#flow">Theo dấu HTTP</a><a href="#labs">Danh sách lab</a><a href="#exam">Thi thử</a><a href="#incident">Thi xử lý sự cố</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
 </header>
 <div class="ac-tracks">
  {['Essentials','Advanced'].map((t,i)=><div><span class="ac-index">{i?'20 buổi / 50 giờ':'15 buổi / 37,5 giờ'}</span><h2>{t}</h2><p lang="en">{i?'Complete the shared core, then investigate failures across applications, private networks and identity systems. Defend a regional pilot in the final two sessions.':'Start with DNS, HTTP and TCP/IP. Complete the shared core, then spend three sessions designing, deploying and handing over a protected store.'}</p><a href={i?'#bai-P13':'#bai-E13'}>Xem phần riêng →</a></div>)}
 </div>
+<RequestWalk />
 <section id="study">
  <h2>Giáo trình tiếng Anh</h2>
  <p lang="en">Start with sessions 01–12. Choose E13–E15 for Essentials or P13–P20 for Advanced. Each session includes 45 minutes of instruction and 105 minutes of practice and review. Role clinics are optional.</p>
@@ -46,6 +49,15 @@ const modules=[
  <summary lang="en"><span class="ac-index">{l.id}</span><span><small class="oc-topic">{l.topic}</small>{prep(l.id).name}</span></summary>
  <div class="ac-read" lang="en">
  <h4>1. Principle</h4><p>{prep(l.id).theory}</p><p><b>Your objective.</b> {l.goal}</p>
+  {study.some(([id])=>id===l.id)&&<div class="oc-deep">
+ <h4>Follow the traffic</h4>
+ {study.filter(([id])=>id===l.id).map(([,heading,left,first,explain,check,right,second,compare,repeat])=>
+  <details><summary>{heading}</summary>
+   <div class="oc-product"><h5>{left}</h5><p><b>{first}{/[.?]$/.test(first)?'':'.'}</b> {explain}</p><p><em>{check}</em></p></div>
+   <div class="oc-product"><h5>{right}</h5><p><b>{second}{/[.?]$/.test(second)?'':'.'}</b> {compare}</p><p><em>{repeat}</em></p></div>
+  </details>)}
+ <a href="#flow" lang="vi">Thực hành theo dấu request ↑</a>
+ </div>}
  <h4>2. Product walkthrough</h4>
  {prep(l.id).products.map(([name,definition,action])=><div class="oc-product"><strong>{name}</strong><p>{definition}</p><p><b>Try it.</b> {action}</p></div>)}
  <h4>3. Guided practice</h4>
@@ -98,6 +110,11 @@ const modules=[
  window.addEventListener('hashchange',jump);jump();
 </script>
 <style>
+#oc-course .oc-deep {padding:0 0 12px}
+#oc-course .oc-deep details {border-bottom:1px solid var(--edge);padding:12px 0}
+#oc-course .oc-deep details summary {cursor:pointer;color:var(--type);font-weight:550;display:list-item}
+#oc-course .oc-deep h5{font-size:1.05rem;margin:1em 0 0}
+#oc-course .oc-deep>a{display:inline-block;margin-top:16px}
 #oc-course .ac-module>details>summary>.ac-index{white-space:nowrap;flex:0 0 3.2ch}
 #oc-course .oc-directory>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:11px 0;border-bottom:1px solid var(--edge)}
 #oc-course .oc-directory>div>a:first-child{color:var(--type)}
