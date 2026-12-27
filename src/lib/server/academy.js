@@ -1,3 +1,4 @@
+import {studio} from './studio.js';
 import bank from '../../components/academy/bank.json';
 import {draw,duration} from '../../components/academy/paper.js';
 
@@ -75,6 +76,7 @@ export async function academy(request,db,admin=false){
    return reply({},'');
   }
   if(p.role==='partner'){
+   if(op==='labReport')return await studio({p,b,query,first,all,reply,fail,now});
    if(op==='list')return reply({me:p,classes:await all('SELECT * FROM academy_classes WHERE tenant=? ORDER BY label',p.id),students:await all(roster+' WHERE p.tenant=? ORDER BY c.label,p.label',p.id)});
    if(op==='class'&&['E','P'].includes(b.track)){
     await change('INSERT INTO academy_classes(id,tenant,label,track) VALUES(?,?,?,?)',crypto.randomUUID(),p.id,label(b.label),b.track);
@@ -105,6 +107,7 @@ export async function academy(request,db,admin=false){
   }
   const track=await first('SELECT * FROM academy_classes WHERE tenant=? AND id=?',p.tenant,p.class_id);
   if(!track)fail(403);
+  if(['labOpen','labReset','labCheck','labReport'].includes(op))return await studio({p,b,track,query,first,all,reply,fail,now});
   if(op==='list')return reply({me:p,track,student:await first(roster+' WHERE p.id=?',p.id),done:(await all('SELECT lesson FROM academy_progress WHERE person=?',p.id)).map(x=>x.lesson),history:await all('SELECT exam,started,score FROM academy_attempts WHERE person=? AND submitted IS NOT NULL ORDER BY started DESC LIMIT 20',p.id)});
   if(track.closed)fail(403);
   if(op==='progress'){
