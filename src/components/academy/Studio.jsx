@@ -37,7 +37,7 @@ export default function Studio({closed}){
   }finally{wait(false)}
  }
  return <section className="oc-studio">
- <div className="ac-index">LAB STUDIO</div><h3>Phòng thực hành cá nhân</h3>
+ <div className="ac-index">LAB STUDIO</div><h3>Phòng thực hành cá nhân</h3><a href="/enterprise-training/products/">Xem hướng dẫn 50 bài sản phẩm →</a>
  <p>Mỗi lab có phiên riêng trong 4 giờ. Bài trên website dùng dữ liệu mô phỏng. Hai bài EDGE chạy chính sách thử nghiệm trên máy chủ lớp. Không nhập API token hoặc dữ liệu thật. Điểm luyện tập không thay thế bài thi thực hành Enterprise.</p>
  {closed?<p>Lớp đã khóa. Các phiên lab đã thu hồi.</p>:info&&<>
  <label>Chọn bài<select aria-label="Chọn bài lab" value={pick} disabled={busy} onChange={e=>{select(e.target.value);open(null);say('')}}>

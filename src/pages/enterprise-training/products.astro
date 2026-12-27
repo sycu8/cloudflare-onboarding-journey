@@ -1,0 +1,50 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import apps from '../../components/academy/product-A.json';
+import zero from '../../components/academy/product-Z.json';
+const rows=[...apps,...zero]
+---
+<HubLayout title={{vi:'50 bài thực hành Cloudflare',en:'Cloudflare product workshops'}} description={{vi:'Lần theo từng quyết định từ DNS đến origin và từ thiết bị đến dữ liệu. Thực hành trên Enterprise lab.',en:'Fifty worked product labs with flow diagrams, dashboard instructions and verification.'}} canonicalPath="/enterprise-training/products">
+<article id="product-course">
+ <a href="/enterprise-training/">← Giáo trình và thi thử</a>
+ <header><small>ORANGE CLOUD　/　FIELD GUIDE　 2027</small>
+ <h1>Thực hành theo sản phẩm</h1>
+ <p>Chọn một bài, đọc nguyên lý rồi mở website lab để thử. Thay <b>Z</b> bằng tên miền lab riêng khi thực hành trên Dashboard. Chỉ dùng tài khoản thử nghiệm được cấp. Các website minh họa không nhận token hay dữ liệu khách hàng.</p>
+ <nav><a href="#A01">Application Services</a><a href="#Z01">Zero Trust</a><a href="/academy/">Phòng thực hành cá nhân ↗</a></nav>
+ </header>
+ <label>Tìm sản phẩm, thao tác hoặc mã bài<input type="search" id="lookup" placeholder="Ví dụ: A09, SNI, Entra, Split Tunnels" /></label>
+ <p id="found" aria-live="polite"></p>
+ {rows.map(({id,title,hops,lesson:t,station,host,doc})=><details id={id} class="unit">
+ <summary><b>{id}</b> {title}</summary>
+ <section lang="en">
+ <h2>{t[1]}</h2><p>{t[2]}</p><p>{t[3]}</p>
+ <h3>Follow the decision</h3><ol>{hops.map(([a,b])=><li><strong>{a}</strong> · {b}</li>)}</ol>
+ <h3>Configure in your sandbox</h3><p class="route">{t[5]}</p>
+ <ol>{t.slice(6,10).map(s=><li>{s}</li>)}</ol>
+ <h3>Verify and compare</h3><p>{t[10]}</p><p>{t[11]}</p>
+ <h3>Investigate</h3><p>{t[12]}</p>
+ <details><summary>Review the diagnosis and rollback</summary><p>{t[13]}</p><p>{t[14]}</p><p><strong>Rollback.</strong> {t[15]}</p></details>
+ <details><summary>{t[16]}</summary><p>{t[17]}</p></details>
+ </section>
+ <nav><a href={'https://'+host+'/'}>Mở lab {id} ↗</a><a href={'https://lab-'+station.toLowerCase()+'.orangecloud.vn/'}>Bài tổng hợp {station} ↗</a><a href={doc}>Cloudflare Docs ↗</a><a href={'#'+id}>Liên kết bài</a></nav>
+ </details>)}
+</article>
+</HubLayout>
+<script>
+ const search=document.querySelector<HTMLInputElement>('#lookup')!;
+ const units=Array.from(document.querySelectorAll<HTMLDetailsElement>('.unit'));
+ const update=()=>{let n=0;for(const el of units){el.hidden=!el.textContent?.toLowerCase().includes(search.value.trim().toLowerCase());if(!el.hidden)n++}document.getElementById('found')!.textContent=n+' / 50 bài học'};
+ const jump=()=>{const el=units.find(x=>'#'+x.id===location.hash);if(el){search.value='';update();el.open=true;el.scrollIntoView()}};
+ search.addEventListener('input',update);window.addEventListener('hashchange',jump);update();jump();
+</script>
+<style>
+#product-course{max-width:940px;margin:auto;padding:3rem 5% 7rem;line-height:1.6;overflow-wrap:anywhere}
+header{margin:2rem 0 1.5rem;padding:1.7rem 0;border-top:4px solid #f6821f;border-bottom:1px solid #ccc}
+h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.1;margin:.5em 0}h2{font-size:1.65rem;line-height:1.2}h3{margin-top:1.8em}
+small,.route,.unit b{font-family:'IBM Plex Mono',monospace}nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1.3rem 0}
+nav a:first-child,.route{background:#fff2dc;padding:6px 10px;color:#622f00}nav a{padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+input{display:block;width:100%;margin:.5rem 0;font:inherit;color:inherit;background:transparent;padding:.7rem;border:1px solid #888;border-radius:4px}
+.unit{border-top:1px solid #9997;scroll-margin-top:110px}.unit>summary{font-size:1.22rem}.unit b{display:inline-block;margin-right:.75em;color:#bd5000}
+summary{cursor:pointer;font-weight:600;padding:.9rem 0}section{max-width:72ch}section details{border-left:3px solid #fb8b24;padding:0 1rem;margin:1rem 0}
+ol{list-style:decimal;padding-left:1.8rem}li{padding:.3em 0 .3em .5em}li::marker{color:#b04a00;font-weight:600}
+</style>
