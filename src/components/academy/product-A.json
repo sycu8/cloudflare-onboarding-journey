@@ -1,0 +1,1402 @@
+[
+ {
+  "id": "A01",
+  "title": "Authority and delegation",
+  "doc": "https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/",
+  "station": "01",
+  "hops": [
+   [
+    "Parent zone",
+    "Returns the delegated nameserver set"
+   ],
+   [
+    "Referral",
+    "The resolver follows the delegation"
+   ],
+   [
+    "Authoritative answer",
+    "The new zone returns the record set"
+   ],
+   [
+    "Recursive cache",
+    "Earlier answers can outlive the switch"
+   ],
+   [
+    "Connection",
+    "The browser contacts the returned address"
+   ]
+  ],
+  "lesson": [
+   "A01",
+   "Who answers for a new zone?",
+   "Delegation at the parent tells a recursive resolver which servers may answer for a zone. Editing a zone file changes only what those servers would publish.",
+   "A pending zone can hold correct records while public resolvers continue to use the old provider. Mail and domain verification often fail before the homepage does.",
+   "Parent zone~Returns the delegated nameserver set",
+   "Add a domain → DNS → Records",
+   "Use a disposable domain with registrar control. Export the old zone and take a separate record of delegation and DNSSEC state.",
+   "Add the domain with full setup. Compare imported records with the export, including MX priorities, verification TXT records, CAA and delegated subzones.",
+   "Query the assigned Cloudflare nameservers directly for the pilot web name and mail records. Correct missing records before changing delegation.",
+   "For an unsigned exercise zone, replace the old nameserver set at the registrar. For a signed zone use the coordinated DNSSEC transition in A03 first.",
+   "Confirm Active and compare the parent referral with the assigned servers. Read the web and mail answers through two independent resolvers.",
+   "Query a unique, deliberately absent name. An unexpected wildcard response explains why a missing record can look healthy.",
+   "After the switch, the main site works and a payroll vendor cannot verify the domain.",
+   "Compare the verification name on the old and new authoritative servers. Check the owner name for a duplicated suffix and the exact TXT value.",
+   "Restore just the verified TXT record. Keep the previous provider available while cached answers age out.",
+   "Restore prior delegation only with a compatible signing state. Verify mail and web independently before retiring either zone.",
+   "Why can a resolver still return the old address after Active appears?",
+   "The dashboard reports Cloudflare activation. Earlier delegation and record answers have their own lifetimes. Compare their remaining TTLs before repeating the edit."
+  ],
+  "q": "One resolver sees the old MX after activation. What would distinguish stale data from a missing record?",
+  "choices": [
+   "Compare the new authority with the cached MX and its TTL",
+   "Reissue the edge certificate",
+   "Check the proxy status of the website"
+  ],
+  "answer": 0,
+  "host": "lab-a01.orangecloud.vn"
+ },
+ {
+  "id": "A02",
+  "title": "Proxied DNS and Anycast",
+  "doc": "https://developers.cloudflare.com/dns/proxy-status/",
+  "station": "01",
+  "hops": [
+   [
+    "Authoritative DNS",
+    "Returns proxy addresses or a target"
+   ],
+   [
+    "Address selection",
+    "The browser selects an IPv4 or IPv6 address"
+   ],
+   [
+    "Anycast",
+    "Routing takes the connection to a serving edge"
+   ],
+   [
+    "Proxy",
+    "The edge handles TLS and parses the request"
+   ],
+   [
+    "Upstream",
+    "An uncached request may need a separate connection"
+   ]
+  ],
+  "lesson": [
+   "A02",
+   "Which address reaches the application?",
+   "A proxied A, AAAA or CNAME brings supported web traffic to Cloudflare. A DNS-only record publishes a target without inserting the reverse proxy.",
+   "An Anycast address can lead to different serving locations. The address does not reveal which cache holds a given object or which server generated a response.",
+   "Authoritative DNS~Returns proxy addresses or a target",
+   "DNS → Records → Proxy status",
+   "Prepare an isolated test server with a publicly trusted certificate for two names. Never disclose the address of a protected production origin in a comparison record.",
+   "Create two lab web names for the same synthetic content. Mark one Proxied and keep the comparison DNS only. Leave mail and service discovery untouched.",
+   "Read the public answers and compare each with the configured target. Open the same asset from both names in separate Network captures.",
+   "Preserve redirects and disable browser cache. Record the first host, final host, response headers, time to first byte and edge location where present.",
+   "On the proxied path, correlate one request with the edge record and an origin read when needed. Explain why a cache hit can avoid that read.",
+   "The DNS-only path should use the test target. If it redirects to a proxied name, stop at the first response before comparing paths.",
+   "Two offices see one IP. Only one receives a fresh object without an upstream fetch.",
+   "Compare serving location, key, age and cache status for the same asset. Hold browser cache and connection reuse constant.",
+   "Repeat from the same location and only then compare offices. A nameserver change cannot synchronize independent cache entries.",
+   "Delete the disposable comparison name and verify no direct public route remains to a sensitive backend.",
+   "Does a visible Ray ID prove the application ran?",
+   "An edge response can have a Ray ID even when an edge rule, cache or Worker answered. An application event or equivalent request evidence proves execution."
+  ],
+  "q": "Two cities receive the same proxy IP but see different edge locations. What accounts for it?",
+  "choices": [
+   "Routing selects a serving site for the shared address",
+   "Each address is tied to one physical server",
+   "A recursive resolver picks the origin port"
+  ],
+  "answer": 0,
+  "host": "lab-a02.orangecloud.vn"
+ },
+ {
+  "id": "A03",
+  "title": "DNSSEC and registrar trust",
+  "doc": "https://developers.cloudflare.com/dns/dnssec/",
+  "station": "01",
+  "hops": [
+   [
+    "Registrar",
+    "Publishes the approved child DS at the parent"
+   ],
+   [
+    "Trust chain",
+    "A validator verifies the parent signature"
+   ],
+   [
+    "Key match",
+    "The DS digest identifies a child DNSKEY"
+   ],
+   [
+    "Record proof",
+    "Check the signature and its validity window"
+   ],
+   [
+    "Resolver result",
+    "A bogus answer can produce SERVFAIL"
+   ]
+  ],
+  "lesson": [
+   "A03",
+   "What makes a signed DNS answer trustworthy?",
+   "DNSSEC lets a validating resolver check signed DNS data through a chain that starts above the child zone. The parent DS identifies the trusted child key.",
+   "A healthy unsigned lookup and a successful website test from one network do not prove that a validating resolver can build the chain.",
+   "Registrar~Publishes the approved child DS at the parent",
+   "DNS → Settings → DNSSEC",
+   "Use a delegated lab zone. Record NS, DS, DNSKEY and positive TTLs. Identify who controls the parent and how to recover it.",
+   "Inspect the current DS before a provider move. For a conventional move from signed DNS, remove the previous DS with the parent operator and wait for cached trust to expire before switching.",
+   "Once the new authority is active, enable signing in the lab. Copy the supplied DS fields exactly into the registrar workflow unless automated DS publication is confirmed.",
+   "Read back the DS from the parent, compare the key tag and digest and verify the signed child answer with an independent validating resolver.",
+   "Confirm an authenticated response through a validating resolver and a valid denial for an intentionally missing name. Keep the parent and child observations.",
+   "Analyze a supplied stale-DS capture rather than breaking live delegation. Explain why a nonvalidating lookup can return a usable address.",
+   "One network returns SERVFAIL immediately after a nameserver migration. Direct authoritative queries return the new A record.",
+   "Compare the parent DS with the new DNSKEY and the parent referral. Distinguish a stale anchor from a missing record.",
+   "Coordinate a corrected DS with the parent owner. Confirm validation from more than one network and account for cached failure responses.",
+   "For an approved return to unsigned DNS, remove the parent DS and wait for caches before disabling child signing.",
+   "Why is disabling signing first dangerous?",
+   "A cached DS tells validators to expect a signed child. Removing the signatures while that expectation exists can make good records appear invalid."
+  ],
+  "q": "A direct query succeeds and a validating resolver returns SERVFAIL after a transfer. What should you compare first?",
+  "choices": [
+   "Parent DS and active child DNSKEY",
+   "Glue TTL and edge cache TTL",
+   "CAA record and certificate chain"
+  ],
+  "answer": 0,
+  "host": "lab-a03.orangecloud.vn"
+ },
+ {
+  "id": "A04",
+  "title": "Edge certificates",
+  "doc": "https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/",
+  "station": "02",
+  "hops": [
+   [
+    "ClientHello",
+    "Offers a server name to select the certificate"
+   ],
+   [
+    "Edge selection",
+    "Match the hostname to an active certificate"
+   ],
+   [
+    "Identity",
+    "Check the requested name against the SANs"
+   ],
+   [
+    "Trust",
+    "Verify dates, chain and trusted root"
+   ],
+   [
+    "HTTP",
+    "A successful handshake allows the request"
+   ]
+  ],
+  "lesson": [
+   "A04",
+   "Which certificate does a visitor receive?",
+   "The browser validates the edge certificate for the requested public name. One certificate can cover several names, but a wildcard replaces just one label.",
+   "Universal SSL on a full zone normally covers the apex and first-level subdomains. A deeper hostname needs explicit coverage or another eligible certificate option.",
+   "ClientHello~Offers a server name to select the certificate",
+   "SSL/TLS → Edge Certificates",
+   "List the apex, shop.Z and pay.eu.Z. Obtain approval for any paid certificate option. Review existing CAA restrictions and validation ownership.",
+   "Open the certificate inventory. Inspect status, covered names, expiration and validation method. Match each intended hostname to a certificate before cutover.",
+   "Select a covered pilot name. For deeper names use an already entitled advanced or custom certificate and complete its requested validation.",
+   "Wait for active status. Connect with the pilot hostname as SNI and compare the served chain and names with the inventory.",
+   "Verify a clean browser session trusts the certificate. Save the hostname, issuer, expiry and covered names without private keys.",
+   "Evaluate the deeper name against the certificate names offline. A wildcard for *.Z does not match pay.eu.Z.",
+   "The apex is healthy. A new regional checkout shows a name mismatch before any HTTP response.",
+   "Check SNI and the certificate actually served. Validate name depth and certificate issuance status before opening WAF events.",
+   "Use a covered pilot alias or deploy a certificate containing the regional hostname. Wait for the correct certificate to be served.",
+   "Restore the prior covered hostname. Keep valid certificates until the final client no longer uses them.",
+   "Why might an origin certificate renewal leave the browser warning unchanged?",
+   "The browser sees the edge certificate on a proxied connection. Renewing the upstream certificate repairs a different trust relationship."
+  ],
+  "q": "The initial TLS handshake fails only for a deep subdomain. What evidence matters first?",
+  "choices": [
+   "The served chain and SAN coverage for that SNI",
+   "The upstream response time",
+   "A DNS TXT ownership token alone"
+  ],
+  "answer": 0,
+  "host": "lab-a04.orangecloud.vn"
+ },
+ {
+  "id": "A05",
+  "title": "Origin TLS validation",
+  "doc": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/",
+  "station": "02",
+  "hops": [
+   [
+    "Edge TLS",
+    "The browser validates shop.Z at Cloudflare"
+   ],
+   [
+    "Origin selection",
+    "Resolve the effective upstream destination"
+   ],
+   [
+    "New handshake",
+    "Send the configured origin SNI"
+   ],
+   [
+    "Certificate check",
+    "Validate name, validity and chain in strict mode"
+   ],
+   [
+    "Application",
+    "Forward HTTP only after validation succeeds"
+   ]
+  ],
+  "lesson": [
+   "A05",
+   "Why does a trusted site return 526?",
+   "Full (strict) uses TLS to the origin and validates the certificate chain, lifetime and expected server identity. The origin needs a compatible listener.",
+   "A 525 points to a handshake failure. A 526 under strict validation directs attention to certificate validity. Neither is resolved by trusting the browser padlock.",
+   "Edge TLS~The browser validates shop.Z at Cloudflare",
+   "SSL/TLS → Overview and Origin Server",
+   "Use a separate lab zone or a hostname-scoped Configuration Rule. Record the current mode. Prepare primary and standby listeners with matching names.",
+   "Install a valid certificate and the needed chain on each test listener. A Cloudflare Origin CA certificate is intended for the proxied upstream connection.",
+   "Verify the expected SNI and host on each backend. Enable Full (strict) only for the approved scope after both listeners are ready.",
+   "Use the normal hostname to request an uncached operation. Switch only the lab pool and repeat against the standby with the same host.",
+   "Record the active listener, response and upstream certificate names. Confirm the business operation completes on both paths.",
+   "Use the certificate fixture with the wrong SAN. Distinguish a handshake failure from a certificate that is presented but rejected.",
+   "The backup responds to its monitor, but the payment operation fails only after failover.",
+   "Read the monitor Host and port beside the business Host, SNI and port. Verify whether both reach the same TLS virtual host.",
+   "Correct the standby binding and chain. Retest the real operation through the proxy while preserving strict mode.",
+   "Restore the known-good pool and retain certificate validation. Remove a temporary test override only after confirming the inherited setting.",
+   "Should a browser trust an Origin CA certificate directly?",
+   "Ordinary browsers generally do not trust Origin CA. It secures the Cloudflare-to-origin leg. A direct public fallback needs a certificate trusted by its own clients."
+  ],
+  "q": "A browser trusts the edge. Full (strict) returns 526. Which check can explain both results?",
+  "choices": [
+   "Validate the upstream chain against the effective name",
+   "Inspect the visitor certificate store only",
+   "Compare the two cache keys"
+  ],
+  "answer": 0,
+  "host": "lab-a05.orangecloud.vn"
+ },
+ {
+  "id": "A06",
+  "title": "Authenticated Origin Pulls",
+  "doc": "https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/",
+  "station": "P13",
+  "hops": [
+   [
+    "Cloudflare as client",
+    "Presents an upstream client certificate"
+   ],
+   [
+    "Trust store",
+    "The listener checks the client issuer"
+   ],
+   [
+    "Client proof",
+    "Verify possession of the matching private key"
+   ],
+   [
+    "Enforcement",
+    "Require a trusted client before serving HTTP"
+   ],
+   [
+    "Access log",
+    "Correlate the accepted request with its edge ID"
+   ]
+  ],
+  "lesson": [
+   "A06",
+   "Who may initiate a connection to the origin?",
+   "Authenticated Origin Pulls adds client authentication to the upstream TLS session. Cloudflare presents a client certificate and the origin verifies its trust chain.",
+   "The shared Cloudflare certificate establishes a Cloudflare source. A dedicated certificate with the appropriate trust configuration can provide a narrower identity boundary.",
+   "Cloudflare as client~Presents an upstream client certificate",
+   "SSL/TLS → Origin Server → Authenticated Origin Pulls",
+   "Keep strict server validation. Prepare a disposable HTTPS listener and its trust store. Inventory health checks and emergency paths that also use the listener.",
+   "Install the intended client CA on both lab backends. Begin with optional client verification and collect the verification result at the server.",
+   "Enable the approved AOP scope. For a custom deployment verify the selected certificate, hostname association and expiration before enforcement.",
+   "Confirm the expected client certificate reaches each origin. Require verification on the isolated listener only after the positive tests succeed.",
+   "A proxied read completes and the origin records a verified client. Repeat after switching to standby.",
+   "Use the authorized local test client without a certificate. It must fail the enforced listener even when the public site works.",
+   "A new backend serves ordinary TLS but stops accepting proxied traffic after client verification becomes mandatory.",
+   "Inspect the client verification error and expected issuer. Compare deployed trust bundles and AOP selection between the two nodes.",
+   "Install the correct client CA and verify the certificate chain before adding the node back to the pool.",
+   "Drain the affected test listener and restore its prior trust bundle. Keep other authenticated listeners enforced.",
+   "Does AOP authenticate the person placing an order?",
+   "It authenticates the upstream client at the origin. The application still needs a trusted end-user identity and a separate authorization decision."
+  ],
+  "q": "What proves the origin enforces client authentication?",
+  "choices": [
+   "A valid Origin CA certificate exists on disk",
+   "The listener accepts the trusted edge and refuses an untrusted client",
+   "The browser sees a valid server certificate"
+  ],
+  "answer": 1,
+  "host": "lab-a06.orangecloud.vn"
+ },
+ {
+  "id": "A07",
+  "title": "Redirects and URL rewrites",
+  "doc": "https://developers.cloudflare.com/rules/transform/url-rewrite/",
+  "station": "03",
+  "hops": [
+   [
+    "Incoming URL",
+    "The first request uses /old rather than /order"
+   ],
+   [
+    "Redirect branch",
+    "A matching redirect returns a Location header"
+   ],
+   [
+    "Follow-up",
+    "The browser may issue a second HTTP request"
+   ],
+   [
+    "Rewrite branch",
+    "A rewrite changes the path inside one request"
+   ],
+   [
+    "Downstream",
+    "Compare the effective path and the browser URL"
+   ]
+  ],
+  "lesson": [
+   "A07",
+   "Why does the address bar stay unchanged?",
+   "A redirect answers the current request and instructs the client to make another one. A rewrite changes request fields inside the same transaction.",
+   "Later rules can evaluate the modified path. A rule that inspects the original field can make a different decision. Select the field intentionally.",
+   "Incoming URL~The first request uses /old rather than /order",
+   "Rules → Overview → Redirect Rules and Transform Rules",
+   "Reserve /old and /order on the training host. Verify that /order works directly and record the existing redirect and rewrite priorities.",
+   "Create a Single Redirect for the exact host and /old. Choose a static /order destination and 302. Decide explicitly whether the query string must survive.",
+   "Capture the first response and its Location. Follow it once and compare the two request rows. Disable the temporary redirect.",
+   "Create a URL Rewrite Rule on the same source. Set the path to /order and keep the query handling unchanged. Confirm the backend sees /order.",
+   "The redirect produces a second browser request. The rewrite keeps /old visible while the backend sees /order.",
+   "Request /older and an unrelated hostname. Neither should match the exercise. Test a benign query value and compare the final query.",
+   "After the rewrite a WAF rule scoped to /old no longer matches. The owner expects the browser URL to control it.",
+   "Compare the raw and effective URI fields at the security rule. Simulate the same method and hostname without following redirects.",
+   "Choose the intended path field and narrow the condition to the test host. Recheck both the original and canonical routes.",
+   "Disable the exercises and check the original /old behavior in a fresh browser profile.",
+   "Why use a temporary redirect while rehearsing?",
+   "Permanent redirects can persist in clients beyond the change window. A temporary response and a clean profile make rollback evidence easier to interpret."
+  ],
+  "q": "The browser shows /old while the application logs /order for one request. What best explains it?",
+  "choices": [
+   "A DNS alias for /order",
+   "A 302 with a followed Location",
+   "An internal path rewrite"
+  ],
+  "answer": 2,
+  "host": "lab-a07.orangecloud.vn"
+ },
+ {
+  "id": "A08",
+  "title": "Origin Rules",
+  "doc": "https://developers.cloudflare.com/rules/origin-rules/",
+  "station": "02",
+  "hops": [
+   [
+    "Public host",
+    "The visitor continues to use shop.Z"
+   ],
+   [
+    "Rule match",
+    "Evaluate the host and current request path"
+   ],
+   [
+    "Destination",
+    "Choose the DNS target and connection port"
+   ],
+   [
+    "TLS",
+    "Confirm the effective upstream server name"
+   ],
+   [
+    "Virtual host",
+    "The HTTP Host selects the upstream application"
+   ]
+  ],
+  "lesson": [
+   "A08",
+   "Which listener receives a rewritten request?",
+   "An Origin Rule can select the destination, port and host-related settings. Destination selection and opening a connection are separate events.",
+   "DNS resolution, HTTP Host and TLS SNI serve different purposes. Changing one may affect the effective values of others. Inspect all three after an override.",
+   "Public host~The visitor continues to use shop.Z",
+   "Rules → Overview → Origin Rules",
+   "Prepare a proxied pilot name and a permitted backend DNS target. Record the original route, certificate names, port, Host and SNI.",
+   "Create a rule matching only the pilot name and /regional/. Set the approved destination DNS record and test listener port.",
+   "Decide which Host the application expects. Review the resulting SNI and select an explicit override only where entitled and required.",
+   "Deploy the scoped rule. Send a request with a unique synthetic marker and compare the selected virtual host with the default route.",
+   "The regional operation reaches the intended listener with a valid chain and correct Host. Verify its application marker.",
+   "Request /default and the same path on a sibling host. Both should keep their original destinations.",
+   "The regional path serves another customer’s default landing page even though DNS points at the correct address.",
+   "Check the upstream Host, SNI and listener mapping together. An IP address can front several applications.",
+   "Correct the binding in the lab. Verify the regional content and default route with separate markers and check the actual certificate.",
+   "Disable only the new rule and verify the earlier destination on both paths. Remove the temporary target after traffic returns.",
+   "Does a matching Origin Rule prove that the origin handled the request?",
+   "A later security action or cache response can terminate delivery. Correlate an upstream request or application marker with the selected route."
+  ],
+  "q": "The right upstream address returns the default virtual site. Which field should you compare with the server log?",
+  "choices": [
+   "Visitor browser language",
+   "DNS record TTL",
+   "Effective upstream Host header"
+  ],
+  "answer": 2,
+  "host": "lab-a08.orangecloud.vn"
+ },
+ {
+  "id": "A09",
+  "title": "Request and response phases",
+  "doc": "https://developers.cloudflare.com/ruleset-engine/reference/phases-list/",
+  "station": "03",
+  "hops": [
+   [
+    "Early processing",
+    "Check Single Redirects, normalization and rewrite"
+   ],
+   [
+    "Origin selection rules",
+    "An override can run before WAF evaluation"
+   ],
+   [
+    "Security",
+    "Check custom, rate and managed phases in order"
+   ],
+   [
+    "Cache rules",
+    "A surviving request receives its cache settings"
+   ],
+   [
+    "Response",
+    "Inspect the returning headers separately"
+   ]
+  ],
+  "lesson": [
+   "A09",
+   "Which phase ended the transaction?",
+   "Rules run at defined phases. The request may change as it travels through them. A terminating action can prevent later request phases from seeing it.",
+   "The phase list describes Ruleset Engine decisions. DNS, TLS, Worker execution and browser policy have separate lifecycles. A configuration entry for DDoS is not the entire mitigation path.",
+   "Early processing~Check Single Redirects, normalization and rewrite",
+   "Rules → Rules Simulator and Security → Events",
+   "Use a proxied training name and a benign request path. Identify the active ruleset versions. Where the simulator is unavailable use the supplied ordered record.",
+   "Configure an exact URL rewrite from /legacy/order to /api/order. Create a scoped custom WAF rule logging the effective path where Log is available.",
+   "Simulate the method, URL and headers. Send one harmless request. Compare the observed action with the predicted effective path.",
+   "Switch only the test action to Block. Repeat once and mark the first terminating rule. Inspect the sibling control in a separate transaction.",
+   "The first run can reach the application. The second ends at the identified custom rule before later managed inspection.",
+   "Inspect an unrelated path. An absent application record alone cannot establish whether the edge blocked the request or logging failed.",
+   "A support engineer proposes a managed-rule exception for a request blocked by an earlier custom rule.",
+   "Read the service, action, rule ID and request identifier. Reconstruct the effective path at that phase and name the earliest supported cause.",
+   "Repair the exact custom condition if the request is legitimate. Keep managed inspection in place. Verify the new path and its negative control.",
+   "Restore the prior custom action and remove the temporary rewrite in reverse order. Recheck the original route.",
+   "Can a matched rule and a later block both be true?",
+   "Yes. Log is nonterminating. A later rule can end processing. Confirm which action produced the response before changing a ruleset."
+  ],
+  "q": "A custom rule blocked the request. What can the absence of a managed event mean?",
+  "choices": [
+   "Evaluation stopped before managed rules",
+   "No managed package is deployed",
+   "The request bypassed the edge"
+  ],
+  "answer": 0,
+  "host": "lab-a09.orangecloud.vn"
+ },
+ {
+  "id": "A10",
+  "title": "DDoS protection",
+  "doc": "https://developers.cloudflare.com/ddos-protection/managed-rulesets/http/",
+  "station": "03",
+  "hops": [
+   [
+    "Network telemetry",
+    "Compare packets and bytes with link capacity"
+   ],
+   [
+    "Transport",
+    "Compare connections with accepted handshakes"
+   ],
+   [
+    "HTTP",
+    "Relate request rate to the paths being requested"
+   ],
+   [
+    "Mitigation",
+    "Verify the active layer and action in analytics"
+   ],
+   [
+    "Recovery",
+    "Measure successful business operations"
+   ]
+  ],
+  "lesson": [
+   "A10",
+   "Where is the service running out of capacity?",
+   "Network floods can exhaust bandwidth or packet processing before HTTP exists. Application floods can consume expensive work with little bandwidth.",
+   "HTTP DDoS protection uses managed detection. A sensitivity setting changes how readily a rule reacts. It should be evaluated against legitimate business bursts.",
+   "Network telemetry~Compare packets and bytes with link capacity",
+   "Security → DDoS → HTTP DDoS Attack Protection",
+   "Use existing reports or a synthetic incident trace. Never generate attack traffic. Record the launch window, normal request mix and error budget.",
+   "Filter the incident by host and time in Security Analytics and Events. Distinguish mitigated HTTP requests from received network traffic.",
+   "Open the HTTP DDoS managed ruleset. Inspect the rule ID, sensitivity, action and any inherited overrides. Record the effective scope.",
+   "Where entitled, draft an override scoped to a single training host and rule. Review the current and proposed action with the change owner. Keep the draft inactive.",
+   "Explain the relationship between mitigation events, successful orders and origin latency over matched intervals.",
+   "Compare the same release window on a control hostname. A traffic surge with stable success and latency may be legitimate demand.",
+   "During a streaming premiere the packet chart is flat. The search backend queues grow and authenticated searches time out.",
+   "Compare request cost by endpoint, origin CPU and mitigation source. A packet-only response does not address a slow search query.",
+   "Separate application capacity from malicious demand. Preserve managed protection and validate any scoped adjustment against good user traffic.",
+   "Discard the draft or restore only the lab override. Check the effective managed default and record the review deadline.",
+   "Does a decline in origin requests prove a mitigation succeeded?",
+   "Cache reuse, a client failure or an upstream routing error could also reduce requests. Pair mitigation evidence with completed transactions and latency."
+  ],
+  "q": "Bandwidth is normal and expensive requests surge. What would locate application pressure?",
+  "choices": [
+   "Average certificate duration",
+   "Packet counts alone",
+   "Requests by path and upstream service latency"
+  ],
+  "answer": 2,
+  "host": "lab-a10.orangecloud.vn"
+ },
+ {
+  "id": "A11",
+  "title": "WAF custom rules",
+  "doc": "https://developers.cloudflare.com/waf/custom-rules/",
+  "station": "03",
+  "hops": [
+   [
+    "Request fields",
+    "Read the effective host, method and path"
+   ],
+   [
+    "Expression",
+    "Evaluate all required predicates together"
+   ],
+   [
+    "Action",
+    "Log continues and Block ends processing"
+   ],
+   [
+    "Later checks",
+    "A passing request may still meet managed rules"
+   ],
+   [
+    "Evidence",
+    "Match the action, rule ID and request time"
+   ]
+  ],
+  "lesson": [
+   "A11",
+   "What makes a custom WAF rule precise?",
+   "An expression decides which requests match. An action determines whether evaluation continues. Scope by the exact host, operation and relevant metadata.",
+   "A Log match leaves later processing possible. A Block ends the current request pass. Skip is a targeted exception for selected checks and has a scope of its own.",
+   "Request fields~Read the effective host, method and path",
+   "Security → Security rules → Custom rules",
+   "Use a dedicated proxied name with a harmless form. Record the existing rule position. Reserve the header X-Training-Mode solely as a lab marker.",
+   "Create a rule requiring the exact lab host, POST, the path /lab/form and a training header equal to block. Combine all four conditions with AND.",
+   "Select Log in the Enterprise sandbox. Submit a single marked form and compare its event with the unmarked form. Review which rules still run.",
+   "Set the pilot action to Block. Repeat the same pair and a marked request to /help. Identify the effective action, rule ID and scope.",
+   "Only the marked form receives the configured denial. Correlate it with a custom rule event and no completed form submission.",
+   "An unmarked form and a marked help request remain available. A Worker-generated 403 on the shared station is only a rehearsal.",
+   "The help page stops working after a second administrator adds an OR branch to the expression.",
+   "Review the grouping. A condition placed outside the host constraint may match requests on unrelated names.",
+   "Place related alternatives inside the same host boundary. Repeat the marked, unmarked and sibling-path probes before approval.",
+   "Disable only the temporary rule. Verify the saved priority and repeat the clean form.",
+   "Can a client-provided marker authenticate a user?",
+   "A caller controls ordinary request headers. The marker gives the class a predictable test input. Use verified identity for authorization."
+  ],
+  "q": "A rule intended for POST /quote also affects another application. Which constraint is missing?",
+  "choices": [
+   "The response cache TTL",
+   "The client TLS version",
+   "The assigned hostname"
+  ],
+  "answer": 2,
+  "host": "lab-a11.orangecloud.vn"
+ },
+ {
+  "id": "A12",
+  "title": "Managed WAF and exceptions",
+  "doc": "https://developers.cloudflare.com/waf/managed-rules/",
+  "station": "03",
+  "hops": [
+   [
+    "Security Events",
+    "Identify the terminating managed rule and ID"
+   ],
+   [
+    "Scope",
+    "Pin the exception to the intended operation"
+   ],
+   [
+    "Skip",
+    "Select only the identified rule at its level"
+   ],
+   [
+    "Evaluation",
+    "Other managed rules continue to apply"
+   ],
+   [
+    "Review",
+    "Compare control events with valid transactions"
+   ]
+  ],
+  "lesson": [
+   "A12",
+   "How small can a managed-rule exception be?",
+   "A managed ruleset evaluates maintained signatures. An exception can skip selected checks for a defined part of the application without disabling the entire ruleset.",
+   "A detection is evidence of a pattern. An engineer must establish whether the observed request was valid and whether the selected rule actually blocked it.",
+   "Security Events~Identify the terminating managed rule and ID",
+   "Security → Security rules → Managed rules",
+   "Use a supplied redacted false-positive event and an approved benign upload. Record the rule ID, host, operation, content type and baseline rule action.",
+   "Open the active managed ruleset. Locate the relevant rule by ID, check the inherited action and identify whether another exception already applies.",
+   "Reproduce only the benign request on the lab service. Draft an exception limited to the test hostname, exact upload route, method and single rule.",
+   "Place the exception before the affected deployment. Compare its expression with a neighboring endpoint in Rules Simulator. Proceed only if the intended test path is isolated.",
+   "The approved upload works and the selected exception matches within scope. Preserve monitoring for all other managed detections.",
+   "A second upload endpoint must remain under the initial managed configuration. Confirm its evaluation in a trace rather than sending harmful traffic.",
+   "A customer asks to disable a whole ruleset because a document upload failed after an update.",
+   "Check the final event source. A custom action, size limit or application response may explain the error without any managed-rule match.",
+   "Fix the actual source. If an exception is necessary, assign an owner, expiration date and a benign reproduction that justifies removal.",
+   "Remove the temporary exception and repeat the affected upload. Record whether a long-term application correction is still needed.",
+   "Why is an exception after the deployment ineffective?",
+   "A terminating managed action can be reached before the exception. Evaluate the order at the relevant phase and account or zone scope."
+  ],
+  "q": "One operation produces a repeatable false positive in one managed signature. What is the narrowest remedy?",
+  "choices": [
+   "Skip the entire managed phase for the host",
+   "Disable the managed package across the account",
+   "Skip that rule only for the verified operation"
+  ],
+  "answer": 2,
+  "host": "lab-a12.orangecloud.vn"
+ },
+ {
+  "id": "A13",
+  "title": "Rate limiting",
+  "doc": "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+  "station": "03",
+  "hops": [
+   [
+    "Matching request",
+    "POST /quote enters the selected population"
+   ],
+   [
+    "Key",
+    "Group matching requests by characteristics"
+   ],
+   [
+    "Count",
+    "Check the counting expression and period"
+   ],
+   [
+    "Mitigation",
+    "Apply the action when the threshold is exceeded"
+   ],
+   [
+    "Recovery",
+    "Verify the user can return after mitigation"
+   ]
+  ],
+  "lesson": [
+   "A13",
+   "Who shares a rate counter?",
+   "A matching expression selects the traffic subject to mitigation. The counting characteristics group matching observations into counters for a defined window.",
+   "A rule can count responses meeting a condition while applying its action to a related request population. A distributed threshold is unsuitable as a precise financial quota.",
+   "Matching request~POST /quote enters the selected population",
+   "Security → Security rules → Rate limiting rules",
+   "Use a workbook with two clients behind one simulated office IP. Record the normal burst size and whether identities are stable and verified.",
+   "Scope the rule to the lab host, POST and /quote. Select the characteristic appropriate for the consumer. Verify availability in the account.",
+   "Model a window of ten operations. Compare six requests from A and five from B first by shared address and then by individual key. Check the separate counting expression if used.",
+   "Review action and mitigation duration. Save a scoped draft or use Log where available. Use the fixture for threshold crossing and one normal live request for the control.",
+   "Show which counter crosses the teaching threshold and which caller could next be mitigated. Verify the real rule expression using the allowed control.",
+   "A request to /status remains outside the operation. Simulate a different client behind the same address before approving a per-IP design.",
+   "A partner reports that all office users lose access after one batch job runs.",
+   "Examine the characteristic, NAT, matching path, time window and origin 429s. A status by itself cannot name the enforcing component.",
+   "Separate the approved automated operation using a validated identifier, choose a defensible window and replay the same counts on paper.",
+   "Disable the lab rule. Allow the configured mitigation interval to end before repeating the normal operation.",
+   "Why is a missing API key a design problem for a per-key counter?",
+   "Requests without a usable key may be grouped or treated differently from authenticated calls. Decide how missing identifiers are handled and test that condition explicitly."
+  ],
+  "q": "Several shoppers at one office are limited together. What should you examine?",
+  "choices": [
+   "The DNS delegation owner",
+   "Origin certificate resumption",
+   "The configured counter key and shared NAT"
+  ],
+  "answer": 2,
+  "host": "lab-a13.orangecloud.vn"
+ },
+ {
+  "id": "A14",
+  "title": "Bot Management",
+  "doc": "https://developers.cloudflare.com/bots/concepts/bot-score/",
+  "station": "03",
+  "hops": [
+   [
+    "Client classification",
+    "Compare evaluated score and verified bot status"
+   ],
+   [
+    "Context",
+    "Separate human pages and machine endpoints"
+   ],
+   [
+    "Rule",
+    "Combine path, classification and business need"
+   ],
+   [
+    "Action",
+    "Apply a pilot decision to the selected audience"
+   ],
+   [
+    "Outcome",
+    "Check successful sign-ins and machine jobs"
+   ]
+  ],
+  "lesson": [
+   "A14",
+   "Should an automated client be challenged?",
+   "Bot Management estimates automation likelihood. WAF attack scoring evaluates suspicious content. A benign integration may look automated while sending legitimate requests.",
+   "A browser challenge assumes a client can complete it. A scheduled inventory client needs a machine identity and an operation-specific policy.",
+   "Client classification~Compare evaluated score and verified bot status",
+   "Security → Analytics and Custom rules",
+   "Confirm Bot Management entitlement and field availability. Select a public catalog page and a separate authenticated API integration.",
+   "Group recent lab traffic by route and inspect bot score, verified-bot state and available detection metadata. Separate unevaluated requests.",
+   "Draft an observation rule for the exact browser path. Use an evaluated low score range and exclude verified traffic only where the business case supports it.",
+   "Observe a known browser, verified crawler fixture and an authorized integration. Evaluate a challenge only for the approved interactive surface.",
+   "The interactive flow still completes. The service integration uses its own authenticated route and does not receive a browser challenge.",
+   "An unknown automation fixture on the protected route must remain in scope. A user agent string alone cannot justify an exclusion.",
+   "A nightly invoice job begins receiving HTML instead of JSON after an automation policy change.",
+   "Read content type, the challenge response indicator and Security Events. Confirm which route and verified identity the integration used.",
+   "Separate the integration route and require its machine credential. Preserve fraud and schema controls for its operations.",
+   "Return the test rule to observation. Verify both the human flow and a normal scheduled request before restoring enforcement.",
+   "Does a high attack score mean a human sent the request?",
+   "The scores evaluate different properties. A high evaluated attack score can describe benign content from an automated client."
+  ],
+  "q": "A contracted feed has low scores and cannot render a challenge. What should guide enforcement?",
+  "choices": [
+   "A browser challenge for all automated requests",
+   "Trust every request with that user agent",
+   "Verified workload identity and a scoped API decision"
+  ],
+  "answer": 2,
+  "host": "lab-a14.orangecloud.vn"
+ },
+ {
+  "id": "A15",
+  "title": "Turnstile",
+  "doc": "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+  "station": "03",
+  "hops": [
+   [
+    "Browser widget",
+    "Provides a token for the current submission"
+   ],
+   [
+    "Submission",
+    "The application receives form data and token"
+   ],
+   [
+    "Siteverify",
+    "The backend submits the token for validation"
+   ],
+   [
+    "Binding",
+    "Check success, expected hostname and action"
+   ],
+   [
+    "Commit",
+    "Create the order once after all checks pass"
+   ]
+  ],
+  "lesson": [
+   "A15",
+   "Where does Turnstile make a submission trustworthy?",
+   "The widget produces a short-lived token. The application sends that token to Siteverify and must evaluate the result before performing a protected action.",
+   "A rendered widget or a submitted token alone gives no decision. Bind success to the expected hostname and action where used. Tokens have a five-minute lifetime and are single-use.",
+   "Browser widget~Provides a token for the current submission",
+   "Turnstile → Add widget and backend validation",
+   "Use the published testing keys and a dedicated form that creates synthetic registrations. Keep the private key in a server secret binding.",
+   "Create or select a testing widget for the authorized site. Render it on the form and pass its returned token with the submission.",
+   "Call Siteverify from the server before writing data. Check success and expected context. Handle a missing token and verifier failure without committing a record.",
+   "Create a test submission and inspect the server decision. Repeat a rejected fixture and the documented expired or duplicate condition. Keep challenge tokens out of logs.",
+   "A successful verification leads to one synthetic registration. A retry cannot create an extra record for the same operation.",
+   "A missing or rejected token results in no state change. Provide a way for a legitimate visitor to retry with a fresh challenge.",
+   "An operator sees successful widgets in analytics while the backend continues to accept empty token fields.",
+   "Follow the actual write handler and identify where the verification result controls the commit. Check alternative submission paths.",
+   "Require verification at every protected entry point. Add an idempotent operation identifier separately from the challenge token.",
+   "Return to the last validated server release. Remove the test widget and test credentials after the exercise.",
+   "Does single-use validation make the business operation idempotent?",
+   "A customer can complete a second challenge for a repeated order. The application needs a separate operation identifier and a duplicate-safe write."
+  ],
+  "q": "The widget succeeds but the form handler never checks the result. What is missing?",
+  "choices": [
+   "A second browser callback",
+   "Server-side Siteverify before committing the action",
+   "A cache purge after each submit"
+  ],
+  "answer": 1,
+  "host": "lab-a15.orangecloud.vn"
+ },
+ {
+  "id": "A16",
+  "title": "API Shield schema validation",
+  "doc": "https://developers.cloudflare.com/api-shield/security/schema-validation/",
+  "station": "P13",
+  "hops": [
+   [
+    "Operation inventory",
+    "Identify POST /orders on the assigned API host"
+   ],
+   [
+    "Contract",
+    "Load the accepted operation and schema"
+   ],
+   [
+    "Request",
+    "Match method, path, content type and fields"
+   ],
+   [
+    "Decision",
+    "Inspect violations before enforcing a block"
+   ],
+   [
+    "Application",
+    "Evaluate authorization and business constraints"
+   ]
+  ],
+  "lesson": [
+   "A16",
+   "What does API Shield validate?",
+   "Schema validation compares a request for a known operation with its expected structure. Endpoint identification depends on the hostname, method and normalized operation path.",
+   "A matching schema can still describe an unauthorized transaction. The application must independently verify tenant ownership and business invariants.",
+   "Operation inventory~Identify POST /orders on the assigned API host",
+   "Security → API Shield → Schema validation",
+   "Use the supplied OpenAPI document, one conforming order, one with a missing required field and two synthetic customer identities.",
+   "Review the endpoint inventory and confirm its operation and media type. Import the supported schema and resolve validation warnings before activation.",
+   "Start with observation. Submit the valid and invalid fixtures. Record schema version, method, matched path and the actual action for each.",
+   "Set the test operation to Block after reviewing the baseline. Repeat the two requests and add a conforming order for another synthetic owner.",
+   "The allowed order creates one record. The malformed body is rejected before a write and the event identifies the configured action.",
+   "The conforming wrong-owner operation must fail at authorization. Verify both customer records remain unchanged after the denial.",
+   "An API reports a high validation rate, but a new mobile client sends malformed orders without a schema event.",
+   "Compare versioned prefixes, media type, method and path mapping. Confirm the request reached the proxied host and the applicable operation.",
+   "Register the missing operation or correct its schema mapping. Stage the new version in observation and retest the mobile contract.",
+   "Restore the prior schema action for the lab endpoint and retain a versioned copy of both contracts.",
+   "Why might schema detection appear before a rate decision but enforcement occur later?",
+   "Detection makes results available to later phases. A terminating custom or rate rule may finish the request before the configured API mitigation phase."
+  ],
+  "q": "Schema validation accepts a well-formed order for another customer. Which check is still required?",
+  "choices": [
+   "A stricter integer field format",
+   "A second content type check",
+   "Application authorization for the requested object"
+  ],
+  "answer": 2,
+  "host": "lab-a16.orangecloud.vn"
+ },
+ {
+  "id": "A17",
+  "title": "API client certificates",
+  "doc": "https://developers.cloudflare.com/api-shield/security/mtls/",
+  "station": "P13",
+  "hops": [
+   [
+    "API client",
+    "Offers its certificate during the edge handshake"
+   ],
+   [
+    "Authority",
+    "Verify the issuer against the associated CA"
+   ],
+   [
+    "Certificate fields",
+    "Read verified status and revocation state"
+   ],
+   [
+    "Policy",
+    "Enforce the certificate requirement on the API"
+   ],
+   [
+    "Handler",
+    "Authorize the requested operation separately"
+   ]
+  ],
+  "lesson": [
+   "A17",
+   "Which certificate identifies an API client?",
+   "With mutual TLS at the public edge, Cloudflare asks the caller for a certificate. The verification result can be used by a rule that governs an operation.",
+   "The certificate proves a client identity under a trusted issuer. Authorization still decides which records and methods that principal can use.",
+   "API client~Offers its certificate during the edge handshake",
+   "SSL/TLS → Client Certificates and Security rules",
+   "Use a dedicated client hostname, a test issuer and one approved client. Keep private keys in the client keystore. Reserve another name for ordinary browser traffic.",
+   "Enable mTLS for the assigned hostname using the approved CA configuration. Issue or import the pilot client certificate according to the sandbox trust model.",
+   "Create a scoped rule that enforces the required client verification result on the protected API. Review certificate revocation and expiry behavior.",
+   "Test the enrolled caller, the certificate-free fixture and a second authorized principal with different object permissions. Correlate the rule actions.",
+   "An enrolled caller can reach its own resource. Confirm the application receives the intended principal and operation.",
+   "An unenrolled caller cannot read the protected resource. The browser control hostname must continue serving its public content.",
+   "A partner renews its certificate, completes TLS and still receives a denial on the order route.",
+   "Compare issuer, serial, validity and verification result with any additional certificate identity constraints. Then inspect application authorization.",
+   "Update the narrowly scoped mapping after verifying the renewed identity. Retain a controlled overlap during rotation where required.",
+   "Return to the approved trust mapping. Retire the test client certificate after removing its access grant.",
+   "How does this differ from Authenticated Origin Pulls?",
+   "Here the API client proves identity to Cloudflare. With AOP, Cloudflare acts as the TLS client and proves identity to the origin."
+  ],
+  "q": "A certificate is presented. Which evidence supports admission at the API edge?",
+  "choices": [
+   "Any nonempty client certificate field",
+   "A trusted verified certificate meeting the active policy",
+   "The origin server certificate subject"
+  ],
+  "answer": 1,
+  "host": "lab-a17.orangecloud.vn"
+ },
+ {
+  "id": "A18",
+  "title": "Cache Rules",
+  "doc": "https://developers.cloudflare.com/cache/how-to/cache-rules/",
+  "station": "03",
+  "hops": [
+   [
+    "Cache policy",
+    "Evaluate the effective URL and applicable rules"
+   ],
+   [
+    "Eligibility",
+    "Check method, status and cache directives"
+   ],
+   [
+    "Lookup",
+    "Use the effective key at this cache location"
+   ],
+   [
+    "Miss path",
+    "Fetch and decide whether to store a response"
+   ],
+   [
+    "Reuse",
+    "Repeat at the same edge and check freshness"
+   ]
+  ],
+  "lesson": [
+   "A18",
+   "What makes an object eligible for reuse?",
+   "Cache Rules select eligibility and related behavior. The HTTP method, response directives, cookies, key and freshness determine what happens on an actual request.",
+   "Browser caching and edge storage are different layers. A browser memory hit may produce no edge request at all.",
+   "Cache policy~Evaluate the effective URL and applicable rules",
+   "Caching → Cache Rules",
+   "Prepare a public stylesheet with a stable body and a personal receipt served with private, no-store. Record the initial cache headers and all overlapping rules.",
+   "Create a rule limited to the pilot hostname and /public/ assets. Choose eligible behavior and respect origin cache directives for this exercise.",
+   "Keep receipt and account paths outside broad eligibility. Add an explicit bypass for private routes and review later rules for conflicting settings.",
+   "Disable browser caching. Read the same public object repeatedly at the same location, then use two profiles to read one receipt URL.",
+   "Compare CF-Cache-Status, Age where present and origin reads. A warm first request is possible. Confirm the expected public body each time.",
+   "No user can receive another user’s receipt. Compare the returned body and private response policy even if both statuses are 200.",
+   "A static page is fast but a buyer sees a previous customer’s receipt after an eligibility rule is expanded.",
+   "Stop the affected test and compare route coverage, key, cookies, Worker behavior and final response directives. Preserve redacted markers.",
+   "Restore bypass and private response policy first. Purge affected lab objects narrowly and repeat both user orders on the same URL.",
+   "Restore the previous public rule, confirm the private bypass remains intact and re-enable browser caching.",
+   "Can an edge HIT establish that the cached object is safe?",
+   "A hit establishes reuse. Only evidence that all requests sharing the key are entitled to the same representation establishes safe reuse."
+  ],
+  "q": "Why can the second GET remain uncached after an eligibility rule?",
+  "choices": [
+   "DNS propagation always precedes a HIT",
+   "The first MISS guarantees permanent bypass",
+   "Origin directives or another setting can prevent reuse"
+  ],
+  "answer": 2,
+  "host": "lab-a18.orangecloud.vn"
+ },
+ {
+  "id": "A19",
+  "title": "Cache keys and isolation",
+  "doc": "https://developers.cloudflare.com/cache/how-to/cache-keys/",
+  "station": "E14",
+  "hops": [
+   [
+    "Catalog request",
+    "The same path can produce English or French text"
+   ],
+   [
+    "Representation",
+    "Identify which input changes the response"
+   ],
+   [
+    "Key design",
+    "Include the selected language in the key"
+   ],
+   [
+    "Lookup",
+    "Compare the stored variant for each language"
+   ],
+   [
+    "Isolation",
+    "Keep private receipts outside the shared cache"
+   ]
+  ],
+  "lesson": [
+   "A19",
+   "When should two requests share a key?",
+   "A cache key groups requests expected to receive equivalent responses. Changing irrelevant inputs fragments reuse. Dropping a meaningful input can mix representations.",
+   "Private content should start outside shared caching. Including a user identifier in a shared key is a poor substitute for an explicit private delivery design.",
+   "Catalog request~The same path can produce English or French text",
+   "Caching → Cache Rules → Cache key",
+   "Use a public catalog varying by lang and a marketing parameter that does not affect its content. Confirm the available custom key features.",
+   "Capture the two languages without shared storage first. Record the expected body marker and identify exactly which input selects it.",
+   "On the public catalog only, preserve lang in the cache key. Exclude only the demonstrated irrelevant tracking field. Keep unrelated query inputs unchanged.",
+   "Warm English, request French, then reverse the order with a fresh approved object. Repeat English with a different tracking value.",
+   "English and French keep distinct content. Repeated reads of one language can reuse an entry despite a tracking-only change.",
+   "A private receipt remains bypassed. Add a currency variation to the paper design and decide whether current equivalence still holds.",
+   "The hit rate rises immediately after query strings are ignored. French customers now receive the English price list.",
+   "Compare raw queries, selected key fields and body markers. Verify that the origin itself returns distinct representations.",
+   "Restore the required variation and purge the affected keys using the supported purge method for that key design. Replay both orders.",
+   "Reinstate the original key settings for the pilot. Check all affected variants and remove disposable objects.",
+   "What makes a parameter safe to exclude?",
+   "Demonstrate equal content, permission, price and other meaningful response properties across values. A parameter name alone is insufficient."
+  ],
+  "q": "Two language variants collide. Which design preserves reuse without mixing them?",
+  "choices": [
+   "Use the path alone and reduce TTL",
+   "Key on the normalized language that selects content",
+   "Use the same key and purge hourly"
+  ],
+  "answer": 1,
+  "host": "lab-a19.orangecloud.vn"
+ },
+ {
+  "id": "A20",
+  "title": "Tiered Cache and Workers",
+  "doc": "https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers/",
+  "station": "04",
+  "hops": [
+   [
+    "Worker handler",
+    "Identify a direct response, fetch or Cache API call"
+   ],
+   [
+    "Fetch path",
+    "Check cache eligibility for this subrequest"
+   ],
+   [
+    "Lower tier",
+    "A local miss may go to an upper tier"
+   ],
+   [
+    "Upper tier",
+    "Reuse a fresh object or contact the origin"
+   ],
+   [
+    "Return",
+    "Compare edge status with upstream request count"
+   ]
+  ],
+  "lesson": [
+   "A20",
+   "Where did a cache miss travel?",
+   "With Tiered Cache a lower tier may consult an upper tier before contacting the application. A fresh upper-tier object can avoid a new upstream read.",
+   "A Worker can answer directly, fetch through the CDN or use the Cache API. An explicit Cache API write stays local to the data center handling it.",
+   "Worker handler~Identify a direct response, fetch or Cache API call",
+   "Caching → Tiered Cache and Workers → Deployments",
+   "Obtain the assigned CDN asset and a Worker stylesheet handler. Record location and version. Confirm whether the sandbox is entitled to the chosen tier topology.",
+   "Trace the Worker path. Read /public/logo.css on Lab 01 twice and record X-Lab-Cache. Do not infer a global cache fill from a local write.",
+   "Use an approved CDN asset without the direct handler. Review tier settings and make two reads using the same object key and edge location.",
+   "Compare the second location using the supplied tier report. Match each origin request against complete logs for the same interval.",
+   "Distinguish a fresh local object, an upper-tier response and a conditional origin read. A 304 still indicates upstream contact.",
+   "Read /health from the direct handler. Its locally generated response needs no CDN entry or backend call.",
+   "A developer calls cache.put in one city and expects another city to report HIT immediately because tiering is enabled.",
+   "Inspect which caching interface the code used. Compare the location suffixes before reasoning about key equality or freshness.",
+   "Use an appropriate fetch path for CDN tiering or intentionally design for local Cache API storage. Measure again using the matching evidence.",
+   "Restore the previous route and cache topology. Retire the pilot object using the correct invalidation mechanism.",
+   "Can a lower-tier miss by itself establish origin load?",
+   "The upper tier can satisfy that request. Match a backend operation to the transaction before attributing origin work."
+  ],
+  "q": "The lower tier missed and the origin saw no new request. Which observation could reconcile that?",
+  "choices": [
+   "Every lower-tier miss forces an origin request",
+   "A fresh upper-tier object served the miss",
+   "The origin returned an uncached response"
+  ],
+  "answer": 1,
+  "host": "lab-a20.orangecloud.vn"
+ },
+ {
+  "id": "A21",
+  "title": "Load Balancing",
+  "doc": "https://developers.cloudflare.com/load-balancing/get-started/",
+  "station": "P13",
+  "hops": [
+   [
+    "Request selection",
+    "A steering policy chooses an eligible pool"
+   ],
+   [
+    "Endpoint choice",
+    "Select an available endpoint within the pool"
+   ],
+   [
+    "Connection",
+    "Use the configured protocol and host"
+   ],
+   [
+    "Health signal",
+    "Monitors test a separate path and response"
+   ],
+   [
+    "Failover",
+    "Re-evaluate the pool against its health threshold"
+   ]
+  ],
+  "lesson": [
+   "A21",
+   "What does a healthy pool really prove?",
+   "Load Balancing steers traffic according to origin and pool health, policy and fallback behavior. A monitor represents only the request it makes.",
+   "A dedicated health endpoint may succeed while a business listener fails TLS or lacks a dependency. Session affinity can also conceal a broken alternate path.",
+   "Request selection~A steering policy chooses an eligible pool",
+   "Traffic → Load Balancing → Monitors and Pools",
+   "Use approved capacity and two disposable backends with distinct response markers. Verify monitor ports, Host, paths and expected content.",
+   "Create a monitor for a cheap representative read. Set the intended Host, protocol and expected response. Inspect the result from the chosen monitor regions.",
+   "Create a primary and a secondary pool. Attach the monitor, check minimum healthy origins, configure fallback and review the selected steering policy.",
+   "Publish on a reserved pilot hostname. Simulate an unhealthy primary using the test fixture or drain the approved lab pool. Repeat both existing and fresh sessions.",
+   "A new operation reaches the expected secondary, commits once and can be read back. Verify the observed transition against the recovery target.",
+   "Use a healthy monitor with a mismatched application certificate in the fixture. Reject a launch if the business transaction cannot complete.",
+   "A failover chart reports two healthy pools while all new orders fail on the standby.",
+   "Compare the health check with the failed operation by scheme, listener, Host, SNI, path and dependencies. Check for a cached health page.",
+   "Align the readiness check with a representative dependency and correct the standby binding. Verify a fresh order through each path.",
+   "Return the approved steering policy and confirm the primary is stable before shifting sessions. Retire the pilot hostname and unused test pools.",
+   "Why does a fallback pool need a separate exercise?",
+   "It may receive traffic when the preferred pools are unhealthy. Verify capacity, data state and business controls on the fallback itself."
+  ],
+  "q": "Monitors pass on /health while checkout fails. What should be reviewed?",
+  "choices": [
+   "The dependency and response the monitor actually checks",
+   "The browser TLS cipher",
+   "Only the pool weight"
+  ],
+  "answer": 0,
+  "host": "lab-a21.orangecloud.vn"
+ },
+ {
+  "id": "A22",
+  "title": "Waiting Room",
+  "doc": "https://developers.cloudflare.com/waiting-room/get-started/",
+  "station": "03",
+  "hops": [
+   [
+    "Arrival",
+    "An eligible browser requests /sale on the lab host"
+   ],
+   [
+    "Session",
+    "Check for a valid waiting room cookie"
+   ],
+   [
+    "Admission",
+    "Compare arrivals against the active limits"
+   ],
+   [
+    "Queue",
+    "A waiting visitor receives a queue response"
+   ],
+   [
+    "Release",
+    "An admitted session proceeds to the store"
+   ]
+  ],
+  "lesson": [
+   "A22",
+   "What protects scarce checkout capacity?",
+   "Waiting Room regulates how quickly visitors enter a protected area and how many remain active. A queue changes admission before expensive work begins.",
+   "The active-user target, entry rate and session length control different resources. Each needs a capacity measurement and a user experience decision.",
+   "Arrival~An eligible browser requests /sale on the lab host",
+   "Traffic → Waiting Room",
+   "Confirm the entitlement. Choose an isolated event path, an unaffected help page, test profiles and a backend capacity estimate approved for the rehearsal.",
+   "Create a waiting room for the exact event host and path. Base active users on measured sustainable concurrency and new users per minute on the tested arrival budget.",
+   "Set session duration and the queue experience. Review assets and dependencies so that entering users can still complete checkout.",
+   "During a scheduled lab window use Queue-all on this test path only. Observe a new browser. Turn it off, wait for admission and verify the operation.",
+   "Record the queue experience, the admission time and a completed synthetic purchase. Compare a returning admitted browser with a new session.",
+   "The public help page must remain available. A separate API client must have an explicit design for any queued operation.",
+   "Customers reach the queue but the page lacks branding and support links.",
+   "Trace the queue document and its assets. Determine whether required dependencies fall within the same restricted path or fail browser policy.",
+   "Serve approved static dependencies outside the restricted area and test a browser with no stored cookies.",
+   "End Queue-all on the test room. Confirm a fresh session reaches the application and retire the pilot after recording results.",
+   "Can an admission queue replace rate controls on an API?",
+   "A queue manages admission and depends on client behavior. APIs need explicit operation limits, authentication and a predictable response contract."
+  ],
+  "q": "Queue entries grow during the sale. What confirms that admission still protects the application?",
+  "choices": [
+   "The total number of queue pages",
+   "Admitted session throughput and checkout success",
+   "The number of authoritative DNS queries"
+  ],
+  "answer": 1,
+  "host": "lab-a22.orangecloud.vn"
+ },
+ {
+  "id": "A23",
+  "title": "Client-side security",
+  "doc": "https://developers.cloudflare.com/client-side-security/",
+  "station": "03",
+  "hops": [
+   [
+    "HTML document",
+    "The browser receives a successful payment page"
+   ],
+   [
+    "Script loading",
+    "The page requests dependencies separately"
+   ],
+   [
+    "Browser policy",
+    "Evaluate each source against the active CSP"
+   ],
+   [
+    "Execution",
+    "An allowed script may contact another host"
+   ],
+   [
+    "Observation",
+    "Correlate inventory, console and report data"
+   ]
+  ],
+  "lesson": [
+   "A23",
+   "Why can healthy HTML still yield a broken checkout?",
+   "Client-side security observes script and connection dependencies in the browser. An enforced Content Security Policy can refuse a dependency after the HTML succeeds.",
+   "The former Page Shield add-on is now Client-Side Security Advanced. Monitoring a dependency and enforcing a browser restriction are separate decisions.",
+   "HTML document~The browser receives a successful payment page",
+   "Client-side security → Scripts and Connections",
+   "Use a synthetic checkout with known scripts. Record the business owner of each dependency and the existing Content-Security-Policy headers before changing anything.",
+   "Review discovered hosts and scripts for the pilot. Identify which resource loads a payment widget and which destination receives its requests.",
+   "Model a report-only policy limited to the test page. Compare the browser Console, delivered headers, script graph and any qualifying reports.",
+   "In a disposable application enforce the reviewed policy. Load a known permitted script and one harmless test script outside the policy. Do not collect form data.",
+   "The required widget loads and a synthetic checkout completes. Confirm the specific response directive that permitted its dependency.",
+   "The unapproved fixture is refused by the browser under enforcement. A report-only policy records the issue without requiring a refusal.",
+   "The HTML request succeeds. Security Events has no denial, but the payment widget remains blank.",
+   "Check developer tools for CSP violations and script load failures. Verify which response supplied the policy and whether several policies are active.",
+   "Correct the single approved source or resource reference. Verify the supplier, owner and purpose before widening any directive.",
+   "Restore the prior known policy and keep monitoring. Recheck the original transaction with a fresh browser cache.",
+   "Why might a denied script have no request in the application logs?",
+   "The browser can reject a resource before making its HTTP request. An origin or WAF event is then the wrong place to prove the refusal."
+  ],
+  "q": "The HTML returns 200 but a third-party payment script fails. What evidence distinguishes a browser restriction?",
+  "choices": [
+   "A healthy root URL monitor",
+   "A CSP violation for the dependency in the console",
+   "An origin request count for the document"
+  ],
+  "answer": 1,
+  "host": "lab-a23.orangecloud.vn"
+ },
+ {
+  "id": "A24",
+  "title": "Security Events and Logpush",
+  "doc": "https://developers.cloudflare.com/logs/logpush/",
+  "station": "P16",
+  "hops": [
+   [
+    "Capture",
+    "Record event time, host, Ray ID and action"
+   ],
+   [
+    "Event view",
+    "Filter by product, host and time window"
+   ],
+   [
+    "HTTP dataset",
+    "Find the request and compare edge and origin"
+   ],
+   [
+    "Delivery",
+    "Verify selected fields and destination freshness"
+   ],
+   [
+    "Reconciliation",
+    "Count distinct business transactions"
+   ]
+  ],
+  "lesson": [
+   "A24",
+   "How many operations actually failed?",
+   "Security Events records security decisions. HTTP request logs describe traffic. Logpush delivers selected datasets for analysis. One user action can generate several requests and events.",
+   "A SIEM receipt timestamp measures delivery. Event time describes the original action. Using one for the other can move an incident into a different reporting window.",
+   "Capture~Record event time, host, Ray ID and action",
+   "Analytics & Logs → Logpush and Security → Events",
+   "Choose an approved test destination with restricted retention. Confirm dataset access and the fields required for correlation. Exclude full query strings, credentials and bodies.",
+   "Filter Security Events to the pilot interval and rule action. Capture a synthetic transaction and compare the counted events with the browser requests.",
+   "Configure a test Logpush job for the required dataset and destination. Complete ownership verification and select only the agreed fields. Check timestamp format and filters.",
+   "Run the supplied sample containing duplicate delivery and multiple actions. Compare file receipt, distinct event identities and request outcomes. Check job health separately.",
+   "Show a sample arriving at the receiver and reconstruct the affected operation using the correct UTC interval. Document coverage and delay.",
+   "Replay a duplicate batch. It should not create new failures. Two different rule actions for the same request must remain distinguishable.",
+   "The executive report shows twice the expected blocks following a receiver retry.",
+   "Compare stable event fields and delivery identifiers. Preserve distinct actions and investigate duplicate ingestion before blaming the WAF.",
+   "Make ingestion safe for replay. Reconcile the affected period with request and application records and label any missing interval.",
+   "Disable the test job after validating receipt. Retire its destination grant according to retention policy. Never remove shared production jobs.",
+   "Can zero received records be reported as zero incidents?",
+   "A delivery failure, filter, sampling or an empty source could produce the same observation. Verify end-to-end coverage before reporting a zero."
+  ],
+  "q": "One purchase produces multiple security events. Which measure best counts business impact?",
+  "choices": [
+   "The number of exported log files",
+   "Distinct failed transaction IDs in the application",
+   "The sum of all matched rules"
+  ],
+  "answer": 1,
+  "host": "lab-a24.orangecloud.vn"
+ },
+ {
+  "id": "A25",
+  "title": "Change control and Terraform",
+  "doc": "https://developers.cloudflare.com/terraform/get-started/",
+  "station": "11",
+  "hops": [
+   [
+    "Change ticket",
+    "Names one account, zone, resource and owner"
+   ],
+   [
+    "Inventory",
+    "Match the live identifier to the state address"
+   ],
+   [
+    "Plan",
+    "Review additions, replacements and deletions"
+   ],
+   [
+    "Apply",
+    "Execute the approved plan in the assigned zone"
+   ],
+   [
+    "Review",
+    "Compare audit history and a fresh plan"
+   ]
+  ],
+  "lesson": [
+   "A25",
+   "Who owns the next change?",
+   "The dashboard, API and Terraform can act on the same resource. Operational ownership decides which system supplies the approved desired state.",
+   "A successful write confirms an accepted control-plane operation. Read-back, a functional test and an auditable restoration establish the operational result.",
+   "Change ticket~Names one account, zone, resource and owner",
+   "My Profile → API Tokens and Account → Audit Logs",
+   "Use a disposable zone and a distinct TXT record. Choose a token scoped to the intended zone and operation. Keep state, credentials and saved plans out of shared folders.",
+   "Inventory the assigned record in DNS. Use the supplied read client and confirm the returned zone ID, name and record ID. Record the intended before and after values.",
+   "Initialize the supplied Terraform fixture. Review the provider lock and plan. Stop if it changes existing resources, removes records or reaches an unintended zone.",
+   "Apply the reviewed create-only plan in the assigned lab. Read the record back through the API and query the authority. Compare the actor and time in Audit Logs.",
+   "The change creates exactly the named record. A second plan has no unexpected difference. The approved marker appears at the correct authority.",
+   "Review the provided plan with a deletion and a different owner. Reject it before apply. Do not test access against unrelated customer zones.",
+   "A dashboard edit appears correct. The next pipeline wants to undo it.",
+   "Compare Terraform state, refreshed plan, last commit and audit actor. Determine whether the manual edit was a temporary response or an intended new baseline.",
+   "Reconcile the source of truth with the approved intent. Review imports for an existing resource before managing it. Verify a clean subsequent plan.",
+   "Remove only the disposable resource through its owner after reviewing the removal plan. Revoke the temporary token and confirm the original record set.",
+   "Why is a zone phase ruleset a risky first Terraform resource?",
+   "A phase entry point can govern many existing rules. Replacing it without inventory and ownership review can change unrelated customer traffic."
+  ],
+  "q": "An existing object appears as a new resource in a plan. Which action should precede apply?",
+  "choices": [
+   "Delete the live resource before reading state",
+   "Compare live ID, provider scope and state ownership",
+   "Apply once and reconcile later"
+  ],
+  "answer": 1,
+  "host": "lab-a25.orangecloud.vn"
+ }
+]

@@ -1,0 +1,1402 @@
+[
+ {
+  "id": "Z01",
+  "title": "Cloudflare One architecture",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/",
+  "station": "08",
+  "hops": [
+   [
+    "Workforce request",
+    "Distinguish an application from an Internet destination"
+   ],
+   [
+    "Traffic steering",
+    "Determine whether the client carries the flow"
+   ],
+   [
+    "Gateway",
+    "Evaluate applicable DNS and connection controls"
+   ],
+   [
+    "Access",
+    "A protected app has a separate identity gate"
+   ],
+   [
+    "Destination",
+    "Verify the business response from the service"
+   ]
+  ],
+  "lesson": [
+   "Z01",
+   "Where does a Zero Trust decision happen?",
+   "Access protects entry to an application. Gateway evaluates traffic from a user, device or network toward a destination. A private connection supplies reachability.",
+   "A user can authenticate to Access without routing all browsing through Gateway. One authorized app session says little about the route taken by a separate upload.",
+   "Workforce request~Distinguish an application from an Internet destination",
+   "Zero Trust → Team & Resources and Access controls",
+   "Use a training organization, an independent dashboard recovery administrator, a managed test device and two test identities. Inventory existing policy order.",
+   "Record the organization team name and team domain. Identify one internal portal, one public test destination and a private lab address with its owner.",
+   "Draw the portal path from browser to Access to the delivery connector. Draw the outbound path separately from device or branch through Gateway.",
+   "Open the portal using a new session. Then request the approved public test destination from the managed endpoint. Identify the actor and next service for each operation.",
+   "Match one Access decision to the portal and a separate Gateway decision to the public request. Label the UTC interval and device profile.",
+   "A browser-only contractor can reach a permitted portal without a full-device tunnel. Its missing Gateway record alone does not establish a failure.",
+   "A team declares all staff browsing inspected after seeing a successful Access sign-in for the HR portal.",
+   "Ask for client enrollment, effective traffic mode, included route, TLS inspection status and the actual Gateway event for a second destination.",
+   "Measure coverage by traffic source and class. Record what remains outside policy and stage one pilot device before expanding.",
+   "End the pilot sessions and restore the test device profile. Retain the separate login path used for account recovery.",
+   "Why keep a dashboard recovery account separate from the pilot?",
+   "A mistaken identity or enrollment condition can lock the pilot out. A tested independent administrator can recover the configuration without relying on the failed path."
+  ],
+  "q": "A user accesses a protected portal from a personal browser. What proves inspection of a separate public upload?",
+  "choices": [
+   "An inspected HTTP event for that upload",
+   "A healthy private tunnel",
+   "An Access login to the portal"
+  ],
+  "answer": 0,
+  "host": "lab-z01.orangecloud.vn"
+ },
+ {
+  "id": "Z02",
+  "title": "Access policies",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/access-controls/policies/",
+  "station": "07",
+  "hops": [
+   [
+    "Application scope",
+    "Match the hostname and protected path"
+   ],
+   [
+    "Action group",
+    "Check Service Auth and Bypass precedence"
+   ],
+   [
+    "Selector logic",
+    "Match Include, every Require and no Exclude"
+   ],
+   [
+    "User decision",
+    "Read Allow and Block in evaluation order"
+   ],
+   [
+    "Session",
+    "An allowed browser receives an application token"
+   ]
+  ],
+  "lesson": [
+   "Z02",
+   "What combination of claims earns access?",
+   "An Include selects an eligible identity. Any matching Exclude removes eligibility. Every Require condition must be satisfied, so two required groups mean the intersection.",
+   "Bypass and Service Auth policies evaluate before Block and Allow. Within each of those groups policy order matters. A policy title is no guarantee of its effective behavior.",
+   "Application scope~Match the hostname and protected path",
+   "Access controls → Applications → Policies",
+   "Create test identities for Finance, a contractor and an employee with a missing device signal. Reserve one protected host. Retain an independent way to administer it.",
+   "Create an Allow policy with Include for Finance. Add a Require for the approved device posture check. Add the contractor exclusion where the use case requires it.",
+   "Inspect all applicable Bypass and Service Auth entries before reviewing the order of Block and Allow. Remove no existing controls in this exercise.",
+   "Use the policy tester if available. Sign in with separate clean profiles and compare the actual identity, posture and outcome with a four-row truth table.",
+   "Finance with a fresh passing device can reach the protected page. Correlate the policy and principal with a real request.",
+   "Finance without valid posture, a visitor and an excluded contractor remain denied. A successful IdP login does not change those expected results.",
+   "A Finance user with a valid device is denied after the administrator requires both Finance and Payroll membership.",
+   "Evaluate each Require row separately. Examine the returned group IDs and check whether the business requirement meant either group.",
+   "Use a reusable group to represent the approved alternatives and keep the mandatory device condition separate. Repeat the complete matrix.",
+   "Restore the prior policy order and detach only the pilot policy. Keep the application protected during cleanup.",
+   "How can a new Allow rule fail to affect a service request?",
+   "An earlier action class can already determine the result. Identify the exact application match and the first applicable action before editing Allow."
+  ],
+  "q": "A rule requires both Staff and Payroll. A Staff-only employee fails. What explains it?",
+  "choices": [
+   "Require conditions are alternatives",
+   "The group name controls policy precedence",
+   "Every Require condition must match"
+  ],
+  "answer": 2,
+  "host": "lab-z02.orangecloud.vn"
+ },
+ {
+  "id": "Z03",
+  "title": "Microsoft Entra ID",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/",
+  "station": "07",
+  "hops": [
+   [
+    "Browser sign-in",
+    "The application redirects to the chosen Entra tenant"
+   ],
+   [
+    "Directory",
+    "Authenticate the account in the expected tenant"
+   ],
+   [
+    "Callback",
+    "Return to the exact Access redirect URI"
+   ],
+   [
+    "Membership",
+    "Resolve the selected group by its object ID"
+   ],
+   [
+    "Decision",
+    "Compare a member and a nonmember in Access"
+   ]
+  ],
+  "lesson": [
+   "Z03",
+   "Which Entra identity reaches Cloudflare?",
+   "Microsoft Entra ID authenticates a principal and can supply group membership to Access. The application ID, tenant ID, redirect URI and client secret have distinct jobs.",
+   "A successful browser callback does not prove that Cloudflare can read groups. Directory permissions, consent and the selected group identifier determine what the policy can evaluate.",
+   "Browser sign-in~The application redirects to the chosen Entra tenant",
+   "Entra ID → App registrations and Zero Trust → Integrations → Identity providers",
+   "Use an isolated Entra tenant with a directory administrator, a lab member and a guest. Record the Cloudflare team domain before creating a Web application.",
+   "Register a single-tenant Web app. Set the callback to https://TEAM.cloudflareaccess.com/cdn-cgi/access/callback using the actual team name. Record Application ID and Directory ID separately.",
+   "Create a short-lived secret and copy its value to the approved secret store. Review the current delegated Microsoft Graph permissions for group support and have the directory owner grant consent.",
+   "Add Microsoft Entra ID in Identity providers. Supply the correct IDs and secret value, enable group support if approved and select Test. Attach the lab group by its object ID.",
+   "The test shows the expected user and group. A fresh session for the member completes the protected operation and yields the intended Access event.",
+   "The guest authenticates but is denied by policy. Repeat after removing membership and renewing the session. Preserve no tokens or raw assertions.",
+   "The sign-in completes, but a group-based policy denies every lab member.",
+   "Compare the Entra group object ID with the configured selector. Confirm Support Groups, granted permissions and tenant. Verify the returned identity attributes.",
+   "Correct the mismatched selector or missing consent in the lab. Renew the session and rerun both member and guest tests before wider use.",
+   "Remove the test app association only after checking recovery access. Retire its secret and registration when no pilot application depends on it.",
+   "Would rotating the secret solve a wrong-group decision?",
+   "An invalid secret interrupts the provider exchange. Successful identity plus missing membership directs the investigation to group retrieval, consent, selector identity or session freshness."
+  ],
+  "q": "Entra login succeeds but the expected group selector fails. What identifies the correct group reliably?",
+  "choices": [
+   "The directory object ID in the correct tenant",
+   "The client secret value",
+   "Its display name alone"
+  ],
+  "answer": 0,
+  "host": "lab-z03.orangecloud.vn"
+ },
+ {
+  "id": "Z04",
+  "title": "Google Workspace",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace/",
+  "station": "07",
+  "hops": [
+   [
+    "Google OAuth",
+    "Returns the user to the team callback"
+   ],
+   [
+    "Identity",
+    "Verify which managed account completed login"
+   ],
+   [
+    "Directory grant",
+    "Authorize only the required directory lookup"
+   ],
+   [
+    "Group selector",
+    "Match the expected Workspace group address"
+   ],
+   [
+    "Application",
+    "Test the protected path with both users"
+   ]
+  ],
+  "lesson": [
+   "Z04",
+   "How does Workspace group membership reach Access?",
+   "The Google Workspace identity integration can retrieve directory groups. A generic Google sign-in supplies a different identity context and is insufficient for a Workspace group requirement.",
+   "Group lookup requires a Workspace administrator to authorize the integration. Protecting the Google Workspace login itself with the same dependent Access flow creates a circular dependency.",
+   "Google OAuth~Returns the user to the team callback",
+   "Google Cloud → APIs & Services and Zero Trust → Integrations → Identity providers",
+   "Use a separate Workspace pilot and a Google Cloud project. Confirm the sign-in path remains independent of Access. Keep a recovery administrator outside the exercise.",
+   "Enable Admin SDK API. Configure the internal consent audience, application name and support contact. Create an OAuth client of type Web application.",
+   "Add https://TEAM.cloudflareaccess.com as the authorized origin and the same host with /cdn-cgi/access/callback as the redirect. Retain the client secret only in the approved store.",
+   "Add Google Workspace in Cloudflare. Complete the administrator group authorization step and select Test. Bind the returned pilot group email to a protected training app.",
+   "A member reaches the application. Verify the returned group email, selected provider and policy decision in the same session.",
+   "A nonmember using the same Workspace domain must remain denied. Repeat with a fresh session after a group change and allow for directory propagation.",
+   "The login succeeds, but the test reports that group information could not be fetched.",
+   "Check the selected integration type, Admin SDK enablement, internal application trust requirements and the administrator authorization step.",
+   "Complete the required tenant-approved authorization and confirm group access using Test before changing application policy. Avoid broad domain-based grants.",
+   "Remove the training association, retire unused OAuth credentials and reverse only pilot-specific grants with the Workspace owner.",
+   "Why might the same person match in Entra and fail in Workspace?",
+   "The providers can return different group identifiers and refresh them at different times. Compare the actual assertion and group selector for the selected provider."
+  ],
+  "q": "An OAuth login succeeds but group lookup fails. Which permission path should be checked?",
+  "choices": [
+   "The origin server trust chain",
+   "Workspace directory access for the integration",
+   "The application cookie domain alone"
+  ],
+  "answer": 1,
+  "host": "lab-z04.orangecloud.vn"
+ },
+ {
+  "id": "Z05",
+  "title": "Application sessions",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/",
+  "station": "07",
+  "hops": [
+   [
+    "Session creation",
+    "Record the provider and time of initial authentication"
+   ],
+   [
+    "Global session",
+    "Check whether a fresh IdP login is required"
+   ],
+   [
+    "Application token",
+    "Inspect the lifetime for this application"
+   ],
+   [
+    "New request",
+    "Present the cookie to the protected host"
+   ],
+   [
+    "Revocation",
+    "Retest in an existing and a new browser session"
+   ]
+  ],
+  "lesson": [
+   "Z05",
+   "Why does a user remain signed in?",
+   "Identity provider, Access global, application, policy and application-owned sessions can have independent lifetimes. A client session can participate in authentication when configured.",
+   "Revoking one session does not necessarily close a downstream SaaS session or a pre-existing connection. Measure a new protected transaction before claiming revocation.",
+   "Session creation~Record the provider and time of initial authentication",
+   "Access controls → Access settings → Session management",
+   "Use one disposable user, a short pilot application policy and two browser profiles. Record session owners without copying any cookie or token.",
+   "Read global, application and policy durations. Check whether the One Client supplies authentication. Record the effective duration for the selected user.",
+   "Set a shorter duration for the pilot policy where supported. Start a fresh session, note the time and compare initial authentication with a later page request.",
+   "Revoke the test user or application session at the narrowest supported scope. Attempt a new request and compare the downstream application session separately.",
+   "Record the observed time that the new request ceases to work or requires authentication. Identify any automatic reauthentication.",
+   "Keep an unrelated user active. Verify the selected revocation did not remove access for every user or tenant.",
+   "An employee leaves the Finance group, but an existing report tab remains readable.",
+   "Compare a previously rendered page with a fresh protected request. Then inspect directory propagation, Access session state, application cookies and local copies.",
+   "Revoke the relevant sessions according to the offboarding plan. Confirm the current group claim and deny a new request. Coordinate any downstream session reset.",
+   "Return the pilot duration to its initial setting. Sign out the disposable test identity and document any revocation limitations.",
+   "Does a shortened application duration guarantee a password prompt?",
+   "An active global or identity-provider session can satisfy reauthentication. The decisive evidence is a new authorization decision for the affected application."
+  ],
+  "q": "A newly opened app immediately signs the user back in. What may still be valid?",
+  "choices": [
+   "A global or upstream identity session",
+   "An active connector route",
+   "An old DNS response"
+  ],
+  "answer": 0,
+  "host": "lab-z05.orangecloud.vn"
+ },
+ {
+  "id": "Z06",
+  "title": "Cloudflare Tunnel",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+  "station": "08",
+  "hops": [
+   [
+    "Connector startup",
+    "cloudflared establishes outbound connections"
+   ],
+   [
+    "Edge registration",
+    "Check active connector identities"
+   ],
+   [
+    "Routing",
+    "Find the hostname or network assigned to Tunnel"
+   ],
+   [
+    "Local hop",
+    "Resolve the service from the connector host"
+   ],
+   [
+    "Upstream",
+    "Confirm the listener, protocol and response"
+   ]
+  ],
+  "lesson": [
+   "Z06",
+   "How does a connector reach a private service?",
+   "Cloudflare Tunnel uses outbound connections from cloudflared to Cloudflare. For a published HTTP application, the connector then makes a separate connection to the configured local service.",
+   "A connected tunnel proves that a connector can reach Cloudflare. It does not establish that a process is listening at the configured local scheme, address and port.",
+   "Connector startup~cloudflared establishes outbound connections",
+   "Networks → Connectors → Cloudflare Tunnels",
+   "Use an isolated VM serving a synthetic page on port 8080. Verify the local URL from the connector’s own network namespace. Prepare the Access policy before publishing.",
+   "Create a remotely managed tunnel. Choose the correct OS and architecture, then install the dashboard-provided connector service without exposing the credential in a screen share or log.",
+   "Wait for a connected state. Bind only the approved training hostname to the exact HTTP service URL. For a container, confirm that localhost points to the intended process.",
+   "Request the protected page using an allowed identity. Record the selected connector and verify the application marker. Compare a fixture pointing at 8081.",
+   "The authorized user receives the synthetic page and an application record. A connected connector plus a refused lab port explains the separate 502 exercise.",
+   "The guest receives no application data. Confirm the local service cannot be used as an unprotected public alternative.",
+   "The tunnel dashboard is healthy, Access allows the user and the browser receives 502.",
+   "Read connector logs and test the service from the connector host. Distinguish a port refusal from an upstream TLS trust or name error.",
+   "Correct the service scheme, listener or local trust configuration. Preserve the authorization policy and retest both identities.",
+   "Remove the pilot publication before dismantling protection. Stop only the lab connector and retire its credential according to the lab inventory.",
+   "When is a replica insufficient for recovery?",
+   "Two connectors using the same local service, network or power source can fail together. Exercise an alternate dependency that can complete the transaction."
+  ],
+  "q": "A healthy connector returns a gateway error for only one backend. What should you test first?",
+  "choices": [
+   "The end user’s enrollment policy",
+   "The configured service from the connector host",
+   "The number of connected browsers"
+  ],
+  "answer": 1,
+  "host": "lab-z06.orangecloud.vn"
+ },
+ {
+  "id": "Z07",
+  "title": "Published applications",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/",
+  "station": "08",
+  "hops": [
+   [
+    "Browser entry",
+    "Access matches a protected web application"
+   ],
+   [
+    "Identity",
+    "Authenticate and evaluate application policies"
+   ],
+   [
+    "Hostname route",
+    "Select the tunnel associated with the public name"
+   ],
+   [
+    "Connector",
+    "Reach the configured local service URL"
+   ],
+   [
+    "Application",
+    "Verify the expected response and identity"
+   ]
+  ],
+  "lesson": [
+   "Z07",
+   "What protects a published web application?",
+   "An Access self-hosted application matches a hostname and optionally a path. A policy decides who may reach it. Tunnel provides an outbound delivery path without opening an inbound listener.",
+   "Hostname publication alone supplies no identity restriction. Protect the application before exposing the test route and check for alternate paths to the backend.",
+   "Browser entry~Access matches a protected web application",
+   "Access controls → Applications → Add an application",
+   "Reserve portal.Z. Prepare a staff group, a guest, a connector and a synthetic app. Keep the direct backend private. Record existing wildcard and path matches.",
+   "Choose Self-hosted, name the application and select the public hostname. Protect the whole training host first. Review the exact path if later narrowing coverage.",
+   "Select only the intended identity providers. Attach the approved staff Allow policy and session duration. Check for Bypass or Service Auth entries that change the result.",
+   "Publish the protected hostname through the assigned tunnel. Verify application token validation at the connector or origin where required and supported. Use a fresh browser for each actor.",
+   "An allowed user reaches the portal. Correlate the user, application and decision with the connector and local service record.",
+   "A guest receives a denial. Check a sibling path and a direct origin route in the approved environment. Neither may reveal the private page.",
+   "The root page redirects to login. A report URL on a second hostname remains public.",
+   "List all published hostnames and compare their Access application scope and DNS target. A policy on one host cannot cover another name automatically.",
+   "Remove the unintended publication or protect that exact route first. Repeat the entire hostname and path matrix with both roles.",
+   "Remove the test route before deleting the temporary application. Confirm the backend is still private and the recovery account works.",
+   "What does an Access Allow followed by a 502 establish?",
+   "The authorization step succeeded. Investigate connector selection, service URL and local listener health before broadening identity permissions."
+  ],
+  "q": "A tunnel serves a public hostname. What determines who may use its web interface?",
+  "choices": [
+   "A private DNS record TTL",
+   "The tunnel connection alone",
+   "A matching Access application and policies"
+  ],
+  "answer": 2,
+  "host": "lab-z07.orangecloud.vn"
+ },
+ {
+  "id": "Z08",
+  "title": "Private network routes",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/",
+  "station": "08",
+  "hops": [
+   [
+    "Device route",
+    "Decide whether the private address enters the client"
+   ],
+   [
+    "Virtual network",
+    "Choose the routing context for this device"
+   ],
+   [
+    "Private route",
+    "Match the destination prefix to a connector"
+   ],
+   [
+    "Delivery",
+    "Forward the connection through the correct tunnel"
+   ],
+   [
+    "Local service",
+    "Check the listener and the return path"
+   ]
+  ],
+  "lesson": [
+   "Z08",
+   "How does a private IP reach the correct network?",
+   "A managed endpoint must send the destination to Cloudflare. A matching private route then directs the flow to an appropriate connector or network. Traffic policy can still deny it.",
+   "The endpoint’s split tunnel choice and the server-side route solve different questions. An overlapping address space can also require the right virtual network.",
+   "Device route~Decide whether the private address enters the client",
+   "Networks → Routes and Team & Resources → Devices",
+   "Use an isolated training service and a single approved host prefix. Record its virtual network, hostname answer, port and which connector can reach it.",
+   "For this existing cloudflared exercise, add only the approved /32 lab route to the correct connector. For new private deployments compare Cloudflare Mesh and WAN requirements first.",
+   "Adjust the pilot profile to include the destination or remove its specific exclusion without capturing unrelated local ranges. Check private DNS separately.",
+   "Apply the intended identity and port restrictions. Test one permitted connection and a forbidden operation. Record the effective profile and selected route.",
+   "The approved service returns the right marker. Correlate the client route, Gateway decision and local server event.",
+   "A neighboring address outside the assignment remains untouched. Use the prepared negative fixture for a forbidden port on the same lab host.",
+   "A laptop resolves the private name correctly but cannot open the service. Another office reaches a different application on the same IP.",
+   "Compare endpoint routes, split tunnel settings, selected virtual network and connector reachability. Separate private DNS from packet delivery.",
+   "Correct the narrow route or profile selection and verify the service marker using the intended hostname. Avoid a blanket route covering all private networks.",
+   "Restore the original pilot profile and retire only the assigned route. Verify local resources and the existing application path.",
+   "Can a successful DNS lookup prove private connectivity?",
+   "DNS provides an address. Device routing, network policy, connector delivery and the application listener remain separate decisions."
+  ],
+  "q": "Two branches advertise the same private address range. Which choice disambiguates routing?",
+  "choices": [
+   "The OAuth callback URL",
+   "An HTTP response header",
+   "The assigned virtual network"
+  ],
+  "answer": 2,
+  "host": "lab-z08.orangecloud.vn"
+ },
+ {
+  "id": "Z09",
+  "title": "Windows enrollment",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/manual-deployment/",
+  "station": "07",
+  "hops": [
+   [
+    "Windows service",
+    "The installed client starts before user enrollment"
+   ],
+   [
+    "Team name",
+    "Confirm the intended Zero Trust organization"
+   ],
+   [
+    "Login",
+    "Check the identity against enrollment rules"
+   ],
+   [
+    "Profile",
+    "Resolve the applicable settings for this device"
+   ],
+   [
+    "Validation",
+    "Confirm mode, route and a policy event"
+   ]
+  ],
+  "lesson": [
+   "Z09",
+   "Which organization enrolled this Windows PC?",
+   "The Cloudflare One Client, formerly WARP, registers a device to a team. Its effective profile determines which traffic and identity signals are available.",
+   "A connected icon alone cannot identify the team, active traffic mode or inclusion of a private destination. Enrollment policy is distinct from application access.",
+   "Windows service~The installed client starts before user enrollment",
+   "Team & Resources → Devices → Management",
+   "Use a dedicated Windows VM with an approved installer, local recovery access and an eligible pilot user. Record prior DNS, VPN and proxy settings.",
+   "Define device enrollment permissions for the pilot. Check the organization team name and assign a narrowly scoped profile. Install the correct Windows package.",
+   "Open the client in the notification area. In Preferences or Settings open Account and choose the Zero Trust login. Enter the team name and complete browser authentication.",
+   "Return to the client, connect, then verify team, user, device registration, active mode and profile. Test an included destination from the Windows browser.",
+   "The same device appears in inventory and the matching Gateway record identifies the expected user. Record the destination and time without a device secret.",
+   "Use an unassigned test user to verify the enrollment restriction in the supplied negative fixture. A successful generic browser login is insufficient.",
+   "The client shows Connected but the lab receives no policy event for the included site.",
+   "Check the registered team, device mode, effective include list and competing VPN route. Verify whether browser DNS uses the approved resolver path.",
+   "Correct the assignment for the pilot device only. Reconnect after profile refresh and compare a known included and excluded destination.",
+   "Sign out the dedicated VM, remove only the pilot registration and restore its prior network settings according to endpoint policy.",
+   "Why can a connectivity test outside the include list appear unprotected?",
+   "The profile deliberately leaves those destinations outside the tunnel. Test the actual protected target before diagnosing client failure."
+  ],
+  "q": "A managed Windows endpoint is connected to the wrong team. What distinguishes the issue from a failed install?",
+  "choices": [
+   "A browser cookie for another app",
+   "The active organization and registration",
+   "A successful installer exit code"
+  ],
+  "answer": 1,
+  "host": "lab-z09.orangecloud.vn"
+ },
+ {
+  "id": "Z10",
+  "title": "macOS enrollment",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/",
+  "station": "07",
+  "hops": [
+   [
+    "macOS deployment",
+    "Choose the approved tunnel implementation"
+   ],
+   [
+    "Permissions",
+    "Confirm system and network extension approval"
+   ],
+   [
+    "Enrollment",
+    "Authenticate with the assigned organization"
+   ],
+   [
+    "Routing",
+    "Check the applied profile and tunnel status"
+   ],
+   [
+    "Validation",
+    "Compare a DNS event and a private connection"
+   ]
+  ],
+  "lesson": [
+   "Z10",
+   "What makes macOS enrollment different?",
+   "macOS may require explicit approval for a network extension or VPN configuration. The available deployment method depends on the approved client release and management profile.",
+   "A manually accepted prompt and MDM preapproval are different paths. Installing an extension profile alone cannot establish the identity or confirm application coverage.",
+   "macOS deployment~Choose the approved tunnel implementation",
+   "Team & Resources → Devices and macOS System Settings",
+   "Use a managed lab Mac or disposable macOS test device. Check the supported release, extension mode and recovery policy. Inventory existing VPN configuration profiles.",
+   "Install the approved signed client package. If the organization uses Network Extension mode, follow its current system extension and VPN approval workflow.",
+   "For manual approval use System Settings → General → Login Items & Extensions → Network Extensions when prompted. For managed devices verify the MDM payload instead of duplicating it.",
+   "Use Account to sign in to the correct team. Connect and verify the registration, assigned device profile and an in-scope request in the organization logs.",
+   "The device is active and the intended destination produces a matching traffic event. Compare the same identity and portal on the Windows pilot.",
+   "An excluded service retains its intended route. Check an unapproved extension fixture without disabling the Mac’s existing management profile.",
+   "The browser authentication succeeds, but no tunnel appears on the Mac.",
+   "Separate user registration from the system extension approval, VPN configuration, profile mode and any competing network extension.",
+   "Complete the approved extension or management workflow. Reconnect and compare the local status with the cloud device record and test traffic.",
+   "Remove only pilot-managed settings through their owner. MDM-installed configurations may require a separate removal action even after uninstall.",
+   "Why can a working Windows pilot be insufficient evidence for macOS rollout?",
+   "The operating systems use different approval, network extension and management paths. Validate the same policy and business operation on both."
+  ],
+  "q": "On macOS, the user authenticates but the tunnel cannot start. What should you check?",
+  "choices": [
+   "The public app session duration",
+   "The service token expiry",
+   "Approval for the selected network implementation"
+  ],
+  "answer": 2,
+  "host": "lab-z10.orangecloud.vn"
+ },
+ {
+  "id": "Z11",
+  "title": "Split Tunnels",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/",
+  "station": "P14",
+  "hops": [
+   [
+    "Destination choice",
+    "The client evaluates its active profile"
+   ],
+   [
+    "Include mode",
+    "Only listed destinations enter the tunnel"
+   ],
+   [
+    "Exclude mode",
+    "Listed destinations leave by the local path"
+   ],
+   [
+    "DNS path",
+    "Check resolver selection independently"
+   ],
+   [
+    "Observation",
+    "Match a new connection with Gateway logs"
+   ]
+  ],
+  "lesson": [
+   "Z11",
+   "Which packets enter the client tunnel?",
+   "In Exclude mode traffic generally enters the client except for listed destinations. Include mode selects a narrower set of destinations to carry through Cloudflare.",
+   "The client routing decision differs from a Gateway authorization decision. A DNS policy can still affect resolution when a particular IP route does not enter the tunnel.",
+   "Destination choice~The client evaluates its active profile",
+   "Team & Resources → Devices → Device profiles → Split Tunnels",
+   "Clone or use a pilot profile for one device. Export the existing list and document local printers, management services and private applications.",
+   "Inspect profile precedence and check the actual profile on the target device. Record the current mode and entries before editing. Changing modes can replace the list.",
+   "Use the existing pilot mode. Include the assigned private address or narrow its applicable exclusion. Check for overlapping ranges and both address families.",
+   "Refresh the client. Resolve the training hostname and test an included application and an approved local control. Compare the observed route with Gateway logs.",
+   "The intended private address enters the correct route. The application marker and policy event match the pilot account.",
+   "A required local dependency remains reachable through its intended path. A local printer need not appear in Gateway logs.",
+   "The private report works by one address but fails by name after the client profile changes.",
+   "Compare A and AAAA answers, effective include and exclude entries, resolved destination and the DNS route. Test the same host with a fresh lookup.",
+   "Correct the pilot list at the narrowest prefix. Retest name resolution, application content and local access without altering global client defaults.",
+   "Restore the saved profile and verify the management destination before ending the remote session.",
+   "Does a missing network event prove that Gateway blocked the flow?",
+   "The device may never have sent the connection through Cloudflare. Check the route and traffic mode before reading policy outcomes."
+  ],
+  "q": "A private name resolves correctly but its address leaves locally. What should you inspect?",
+  "choices": [
+   "The protected application icon",
+   "The effective split tunnel mode and destination",
+   "Only the DNS suffix"
+  ],
+  "answer": 1,
+  "host": "lab-z11.orangecloud.vn"
+ },
+ {
+  "id": "Z12",
+  "title": "Device posture",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/",
+  "station": "07",
+  "hops": [
+   [
+    "Endpoint state",
+    "The client or provider reports a device property"
+   ],
+   [
+    "Collection",
+    "Check the last sample and provider status"
+   ],
+   [
+    "Evaluation",
+    "Compare the sample to the configured threshold"
+   ],
+   [
+    "Policy",
+    "Read the posture requirement for this application"
+   ],
+   [
+    "Retest",
+    "Wait for a new result and evaluate a fresh login"
+   ]
+  ],
+  "lesson": [
+   "Z12",
+   "How fresh is the device evidence?",
+   "Posture checks evaluate endpoint properties on a schedule. An Access rule can require a passing result associated with the device and user making the request.",
+   "An inventory entry proves enrollment. It does not prove a particular check is valid now. Missing, expired and failed results need different investigations.",
+   "Endpoint state~The client or provider reports a device property",
+   "Reusable components → Posture checks and Team & Resources → Devices",
+   "Use a pilot group with Windows and macOS test devices. Choose a supported property such as OS version. Record the approved threshold and check interval.",
+   "Create the check for each supported platform. Avoid requiring mutually exclusive OS conditions on one endpoint. Inspect the check result in the device inventory.",
+   "Add the intended posture condition to the pilot application policy alongside group membership. Preserve an administrator path outside the policy.",
+   "Test a compliant employee and the stale-result fixture. Renew the transaction after the documented refresh interval. Compare timestamps and device IDs.",
+   "Record the current passing check for the correct device and a corresponding allowed application request.",
+   "A member without current proof cannot reach the protected page. A healthy guest still fails the separate identity requirement.",
+   "A user provides a screenshot showing an acceptable OS version. The audit record reports no recent posture match.",
+   "Identify which registration supplied the request, when it last reported and whether the check applies to this platform and connection mode.",
+   "Correct registration or check scope. Wait for a fresh observed result and verify the original policy without bypassing posture.",
+   "Detach the pilot requirement and restore the prior approved policy. Remove a test check only after confirming no other policy depends on it.",
+   "Why might a screenshot be insufficient to grant an exception?",
+   "It cannot tie a current measured result to the active registered device and request. The policy evaluates the received signal."
+  ],
+  "q": "A device was fixed seconds ago but still fails posture. What evidence matters?",
+  "choices": [
+   "A new sample time and a fresh policy evaluation",
+   "The number of approved users",
+   "The time of the original software purchase"
+  ],
+  "answer": 0,
+  "host": "lab-z12.orangecloud.vn"
+ },
+ {
+  "id": "Z13",
+  "title": "Gateway DNS",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/",
+  "station": "09",
+  "hops": [
+   [
+    "Resolver path",
+    "The endpoint forwards a query through Gateway"
+   ],
+   [
+    "Query",
+    "Read the name and requested record type"
+   ],
+   [
+    "Policy",
+    "Compare the query and user to DNS rules"
+   ],
+   [
+    "Response",
+    "An allowed query may return one or more addresses"
+   ],
+   [
+    "Next connection",
+    "Transport and HTTP can still be evaluated"
+   ]
+  ],
+  "lesson": [
+   "Z13",
+   "What can a DNS policy decide?",
+   "Gateway DNS evaluates names and available context when the lookup passes through the configured resolver. A DNS decision cannot distinguish two HTTPS paths on one host.",
+   "An existing connection or cached answer can let a browser send traffic without another DNS query. Verify the resolver used by the application.",
+   "Resolver path~The endpoint forwards a query through Gateway",
+   "Traffic controls → DNS policies",
+   "Use a pilot client or assigned DNS location. Reserve two distinct, harmless test names. Record browser resolver settings and cached answers.",
+   "Create a DNS policy scoped to the training identity or location and the exact test name. Choose Block and review the block response behavior.",
+   "Place it relative to relevant existing DNS allows. Confirm which rule matches the exact name and whether subdomains are intended to match.",
+   "Issue a fresh lookup through the managed resolver. Capture the query time and the Gateway DNS action. Compare the allowed sibling name.",
+   "The targeted lookup receives the configured block behavior and its DNS log identifies the pilot policy.",
+   "The sibling resolves. Inspect an already-open connection separately instead of treating it as a fresh DNS test.",
+   "A terminal query is blocked. The browser still displays yesterday’s page.",
+   "Compare DNS cache, browser response cache, existing connections and secure DNS configuration. Look for a new query before claiming inconsistent enforcement.",
+   "Align the pilot resolver assignment with the intended policy and repeat using a controlled new session. Preserve approved exceptions.",
+   "Disable the exact test rule, allow cached responses to expire and verify a fresh lookup through the same resolver.",
+   "Can a DNS rule allow /help but block /upload on one name?",
+   "Both operations can use the same DNS answer. Their URL paths require a suitable HTTP enforcement point."
+  ],
+  "q": "A company needs to allow /help and block /send on the same host. What is required?",
+  "choices": [
+   "Two identical destination port rules",
+   "HTTP visibility into the path",
+   "Two DNS rules on the same name"
+  ],
+  "answer": 1,
+  "host": "lab-z13.orangecloud.vn"
+ },
+ {
+  "id": "Z14",
+  "title": "Gateway network controls",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/",
+  "station": "P14",
+  "hops": [
+   [
+    "Transport flow",
+    "Identify source, destination, port and protocol"
+   ],
+   [
+    "Client route",
+    "Confirm that the connection reaches Gateway"
+   ],
+   [
+    "Policy",
+    "Match applicable network rules and precedence"
+   ],
+   [
+    "Action",
+    "Stop a blocked connection before HTTP"
+   ],
+   [
+    "Evidence",
+    "Check the network event and destination port"
+   ]
+  ],
+  "lesson": [
+   "Z14",
+   "Which connection does Gateway permit?",
+   "A network policy can use destination IP, protocol, port and available identity context before an application operation is visible. It constrains transport reachability.",
+   "An allowed TCP connection can still fail TLS, HTTP inspection or application authorization. Network events cannot describe the body of an upload.",
+   "Transport flow~Identify source, destination, port and protocol",
+   "Traffic controls → Traffic settings and Network policies",
+   "Use the reserved training service with two known test ports. Verify the relevant proxy settings and client traffic mode. Keep remote management out of scope.",
+   "Check that the approved TCP or UDP path is handled by Gateway. Verify the pilot address enters the client tunnel and resolves to the expected host.",
+   "Define a network rule restricted to the pilot identity, exact destination, selected protocol and test port. Review matching policies in order.",
+   "Create one new permitted connection and exercise the supplied forbidden-port control on that same service. Compare the Gateway network decisions.",
+   "The intended service is reachable and an application-level read proves it is the correct destination.",
+   "The forbidden operation stops at the expected network policy. A failed connection without a matching log might instead reflect an absent listener.",
+   "A private finance application fails before any Access login. Its DNS lookup returns the expected address.",
+   "Verify the current device route and then the matched transport decision. Confirm whether the connector and service see any connection.",
+   "Correct the authorized address or port in the narrowly scoped pilot rule. Preserve the denial for the neighboring operation.",
+   "Remove the temporary rule, restore the pilot route and verify management and application access independently.",
+   "Why should you open a fresh connection after changing a network policy?",
+   "An existing transport session may continue under prior state. A newly established flow makes the observed decision easier to attribute."
+  ],
+  "q": "A connection is denied before a URL is sent. Where should you look for the transport decision?",
+  "choices": [
+   "The response body scanner",
+   "The end user’s SaaS role",
+   "Network logs for the destination port"
+  ],
+  "answer": 2,
+  "host": "lab-z14.orangecloud.vn"
+ },
+ {
+  "id": "Z15",
+  "title": "Gateway HTTP inspection",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/",
+  "station": "09",
+  "hops": [
+   [
+    "Inspection decision",
+    "Check transport routing and TLS eligibility"
+   ],
+   [
+    "Certificate",
+    "The client must trust the inspection CA"
+   ],
+   [
+    "HTTP fields",
+    "A decrypted request exposes method and path"
+   ],
+   [
+    "Rule",
+    "Apply the matching HTTP action to the URL"
+   ],
+   [
+    "Response",
+    "Compare two different paths on one hostname"
+   ]
+  ],
+  "lesson": [
+   "Z15",
+   "When can Gateway read a full HTTPS URL?",
+   "Gateway can inspect eligible HTTPS traffic when the endpoint trusts the inspection certificate and the flow enters an enabled inspection path. HTTP policies can then match a path or method.",
+   "A Do Not Inspect decision changes what later HTTP controls can see. A successful connection does not prove the payload was available for inspection.",
+   "Inspection decision~Check transport routing and TLS eligibility",
+   "Traffic controls → Traffic settings and HTTP policies",
+   "Use a dedicated managed endpoint and synthetic destination. Confirm approved inspection scope, certificate deployment and exclusions for incompatible applications.",
+   "Verify the organization certificate is trusted on the test device. Confirm the Gateway proxy and TLS inspection settings for the pilot. Never export private keys.",
+   "Scope an HTTP rule to the pilot and exact training host. Block the synthetic /restricted path while leaving /help available. Inspect earlier Do Not Inspect matches.",
+   "Open both paths in a fresh browser session. Compare certificate issuer, host, request path and HTTP action. Keep unrelated personal sites outside the exercise.",
+   "The restricted request matches an HTTP decision while the help page loads. Both requests can have successful DNS results.",
+   "Review a supplied excluded-connection trace. Without inspection the path-specific control cannot be assumed to have evaluated the URL.",
+   "A test client receives a certificate error before the expected HTTP block page.",
+   "Identify the presented issuer and application trust store. Check managed deployment, pinned applications and whether TLS negotiation completed.",
+   "Fix the approved trust distribution or isolate an incompatible test app under documented policy. Do not disable certificate validation on the client.",
+   "Retire the test rule and reverse only the pilot inspection changes. Keep any enterprise-managed root required by other profiles.",
+   "Why must Do Not Inspect be reviewed before troubleshooting DLP?",
+   "An excluded TLS connection can deprive downstream content checks of plaintext. Verify visibility before changing a detector."
+  ],
+  "q": "The same policy works on HTTP but sees no path on HTTPS. What should you verify?",
+  "choices": [
+   "Inspection eligibility, trust and transport",
+   "The application subdomain length",
+   "The origin cache hit ratio"
+  ],
+  "answer": 0,
+  "host": "lab-z15.orangecloud.vn"
+ },
+ {
+  "id": "Z16",
+  "title": "Data Loss Prevention",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/",
+  "station": "09",
+  "hops": [
+   [
+    "Test upload",
+    "The inspected body contains OCDEMO123456"
+   ],
+   [
+    "Visibility",
+    "Confirm HTTP inspection and a supported body"
+   ],
+   [
+    "Detection",
+    "The selected profile matches the test pattern"
+   ],
+   [
+    "Enforcement",
+    "An HTTP policy decides what happens next"
+   ],
+   [
+    "Evidence",
+    "Record profile and action without payload data"
+   ]
+  ],
+  "lesson": [
+   "Z16",
+   "When does a marker become a data loss event?",
+   "A DLP profile describes the content to detect. An applicable Gateway HTTP policy determines what happens on a matching transfer. An unrelated path block can look similar.",
+   "Only eligible, inspected content can be considered by an inline detector. A separate SaaS scan can discover stored data outside that transaction.",
+   "Test upload~The inspected body contains OCDEMO123456",
+   "Data loss prevention → Profiles and Traffic controls → HTTP policies",
+   "Use only the synthetic marker and an approved upload destination. Confirm supported file type, direction, inspection eligibility and account entitlement.",
+   "Create a custom profile for the training marker with the required detection count. Use the profile testing feature when available. Include one harmless near-match.",
+   "Create a pilot HTTP policy using the profile and exact upload destination. Confirm action and policy position. Keep the help route available.",
+   "Send a clean body, a near-match and the synthetic marker with the same user, path and method. Compare the actual HTTP action and DLP event.",
+   "The clean upload succeeds. The marked upload is denied by the intended profile and operation. Record event metadata without payload content.",
+   "A clean body must remain permitted and an approved help page must work. An unconditional path block fails this exercise.",
+   "All uploads fail, including the clean sample. The instructor asks whether the detector works.",
+   "Read the matched policy and earlier HTTP decisions. Check if the rule condition selects the path alone without requiring the DLP match.",
+   "Correct the condition and rerun the three samples. Check the profile name, action and inspection state before concluding success.",
+   "Disable the lab policy, remove only the unused custom profile and dispose of synthetic uploads according to the exercise policy.",
+   "Would the same rule protect a server that sends traffic directly to a model API?",
+   "Only if that traffic traverses an eligible enforcement path. Establish routing and content visibility for each workload."
+  ],
+  "q": "The detector matches a synthetic marker but an upload succeeds. Which control might be missing?",
+  "choices": [
+   "An enforcing policy using that profile",
+   "A longer browser session",
+   "A second copy of the marker"
+  ],
+  "answer": 0,
+  "host": "lab-z16.orangecloud.vn"
+ },
+ {
+  "id": "Z17",
+  "title": "Dedicated egress",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/",
+  "station": "P14",
+  "hops": [
+   [
+    "Public connection",
+    "Match a controlled supplier destination"
+   ],
+   [
+    "Gateway",
+    "Check which traffic egress rules can select"
+   ],
+   [
+    "Policy",
+    "Match the intended user or network condition"
+   ],
+   [
+    "Egress",
+    "Apply an assigned primary or fallback address"
+   ],
+   [
+    "Supplier",
+    "Compare the source in the destination log"
+   ]
+  ],
+  "lesson": [
+   "Z17",
+   "Which source address does the supplier see?",
+   "An egress policy selects how matching outbound traffic leaves Cloudflare. A supplier can independently restrict access to approved public addresses.",
+   "A working private application tests its own route. It cannot establish the selected public exit, IP family or the supplier’s allowlist.",
+   "Public connection~Match a controlled supplier destination",
+   "Traffic controls → Egress policies",
+   "Confirm dedicated egress entitlement and the assigned primary and fallback addresses. Obtain the vendor’s test allowlist and its IP-family requirements.",
+   "Scope the egress rule to the approved pilot population and destination. Record policy order and the intended exit for each supported address family.",
+   "Select the assigned egress method and approved fallback. Verify both exits with the receiving team before scheduling the alternate-path rehearsal.",
+   "Use a receiver owned by the lab. Compare the recorded source address on a new primary and alternate connection. Keep the private route unchanged.",
+   "The receiver sees an approved address and accepts a fresh synthetic operation over both paths. Correlate the selected policy and UTC timestamp.",
+   "On the shared station, omit the backup address from the vendor list. A supplier 403 should be distinguishable from a Gateway block.",
+   "The portal fails only during an egress maintenance window. Internal finance reports remain available.",
+   "Compare the observed source and IP family with the vendor allowlist. Review Gateway actions before requesting a network change.",
+   "Coordinate the approved secondary address with the supplier. Retest an actual transaction on both exits and restore preferred routing.",
+   "Restore the prior scoped policy. Have the receiver remove only temporary test addresses after confirming no remaining dependency.",
+   "Can a successful generic IP check prove the vendor path?",
+   "A destination-specific egress rule can choose another exit for the vendor. Verify the receiving application itself."
+  ],
+  "q": "A supplier still sees a shared address. What best validates the intended configuration?",
+  "choices": [
+   "The DNS answer for the supplier",
+   "The device private address",
+   "A new matched connection and supplier-side source log"
+  ],
+  "answer": 2,
+  "host": "lab-z17.orangecloud.vn"
+ },
+ {
+  "id": "Z18",
+  "title": "Service authentication",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/",
+  "station": "ADM",
+  "hops": [
+   [
+    "Scheduled client",
+    "Reads its credential from the assigned secret store"
+   ],
+   [
+    "Request",
+    "The job supplies its credentials over HTTPS"
+   ],
+   [
+    "Service Auth",
+    "Evaluate the specific token selector"
+   ],
+   [
+    "Delivery",
+    "The permitted request reaches the job endpoint"
+   ],
+   [
+    "Rotation",
+    "Test the new credential before retiring the old"
+   ]
+  ],
+  "lesson": [
+   "Z18",
+   "How should a scheduled job prove its identity?",
+   "An Access service token gives a machine a client ID and secret. A Service Auth policy determines where that credential may be used. Its lifetime differs from an employee login.",
+   "A service token is distinct from a Cloudflare management API token. The former authenticates to a protected application and the latter grants control-plane privileges.",
+   "Scheduled client~Reads its credential from the assigned secret store",
+   "Access controls → Service credentials → Service Tokens",
+   "Use a test job and a self-hosted training endpoint. Define the owner, expiry, rotation procedure and an independent way to restore the previous job.",
+   "Create the test service token. Record the client ID and store the secret at creation in the approved vault. Never put either credential in a slide, URL or browser history.",
+   "Add a Service Auth policy selecting that token only on the intended application. Review any earlier Bypass and Service Auth decisions.",
+   "Configure the job’s secret binding for the two Access credential headers. Run it and compare a separate request with no credentials. Replace the credential using controlled overlap.",
+   "The service succeeds without an interactive login. The application log identifies the intended integration rather than a departing user.",
+   "The unauthenticated test receives no protected data. The token must have no grant to an unrelated application.",
+   "A token was created, but the overnight export still fails when the former administrator’s session expires.",
+   "Compare the job’s runtime secret reference, actual identity in the Access log and last successful execution time. Token creation alone does not reconfigure a scheduler.",
+   "Switch the job to the new binding. Verify a scheduled run before revoking the obsolete credential. Test the old identity separately.",
+   "Restore the last known working job binding if the new pilot fails. Retire any newly created grant that is no longer used.",
+   "Why avoid a Bypass rule to fix a machine login redirect?",
+   "Bypass removes the intended authentication requirement for matching traffic. A scoped Service Auth rule preserves an independently revocable machine identity."
+  ],
+  "q": "A service credential was rotated and the old job still works. What should you test?",
+  "choices": [
+   "The job’s last successful run",
+   "The expiration of another user’s session",
+   "A fresh request using only the retired credential"
+  ],
+  "answer": 2,
+  "host": "lab-z18.orangecloud.vn"
+ },
+ {
+  "id": "Z19",
+  "title": "Access for Infrastructure",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/",
+  "station": "08",
+  "hops": [
+   [
+    "Infrastructure target",
+    "Associate the private address with a target name"
+   ],
+   [
+    "Route",
+    "Carry the connection to the assigned target"
+   ],
+   [
+    "Policy",
+    "Check the user, protocol and requested username"
+   ],
+   [
+    "Server",
+    "The host validates the configured SSH trust"
+   ],
+   [
+    "Session",
+    "Correlate an allowed login with server records"
+   ]
+  ],
+  "lesson": [
+   "Z19",
+   "Who may open an infrastructure session?",
+   "Access for Infrastructure combines an enrolled client, private reachability, a target definition and a policy governing the infrastructure operation. SSH also depends on server-side trust.",
+   "Network reachability and authorization of a particular operating-system username are separate controls. An active tunnel is only one prerequisite.",
+   "Infrastructure target~Associate the private address with a target name",
+   "Access controls → Targets and Applications",
+   "Use a dedicated SSH training host with console recovery and an approved lab account. Confirm account entitlement, Gateway settings, the assigned route and the supported client.",
+   "Add the target using the correct virtual network, IP and inventory name. Confirm the address belongs to a connected private route.",
+   "Create an Infrastructure application matching the target and assigned SSH port. Restrict the policy to the intended identity and approved username.",
+   "Follow the supported SSH CA trust procedure on the disposable host. Validate the server configuration before activation and preserve an independent recovery session.",
+   "The approved user opens a fresh session as the assigned username. Match its identity, target and event to the host audit record.",
+   "Use the prearranged denied-role fixture. No unauthorized username receives an application session. Do not expand target scope to diagnose a policy error.",
+   "The approved user reaches the host but the account login is refused while the target policy shows a match.",
+   "Compare requested username, accepted certificate authority and server account state. Read the server’s authentication record alongside the Access event.",
+   "Correct the lab username mapping or trusted CA installation with the host owner. Repeat using the permitted account and the negative control.",
+   "Use console recovery to restore the original lab configuration. Remove the temporary application, target and trust entry in dependency order.",
+   "Which record distinguishes a route problem from a login problem?",
+   "A corresponding host authentication record proves the flow reached the server. An absent record alone still requires route and logging checks."
+  ],
+  "q": "Access permits a session and SSH still rejects the login. What should you compare?",
+  "choices": [
+   "The IdP login button label",
+   "The permitted username and server trust configuration",
+   "The public DNS TTL"
+  ],
+  "answer": 1,
+  "host": "lab-z19.orangecloud.vn"
+ },
+ {
+  "id": "Z20",
+  "title": "SaaS federation",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/",
+  "station": "07",
+  "hops": [
+   [
+    "SaaS entry",
+    "The vendor requests authentication from Access"
+   ],
+   [
+    "Upstream identity",
+    "The chosen provider authenticates the user"
+   ],
+   [
+    "Authorization",
+    "Access checks the SaaS application policy"
+   ],
+   [
+    "Federation",
+    "Validate issuer, audience and signed assertion"
+   ],
+   [
+    "Vendor session",
+    "Map the user to the correct local role"
+   ]
+  ],
+  "lesson": [
+   "Z20",
+   "What happens after a SaaS login succeeds?",
+   "Access can broker authentication to a SaaS provider through SAML or OIDC. The vendor still manages its service sessions, roles and application data.",
+   "Issuing an assertion or authorization result does not grant the correct vendor role. Identifier, audience, redirect and group mapping must agree at both ends.",
+   "SaaS entry~The vendor requests authentication from Access",
+   "Access controls → Applications → SaaS",
+   "Use a vendor sandbox and a tested local emergency administrator outside the federation pilot. Collect the vendor’s metadata or approved callback details.",
+   "Choose the supported protocol. For SAML enter the exact ACS URL and entity ID. For OIDC use the registered redirect URI and the vendor’s required settings.",
+   "Exchange the required metadata with the vendor. Agree on the stable user identifier and map only the necessary attributes. Attach the pilot access policy.",
+   "Start at the service provider in a new browser profile. Verify the return to the correct tenant and compare the vendor role with the expected entitlement.",
+   "The permitted pilot opens the intended tenant with the assigned role. Correlate federation time, principal and vendor event without saving a token.",
+   "A guest receives no application session. A read-only pilot must remain unable to perform the administrative operation.",
+   "Access logs an allowed login, but the user lands in a new empty SaaS profile.",
+   "Compare subject identifier, tenant, email alias and vendor provisioning rules. Determine whether a duplicate account was created.",
+   "Align the agreed identity mapping with the vendor owner. Reconcile duplicates through the supported account process and retest both permission levels.",
+   "Return the vendor pilot to the previous authentication method using emergency administration. Remove temporary federation only after confirming independent access.",
+   "Does revoking an Access session necessarily close the SaaS session?",
+   "The service may retain its own authenticated session. Coordinate vendor revocation and test a new protected operation independently."
+  ],
+  "q": "An employee completes federation but sees the wrong role. Where should you compare mappings?",
+  "choices": [
+   "The TLS certificate chain",
+   "The assertion attributes and vendor account",
+   "The DNS routing profile"
+  ],
+  "answer": 1,
+  "host": "lab-z20.orangecloud.vn"
+ },
+ {
+  "id": "Z21",
+  "title": "Browser Isolation",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/",
+  "station": "09",
+  "hops": [
+   [
+    "Navigation",
+    "An eligible HTTP policy selects isolation"
+   ],
+   [
+    "Remote session",
+    "A remote browser loads the requested site"
+   ],
+   [
+    "Execution",
+    "Web content runs in the isolated environment"
+   ],
+   [
+    "Interaction",
+    "Apply controls to clipboard and file actions"
+   ],
+   [
+    "Outcome",
+    "Verify both page usability and data controls"
+   ]
+  ],
+  "lesson": [
+   "Z21",
+   "Where does an isolated browser execute content?",
+   "Remote Browser Isolation executes active web content away from the endpoint. The user interacts with a remote browsing session while policy controls permitted actions.",
+   "Isolating a page does not automatically prevent every data transfer. Clipboard, printing, upload and download behavior require separate decisions and testing.",
+   "Navigation~An eligible HTTP policy selects isolation",
+   "Traffic controls → HTTP policies → Isolate",
+   "Confirm the isolation entitlement, supported browser and inspection requirements. Choose an approved test destination with a synthetic file and simple form.",
+   "Create an HTTP policy scoped to the pilot user and exact training destination. Select Isolate and confirm the operation is supported for that flow.",
+   "Configure the approved file and clipboard restrictions. Keep required read-only functions available and assess the usability impact on the test page.",
+   "Start a new session. Verify remote rendering, page interaction and a permitted read. Attempt the approved harmless download and clipboard controls.",
+   "The operator can read and navigate the site. The Gateway record identifies the isolation policy and the session applies the expected restrictions.",
+   "A control destination preserves normal behavior. Confirm the synthetic transfer is restricted only in the intended test context.",
+   "A partner can load an isolated supplier portal but cannot attach a permitted test document.",
+   "Compare the matched isolation controls with the website’s own upload permission and any DLP decision. Establish which component refused the operation.",
+   "Adjust the approved workflow or the scoped transfer permission with the owner. Retest both the required action and the protected restriction.",
+   "End the isolated session and restore the pilot policy. Confirm normal behavior on the control destination.",
+   "Can isolation replace a policy for data stored in a SaaS tenant?",
+   "Isolation governs an interactive browsing path. It does not inventory files already shared by the SaaS service or transactions outside that session."
+  ],
+  "q": "An isolated page loads. What proves clipboard restrictions work?",
+  "choices": [
+   "The page title",
+   "A successful DNS query",
+   "A controlled copy and paste test in each direction"
+  ],
+  "answer": 2,
+  "host": "lab-z21.orangecloud.vn"
+ },
+ {
+  "id": "Z22",
+  "title": "CASB and data at rest",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/",
+  "station": "09",
+  "hops": [
+   [
+    "Integration",
+    "Read the approved SaaS test tenant through its API"
+   ],
+   [
+    "Inventory",
+    "Enumerate supported objects and sharing metadata"
+   ],
+   [
+    "Finding",
+    "Identify the object and exposure category"
+   ],
+   [
+    "Remediation",
+    "Correct sharing at the source application"
+   ],
+   [
+    "Rescan",
+    "Check the same object after synchronization"
+   ]
+  ],
+  "lesson": [
+   "Z22",
+   "How do you find an existing sharing problem?",
+   "Cloud and SaaS findings use authorized integrations to inspect supported service configurations and stored objects. A finding can exist even when no new web request crosses Gateway.",
+   "Inline DLP evaluates eligible traffic. A connected SaaS assessment observes stored state on its own schedule. Absence of an immediate alert is not proof of remediation.",
+   "Integration~Read the approved SaaS test tenant through its API",
+   "Cloud & SaaS findings → Integrations",
+   "Use a disposable SaaS tenant and a harmless test document. Verify supported findings, permitted scopes, scan schedule and the authorized tenant owner.",
+   "Add the selected test integration and review requested permissions with the administrator. Stop if the connector would reach an unintended organization.",
+   "Create the approved synthetic sharing condition using the provider’s training workflow. Record the object ID, owner, time and expected finding type.",
+   "Inspect integration status and the completed scan. Open the finding, confirm the object and exposure, then restore the restricted share in the source service.",
+   "The source now denies the unapproved guest. Confirm the finding state after the next successful supported scan and record the delay.",
+   "A separate approved shared document remains available to its intended group. Avoid mass remediation in the exercise.",
+   "The sharing link was removed yesterday. The finding remains in the dashboard.",
+   "Compare the source permission, last successful scan and integration health. Check whether inherited or group access still exposes the document.",
+   "Correct the remaining source grant or restore connector authorization with the tenant owner. Recheck the same object after a completed scan.",
+   "Delete the synthetic document and retire the test integration only when no other lab relies on it. Review granted provider permissions.",
+   "Does a resolved finding prove the file was never downloaded?",
+   "It reports current observed configuration. Historical access requires separate provider audit evidence for the relevant time window."
+  ],
+  "q": "A shared document predates the rollout. Which control can find its current exposure?",
+  "choices": [
+   "An authorized CASB scan of stored objects",
+   "A user login event",
+   "A future inline upload rule alone"
+  ],
+  "answer": 0,
+  "host": "lab-z22.orangecloud.vn"
+ },
+ {
+  "id": "Z23",
+  "title": "Branch connectivity",
+  "doc": "https://developers.cloudflare.com/cloudflare-wan/",
+  "station": "P17",
+  "hops": [
+   [
+    "Branch edge",
+    "Select a destination prefix and an available path"
+   ],
+   [
+    "Transport",
+    "Forward traffic through a healthy connection"
+   ],
+   [
+    "Cloud routing",
+    "Match the destination to the intended site"
+   ],
+   [
+    "Return path",
+    "Check reachability in the reverse direction"
+   ],
+   [
+    "Continuity",
+    "Time a fresh session after controlled failover"
+   ]
+  ],
+  "lesson": [
+   "Z23",
+   "What survives a branch link failure?",
+   "Cloudflare WAN can connect sites through supported network on-ramps. Transport availability, route selection, security policy and application state remain distinct dependencies.",
+   "Two tunnels on one circuit can fail together. A second circuit that depends on the same resolver or identity service may still leave the business unavailable.",
+   "Branch edge~Select a destination prefix and an available path",
+   "Networking → Cloudflare WAN → Tunnels and Routes",
+   "Use an entitled branch sandbox or the prepared topology exercise. Record both circuits, return routes, shared dependencies, test prefix and management fallback.",
+   "Draw each approved on-ramp, its peer and the application prefix. Check source networks, path preference and routing method against the staged branch design.",
+   "Review the narrow return route and health checks with the network operator. Verify the secondary can carry the operation without expanding permitted destinations.",
+   "Use the training failover control to withdraw the synthetic primary. Verify a fresh login, a private read and a new transaction. Compare with an existing session.",
+   "Record which path carried the flow, time to first correct result and the data revision returned. Check the agreed recovery objectives.",
+   "In the fixture make the common directory unavailable. A surviving session cannot be used as evidence that a new employee can authenticate.",
+   "All tunnel indicators are healthy. A branch reads yesterday’s stock after failover.",
+   "Separate network reachability and data freshness. Verify the selected replica, replication delay, resolver answer and the timestamp of the returned inventory.",
+   "Correct the stale dependency with the application team. Hold launch if the alternate site misses the agreed data-loss objective.",
+   "Restore the original simulated route preference. Confirm both directions and recheck a fresh transaction on the normal path.",
+   "Which two recovery measures should the sponsor receive?",
+   "Report time to verified usable service and the age or loss of recovered data. Compare each with its own approved objective."
+  ],
+  "q": "A standby link reports healthy. What proves failover works for a branch user?",
+  "choices": [
+   "The presence of a second tunnel ID",
+   "A fresh application transaction over the alternate path",
+   "A stable DNS response alone"
+  ],
+  "answer": 1,
+  "host": "lab-z23.orangecloud.vn"
+ },
+ {
+  "id": "Z24",
+  "title": "Investigating Zero Trust events",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/insights/logs/",
+  "station": "P16",
+  "hops": [
+   [
+    "User report",
+    "Capture UTC, action, destination and device alias"
+   ],
+   [
+    "DNS event",
+    "Determine whether the hostname resolved"
+   ],
+   [
+    "Network event",
+    "Check the actual connection and port"
+   ],
+   [
+    "HTTP event",
+    "Find the inspected request if one exists"
+   ],
+   [
+    "Access event",
+    "Correlate identity and application decision"
+   ]
+  ],
+  "lesson": [
+   "Z24",
+   "Which log can settle the incident?",
+   "Access authentication, Gateway DNS, network and HTTP events record different decisions. Connector and application records explain what happened after authorization.",
+   "A single transaction can span different identifiers and clocks. Join by user, device, host, method, time and known correlation fields without assuming one ID spans every system.",
+   "User report~Capture UTC, action, destination and device alias",
+   "Insights → Logs and the relevant service view",
+   "Choose a redacted user report and obtain permission for the required datasets. Check logging configuration, available retention and sampling before relying on absence.",
+   "Start with the requested operation and determine its path. For a portal use Access and connector logs. For an outbound upload inspect Gateway events in the relevant layers.",
+   "Normalize timestamps to UTC. Record action, policy, device alias and destination. Separate the original event time from receiver arrival time.",
+   "Repeat a benign test with one changed input. Compare both decisions with the business result. Exclude credentials, full assertions and request bodies from the case file.",
+   "A second operator can reconstruct the first supported cause from the evidence and identify at least one alternative that was ruled out.",
+   "A missing dataset stays marked unknown. Verify log health with a known transaction rather than treating an empty search as a successful allow.",
+   "The service desk attributes a failed upload to Access because a sign-in occurred in the same minute.",
+   "Compare the target application and outbound destination. Check which system actually observed the HTTP operation and its policy action.",
+   "Route the case to the owner of the proven decision. Retest the upload with a clean body and a synthetic marked body under the same user.",
+   "Remove temporary filters and debug settings, retain only the approved evidence and close the incident with the verified operation time.",
+   "Why can two valid log records still support a wrong conclusion?",
+   "Temporal proximity alone does not link transactions. Match the actor, service, request context and actual operation before assigning cause."
+  ],
+  "q": "An Access Allow occurs at the same second as a failed upload. What prevents false attribution?",
+  "choices": [
+   "Correlate the principal, device, destination and flow",
+   "Treat every event for the host as one transaction",
+   "Choose the nearest timestamp alone"
+  ],
+  "answer": 0,
+  "host": "lab-z24.orangecloud.vn"
+ },
+ {
+  "id": "Z25",
+  "title": "Resilient access and recovery",
+  "doc": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-availability/",
+  "station": "P20",
+  "hops": [
+   [
+    "Recovery trigger",
+    "Record the first failed business operation"
+   ],
+   [
+    "Containment",
+    "Keep the affected group within its test scope"
+   ],
+   [
+    "Recovery",
+    "Apply the approved fallback to that scope"
+   ],
+   [
+    "Retest",
+    "Check the allowed and denied user independently"
+   ],
+   [
+    "Handover",
+    "Confirm the final state with a second operator"
+   ]
+  ],
+  "lesson": [
+   "Z25",
+   "Can a second operator restore the service?",
+   "A tunnel replica provides another connector path. Distinct application origins and health-aware steering address a different failure domain. Both designs need a tested end-to-end operation.",
+   "Existing sessions, cached pages and shallow health probes can mask a dependency failure. Recovery requires a fresh authorized result and a verified denial.",
+   "Recovery trigger~Record the first failed business operation",
+   "Networks → Connectors → Cloudflare Tunnels and Access logs",
+   "Prepare two independent disposable connectors or use the supplied alternate-path fixture. Identify shared power, DNS, identity, service and storage dependencies.",
+   "Verify both connectors reach the correct local service. Record the starting application version and authorization matrix. Give a second operator the recovery target and stop conditions.",
+   "On the approved lab path stop one test connector or select the standby fixture. Record the first verified fresh login, completed write and read-back.",
+   "Repeat a guest attempt on the alternate path. Ask the receiver to restore the intended path and repeat the same tests without procedural hints.",
+   "Show independent recovery within the approved window. Record the data revision, required denial and who verified the result.",
+   "Switch the backup policy to the broad-group fixture. A successful staff login must not hide access granted to a contractor.",
+   "The alternate site serves valid orders but a contractor can now enter a protected staff application.",
+   "Compare the effective policy, hostname and group mapping on each path. Check whether fallback bypassed the designated application boundary.",
+   "Hold handover, restore equivalent authorization and retest staff and contractor on both paths. Require an independent receiver to repeat the check.",
+   "Return the lab to its normal topology. Confirm both connectors, close temporary permissions and preserve the recovery timeline.",
+   "Can a high project score offset a missing denial test?",
+   "The release still has an unresolved authorization condition. Keep the handover pending until the operator proves the control on the alternate path."
+  ],
+  "q": "The fallback restores the approved user. What must be checked before sign-off?",
+  "choices": [
+   "The new administrator’s display name",
+   "Denied-user isolation and a reproducible handover",
+   "A single green connection indicator"
+  ],
+  "answer": 1,
+  "host": "lab-z25.orangecloud.vn"
+ }
+]
