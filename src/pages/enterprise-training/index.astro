@@ -3,51 +3,83 @@ import HubLayout from '../../layouts/HubLayout.astro';
 import Exam from '../../components/academy/Exam.jsx';
 import lessons from '../../components/academy/lessons.json';
 const modules=[
- ['01','Application Services',0,3],['02','Developer Platform & AI',3,6],['03','Zero Trust & AI Security',6,9],['04','Operations & Automation',9,12],
- ['05E','Essentials / Dự án ứng dụng',12,15],['05P','Professional / Chuyên sâu',15,21],['06P','Professional / Dự án doanh nghiệp',21,23],['+','Sau khóa / Quản trị, kiến trúc và đào tạo',23,26]
+ ['01','Application Services',0,3],['02','Developer Platform and AI',3,6],['03','Zero Trust and data protection',6,9],['04','Operations and automation',9,12],
+ ['05E','Essentials project · Secure a retail application',12,15],['05A','Advanced · Security, AI and service recovery',15,21],['06A','Advanced project · Operate a regional enterprise',21,23],['+','Role clinics',23,26]
 ] as const;
 ---
-<HubLayout title={{vi:'Cloudflare NextGen Bootcamp 2027 và thi thử',en:'Cloudflare NextGen Bootcamp 2027 and practice exams'}} description={{vi:'Giáo trình Essentials, Professional và 1.000 câu luyện thi Application Security và Zero Trust.',en:'Essentials, Professional and 1,000 practice items for Application Security and Zero Trust.'}} canonicalPath="/enterprise-training" noindex={false}>
+<HubLayout title={{vi:'Cloudflare NextGen Bootcamp 2027 và thi thử',en:'Cloudflare NextGen Bootcamp 2027 and practice exams'}} description={{vi:'Chọn Essentials hoặc Advanced. Bài học, thực hành và giải thích cho 1.000 câu thi thử bằng tiếng Anh.',en:'Learn to operate Cloudflare with 12 shared lessons, two enterprise projects, incident practice and 1,000 English practice questions.'}} canonicalPath="/enterprise-training" noindex={false}>
 <article class="academy" id="oc-course" lang="vi">
 <header class="ac-cover">
- <div class="ac-index">Orange Cloud　 /　 Partner Academy　 /　 2027</div>
- <h1>Cloudflare NextGen<br/>Bootcamp</h1>
- <p>Từ lần đầu đưa website qua Cloudflare đến lúc tự xử lý sự cố và bàn giao cho ca trực.</p>
+ <div class="ac-index">Orange Cloud　 /　 Partner Academy　 /　 English edition</div>
+ <h1 lang="en">Cloudflare NextGen<br/>Bootcamp</h1>
+ <p lang="en">A browser trusts your site, but customers see error 526. Which certificate would you inspect first? Learn to trace a request, test the diagnosis and leave the service safe for the next shift.</p>
  <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="#exam">Thi thử</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
 </header>
 <div class="ac-tracks">
- {['Essentials','Professional'].map((t,i)=><div><span class="ac-index">{i?'20 buổi / 50 giờ':'15 buổi / 37,5 giờ'}</span><h2>{t}</h2><p>{i?'Học thêm sáu buổi chuyên sâu. Kiểm tra kiến trúc và bảo vệ giải pháp doanh nghiệp trong hai buổi cuối.':'Thực hành bốn module chung. Dành ba buổi cuối để triển khai, kiểm thử và bảo vệ ứng dụng.'}</p><a href={i?'#bai-P13':'#bai-E13'}>Xem phần riêng →</a></div>)}
+ {['Essentials','Advanced'].map((t,i)=><div><span class="ac-index">{i?'20 buổi / 50 giờ':'15 buổi / 37,5 giờ'}</span><h2>{t}</h2><p lang="en">{i?'Complete the shared core, then investigate failures across applications, private networks and identity systems. Defend a regional pilot in the final two sessions.':'Start with DNS, HTTP and TCP/IP. Complete the shared core, then spend three sessions designing, deploying and handing over a protected store.'}</p><a href={i?'#bai-P13':'#bai-E13'}>Xem phần riêng →</a></div>)}
 </div>
 <section id="study">
- <h2>Ghi chú và bài thực hành</h2>
- <p>Hai lộ trình học chung 12 buổi. Mỗi buổi 150 phút, dành khoảng 105 phút để thao tác và kiểm chứng. Chỉ dùng tài khoản lab có MFA và dữ liệu giả. Kiểm tra quyền, chi phí và đường khôi phục trước khi thay đổi.</p>
+ <h2>Giáo trình tiếng Anh</h2>
+ <p lang="en">Start with sessions 01–12. Choose E13–E15 for Essentials or P13–P20 for Advanced. Each session includes 45 minutes of instruction and 105 minutes of practice and review. Role clinics are optional.</p>
+ <details class="oc-orientation"><summary>Chuẩn bị môi trường học</summary><div class="ac-read" lang="en">
+ <h3>Before you change a setting</h3>
+ <p>Use a dedicated Enterprise lab with MFA, a recovery administrator and synthetic records. Replace Z with your assigned lab zone. Names ending in .example and all case data are illustrative. Never publish a private hostname before protecting it.</p>
+ <p>Ask the facilitator for the English Lab Kit and the assigned identity and device fixtures. Verify your role, product entitlements, cost limits and restoration target. A simulated test is useful for diagnosis but cannot prove a live deployment.</p>
+ <p>Use the worked case for practice. Explain your prediction before opening the reasoning. For each change record UTC time, scope, a positive and a negative control, and how you restored the service. Remove secrets and customer identifiers.</p>
+ </div></details>
+ <div class="oc-tabs" role="group" aria-label="Lọc lộ trình">{['Tất cả','Essentials','Advanced','Chuyên đề tự chọn'].map((name,i)=><button type="button" data-path={['all','E','P','role'][i]} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
  <p id="oc-progress" aria-live="polite"></p>
- {modules.map(([id,title,start,end])=><section class="ac-module">
- <div class="ac-index">{id==='+'?'Chuyên đề tự chọn':'Module '+id}</div><h3>{title}</h3>
+ {modules.map(([id,title,start,end])=><section class="ac-module" data-group={start<12?'core':start===12?'E':start>=23?'role':'P'}>
+ <div class="ac-index">{id==='+'?'Chuyên đề tự chọn':'Module '+id}</div><h3 lang="en">{title}</h3>
  {lessons.slice(start,end).map(l=><details id={'bai-'+l.id}>
- <summary><span class="ac-index">{l.id}</span> {l.title}</summary>
- <div class="ac-read">
- <p><strong>{l.sector}.</strong> {l.case}</p><h4>{l.h1}</h4><p>{l.c1}</p><h4>{l.h2}</h4><p>{l.c2}</p>
- <h4>Thực hành từng bước</h4><ol>{l.steps.map(s=><li>{s}</li>)}</ol>
- <h4>Minh chứng</h4><p>{l.result}</p><h4>Khi kết quả khác dự kiến</h4><p>{l.diag}</p><h4>Hoàn tác</h4><p>{l.undo}</p>
- <details><summary>{l.ask}</summary><p>{l.why}</p></details>
- <label><input type="checkbox" data-check={l.id}/> Đánh dấu đã ôn trên máy này</label>
+ <summary lang="en"><span class="ac-index">{l.id}</span><span><small class="oc-topic">{l.topic}</small>{l.title}</span></summary>
+ <div class="ac-read" lang="en">
+ <p><strong>{l.case}</strong></p><p>{l.goal}</p>
+ {l.model.map(([title,lead,detail])=><Fragment><h4>{title}</h4><p><b>{lead}</b> {detail}</p></Fragment>)}
+ <h4>{l.prompt}</h4><dl class="oc-trace">{l.signals.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+ <details><summary lang="vi">Xem phân tích tình huống</summary><p>{l.analysis}</p></details>
+ <h4>Lab preparation</h4><p>{l.setup}</p>
+ <ol>{l.steps.map(([h,s])=><li><strong>{h}.</strong> {s}</li>)}</ol>
+ <h4>Evidence to submit</h4><p>{l.evidence}</p><h4>Restore the environment</h4><p>{l.restore}</p>
+ <h4>Try another case</h4><p>{l.transfer}</p><details><summary lang="vi">Kiểm tra lập luận</summary><p>{l.check}</p></details>
+ <nav aria-label="Technical references">{l.refs.map(([name,url])=><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</nav>
+ <label lang="vi"><input type="checkbox" data-check={l.id}/> Đánh dấu đã ôn trên máy này</label>
  </div></details>)}</section>)}
 </section>
 <section id="exam"><h2>Thi thử chứng chỉ</h2>
- <p>1.000 câu tiếng Anh với giải thích tiếng Việt. Hệ thống chọn đề mới theo nhóm năng lực. Câu ghép phải đúng toàn bộ. Đạt từ 80% trên từng đề theo chuẩn nội bộ.</p>
- <p>Đây là bài tự luyện. Điểm chỉ lưu trên trình duyệt và đồng hồ vẫn chạy khi đóng trang. Để lưu kết quả vào lớp, hãy <a href="/academy/">đăng nhập trước khi thi</a>.</p>
+ <p lang="en">Practice with 500 questions in each subject. Each full paper draws a fresh mix by domain. A matching item earns one point only when every pair is correct. Check the reasoning after you submit.</p>
+ <p lang="en">For course completion, earn 70/100 overall, attend at least 80% of sessions and meet every mandatory project criterion. Operational handover also requires 48/60 on A, 68/85 on Z and 80/100 on each of the two independent practicals. These are Orange Cloud thresholds.</p>
+ <p>Điểm tự luyện chỉ lưu trên thiết bị. Đồng hồ vẫn chạy khi đóng trang. Muốn lưu kết quả vào báo cáo lớp, hãy <a href="/academy/">đăng nhập trước khi thi</a>.</p>
  <Exam client:load />
- <h3>Kỳ thi chính thức</h3><p>Orange Cloud biên soạn độc lập. Xem lịch thi trực tiếp có giám thị và đăng ký quan tâm tại <a href="https://learn.cloudflare.com/pages/certifications">Cloudflare University ↗</a>. Đăng ký quan tâm chưa xác nhận chỗ thi.</p>
+ <h3>Kỳ thi chính thức</h3><p lang="en">Orange Cloud develops these exercises independently. Check current exam arrangements and registration at <a href="https://learn.cloudflare.com/pages/certifications">Cloudflare University ↗</a>.</p>
 </section></article>
 </HubLayout>
 <script>
  const nodes=[...document.querySelectorAll<HTMLInputElement>('[data-check]')];
- function count(){document.getElementById('oc-progress')!.textContent='Đã ôn '+nodes.filter(e=>e.checked).length+' mục trên thiết bị này.'}
+ const sections=[...document.querySelectorAll<HTMLElement>('.ac-module[data-group]')];
+ const controls=[...document.querySelectorAll<HTMLButtonElement>('button[data-path]')];
+ function count(){const shown=nodes.filter(n=>!n.closest('[hidden]'));document.getElementById('oc-progress')!.textContent='Đã ôn '+shown.filter(e=>e.checked).length+' mục trên '+shown.length+' mục đang hiển thị. Tiến độ này lưu riêng trên thiết bị.'}
+ function choose(path:string){controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===path)));sections.forEach(s=>s.hidden=!(path==='all'||s.dataset.group===path||(s.dataset.group==='core'&&path!=='role')));count()}
+ controls.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.path||'all')));
  nodes.forEach(n=>{const key='oc-2027-'+n.dataset.check;try{n.checked=localStorage.getItem(key)==='1'}catch{}
  n.addEventListener('change',()=>{try{localStorage.setItem(key,n.checked?'1':'0')}catch{}count()})});count();
  function jump(){const m=location.hash.match(/^#(?:buoi-(\d+)|bai-([A-Z0-9]+))$/);if(!m)return;
  const id=m[2]||['11','02','03','03','03','P13','11','12','07','08','07','P14','08','09','P14','P18'][+m[1]-1];
- const e=document.getElementById('bai-'+id);if(e instanceof HTMLDetailsElement){e.open=true;e.scrollIntoView()}}
+ const e=document.getElementById('bai-'+id);if(e instanceof HTMLDetailsElement){if(e.closest('[hidden]'))choose('all');e.open=true;e.scrollIntoView()}}
  window.addEventListener('hashchange',jump);jump();
 </script>
+<style>
+.oc-tabs{display:flex;flex-wrap:wrap;margin:20px 0 6px}
+#oc-course .oc-tabs button[aria-pressed=true]{background:var(--type);color:var(--paper)}
+#oc-course [hidden]{display:none}
+.oc-topic{display:block;color:var(--muted);font-weight:450;font-size:.85rem}
+.oc-trace{border-left:3px solid var(--fg-orange);margin:1rem 0;padding:2px 16px;background:var(--paper)}
+.oc-trace>div{display:grid;grid-template-columns:1fr 2fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}
+.oc-trace>div:last-child{border:0}
+.oc-trace dt{font-weight:600}
+.oc-trace dd{margin:0}
+.ac-read nav{margin:1.4rem 0;font-size:.9rem}
+.ac-read ol{padding-left:1.2rem;list-style:decimal}
+.ac-read li{padding-left:.3rem;margin:1rem 0}
+@media(max-width:600px){.oc-trace>div{grid-template-columns:1fr;gap:2px}}
+</style>

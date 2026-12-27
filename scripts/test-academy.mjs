@@ -92,3 +92,22 @@ try {
  for(const opts of [{aud:'other'},{iss:'https://other.example'},{email:'user@class.example'},{target:origin+'/admin/api/academy'},{exp:1}])await check(403,opts);
  console.log('PASS Academy admin Access issuer, certificate URL, audience, email, hostname and expiration');
 } finally {globalThis.fetch=originalFetch}
+
+const lessons=JSON.parse(readFileSync('src/components/academy/lessons.json','utf8'));
+assert.deepEqual(lessons.slice(0,12).map(l=>l.id),Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')));
+for(const [track,len] of [['E',15],['P',20]]) {
+ const course=lessons.slice(0,12).concat(lessons.filter(l=>l.id.startsWith(track)&&l.id.length===3));
+ assert.equal(course.length,len);
+ assert.equal(course.at(-1).id,track+len);
+}
+for(const u of lessons){
+ assert.equal(u.steps.length,6);
+ assert.equal(u.signals.length,3);
+ assert.ok(u.refs.every(r=>new URL(r[1]).hostname==='developers.cloudflare.com'));
+ for(const k of ['fault','hint','diagnosis','coach','demo','misconception'])assert.ok(!(k in u));
+}
+for(const q of all) {
+ assert.ok(q.less.every(k=>lessons.some(l=>l.id===k)));
+ assert.doesNotMatch(q.ex,/[\u1ea0-\u1ef9ĐđưƯơƠ]/u);
+}
+console.log('PASS English edition, retained cohort codes and lesson links, no private incident prompts');

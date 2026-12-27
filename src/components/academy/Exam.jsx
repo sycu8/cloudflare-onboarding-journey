@@ -77,7 +77,7 @@ export default function Exam({member,onFinish}){
    {back}<button onClick={()=>showErrors(!errors)}>{errors?'Xem tất cả':'Chỉ xem câu sai'}</button>
    {choices.map((q,i)=>{const v=run.answers[q.id],ok=correct(q,v);if(errors&&ok)return null;return <details key={q.id}><summary>{ok?'Đúng':'Sai'} · {i+1} · {q.q}</summary>
     {q.left.map((s,j)=><p key={j}>{s&&<b>{s} — </b>}Bạn chọn {q.opts[v?.[j]]||'chưa trả lời'}. Đáp án đúng <b>{q.opts[q.a[j]]}</b></p>)}
-    <p>{q.ex}</p>{q.less.map(k=><a key={k} href={'/enterprise-training/#bai-'+k}>Ôn bài {k} → </a>)}</details>})}</>:<>
+    <p lang="en">{q.ex}</p>{q.less.map(k=><a key={k} href={'/enterprise-training/#bai-'+k}>Ôn bài {k} → </a>)}</details>})}</>:<>
    <div className="ac-index">Câu {run.pos+1}/{n}　 Đã làm {answered}　 Đã đánh dấu {run.flags.length}　 <strong role="timer">{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')}</strong></div>
    <fieldset disabled={!seconds||busy} key={cur.id} lang="en"><legend>{cur.q}</legend>
    {cur.a.length===1?cur.opts.map((s,i)=><label key={i} className="ac-opt"><input name={cur.id} type="radio" checked={run.answers[cur.id]?.[0]===i} onChange={()=>pick(0,i)}/> {s}</label>):cur.left.map((s,i)=><label key={i} className="ac-opt">{s}<select value={run.answers[cur.id]?.[i]??''} onChange={e=>pick(i,e.target.value===''?null:+e.target.value)}><option value="">Select a match</option>{cur.opts.map((x,j)=><option value={j} key={x}>{x}</option>)}</select></label>)}</fieldset>
