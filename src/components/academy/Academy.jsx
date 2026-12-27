@@ -3,7 +3,7 @@ import {api} from './client';
 import {assess} from './paper';
 import lessons from './lessons.json';
 import Exam from './Exam.jsx';
-const tracks={E:'Essentials',P:'Professional'};
+const tracks={E:'Essentials',P:'Advanced'};
 const fields={lab:'Lab',quiz:'Quiz',incident:'Xử lý sự cố',project:'Dự án',talk:'Thuyết trình và tài liệu',attendance:'Số buổi tham dự',app:'Thực hành Application Services',zt:'Thực hành Zero Trust'};
 const full=x=>x==='E'?15:20;
 const course=x=>lessons.slice(0,12).concat(lessons.filter(l=>l.id.startsWith(x)&&l.id.length===3));
@@ -62,7 +62,7 @@ export default function Academy({admin=false}){
  </>:<>
  {admin?<><form onSubmit={form('partner')}>{nameField('Tên đối tác')}<button className="primary" disabled={busy}>Cấp mã quản lý</button></form>
  {d.partners.map(p=><div className="ac-row" key={p.id}><div>{p.label} · {p.classes} lớp · {p.students} học viên · {!p.active?'Đã khóa':p.joined?'Đã kích hoạt':'Chờ kích hoạt'}</div><div>{buttons(p)}</div></div>)}</>:<>
- <form onSubmit={form('class')}>{nameField('Tên lớp mới')}<label>Chương trình<select name="track"><option value="E">Essentials</option><option value="P">Professional</option></select></label><button className="primary" disabled={busy}>Tạo lớp</button></form></>}
+ <form onSubmit={form('class')}>{nameField('Tên lớp mới')}<label>Chương trình<select name="track"><option value="E">Essentials</option><option value="P">Advanced</option></select></label><button className="primary" disabled={busy}>Tạo lớp</button></form></>}
  <h2>{admin?'Báo cáo theo đối tác':'Báo cáo lớp'}</h2>
  <select aria-label="Lọc báo cáo" value={focus} onChange={e=>choose(e.target.value)}><option value="">Tất cả</option>{(admin?d.partners:d.classes).map(c=><option key={c.id} value={c.id}>{c.label} {admin?'':tracks[c.track]+(c.closed?' (đã khóa)':'')}</option>)}</select>
  {current?<><button disabled={busy} onClick={()=>confirm('Đổi trạng thái lớp này?')&&run({op:'close',cohort:focus})}>{current.closed?'Mở lại lớp':'Khóa lớp'}</button>
