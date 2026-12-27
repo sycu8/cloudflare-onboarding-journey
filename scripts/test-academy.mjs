@@ -183,3 +183,25 @@ for(const {id} of lessons){
  assert.ok(f.products.every(row=>row.length===3 && row.every(Boolean)));
 }
 await import('../workers/learning-labs/test.mjs');
+
+{
+ const p=JSON.parse(readFileSync('src/components/academy/practical.json','utf8'));
+ const sessions=JSON.parse(readFileSync('src/components/academy/lessons.json','utf8'));
+ const products=['A','Z'].flatMap(k=>JSON.parse(readFileSync('src/components/academy/product-'+k+'.json','utf8')));
+ let cursor=0,hands=0;
+ for (const [start,end,,,type] of p.schedule) {
+  assert.equal(start,cursor);assert.ok(end>start);cursor=end;
+  if(type==='lab')hands+=end-start;
+ }
+ assert.equal(cursor,150);assert.equal(hands,90);assert.equal(hands/cursor,.6);
+ assert.equal(p.schedule[1][4],'demo');assert.equal(p.schedule[2][4],'lab');
+ assert.equal(sessions.length,26);assert.equal(products.length,50);
+ for(const {id} of sessions)assert.equal(p.sessions[id].length,3);
+ for(const {id} of products)assert.equal(p.products[id].length,2);
+ const ends=['03','06','09','12','E15','P15','P18','P20','TTT',...products.filter(x=>Number(x.id.slice(1))%5===0).map(x=>x.id)];
+ assert.deepEqual(Object.keys(p.cases).sort(),ends.sort());
+ assert.equal(new Set(Object.values(p.cases).map(x=>x[0])).size,19);
+ for(const fields of Object.values(p.cases)){assert.equal(fields.length,8);assert.ok(fields.every(x=>x.trim()))}
+ assert.ok(!('private' in p));
+ console.log('PASS 90 learner minutes, 76 live demos and 19 module incidents');
+}

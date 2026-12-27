@@ -1,0 +1,37 @@
+---
+import practice from './practical.json';
+interface Props { id: string; part: 'demo' | 'incident' }
+const {id,part}=Astro.props;
+const course=practice.sessions[id as keyof typeof practice.sessions];
+const product=practice.products[id as keyof typeof practice.products];
+const incident=practice.cases[id as keyof typeof practice.cases];
+---
+{part==='demo' && <div class="lab-coach" data-live-demo={id}>
+ <small>LIVE DEMO　/　{id}</small>
+ <h4 lang="vi">Xem giảng viên cấu hình trước khi thực hành</h4>
+ <ol lang="en">{(course||product).map(step=><li>{step}</li>)}</ol>
+ <p lang="en"><b>Handover.</b> Predict one result. Switch to your own lab tenant, confirm its scope and record a baseline before changing anything.</p>
+</div>}
+{part==='incident' && incident && <section class="lab-coach" data-close-case={incident[0]}>
+ <small lang="vi">KẾT MODULE {incident[0]}　/　25 PHÚT</small>
+ <h4 lang="en">{incident[1]} · {incident[2]}</h4>
+ <p lang="en">{incident[3]}</p>
+ <p lang="vi">Tình huống mô phỏng nghiệp vụ. Ghi giả thuyết trước khi mở từng bằng chứng. Chỉ thao tác trong môi trường lab riêng.</p>
+ {incident.slice(4,7).map((item,i)=><details>
+  <summary lang="vi">Bằng chứng {i+1}</summary><p lang="en">{item}</p>
+ </details>)}
+ <ol lang="en">
+  <li><b>0–5 min.</b> Reproduce the symptom safely or replay the supplied observations. {incident[7]}</li>
+  <li><b>5–15 min.</b> Test one competing explanation. Make a reversible change in the approved scope. If a dependency is unavailable, mark it as a tabletop exercise.</li>
+  <li><b>15–25 min.</b> Repeat the intended operation and an unaffected control. Restore the baseline and submit a redacted record of the result.</li>
+ </ol>
+</section>}
+<style>
+.lab-coach{border-left:3px solid #f6821f;background:color-mix(in srgb,#f6821f 7%,transparent);padding:1.2rem 1.4rem;margin:1.6rem 0;overflow-wrap:anywhere}
+.lab-coach small{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.04em}
+.lab-coach h4{margin:.5rem 0 1rem;line-height:1.32;font-size:1.23rem}
+.lab-coach details{padding:.55rem 0;border-bottom:1px solid #8886}
+.lab-coach summary{display:list-item;cursor:pointer;font-weight:600}
+.lab-coach ol{list-style:decimal;padding-left:1.3rem}
+.lab-coach li,.lab-coach p{margin:.65rem 0;line-height:1.55}
+</style>

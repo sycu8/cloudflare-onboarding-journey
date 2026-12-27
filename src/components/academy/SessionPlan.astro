@@ -1,0 +1,25 @@
+---
+import data from './practical.json';
+const labels=['Nguyên lý và luồng xử lý','Demo cấu hình','Tự cấu hình','Nghỉ','Kiểm chứng','Xử lý sự cố và hoàn tác','Bàn giao'];
+---
+<section id="practice-plan" lang="vi">
+ <div class="ac-index">THỜI LƯỢNG MỖI BUỔI</div>
+ <h2>90 phút thực hành trong 150 phút</h2>
+ <p>Học viên trực tiếp thao tác trong 60% thời lượng. 20 phút giảng viên demo được tính riêng. Essentials có 22 giờ 30 phút thực hành, Advanced có 30 giờ.</p>
+ <div class="strip" aria-hidden="true">{data.schedule.map(([a,b,,,kind])=><span class={String(kind)} style={'flex:'+ (Number(b)-Number(a))}></span>)}</div>
+ {data.schedule.map(([from,to],i)=><details data-phase={data.schedule[i][4]}>
+  <summary><span>{from}–{to}′</span><b>{labels[i]}</b><em>{Number(to)-Number(from)} phút</em></summary>
+  <p lang="en">{data.schedule[i][3]}</p>
+ </details>)}
+ <p>Cuối module, dùng tình huống tổng hợp thay cho bài xử lý sự cố thường ngày. Từng bài sản phẩm có phần demo riêng trong buổi tương ứng. Các bài thi thực hành độc lập 180 phút được tổ chức ngoài giờ học.</p>
+</section>
+<style>
+#practice-plan{scroll-margin-top:100px;border-top:1px solid #9996;margin:2rem 0;padding:1.8rem 0}
+.strip{display:flex;gap:2px;margin:1.6rem 0 .65rem}.strip span{height:8px;background:#9997}.strip .demo{background:#506382}.strip .lab{background:#f6821f}
+details{border-bottom:1px solid #9995}summary{display:grid;grid-template-columns:6rem 1fr auto;gap:.7rem;cursor:pointer;align-items:center;padding:.85rem 0}
+summary span,summary em{font:500 .88rem 'IBM Plex Mono',monospace}summary b{font-weight:550}
+details[data-phase=lab] b:before{content:'';display:inline-block;width:.55rem;height:.55rem;margin-right:.6rem;background:#f6821f}
+summary em:after{display:inline-block;content:'+';margin-left:1rem}details[open] em:after{content:'−'}
+details p{margin:.25rem 0 1rem;max-width:72ch}
+@media(max-width:520px){summary{grid-template-columns:4.4rem 1fr auto;gap:.4rem;font-size:.9rem}summary span,summary em{font-size:.76rem}summary em:after{margin-left:.3rem}}
+</style>

@@ -1,5 +1,7 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
+import Practical from '../../components/academy/Practical.astro';
+import SessionPlan from '../../components/academy/SessionPlan.astro';
 import RequestWalk from '../../components/academy/RequestWalk.astro';
 import study from '../../components/academy/request-study.json';
 import Exam from '../../components/academy/Exam.jsx';
@@ -8,7 +10,7 @@ import foundations from '../../components/academy/foundations.json';
 const prep=(id:string)=>foundations[id as keyof typeof foundations];
 const modules=[
  ['01','Application Services',0,3],['02','Developer Platform and AI',3,6],['03','Zero Trust and data protection',6,9],['04','Operations and automation',9,12],
- ['05E','Essentials project · Secure a retail application',12,15],['05A','Advanced · Security, AI and service recovery',15,21],['06A','Advanced project · Operate a regional enterprise',21,23],['+','Role clinics',23,26]
+ ['05E','Essentials project · Secure a retail application',12,15],['05A','Advanced security and AI',15,18],['05B','Enterprise operations',18,21],['06A','Advanced project · Operate a regional enterprise',21,23],['07','Role clinics',23,26]
 ] as const;
 ---
 <HubLayout title={{vi:'Cloudflare NextGen Bootcamp 2027 và thi thử',en:'Cloudflare NextGen Bootcamp 2027 and practice exams'}} description={{vi:'Chọn Essentials hoặc Advanced. Bài học, thực hành và giải thích cho 1.000 câu thi thử bằng tiếng Anh.',en:'Learn to operate Cloudflare with 12 shared lessons, two enterprise projects, incident practice and 1,000 English practice questions.'}} canonicalPath="/enterprise-training" noindex={false}>
@@ -17,15 +19,16 @@ const modules=[
  <div class="ac-index">Orange Cloud　 /　 Partner Academy　 /　 English edition</div>
  <h1 lang="en">Cloudflare NextGen<br/>Bootcamp</h1>
  <p lang="en">Learn how traffic reaches a service. Configure each product in a training account, verify its effect and apply what you learned to an enterprise request.</p>
- <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="/enterprise-training/products/">50 bài sản phẩm</a><a href="#flow">Theo dấu HTTP</a><a href="#labs">Danh sách lab</a><a href="#exam">Thi thử</a><a href="#incident">Thi xử lý sự cố</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
+ <nav><a class="ac-go" href="#study">Học theo buổi</a><a href="/enterprise-training/products/">50 bài sản phẩm</a><a href="#practice-plan">Lịch thực hành</a><a href="#flow">Theo dấu HTTP</a><a href="#labs">Danh sách lab</a><a href="#exam">Thi thử</a><a href="#incident">Thi xử lý sự cố</a><a href="/academy/">Đăng nhập lớp ↗</a></nav>
 </header>
 <div class="ac-tracks">
  {['Essentials','Advanced'].map((t,i)=><div><span class="ac-index">{i?'20 buổi / 50 giờ':'15 buổi / 37,5 giờ'}</span><h2>{t}</h2><p lang="en">{i?'Complete the shared core, then investigate failures across applications, private networks and identity systems. Defend a regional pilot in the final two sessions.':'Start with DNS, HTTP and TCP/IP. Complete the shared core, then spend three sessions designing, deploying and handing over a protected store.'}</p><a href={i?'#bai-P13':'#bai-E13'}>Xem phần riêng →</a></div>)}
 </div>
+<SessionPlan />
 <RequestWalk />
 <section id="study">
  <h2>Giáo trình tiếng Anh</h2>
- <p lang="en">Start with sessions 01–12. Choose E13–E15 for Essentials or P13–P20 for Advanced. Each session includes 45 minutes of instruction and 105 minutes of practice and review. Role clinics are optional.</p>
+ <p lang="en">Start with sessions 01–12. Choose E13–E15 for Essentials or P13–P20 for Advanced. Each session reserves 90 minutes for learner work. The instructor demonstrates the change first. Role clinics are optional.</p>
  <details class="oc-orientation"><summary>Chuẩn bị môi trường học</summary><div class="ac-read" lang="en">
  <h3>Before you change a setting</h3>
  <p>Use a dedicated Enterprise lab with MFA, a recovery administrator and synthetic records. Replace Z with your assigned lab zone. Names ending in .example and all case data are illustrative. Never publish a private hostname before protecting it.</p>
@@ -44,7 +47,7 @@ const modules=[
  <div class="oc-tabs" role="group" aria-label="Lọc lộ trình">{['Tất cả','Essentials','Advanced','Chuyên đề tự chọn'].map((name,i)=><button type="button" data-path={['all','E','P','role'][i]} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
  <p id="oc-progress" aria-live="polite"></p>
  {modules.map(([id,title,start,end])=><section class="ac-module" data-group={start<12?'core':start===12?'E':start>=23?'role':'P'}>
- <div class="ac-index">{id==='+'?'Chuyên đề tự chọn':'Module '+id}</div><h3 lang="en">{title}</h3>
+ <div class="ac-index">{id==='07'?'Chuyên đề tự chọn':'Module '+id}</div><h3 lang="en">{title}</h3>
  {lessons.slice(start,end).map(l=><details id={'bai-'+l.id}>
  <summary lang="en"><span class="ac-index">{l.id}</span><span><small class="oc-topic">{l.topic}</small>{prep(l.id).name}</span></summary>
  <div class="ac-read" lang="en">
@@ -60,6 +63,7 @@ const modules=[
  </div>}
  <h4>2. Product walkthrough</h4>
  {prep(l.id).products.map(([name,definition,action])=><div class="oc-product"><strong>{name}</strong><p>{definition}</p><p><b>Try it.</b> {action}</p></div>)}
+ <Practical id={l.id} part="demo" />
  <h4>3. Guided practice</h4>
  <p>{prep(l.id).exercise[0]}</p><p>{prep(l.id).exercise[1]}</p>
  <a class="ac-go" data-lab={l.id} lang="vi" href={prep(l.id).url} target="_blank" rel="noopener noreferrer">Mở website lab {l.id} ↗</a>
@@ -75,6 +79,7 @@ const modules=[
  <p>{l.analysis}</p></details>
  <h4>Try another case</h4><p>{l.transfer}</p><details><summary lang="vi">Kiểm tra lập luận</summary><p>{l.check}</p></details>
  </details>
+ <Practical id={l.id} part="incident" />
  <nav aria-label="Technical references">{l.refs.map(([name,url])=><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</nav>
  <label lang="vi"><input type="checkbox" data-check={l.id}/> Đánh dấu đã ôn trên máy này</label>
  </div></details>)}</section>)}
