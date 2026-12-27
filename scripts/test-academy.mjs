@@ -111,3 +111,14 @@ for(const q of all) {
  assert.doesNotMatch(q.ex,/[\u1ea0-\u1ef9ĐđưƯơƠ]/u);
 }
 console.log('PASS English edition, retained cohort codes and lesson links, no private incident prompts');
+
+const foundation=JSON.parse(readFileSync('src/components/academy/foundations.json','utf8'));
+assert.equal(Object.keys(foundation).length,26);
+for(const {id} of lessons){
+ const f=foundation[id];
+ assert.equal(f.url,'https://lab-'+id.toLowerCase()+'.orangecloud.vn/');
+ assert.equal(f.products.length,3);
+ assert.equal(f.exercise.length,2);
+ assert.ok(f.products.every(row=>row.length===3 && row.every(Boolean)));
+}
+await import('../workers/learning-labs/test.mjs');
