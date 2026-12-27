@@ -1,0 +1,88 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import SessionPlan from '../../components/academy/SessionPlan.astro';
+import data from '../../components/academy/developer-labs.json';
+const {units,groups}=data;
+---
+<HubLayout title={{vi:'Developer Platform · Thực hành Cloudflare',en:'Cloudflare Developer Platform labs'}} description={{vi:'Lộ trình Essentials và Advanced với Workers, lưu trữ, xử lý sự kiện và AI. Có demo, lab và thi thử.',en:'Trace, configure and troubleshoot Workers, storage, events and AI in 23 practical sessions.'}} canonicalPath="/enterprise-training/developer-platform">
+<article id="developer-guide">
+ <a href="/enterprise-training/">← Cloudflare Enterprise</a>
+ <header>
+ <small>PARTNER ACADEMY　 /　 FIELD GUIDE 2027</small>
+ <h1>Developer Platform</h1>
+ <p class="lead">Theo dấu một request qua Workers, chọn nơi lưu dữ liệu và kiểm tra điều gì xảy ra khi một tác vụ được gửi hai lần.</p>
+ <nav><a class="start" href="#D01">Bắt đầu với Workers</a><a href="#practice-plan">Lịch 150 phút</a><a href="#exam">Thi thử</a></nav>
+ </header>
+ <h2>Chọn lộ trình</h2>
+ <p>Học chung D01–D12. Essentials kết thúc với D13–D15. Advanced đi tiếp từ D16 đến D23. Mỗi bài có demo trước khi tự cấu hình. Cuối mỗi module có một sự cố để nhóm cùng xử lý.</p>
+ <div class="choose" role="group" aria-label="Lộ trình">
+ <button type="button" data-track="All" aria-pressed="true">Tất cả</button>
+ <button type="button" data-track="Essentials" aria-pressed="false">Essentials · 15 buổi</button>
+ <button type="button" data-track="Advanced" aria-pressed="false">Advanced · 20 buổi</button>
+ </div>
+ <p class="intro">Chuẩn bị môi trường Enterprise riêng và bộ mã thực hành từ giảng viên. Lab công khai dùng dữ liệu mô phỏng, không yêu cầu token. Với AI hoặc dịch vụ tính phí, chỉ dùng tài nguyên đã được cấp và hạn mức đã duyệt.</p>
+ <label>Tìm bài học<input type="search" id="lookup" placeholder="Workers, D1, Queues, AI Gateway…" /></label>
+ <p id="result" aria-live="polite"></p>
+ {groups.map((group,n)=><section class="module">
+ <small>MODULE 0{n+1}　 /　 {n<3?'CORE':n===3?'ESSENTIALS':'ADVANCED'}</small><h2 lang="en">{group}</h2>
+ {units.filter(d=>d.group===n).map(d=><details class="lesson" id={d.id} data-path={d.track}>
+ <summary><span>{d.id}</span> {d.title}</summary><section lang="en">
+ <h3>{d.question}</h3>{d.model.map(s=><p>{s}</p>)}
+ <ol>{d.flow.map(([a,b])=><li><b>{a}</b> · {b}</li>)}</ol>
+ <aside data-live-demo={d.id}><small>LIVE DEMO　/　15–35 MIN</small><h3>Watch the configuration change</h3>
+ <p>{d.route}</p><ol>{d.demo.map(s=><li>{s}</li>)}</ol></aside>
+ <h3>Configure your sandbox</h3><ol>{d.steps.map(s=><li>{s}</li>)}</ol>
+ <nav lang="vi"><a class="start" href={'https://'+d.host+'/'}>Mở lab {d.id} ↗</a><a href={d.doc}>Cloudflare Docs ↗</a><a href={'#'+d.id}>Liên kết bài</a></nav>
+ <h3>Verify both outcomes</h3><p>{d.verify}</p><p>{d.control}</p>
+ <h3>Investigate</h3><p>{d.issue[0]}</p>
+ <details><summary>Review the diagnosis and rollback</summary>{d.issue.slice(1).map(x=><p>{x}</p>)}</details>
+ {d.case&&<aside data-close-case={d.id}><small>MODULE INCIDENT　/　25 MIN</small><h3>{d.case[0]} · {d.case[1]}</h3><p>{d.case[2]}</p>
+ <p>State your hypothesis before opening each observation. Use this case in place of the individual incident.</p>
+ {d.case.slice(3,6).map((s,j)=><details><summary>Observation {j+1}</summary><p>{s}</p></details>)}<p><b>{d.case[6]}</b></p>
+ <p>Record one correction, one unaffected control and a rollback decision. Use the last 15 minutes to brief the next operator.</p></aside>}
+ </section></details>)}
+ </section>)}
+ <SessionPlan/>
+ <section id="exam"><small>READINESS　/　80%</small><h2>Thi thử Developer Platform</h2>
+ <p>Mỗi đề gồm 15 câu tiếng Anh, làm trong 25 phút. Cần đạt ít nhất 12/15 từng đề. Điểm thi thử được tính ngay trên trình duyệt. Bài thực hành cuối khóa 180 phút được chấm riêng, yêu cầu tối thiểu 80/100. Đây là bài đánh giá nội bộ của Orange Cloud.</p>
+ <nav><a class="start" href="https://lab-exam-d.orangecloud.vn/">Đề Essentials ↗</a><a class="start" href="https://lab-exam-d.orangecloud.vn/advanced">Đề Advanced ↗</a></nav></section>
+</article>
+</HubLayout>
+<script>
+ const root=document.querySelector<HTMLElement>('#developer-guide')!
+ const input=root.querySelector<HTMLInputElement>('#lookup')!
+ const units=[...root.querySelectorAll<HTMLDetailsElement>('.lesson')]
+ const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-track]')]
+ let track='All'
+ function show(){
+   const q=input.value.toLowerCase().trim()
+   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.track===track))
+   for(const d of units)d.hidden=!(track==='All'||d.dataset.path==='Core'||d.dataset.path===track)||!(d.textContent??'').toLowerCase().includes(q)
+   for(const g of root.querySelectorAll<HTMLElement>('.module'))g.hidden=!g.querySelector('.lesson:not([hidden])')
+   root.querySelector('#result')!.textContent=units.filter(d=>!d.hidden).length+' bài học'
+ }
+ function jump(){
+  const d=units.find(u=>location.hash==='#'+u.id)
+  if(!d)return
+  input.value='';if(d.dataset.path!=='Core'&&track!==d.dataset.path)track='All'
+  show();d.open=true;d.scrollIntoView()
+ }
+ for(const b of buttons)b.onclick=()=>{track=b.dataset.track!;show()}
+ input.oninput=show;window.addEventListener('hashchange',jump);show();jump()
+</script>
+<style>
+#developer-guide{max-width:930px;padding:2.7rem 5% 6rem;margin:auto;line-height:1.62;overflow-wrap:anywhere}
+header{margin:2rem 0 1.6rem;border-top:4px solid #f65b00;padding:1.5rem 0 .8rem;border-bottom:1px solid #9998}
+h1{font-size:clamp(2.15rem,6vw,4.1rem);line-height:1.07;letter-spacing:-.045em;margin:.38em 0}
+h2{font-size:clamp(1.5rem,4vw,2rem);line-height:1.2;margin:.4rem 0 1.15rem;letter-spacing:-.028em}h3{font-size:1.28rem;line-height:1.3;margin:1.3em 0 .6em}
+small,summary span,#result{font:500 .86rem/1.55 'IBM Plex Mono',monospace}small,summary span{color:#ac4200}
+nav,.choose{display:flex;gap:.6rem 1rem;flex-wrap:wrap;align-items:center;margin:1.25rem 0}a{text-underline-offset:4px;text-decoration:underline;font-weight:580}
+button,.start{display:inline-block;font:inherit;font-weight:570;border:1px solid #9998;border-radius:5px;padding:.55rem .92rem;cursor:pointer;background:none;color:inherit}
+button[aria-pressed=true],.start{background:#262422;color:white;text-decoration:none}
+.lead{font-size:1.18rem;max-width:60ch}.intro{font-size:.95rem}
+input{display:block;margin-top:.4rem;font:inherit;color:inherit;background:transparent;width:100%;padding:.65rem .8rem;border:1px solid #999;border-radius:4px}
+.module,#exam{margin:2rem 0 2.7rem}.module[hidden],.lesson[hidden]{display:none!important}
+#exam,.lesson{scroll-margin-top:100px}details{border-top:1px solid #9996}summary{cursor:pointer;font-weight:580;padding:.9rem 0}.lesson>summary{font-size:1.15rem}.lesson>summary span{padding-right:.8rem}
+aside{padding:1rem 1.2rem;background:color-mix(in srgb,#f6821f 8%,transparent);border-left:3px solid #f6821f;margin:1.5rem 0}aside h3{margin:.3rem 0}ol{padding-left:1.5em}li{margin:.55rem 0}.lesson>section{padding-bottom:1.7rem}
+@media(prefers-color-scheme:dark){small,summary span{color:inherit}}
+</style>

@@ -205,3 +205,4 @@ await import('../workers/learning-labs/test.mjs');
  assert.ok(!('private' in p));
  console.log('PASS 90 learner minutes, 76 live demos and 19 module incidents');
 }
+await import('../workers/developer-labs/test.mjs');

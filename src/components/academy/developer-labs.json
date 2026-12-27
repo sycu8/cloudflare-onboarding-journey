@@ -1,0 +1,2041 @@
+{
+ "units": [
+  {
+   "id": "D01",
+   "title": "Workers and routing",
+   "question": "Which service answered the request?",
+   "model": [
+    "A custom domain makes the Worker the origin for its hostname. A route selects requests on an existing proxied hostname.",
+    "A successful response alone cannot identify its source. Compare a build marker and an invocation on the intended service."
+   ],
+   "flow": [
+    [
+     "Browser",
+     "GET /health"
+    ],
+    [
+     "Hostname",
+     "Training domain"
+    ],
+    [
+     "Dispatch",
+     "Select the Worker"
+    ],
+    [
+     "Handler",
+     "Return build ID"
+    ],
+    [
+     "Client",
+     "Read X-Build"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Settings → Domains & Routes",
+   "steps": [
+    "Create a seat-specific Worker from Hello World. Copy its workers.dev URL and record the original response.",
+    "Use Edit code to deploy the health handler from the lab kit. Compare /health and /absent on the development URL.",
+    "Under Domains & Routes, choose Add and Custom Domain. Enter an unused hostname in your assigned zone. Stop on any existing record.",
+    "After activation, open the new HTTPS URL. Inspect the response headers and match the invocation time to Live logs."
+   ],
+   "verify": "GET /health returns 200 and X-Build blue on both names.",
+   "control": "GET /absent returns 404 with the same marker. A route miss would have no invocation here.",
+   "issue": [
+    "The development URL reports blue. The training host reports yesterday’s welcome page.",
+    "Compare the hostname attached to each service and check which service logged the request.",
+    "Correct only the new training hostname assignment and repeat both paths.",
+    "Detach the temporary hostname and restore the original deployment."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/configuration/routing/custom-domains/",
+   "host": "lab-d01.orangecloud.vn",
+   "demo": [
+    "Open /health on the development URL and point out the original response.",
+    "Deploy the marked handler, then attach an unused training hostname.",
+    "Compare both names and the /absent control in Live logs."
+   ],
+   "knob": "Service for the training hostname",
+   "choices": [
+    [
+     "Health Worker",
+     "200 · X-Build blue · health invocation"
+    ],
+    [
+     "Welcome Worker",
+     "200 · welcome · no health invocation"
+    ],
+    [
+     "No mapping",
+     "No matching service · no invocation"
+    ]
+   ],
+   "goal": 0,
+   "group": 0,
+   "unit": "Workers and delivery",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D02",
+   "title": "Bindings and secrets",
+   "question": "Can a release see its required configuration?",
+   "model": [
+    "A binding makes a named capability available to a Worker. Text variables carry settings. Secret values are hidden after creation.",
+    "A deployment can have working code and a missing binding. A readiness check should expose only whether the required value is present."
+   ],
+   "flow": [
+    [
+     "Request",
+     "GET /ready"
+    ],
+    [
+     "Service",
+     "Choose lab environment"
+    ],
+    [
+     "Binding",
+     "Read LAB_KEY"
+    ],
+    [
+     "Decision",
+     "Check presence"
+    ],
+    [
+     "Output",
+     "Status only"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Settings → Variables and Secrets",
+   "steps": [
+    "Create a disposable Worker using the readiness handler. Keep a second copy without any binding as the control.",
+    "Call /ready before configuration and capture the status. Open Variables and Secrets on the first service.",
+    "Add a Secret named LAB_KEY. Store a disposable random string from the training vault and deploy. Never print it.",
+    "Repeat the call on both services. Inspect the response and logs for the boolean result only."
+   ],
+   "verify": "The configured service returns 200 with ready set to true.",
+   "control": "The unconfigured copy still returns 503. Neither response contains the test string.",
+   "issue": [
+    "A teammate created a secret yet readiness still fails.",
+    "Check the target service and exact spelling of the binding. Compare the active version with the change time.",
+    "Attach LAB_KEY to the intended lab service and deploy the pending change.",
+    "Delete the disposable binding and verify that /ready fails closed again."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/configuration/secrets/",
+   "host": "lab-d02.orangecloud.vn",
+   "demo": [
+    "Call /ready on two blank services and hide the vault window.",
+    "Set LAB_KEY on only the first service. Publish the pending configuration.",
+    "Show a 200 beside a 503. Check that neither response reveals a value."
+   ],
+   "knob": "Secret binding",
+   "choices": [
+    [
+     "LABKEY here",
+     "503 · ready false · name mismatch"
+    ],
+    [
+     "LAB_KEY here",
+     "200 · ready true · value withheld"
+    ],
+    [
+     "Other service",
+     "503 · ready false · wrong service"
+    ]
+   ],
+   "goal": 1,
+   "group": 0,
+   "unit": "Workers and delivery",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D03",
+   "title": "Static assets",
+   "question": "Does an asset bypass the fetch handler?",
+   "model": [
+    "With asset-first routing, a matching static file can be returned without executing application code.",
+    "A selective run_worker_first pattern gives the handler priority on a chosen path. The handler can still delegate to the asset binding."
+   ],
+   "flow": [
+    [
+     "Request",
+     "/manual.txt"
+    ],
+    [
+     "Routing",
+     "Check priority"
+    ],
+    [
+     "Handler",
+     "Mark selected requests"
+    ],
+    [
+     "Assets",
+     "Serve matching file"
+    ],
+    [
+     "Response",
+     "Inspect X-Handler"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Deployments and Logs",
+   "steps": [
+    "Open the assets starter directory. Use a unique service name and keep public/manual.txt in the asset bundle.",
+    "Run the baseline locally and inspect /manual.txt. Deploy only into the lab account if the name and scope match.",
+    "Enable run_worker_first for /manual.txt in the assets section as shown in the starter. Deploy a new version.",
+    "Compare response headers, body and invocation records for /manual.txt and /plain.txt using a fresh request."
+   ],
+   "verify": "The manual keeps its contents and gains X-Handler lab.",
+   "control": "The second file stays asset-first and has no X-Handler marker.",
+   "issue": [
+    "A static manual is served but the logging handler never runs.",
+    "Confirm the file exists and compare the exact path against the priority pattern.",
+    "Narrow the pattern to the manual, retain env.ASSETS.fetch and deploy again.",
+    "Remove the override and confirm the original asset-first behavior."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/static-assets/routing/worker-script/",
+   "host": "lab-d03.orangecloud.vn",
+   "demo": [
+    "Serve manual.txt with the asset-first starter. Inspect its headers.",
+    "Give /manual.txt priority in the Worker and deploy that change.",
+    "Refresh both files. Explain why only one has the handler marker."
+   ],
+   "knob": "Asset priority",
+   "choices": [
+    [
+     "Asset first",
+     "200 · manual · no handler marker"
+    ],
+    [
+     "Manual first",
+     "200 · manual · X-Handler lab"
+    ],
+    [
+     "Wrong pattern",
+     "200 · manual · unmatched path"
+    ]
+   ],
+   "goal": 1,
+   "group": 0,
+   "unit": "Workers and delivery",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D04",
+   "title": "Workers Logs",
+   "question": "Which version produced the failure?",
+   "model": [
+    "A request ID joins a client observation to an invocation. A version marker tells you which release handled it.",
+    "Sampled logs can omit a request. Use a short, isolated test with known sampling before treating a missing event as proof."
+   ],
+   "flow": [
+    [
+     "Client",
+     "Send /fail"
+    ],
+    [
+     "Handler",
+     "Make an event ID"
+    ],
+    [
+     "Log",
+     "Record route and build"
+    ],
+    [
+     "Response",
+     "Return safe ID"
+    ],
+    [
+     "Query",
+     "Match both fields"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Observability → Logs",
+   "steps": [
+    "Deploy the logging handler on an isolated Worker. Record the deployment time and the previous logging settings.",
+    "Open Settings and enable Workers Logs with full sampling for this low-volume exercise. Redeploy if prompted.",
+    "Open Logs. Call /ok once and /fail once. Save the generated identifiers and UTC times.",
+    "Filter by the failure identifier in the correct time window. Compare the event with the successful request."
+   ],
+   "verify": "The /fail request returns 503 and the matching log includes the blue build.",
+   "control": "The /ok control returns 200 with a different identifier on the same release.",
+   "issue": [
+    "An operator concludes that a missing log proves the Worker never ran.",
+    "Check collection time, sampling, selected Worker and the response marker before changing code.",
+    "Use the right service and time window. Repeat one request while observing Live logs.",
+    "Return log sampling to its previous setting and remove the two synthetic events from the handover copy."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/observability/logs/workers-logs/",
+   "host": "lab-d04.orangecloud.vn",
+   "demo": [
+    "Record a blue /ok event with its generated identifier.",
+    "Enable collection on the lab service, then make one /fail request.",
+    "Match ID, route, build and status. Show how a narrow time filter hides it."
+   ],
+   "knob": "Log query",
+   "choices": [
+    [
+     "Current ID",
+     "503 · blue · matching event"
+    ],
+    [
+     "Success ID",
+     "200 · blue · different request"
+    ],
+    [
+     "Previous hour",
+     "No match · event outside window"
+    ]
+   ],
+   "goal": 0,
+   "group": 0,
+   "unit": "Workers and delivery",
+   "track": "Core",
+   "case": [
+    "Publishing",
+    "The manual has no release marker",
+    "The new manual opens. The editor cannot find the invocation that should identify the release.",
+    "The hostname points to the correct service.",
+    "A fresh /health call appears in Live logs.",
+    "The asset exists. Only /api/* has priority.",
+    "Which layer returned the manual? Predict the effect of changing only its path priority."
+   ]
+  },
+  {
+   "id": "D05",
+   "title": "Workers KV",
+   "question": "When is a stale value acceptable?",
+   "model": [
+    "KV distributes reads through caches. Changes and even a previously missing key can take time to become visible elsewhere.",
+    "Use KV for a catalog label that tolerates delay. A stock reservation requiring immediate coordination belongs in a different store."
+   ],
+   "flow": [
+    [
+     "Request",
+     "GET /label"
+    ],
+    [
+     "Binding",
+     "CATALOG"
+    ],
+    [
+     "Lookup",
+     "banner key"
+    ],
+    [
+     "Cache",
+     "May hold older value"
+    ],
+    [
+     "Fallback",
+     "Default label"
+    ]
+   ],
+   "route": "Storage & Databases → KV → Namespace → KV Pairs",
+   "steps": [
+    "Create a private namespace with a seat suffix. Add banner with the text spring and record the write time.",
+    "Add the namespace as CATALOG under the Worker’s Bindings. Deploy the label handler and read /label.",
+    "Change banner to summer in KV Pairs. Repeat the request with timestamps from two approved locations when available.",
+    "Read /missing through the same binding. Document whether any stale read occurred. A fast update is a valid observation."
+   ],
+   "verify": "After convergence the response shows summer. Record the two observation times.",
+   "control": "The missing key returns the fallback. An immediate update in one location establishes no global guarantee.",
+   "issue": [
+    "One location still reports spring after the new label was saved.",
+    "Compare namespace IDs and key spelling first. Check whether readings eventually agree without another write.",
+    "Keep the new value and observe convergence. Escalate if the identifier points to the wrong namespace.",
+    "Restore spring, allow it to propagate and remove the lab binding before deleting the temporary namespace."
+   ],
+   "doc": "https://developers.cloudflare.com/kv/concepts/how-kv-works/",
+   "host": "lab-d05.orangecloud.vn",
+   "demo": [
+    "Show the current namespace ID and the cached spring value.",
+    "Change banner to summer once and timestamp the write.",
+    "Compare two reads and the missing key. Keep the real timestamps even if both reads agree."
+   ],
+   "knob": "Catalog read",
+   "choices": [
+    [
+     "Cached copy",
+     "spring · old value within observation window"
+    ],
+    [
+     "After convergence",
+     "summer · current label"
+    ],
+    [
+     "Missing key",
+     "default · no banner value"
+    ]
+   ],
+   "goal": 1,
+   "group": 1,
+   "unit": "State and storage",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D06",
+   "title": "R2 object storage",
+   "question": "Why can an updated object look old?",
+   "model": [
+    "An R2 read after a successful write sees the new object. A separate HTTP cache can continue serving an earlier response.",
+    "Compare the object key, ETag and access path. An old cached response does not establish a delayed R2 write."
+   ],
+   "flow": [
+    [
+     "Upload",
+     "Replace guide.txt"
+    ],
+    [
+     "Bucket",
+     "Commit object"
+    ],
+    [
+     "Worker",
+     "Read via binding"
+    ],
+    [
+     "Cache",
+     "Separate HTTP layer"
+    ],
+    [
+     "Client",
+     "Compare ETag"
+    ]
+   ],
+   "route": "Storage & Databases → R2 Object Storage → Bucket → Objects",
+   "steps": [
+    "Use an instructor-provisioned private bucket with a unique prefix. Upload guide.txt containing edition one at that prefix.",
+    "Bind the bucket as FILES and set PREFIX to the assigned prefix, without a trailing slash. Deploy the object handler.",
+    "Call /guide and save the ETag. Overwrite the same key with edition two and wait for the upload to complete.",
+    "Read /guide through the uncached handler and compare with the supplied cached observation. Leave public access disabled."
+   ],
+   "verify": "The binding returns edition two with a different ETag.",
+   "control": "The /missing control returns 404. No object listing or public bucket URL is needed.",
+   "issue": [
+    "Customers receive edition one while the bucket displays edition two.",
+    "Compare the binding response with the delivery URL, including ETag, Age and any cache status.",
+    "Use a versioned delivery path or invalidate only the affected lab URL when a cache layer is configured.",
+    "Restore the saved file or delete the disposable key. Leave other prefixes untouched."
+   ],
+   "doc": "https://developers.cloudflare.com/r2/reference/consistency/",
+   "host": "lab-d06.orangecloud.vn",
+   "demo": [
+    "Read the existing object through the private binding and note its ETag.",
+    "Upload the second edition at the same key. Leave public access off.",
+    "Compare the new ETag with the stored HTTP observation."
+   ],
+   "knob": "Read path",
+   "choices": [
+    [
+     "Cached delivery",
+     "edition one · stored HTTP response"
+    ],
+    [
+     "Direct binding",
+     "edition two · current ETag"
+    ],
+    [
+     "Different key",
+     "404 · object absent"
+    ]
+   ],
+   "goal": 1,
+   "group": 1,
+   "unit": "State and storage",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D07",
+   "title": "D1 and prepared SQL",
+   "question": "Where should duplicate orders be rejected?",
+   "model": [
+    "A primary key enforces a single stored row for each order ID. A prepared statement keeps values separate from SQL syntax.",
+    "A replay can arrive after a successful commit but before a client sees the response. The write must tolerate that retry."
+   ],
+   "flow": [
+    [
+     "Input",
+     "Order A17"
+    ],
+    [
+     "Statement",
+     "Bind ID and amount"
+    ],
+    [
+     "Constraint",
+     "Primary key"
+    ],
+    [
+     "Replay",
+     "No second insert"
+    ],
+    [
+     "Read",
+     "Count stored rows"
+    ]
+   ],
+   "route": "Storage & Databases → D1 SQL Database → Console",
+   "steps": [
+    "Create a temporary database. Run orders.sql from the kit in its Console. Confirm the empty count.",
+    "Bind it to the order Worker as DB. Deploy the prepared statement handler using the fixed synthetic order.",
+    "Send POST /order twice with the test client. Save the changes count from each response.",
+    "Run SELECT id, amount FROM orders in Console and compare with GET /order. Inspect the conflict rule in the handler."
+   ],
+   "verify": "The first write changes one row. The replay changes zero and the stored amount remains 42.",
+   "control": "POST /unknown returns 404 and leaves the table unchanged.",
+   "issue": [
+    "A delivery retry is counted as a second sale in the report.",
+    "Compare the business order ID with the generated request ID and inspect the table constraint.",
+    "Use the stable order ID for uniqueness. In a fresh fixture replay the same order twice and count rows.",
+    "Remove only A17 in the disposable database. Keep the schema for the next test."
+   ],
+   "doc": "https://developers.cloudflare.com/d1/worker-api/prepared-statements/",
+   "host": "lab-d07.orangecloud.vn",
+   "demo": [
+    "Run the empty count and point to the primary key in the table.",
+    "Bind DB, post A17 twice and read the two changes counts.",
+    "Query the table separately. Require one row and the original amount."
+   ],
+   "knob": "Uniqueness key",
+   "choices": [
+    [
+     "No constraint",
+     "2 rows · repeated sale"
+    ],
+    [
+     "Order ID",
+     "1 row · second insert ignored"
+    ],
+    [
+     "Request ID",
+     "2 rows · two deliveries"
+    ]
+   ],
+   "goal": 1,
+   "group": 1,
+   "unit": "State and storage",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D08",
+   "title": "Durable Objects",
+   "question": "Which requests must share one coordinator?",
+   "model": [
+    "A Durable Object namespace maps a name to a stable object identity. Requests using the same identity can coordinate against its storage.",
+    "Choose the identity from the protected resource. Two callers that reserve the same seat must reach the same object. Keep the local check and write atomic."
+   ],
+   "flow": [
+    [
+     "Request",
+     "Reserve seat 7"
+    ],
+    [
+     "Name",
+     "Show and seat"
+    ],
+    [
+     "Stub",
+     "Call the object"
+    ],
+    [
+     "Storage",
+     "Check and claim"
+    ],
+    [
+     "Reply",
+     "Won or taken"
+    ]
+   ],
+   "route": "Workers & Pages → Durable Objects and Worker → Bindings",
+   "steps": [
+    "Use the seat starter with a new Worker name. Review the SEATS binding and SQLite class migration before deploying.",
+    "Start the local runtime or deploy to an approved training account. Choose an unused show ID from the fixture list.",
+    "Send two simultaneous POST requests for /show/a/7 with the supplied runner. Capture both responses.",
+    "Repeat with /show/a/8 and compare the object names. Restart the local process with the same state and read seat 7."
+   ],
+   "verify": "For a fresh seat the pair produces one 201 and one 409. A later read still reports taken.",
+   "control": "Seat 8 is independent and can be reserved once.",
+   "issue": [
+    "Two customers both receive a confirmation for the same seat.",
+    "Compare the two object names. Check whether the code incorporated a caller ID or request ID instead of the seat.",
+    "Use the canonical show and seat name. Re-run on an unused show with synchronous storage operations.",
+    "Stop the disposable local fixture or remove the dedicated training service after preserving the test results."
+   ],
+   "doc": "https://developers.cloudflare.com/durable-objects/best-practices/architecture-guidance/",
+   "host": "lab-d08.orangecloud.vn",
+   "demo": [
+    "Map two competing requests to the same show and seat.",
+    "Deploy the bound class and race the fixed requests once.",
+    "Show both statuses. Change only the seat and repeat."
+   ],
+   "knob": "Object identity",
+   "choices": [
+    [
+     "Per seat",
+     "201 + 409 · one winner"
+    ],
+    [
+     "Per venue",
+     "Seat 8 incorrectly blocked"
+    ],
+    [
+     "Per caller",
+     "201 + 201 · separate objects"
+    ]
+   ],
+   "goal": 0,
+   "group": 1,
+   "unit": "State and storage",
+   "track": "Core",
+   "case": [
+    "Ticketing",
+    "Two confirmations for seat 7",
+    "During a presale, two customers both claim the same seat. Refreshing the KV display changes nothing.",
+    "Both responses contain different booking IDs.",
+    "The two requests share show A and seat 7.",
+    "The object names end in different customer IDs.",
+    "Identify the resource that needs one coordinator. What can the display cache prove?"
+   ]
+  },
+  {
+   "id": "D09",
+   "title": "Service bindings",
+   "question": "How can an API call a private Worker?",
+   "model": [
+    "A service binding connects a caller to a selected Worker without requiring a public backend hostname.",
+    "The caller owns the external response. It must distinguish a missing binding from a deliberate rejection by the backend."
+   ],
+   "flow": [
+    [
+     "Browser",
+     "GET /price"
+    ],
+    [
+     "Frontend",
+     "Validate path"
+    ],
+    [
+     "Binding",
+     "Call PRICING"
+    ],
+    [
+     "Backend",
+     "Return currency"
+    ],
+    [
+     "Frontend",
+     "Return quote"
+    ]
+   ],
+   "route": "Workers & Pages → Frontend Worker → Bindings → Service binding",
+   "steps": [
+    "Deploy the pricing backend as a seat-specific Worker. Disable its public routes and development URL once ready.",
+    "Deploy the storefront handler. Confirm /price reports an unavailable dependency before adding the binding.",
+    "Add a Service binding named PRICING and select the backend by its exact service name. Save and deploy.",
+    "Request /price and compare caller and backend logs. Try /unknown on the frontend and check whether it reaches pricing."
+   ],
+   "verify": "A successful quote contains USD and the backend marker.",
+   "control": "The unknown frontend path returns 404 without invoking pricing.",
+   "issue": [
+    "The storefront loads normally but quotes use the wrong currency.",
+    "Read the active service target and backend marker. Check whether the binding selects the alternate fixture.",
+    "Rebind PRICING to the USD service and verify the new invocation in both logs.",
+    "Remove the temporary frontend binding first. Keep the backend private during cleanup."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/",
+   "host": "lab-d09.orangecloud.vn",
+   "demo": [
+    "Open the storefront before the binding exists. Confirm the 503.",
+    "Select the private USD pricing service in the PRICING binding.",
+    "Trace the quote through both services and contrast the unmapped path."
+   ],
+   "knob": "PRICING target",
+   "choices": [
+    [
+     "No binding",
+     "503 · dependency unavailable"
+    ],
+    [
+     "Alternate service",
+     "200 · EUR · alternate fixture"
+    ],
+    [
+     "USD service",
+     "200 · USD · matched backend"
+    ]
+   ],
+   "goal": 2,
+   "group": 2,
+   "unit": "Event processing",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D10",
+   "title": "Cloudflare Queues",
+   "question": "What does a 202 response prove?",
+   "model": [
+    "Awaiting a successful send lets the producer report acceptance. The consumer may still be waiting or retrying.",
+    "Delivery is at least once. A business identifier lets the consumer handle a duplicate without repeating a durable effect."
+   ],
+   "flow": [
+    [
+     "Producer",
+     "Submit job J7"
+    ],
+    [
+     "Queue",
+     "Accept message"
+    ],
+    [
+     "Consumer",
+     "Receive batch"
+    ],
+    [
+     "Ledger",
+     "Insert J7 once"
+    ],
+    [
+     "Ack",
+     "Complete delivery"
+    ]
+   ],
+   "route": "Queues → Queue → Consumers and Workers & Pages → Bindings",
+   "steps": [
+    "Create a private queue and a disposable D1 ledger using jobs.sql. Select a fresh queue for each seat.",
+    "Bind JOBS to the producer and DB to the consumer. Deploy both files, then connect the consumer to the queue.",
+    "POST /send twice for the fixed job J7. Capture both producer responses and inspect queue metrics after delivery.",
+    "Read the ledger and the consumer logs. Compare how many messages arrived with the number of rows committed."
+   ],
+   "verify": "Both sends return 202. The ledger eventually contains one J7 row.",
+   "control": "An unsupported path produces 404 and no new job. An empty queue alone is insufficient evidence.",
+   "issue": [
+    "The order API returns 202 but the fulfillment ledger is empty.",
+    "Check the producer’s queue, consumer registration, backlog and last successful database write in that order.",
+    "Attach the intended consumer with its ledger binding. Verify the pending job before sending anything again.",
+    "Stop the test producer, drain its queue, remove the consumer and delete only the test records."
+   ],
+   "doc": "https://developers.cloudflare.com/queues/reference/delivery-guarantees/",
+   "host": "lab-d10.orangecloud.vn",
+   "demo": [
+    "Show the empty ledger and the producer’s queue name.",
+    "Send J7, observe the consumer and deliver the same business ID again.",
+    "Compare two acceptances with one committed effect."
+   ],
+   "knob": "Consumer state",
+   "choices": [
+    [
+     "Wrong ledger",
+     "202 · consumed · target empty"
+    ],
+    [
+     "Detached",
+     "202 · waiting · zero rows"
+    ],
+    [
+     "Connected",
+     "202 · consumed · one row"
+    ]
+   ],
+   "goal": 2,
+   "group": 2,
+   "unit": "Event processing",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D11",
+   "title": "Cron Triggers",
+   "question": "Why did the report run at the wrong hour?",
+   "model": [
+    "Cron Triggers invoke the scheduled handler on a UTC schedule. An HTTP test of fetch exercises a different entry point.",
+    "A daily report needs a stable business date. Record scheduledTime separately from actual start time so a late run can be explained."
+   ],
+   "flow": [
+    [
+     "Schedule",
+     "02:00 UTC"
+    ],
+    [
+     "Event",
+     "scheduledTime"
+    ],
+    [
+     "Handler",
+     "Derive date"
+    ],
+    [
+     "Job",
+     "Write summary"
+    ],
+    [
+     "Log",
+     "Record scheduled time"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Settings → Trigger Events → Cron Triggers",
+   "steps": [
+    "Deploy the scheduled handler in the kit. Record the desired reporting time of 09:00 in Vietnam.",
+    "Test the scheduled event locally using the supplied command. Compare the event timestamp with the clock on the workstation.",
+    "In the lab Worker add 0 2 * * * as the UTC schedule. Read back the next occurrence where available.",
+    "Use the local event to verify the handler without waiting overnight. Mark the remote invocation as pending until observed."
+   ],
+   "verify": "The UTC schedule corresponds to 09:00 in Vietnam and the scheduled event logs the report date.",
+   "control": "GET /health only checks liveness. It creates no report event.",
+   "issue": [
+    "The finance team expects 09:00 but receives its report at 16:00 local time.",
+    "Convert the intended local hour to UTC and inspect the deployed expression and scheduled timestamp.",
+    "Set the daily UTC hour to 02. Verify the next scheduled occurrence and the local event separately.",
+    "Remove the temporary trigger after the exercise. Confirm there is no remaining recurring job."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+   "host": "lab-d11.orangecloud.vn",
+   "demo": [
+    "Translate the local reporting time into UTC on screen.",
+    "Save the schedule on the test service and invoke the scheduled handler locally.",
+    "Contrast the event log with /health. Label the remote run as pending."
+   ],
+   "knob": "UTC expression",
+   "choices": [
+    [
+     "0 1 * * *",
+     "08:00 Vietnam · early"
+    ],
+    [
+     "0 2 * * *",
+     "09:00 Vietnam · on time"
+    ],
+    [
+     "0 9 * * *",
+     "16:00 Vietnam · late"
+    ]
+   ],
+   "goal": 1,
+   "group": 2,
+   "unit": "Event processing",
+   "track": "Core",
+   "case": null
+  },
+  {
+   "id": "D12",
+   "title": "Cloudflare Workflows",
+   "question": "What resumes after a failed step?",
+   "model": [
+    "A Workflow records completed steps. A retry can re-enter a failed step while retaining the earlier successful result.",
+    "An external system may commit before a step times out. Reuse a stable operation ID for that external effect across retries."
+   ],
+   "flow": [
+    [
+     "Start",
+     "Create an instance"
+    ],
+    [
+     "Step",
+     "Validate request"
+    ],
+    [
+     "Checkpoint",
+     "Save result"
+    ],
+    [
+     "Step",
+     "Issue document"
+    ],
+    [
+     "Status",
+     "Inspect attempts"
+    ]
+   ],
+   "route": "Workers & Pages → Workflows → Workflow → Instances",
+   "steps": [
+    "Open the workflow starter. Identify the bound class, the instance creator and the two named steps.",
+    "Run the starter locally or deploy under a unique Workflow and service name. POST /start and record the instance ID.",
+    "Use GET /status with the recorded ID. Inspect the completed validation step and the receipt step in the instance view.",
+    "Compare the successful instance with the supplied timeout trace. Mark the boundary where the external action could repeat."
+   ],
+   "verify": "One completed instance returns a receipt carrying the validated job identifier.",
+   "control": "A second instance ID represents a separate execution. It cannot prove that the first step retried.",
+   "issue": [
+    "After a timeout the customer sees two receipt numbers for one job.",
+    "Compare Workflow instance IDs, attempt counts and the key sent to the receipt provider.",
+    "Reuse the job ID as the provider idempotency key. Reconcile the prior receipt before permitting another attempt.",
+    "Stop creating instances and retire the test workflow after its active executions finish."
+   ],
+   "doc": "https://developers.cloudflare.com/workflows/build/workers-api/",
+   "host": "lab-d12.orangecloud.vn",
+   "demo": [
+    "Open the two named steps before creating an instance.",
+    "Start one job and follow its identifier through the instance view.",
+    "Show the checkpoint and compare the supplied retry trace."
+   ],
+   "knob": "Provider key",
+   "choices": [
+    [
+     "Attempt number",
+     "Two receipts · one job"
+    ],
+    [
+     "New random key",
+     "Two receipts · different keys"
+    ],
+    [
+     "Stable job ID",
+     "One receipt · retry recognized"
+    ]
+   ],
+   "goal": 2,
+   "group": 2,
+   "unit": "Event processing",
+   "track": "Core",
+   "case": [
+    "Logistics",
+    "An accepted job never ships",
+    "The order API returns 202. A carrier received no shipping instruction and the report remains empty.",
+    "The source queue backlog has fallen to zero.",
+    "The ledger contains exactly one J7 entry.",
+    "The Workflow stopped at issue label after a provider timeout.",
+    "Where is the last confirmed effect? What must be checked before trying again?"
+   ]
+  },
+  {
+   "id": "D13",
+   "title": "Pages preview deployments",
+   "question": "Which URL belongs to the approved build?",
+   "model": [
+    "A Pages preview has a deployment-specific address. A branch alias can advance when a new commit is built.",
+    "Record the immutable deployment URL and commit in an approval. Use the moving alias only to follow current work."
+   ],
+   "flow": [
+    [
+     "Branch",
+     "review"
+    ],
+    [
+     "Build",
+     "Revision B"
+    ],
+    [
+     "Deployment",
+     "Unique URL"
+    ],
+    [
+     "Alias",
+     "Newest preview"
+    ],
+    [
+     "Review",
+     "Match commit"
+    ]
+   ],
+   "route": "Workers & Pages → Pages project → Deployments",
+   "steps": [
+    "Open a disposable Git-integrated Pages project and record the production commit. Use only synthetic content in previews.",
+    "Create a review branch. Change the visible release marker to B, push the branch and wait for its preview build.",
+    "Record the deployment URL, branch alias and commit. Change the marker to C on the same branch and wait again.",
+    "Compare both deployment URLs with the alias and the unchanged production URL. Do not merge the review branch."
+   ],
+   "verify": "The original deployment still shows B while the alias now shows C.",
+   "control": "Production retains its initial marker. A successful preview build alone grants no approval.",
+   "issue": [
+    "A reviewer approves B but the shared link now displays C.",
+    "Compare the approved commit with the deployment identified by the link. Determine whether the link is a moving alias.",
+    "Replace the review reference with the deployment-specific URL for B. Ask for a separate review of C.",
+    "Close the disposable branch and retire its previews according to the training project policy."
+   ],
+   "doc": "https://developers.cloudflare.com/pages/configuration/preview-deployments/",
+   "host": "lab-d13.orangecloud.vn",
+   "demo": [
+    "Open the production marker and a branch preview side by side.",
+    "Build a second revision on the review branch and follow its alias.",
+    "Compare the earlier deployment URL, moving alias and production."
+   ],
+   "knob": "Review link",
+   "choices": [
+    [
+     "Production",
+     "A · live site"
+    ],
+    [
+     "Deployment B",
+     "B · approved revision"
+    ],
+    [
+     "Branch alias",
+     "C · current preview"
+    ]
+   ],
+   "goal": 1,
+   "group": 3,
+   "unit": "Essentials release",
+   "track": "Essentials",
+   "case": null
+  },
+  {
+   "id": "D14",
+   "title": "Workers AI inference",
+   "question": "How should an application handle an unavailable model?",
+   "model": [
+    "A Workers AI binding lets a Worker invoke an available model. Model output can vary even for a fixed input.",
+    "Define a testable response contract and a bounded failure path. Only submit synthetic data to a model allowed by the training account."
+   ],
+   "flow": [
+    [
+     "Client",
+     "GET /summary"
+    ],
+    [
+     "Worker",
+     "Select fixed input"
+    ],
+    [
+     "AI",
+     "Run model"
+    ],
+    [
+     "Validation",
+     "Check result shape"
+    ],
+    [
+     "Client",
+     "Read summary or error"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Bindings → Workers AI",
+   "steps": [
+    "Select an approved text model and a per-seat request budget with the instructor. Use the provided static test sentence.",
+    "Deploy the inference handler with MODEL set to the selected compatible model. Verify the no-binding response first.",
+    "Add the Workers AI binding as AI and use an access-restricted test endpoint. Run one approved inference.",
+    "Compare the returned text with the source facts. Check latency and the invocation count without logging the prompt."
+   ],
+   "verify": "The response contains a short nonempty summary consistent with the source. Record its duration.",
+   "control": "The unbound copy returns a controlled 503 without making a model request.",
+   "issue": [
+    "The model call succeeds but the user sees a blank summary.",
+    "Compare the chosen task’s response structure with the property read by the handler. Check for an empty string.",
+    "Use a model with the documented text contract and reject unexpected output with a controlled error.",
+    "Remove AI and disable the test route. Record actual use against the assigned request limit."
+   ],
+   "doc": "https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/",
+   "host": "lab-d14.orangecloud.vn",
+   "demo": [
+    "Show the fixed source sentence and the allowed invocation count.",
+    "Add the AI binding to the prepared summary service.",
+    "Inspect structure and source fidelity, then show the unbound service."
+   ],
+   "knob": "Output adapter",
+   "choices": [
+    [
+     "Text response",
+     "200 · readable summary"
+    ],
+    [
+     "No binding",
+     "503 · no inference attempted"
+    ],
+    [
+     "Wrong property",
+     "200 · model result · empty view"
+    ]
+   ],
+   "goal": 0,
+   "group": 3,
+   "unit": "Essentials release",
+   "track": "Essentials",
+   "case": null
+  },
+  {
+   "id": "D15",
+   "title": "Release and recovery",
+   "question": "What survives a Worker rollback?",
+   "model": [
+    "A Worker rollback creates a deployment that uses a previous version. It does not revert the data stored in an external database.",
+    "Before restoring application code, check whether the previous version can read records created by the new one."
+   ],
+   "flow": [
+    [
+     "Baseline",
+     "Blue reads A17"
+    ],
+    [
+     "Release",
+     "Green changes a field"
+    ],
+    [
+     "Signal",
+     "Contract test fails"
+    ],
+    [
+     "Decision",
+     "Check compatibility"
+    ],
+    [
+     "Recovery",
+     "Repeat both reads"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Deployments → Versions",
+   "steps": [
+    "Use the release starter and the isolated order table. Seed A17 and verify the blue release reads amount 42.",
+    "Keep the blue version ID. Deploy the green handler with the mismatched response property. Record the failing contract test.",
+    "Confirm the table and bindings are unchanged. Select the known-good compatible blue version and use Rollback.",
+    "Repeat the response test and count the stored rows. Attach the restored deployment ID and table result to your handover."
+   ],
+   "verify": "The restored /order response contains amount 42 and the database still has one A17 row.",
+   "control": "GET /absent remains 404. Compare behavior rather than relying on a successful deployment banner.",
+   "issue": [
+    "The team wants to roll back after renaming a required database column.",
+    "Read the old query against a disposable schema copy. Check whether the prior release still understands the table.",
+    "If compatibility is lost, prepare a forward-compatible reader first. Roll back only after the read test passes.",
+    "Leave the known-good version serving the seat. Remove its disposable data only after the assessment."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/",
+   "host": "lab-d15.orangecloud.vn",
+   "demo": [
+    "Read A17 through blue and save the active version ID.",
+    "Deploy green and show the missing amount despite HTTP 200.",
+    "Check schema compatibility. Restore blue and count rows."
+   ],
+   "knob": "Recovery choice",
+   "choices": [
+    [
+     "Drop table",
+     "No record · recovery fails"
+    ],
+    [
+     "Green handler",
+     "200 · amount absent · contract fails"
+    ],
+    [
+     "Compatible blue",
+     "200 · amount 42 · row retained"
+    ]
+   ],
+   "goal": 2,
+   "group": 3,
+   "unit": "Essentials release",
+   "track": "Essentials",
+   "case": [
+    "Retail",
+    "The preview passed but checkout failed",
+    "The approved preview showed a price. Production responds with HTTP 200 and an empty amount after promotion.",
+    "Approval cites a moving branch alias.",
+    "The approved build used amount. Green uses total.",
+    "D1 still holds amount 42. Blue reads it.",
+    "Which artifact was actually approved? Decide whether a code rollback can restore the contract."
+   ]
+  },
+  {
+   "id": "D16",
+   "title": "D1 Sessions",
+   "question": "How does a reader continue from a prior write?",
+   "model": [
+    "Read replication can serve reads close to the caller. An unconstrained new session may begin at an earlier database state.",
+    "Pass the session bookmark from a completed write to the next session for that logical client. It sets a minimum database position for subsequent queries."
+   ],
+   "flow": [
+    [
+     "Write",
+     "Update A17"
+    ],
+    [
+     "Session",
+     "Get bookmark"
+    ],
+    [
+     "Client",
+     "Carry position"
+    ],
+    [
+     "Reader",
+     "Resume session"
+    ],
+    [
+     "Result",
+     "Observe update"
+    ]
+   ],
+   "route": "Storage & Databases → D1 SQL Database → Settings → Read replication",
+   "steps": [
+    "Use a fresh orders database with one A17 row. Check the replication setting and get permission for the training replica configuration.",
+    "Bind the session starter as DB to the Worker. POST /update and retain the returned bookmark privately.",
+    "Send it to GET /read using the kit runner. Capture the observed amount and serving region metadata when available.",
+    "Repeat without a bookmark. Explain why an equal result on this run cannot establish a cross-request guarantee."
+   ],
+   "verify": "The continued session sees at least the committed update. Record the observed value.",
+   "control": "A new unconstrained session may also be current. Record the result without assuming a stale read will occur.",
+   "issue": [
+    "A customer sees an old total immediately after updating an order.",
+    "Check where the write bookmark is captured and whether the next request carries it to withSession.",
+    "Propagate the last bookmark for that logical client and repeat the write and read sequence.",
+    "Restore the fixture amount and original replication setting. Discard all test bookmarks."
+   ],
+   "doc": "https://developers.cloudflare.com/d1/best-practices/read-replication/",
+   "host": "lab-d16.orangecloud.vn",
+   "demo": [
+    "Show the previous total and where withSession is constructed.",
+    "Update A17, obtain the bookmark and pass it to the next read.",
+    "Compare the two sessions. Avoid projecting or logging the bookmark."
+   ],
+   "knob": "Session start",
+   "choices": [
+    [
+     "Unconstrained",
+     "Earlier value permitted · 42"
+    ],
+    [
+     "Resume bookmark",
+     "Updated value required · 43"
+    ],
+    [
+     "Unrelated session",
+     "No continuity guarantee"
+    ]
+   ],
+   "goal": 1,
+   "group": 4,
+   "unit": "Data reliability",
+   "track": "Advanced",
+   "case": null
+  },
+  {
+   "id": "D17",
+   "title": "Hyperdrive",
+   "question": "Why does a session variable disappear?",
+   "model": [
+    "Hyperdrive reuses origin database connections. Its transaction pooling can assign a different connection to a later transaction.",
+    "Keep dependent statements in one transaction and apply transaction-local settings there. Avoid relying on server session state across requests."
+   ],
+   "flow": [
+    [
+     "Worker",
+     "Open client"
+    ],
+    [
+     "Hyperdrive",
+     "Borrow connection"
+    ],
+    [
+     "Database",
+     "Begin transaction"
+    ],
+    [
+     "Query",
+     "Read local setting"
+    ],
+    [
+     "Commit",
+     "Return connection"
+    ]
+   ],
+   "route": "Storage & Databases → Hyperdrive → Configuration",
+   "steps": [
+    "Use the provisioned read-only PostgreSQL training configuration. Verify origin and connection mode without copying its credentials.",
+    "Add a Hyperdrive binding named HYPERDRIVE to the kit project. Use its supplied pg client and nodejs_compat setting.",
+    "Run /transaction once. Trace BEGIN, SET LOCAL, the current_setting query and COMMIT in the starter.",
+    "Run /fresh separately. Inspect the value without assuming that the connection ID must change."
+   ],
+   "verify": "The local application name is seat-d17 during the transaction.",
+   "control": "After commit a new transaction does not inherit the local override. The same backend ID can be reused.",
+   "issue": [
+    "A report intermittently loses the setting from an earlier request.",
+    "Locate each transaction boundary. Determine whether initialization happened in the same transaction as the dependent query.",
+    "Use SET LOCAL and the query inside one explicit transaction. Roll back on failure and close the client.",
+    "Remove the Worker binding. Leave the instructor-managed origin and shared pool untouched."
+   ],
+   "doc": "https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/",
+   "host": "lab-d17.orangecloud.vn",
+   "demo": [
+    "Open the test configuration and identify the read-only origin.",
+    "Bind HYPERDRIVE and trace the transaction-local setting in the starter.",
+    "Read the name inside and after the transaction."
+   ],
+   "knob": "Setting scope",
+   "choices": [
+    [
+     "Current transaction",
+     "seat-d17 · override visible"
+    ],
+    [
+     "Separate request",
+     "Default name · no continuity"
+    ],
+    [
+     "Prior transaction",
+     "Default name · override expired"
+    ]
+   ],
+   "goal": 0,
+   "group": 4,
+   "unit": "Data reliability",
+   "track": "Advanced",
+   "case": null
+  },
+  {
+   "id": "D18",
+   "title": "Dead letter queues",
+   "question": "When should a failed job be replayed?",
+   "model": [
+    "After the retry budget is exhausted, a configured dead letter queue can retain failed messages for investigation.",
+    "A replay is a new delivery. Preserve the original business ID and confirm the prior effect before releasing a corrected message."
+   ],
+   "flow": [
+    [
+     "Queue",
+     "Deliver J8"
+    ],
+    [
+     "Handler",
+     "Reject invalid input"
+    ],
+    [
+     "Retry",
+     "Reach retry limit"
+    ],
+    [
+     "DLQ",
+     "Hold the message"
+    ],
+    [
+     "Repair",
+     "Replay once"
+    ]
+   ],
+   "route": "Queues → Source queue → Consumers → Consumer settings",
+   "steps": [
+    "Create an isolated source queue and a separate dead letter queue with no automatic consumer. Use the D10 ledger schema.",
+    "Connect the validation consumer, set one retry for the exercise and select the dead letter queue. Read the settings back.",
+    "Submit the invalid J8 fixture once. Observe attempts and check the DLQ backlog after retries finish.",
+    "Confirm no effect for J8. Submit one corrected fixture with the same ID and verify its ledger entry before acknowledging the quarantined copy."
+   ],
+   "verify": "The invalid attempt produces no sale. A corrected replay creates one J8 row.",
+   "control": "Replay the corrected fixture once more. The unique key prevents a second durable effect.",
+   "issue": [
+    "An operator repeatedly redrives an entire queue and valid jobs appear twice.",
+    "Compare business IDs, validation errors and the committed ledger before touching the backlog.",
+    "Pause bulk redrive. Correct one sample, keep its key and reconcile the resulting effect before proceeding.",
+    "Stop the producer. Drain only the approved fixtures, then remove the temporary queue links."
+   ],
+   "doc": "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/",
+   "host": "lab-d18.orangecloud.vn",
+   "demo": [
+    "Show the empty DLQ and verify the source consumer limit.",
+    "Submit invalid J8 and observe the terminal delivery after retries.",
+    "Correct a single copy, keep its ID and reconcile the ledger."
+   ],
+   "knob": "Replay policy",
+   "choices": [
+    [
+     "Correct J8",
+     "One durable effect · same ID"
+    ],
+    [
+     "Blind redrive",
+     "Validation fails again · backlog returns"
+    ],
+    [
+     "New business ID",
+     "Separate effect · reconciliation fails"
+    ]
+   ],
+   "goal": 0,
+   "group": 4,
+   "unit": "Data reliability",
+   "track": "Advanced",
+   "case": [
+    "Finance",
+    "The payment appears twice",
+    "A payment was redriven after a timeout. A dashboard now reports two entries with the same invoice reference.",
+    "The initial payment was already committed.",
+    "The retry used a fresh event identifier.",
+    "Both inserts used event IDs as the unique key.",
+    "Which key represents a payment? Name the record to reconcile before any correction."
+   ]
+  },
+  {
+   "id": "D19",
+   "title": "Workers AI embeddings",
+   "question": "What must match between indexing and search?",
+   "model": [
+    "An embedding model maps text to a numeric vector. Dimension is a shape requirement. Model identity defines how to interpret that space.",
+    "Two models can return the same length and still produce incompatible representations. Use the same model on both sides."
+   ],
+   "flow": [
+    [
+     "Text",
+     "Three short passages"
+    ],
+    [
+     "Model",
+     "Encode as a batch"
+    ],
+    [
+     "Shape",
+     "Check dimensions"
+    ],
+    [
+     "Similarity",
+     "Compare cosine scores"
+    ],
+    [
+     "Review",
+     "Read ranked text"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Bindings → Workers AI",
+   "steps": [
+    "Approve one synthetic batch invocation. Use the embeddings handler and a separate Worker with an AI binding.",
+    "Review the fixed query and the two passages. The model is @cf/baai/bge-base-en-v1.5. Predict the more relevant passage.",
+    "Call /embed once and record the vector lengths and two cosine similarities. Keep only the measurements.",
+    "Compare the output length with the planned Vectorize index. Document model ID and revision assumptions for both paths."
+   ],
+   "verify": "The three vectors each have 768 dimensions. Inspect the observed ranking before deciding whether it is useful.",
+   "control": "A 384-dimensional index specification fails the shape check even if the text is identical.",
+   "issue": [
+    "A model upgrade passes dimension checks but retrieval quality drops.",
+    "Compare the model identifiers for the query path and the original ingestion job. Inspect known relevant passages.",
+    "Restore the matching encoder or re-embed the corpus in a new index and evaluate before switching.",
+    "Remove the temporary AI binding and keep the recorded model and scores for comparison."
+   ],
+   "doc": "https://developers.cloudflare.com/workers-ai/models/bge-base-en-v1.5/",
+   "host": "lab-d19.orangecloud.vn",
+   "demo": [
+    "Compare the fixed query and passages before viewing scores.",
+    "Run the approved batch using the bound embedding model.",
+    "Read dimensions and similarities. Compare a mismatched index definition."
+   ],
+   "knob": "Encoder contract",
+   "choices": [
+    [
+     "Wrong index",
+     "384 expected · dimension error"
+    ],
+    [
+     "Mixed encoders",
+     "768 dimensions · ranking unreliable"
+    ],
+    [
+     "Same encoder",
+     "768 dimensions · comparable vectors"
+    ]
+   ],
+   "goal": 2,
+   "group": 5,
+   "unit": "AI and platforms",
+   "track": "Advanced",
+   "case": null
+  },
+  {
+   "id": "D20",
+   "title": "Vectorize retrieval",
+   "question": "Why did a filtered query return no results?",
+   "model": [
+    "Metadata filters narrow the search candidates. Create a metadata index before writing the values you intend to filter.",
+    "Vectors written before that index existed may need to be upserted again. A similarity score cannot enforce access permissions."
+   ],
+   "flow": [
+    [
+     "Source",
+     "Approved documents"
+    ],
+    [
+     "Ingest",
+     "Attach region"
+    ],
+    [
+     "Index",
+     "Index region metadata"
+    ],
+    [
+     "Query",
+     "Filter region APAC"
+    ],
+    [
+     "Review",
+     "Check returned IDs"
+    ]
+   ],
+   "route": "Storage & Databases → Vectorize → Index",
+   "steps": [
+    "Create a disposable index with 768 dimensions and cosine distance. Create a string metadata index for region before ingestion.",
+    "Use the retrieval starter with AI and INDEX bindings. Review its two synthetic documents and fixed region tags.",
+    "POST /seed once. Wait for the mutation to be visible. GET /search and compare the returned IDs to the APAC source.",
+    "Run GET /empty for an absent region. Treat filtering and application authorization as separate controls."
+   ],
+   "verify": "After indexing, only the APAC document ID appears for the APAC filter.",
+   "control": "The absent region returns no matches. No cross-region fallback is allowed in this fixture.",
+   "issue": [
+    "An unfiltered search finds both documents while the region filter finds nothing.",
+    "Check the filter type, capitalization, index creation time and last upsert time.",
+    "Create the required region index if missing. Re-upsert the two fixed IDs and wait for indexing before retesting.",
+    "Remove the dedicated index and its bindings after the evaluation. Retain only the test IDs and outcome."
+   ],
+   "doc": "https://developers.cloudflare.com/vectorize/reference/metadata-filtering/",
+   "host": "lab-d20.orangecloud.vn",
+   "demo": [
+    "Inspect the region index and two document tags before seeding.",
+    "Upsert the two vectors. Wait for indexing and filter by APAC.",
+    "Compare the APAC result with an absent region."
+   ],
+   "knob": "Ingestion order",
+   "choices": [
+    [
+     "Index then upsert",
+     "Filtered 1 · APAC only"
+    ],
+    [
+     "Write before index",
+     "Unfiltered 2 · filtered 0"
+    ],
+    [
+     "Wrong type",
+     "No matching string value"
+    ]
+   ],
+   "goal": 0,
+   "group": 5,
+   "unit": "AI and platforms",
+   "track": "Advanced",
+   "case": null
+  },
+  {
+   "id": "D21",
+   "title": "AI Gateway",
+   "question": "Why is an inference missing from gateway logs?",
+   "model": [
+    "A Workers AI request can reach a model directly or use a named gateway. A successful inference alone cannot distinguish these paths.",
+    "Check the configured gateway ID, collection settings, timing and request metadata. Limit data collection to the approved exercise."
+   ],
+   "flow": [
+    [
+     "Worker",
+     "Select gateway ID"
+    ],
+    [
+     "Gateway",
+     "Apply settings"
+    ],
+    [
+     "Model",
+     "Run inference"
+    ],
+    [
+     "Response",
+     "Check outcome"
+    ],
+    [
+     "Analytics",
+     "Find request"
+    ]
+   ],
+   "route": "AI → AI Gateway → Gateway → Logs",
+   "steps": [
+    "Use a disposable gateway with approved logging and no customer data. Confirm the request budget and logging retention.",
+    "Deploy the summary fixture with AI and MODEL. Make one synthetic direct call and note the time.",
+    "Set GATEWAY to the assigned gateway ID so the handler passes its gateway option. Make one more request.",
+    "Compare the invocation count with the selected gateway’s events after collection. Inspect only timestamps, status and model."
+   ],
+   "verify": "The routed request appears in the configured gateway when logging is enabled and collection completes.",
+   "control": "The direct request may succeed without appearing in that gateway. Compare paths and timestamps.",
+   "issue": [
+    "Two responses are successful but the operator finds a single gateway entry.",
+    "Inspect the two invocation options and the selected gateway ID before attributing the gap to sampling.",
+    "Set the intended gateway explicitly. Submit one approved control and check its event without exposing request bodies.",
+    "Remove the test bindings and revert gateway collection settings. Confirm no scheduled callers remain."
+   ],
+   "doc": "https://developers.cloudflare.com/ai-gateway/integrations/aig-workers-ai-binding/",
+   "host": "lab-d21.orangecloud.vn",
+   "demo": [
+    "Record a direct inference with a UTC timestamp.",
+    "Add the gateway option to the same request. Keep the model fixed.",
+    "Find the matching gateway event and check collection settings."
+   ],
+   "knob": "Inference path",
+   "choices": [
+    [
+     "Assigned gateway",
+     "200 · matching gateway event"
+    ],
+    [
+     "Other gateway",
+     "200 · event elsewhere"
+    ],
+    [
+     "Direct AI",
+     "200 · no event in this gateway"
+    ]
+   ],
+   "goal": 0,
+   "group": 5,
+   "unit": "AI and platforms",
+   "track": "Advanced",
+   "case": null
+  },
+  {
+   "id": "D22",
+   "title": "Workers for Platforms",
+   "question": "Which tenant receives this request?",
+   "model": [
+    "A dispatch namespace holds user Workers. A dispatch Worker resolves an authorized tenant to an approved script and invokes it through a binding.",
+    "Use a server-controlled mapping. Never turn an arbitrary request parameter into a script name. Keep preview and live namespaces separate."
+   ],
+   "flow": [
+    [
+     "Request",
+     "Resolve site"
+    ],
+    [
+     "Policy",
+     "Check assigned mapping"
+    ],
+    [
+     "Binding",
+     "Select namespace"
+    ],
+    [
+     "Dispatch",
+     "Invoke user Worker"
+    ],
+    [
+     "Result",
+     "Verify tenant marker"
+    ]
+   ],
+   "route": "Workers for Platforms → Dispatch namespaces → Staging",
+   "steps": [
+    "Use the instructor-provisioned staging namespace and its two synthetic user Workers. Verify the plan entitlement before deployment.",
+    "Review the dispatcher starter. It accepts only two fixed lab paths and maps them to preapproved script names.",
+    "Bind DISPATCHER to the seat namespace. Send /red and /blue separately. Collect only the returned color markers.",
+    "Try /other in the isolated fixture. Verify that the dispatcher stops before selecting any user Worker."
+   ],
+   "verify": "Both mapped paths return their own marker. Compare the target script with the namespace inventory.",
+   "control": "An unknown path returns 404 without a fallback tenant. The exercise uses synthetic public markers only.",
+   "issue": [
+    "A preview request displays the other tenant’s theme.",
+    "Compare the approved path-to-script map with the actual staging namespace and the target script identifiers.",
+    "Restore the correct entry, remove any default tenant and rerun all three requests before proceeding.",
+    "Detach the staging dispatcher binding. Retain the instructor-managed user Workers."
+   ],
+   "doc": "https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/how-workers-for-platforms-works/",
+   "host": "lab-d22.orangecloud.vn",
+   "demo": [
+    "Open the staging namespace and map each test path to its script.",
+    "Deploy the dispatcher with only the two approved mappings.",
+    "Compare the two markers and verify that an unknown path stops locally."
+   ],
+   "knob": "Dispatch map",
+   "choices": [
+    [
+     "Approved map",
+     "red request · red marker"
+    ],
+    [
+     "Swapped entries",
+     "red request · blue marker"
+    ],
+    [
+     "Default tenant",
+     "unknown request · red marker"
+    ]
+   ],
+   "goal": 0,
+   "group": 5,
+   "unit": "AI and platforms",
+   "track": "Advanced",
+   "case": null
+  },
+  {
+   "id": "D23",
+   "title": "Gradual deployments",
+   "question": "When should a canary be stopped?",
+   "model": [
+    "A gradual deployment divides traffic between versions. A small failing cohort can be nearly invisible in the total error rate.",
+    "Compare version-specific outcomes and sample sizes against a predeclared threshold. Verify schema and binding compatibility before changing weights."
+   ],
+   "flow": [
+    [
+     "Baseline",
+     "Blue at 100%"
+    ],
+    [
+     "Candidate",
+     "Upload green"
+    ],
+    [
+     "Allocation",
+     "Limit exposure"
+    ],
+    [
+     "Observe",
+     "Group by version"
+    ],
+    [
+     "Action",
+     "Promote or restore"
+    ]
+   ],
+   "route": "Workers & Pages → Worker → Deployments → Versions",
+   "steps": [
+    "Use an isolated eligible service without a Durable Object migration. Capture the current version and confirm both versions can read the test data.",
+    "Upload the candidate without activating it. Record the stop rule of two failed contract checks in ten candidate observations.",
+    "Allocate 10% to the candidate if supported. Use the supplied fixed cohort report for the decision. A small live sample need not match the allocation.",
+    "Compare blue 0/90 with green 3/10 failures. Restore 100% blue, confirm the deployment and repeat the contract and unknown-path checks."
+   ],
+   "verify": "The candidate exceeds the predefined threshold. The restored traffic policy targets the verified version only.",
+   "control": "A single successful blue request cannot establish the green failure rate. Record counts separately.",
+   "issue": [
+    "An incident is closed because the aggregate failure rate is only 3%.",
+    "Group the failing requests by version. Check the green denominator and confirm the candidate’s response contract.",
+    "Return traffic to compatible blue, preserve both sample counts and open a follow-up for the failing field.",
+    "Verify the baseline allocation, repeat the contract check and retire only the temporary deployment resources."
+   ],
+   "doc": "https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/",
+   "host": "lab-d23.orangecloud.vn",
+   "demo": [
+    "Read the known-good ID and state the stop rule before making a change.",
+    "Upload the candidate, apply the lab split and open the cohort report.",
+    "Calculate both rates. Restore blue and repeat the contract check."
+   ],
+   "knob": "Traffic decision",
+   "choices": [
+    [
+     "Keep split",
+     "Green failures continue"
+    ],
+    [
+     "Restore blue",
+     "Candidate removed · controls pass"
+    ],
+    [
+     "Promote green",
+     "Failing candidate receives all traffic"
+    ]
+   ],
+   "goal": 1,
+   "group": 5,
+   "unit": "AI and platforms",
+   "track": "Advanced",
+   "case": [
+    "Software platform",
+    "Search fails for a small cohort",
+    "A release returns empty results for one region. The overall failure rate is 3% and inference is healthy.",
+    "Blue has zero failures in 90 requests.",
+    "Green fails three of ten APAC contract checks.",
+    "Green reads an index seeded before region was indexed.",
+    "Which action limits exposure first? What proves the repaired index is ready?"
+   ]
+  }
+ ],
+ "groups": [
+  "Workers and delivery",
+  "State and storage",
+  "Event processing",
+  "Essentials release",
+  "Data reliability",
+  "AI and platforms"
+ ],
+ "exams": [
+  {
+   "q": "A hostname returns 200. What best identifies the Worker that served it?",
+   "options": [
+    "The certificate issuer",
+    "The HTML title",
+    "A matching build header and invocation"
+   ],
+   "key": 2,
+   "why": "The build marker links the response to an invocation on the intended service."
+  },
+  {
+   "q": "A binding exists on staging but readiness still fails on a second Worker. What should you check first?",
+   "options": [
+    "The zone registrar",
+    "The active binding list on the second Worker",
+    "The cache TTL"
+   ],
+   "key": 1,
+   "why": "Bindings belong to a particular deployed service and environment."
+  },
+  {
+   "q": "Only /manual.txt needs the handler before a matching asset. Which setting fits?",
+   "options": [
+    "A zone-wide cache purge",
+    "A selective run_worker_first pattern",
+    "A new object ACL"
+   ],
+   "key": 1,
+   "why": "Path-specific priority lets this request enter the handler before asset delivery."
+  },
+  {
+   "q": "Which record distinguishes two failures one second apart on the same build?",
+   "options": [
+    "The shared HTTP status",
+    "The account display name",
+    "The request identifier and UTC event time"
+   ],
+   "key": 2,
+   "why": "A unique identifier ties one response to its own log event."
+  },
+  {
+   "q": "A site must show a marketing label that tolerates short delays. Which is a reasonable KV use?",
+   "options": [
+    "Allocate the final seat atomically",
+    "Store the current label",
+    "Enforce a global bank balance"
+   ],
+   "key": 1,
+   "why": "Cached reads fit labels. Operations requiring immediate coordination need a different design."
+  },
+  {
+   "q": "A private R2 read shows a new ETag but delivery still serves an old copy. What should you inspect?",
+   "options": [
+    "The delivery cache and object path",
+    "The D1 primary key",
+    "The scheduled handler"
+   ],
+   "key": 0,
+   "why": "The direct read and the cached representation have different freshness rules."
+  },
+  {
+   "q": "Which change makes an order replay safe at the storage boundary?",
+   "options": [
+    "Enforce a unique business ID and handle conflicts",
+    "Increase the queue batch size",
+    "Generate a random ID on every delivery"
+   ],
+   "key": 0,
+   "why": "An unchanged order ID lets the database reject the repeated write."
+  },
+  {
+   "q": "Two callers compete for one seat. Which object name should both use?",
+   "options": [
+    "A fresh request UUID",
+    "The same show and seat pair",
+    "A different caller email"
+   ],
+   "key": 1,
+   "why": "The contested resource determines the coordination boundary."
+  },
+  {
+   "q": "Which approach connects a frontend to a backend without public backend DNS?",
+   "options": [
+    "A service binding to the selected backend",
+    "A public alias with an obscure name",
+    "An R2 lifecycle rule"
+   ],
+   "key": 0,
+   "why": "A service binding calls the selected Worker directly."
+  },
+  {
+   "q": "A queue producer returns 202 after a successful send. What is confirmed?",
+   "options": [
+    "The consumer changed exactly one row",
+    "The queue accepted the job",
+    "The carrier printed a label"
+   ],
+   "key": 1,
+   "why": "Acceptance is earlier than downstream processing."
+  },
+  {
+   "q": "Which daily UTC schedule corresponds to 09:00 in Vietnam?",
+   "options": [
+    "0 16 * * *",
+    "0 2 * * *",
+    "0 9 * * *"
+   ],
+   "key": 1,
+   "why": "Vietnam is seven hours ahead of UTC."
+  },
+  {
+   "q": "A receipt provider committed just before a Workflow step timed out. What should a retry reuse?",
+   "options": [
+    "A new customer ID",
+    "The original business operation key",
+    "A random operation key"
+   ],
+   "key": 1,
+   "why": "A stable key lets the provider recognize a repeated side effect."
+  },
+  {
+   "q": "Which URL should an approver retain when a preview branch will receive another commit?",
+   "options": [
+    "The exact deployment URL with its commit",
+    "Only the moving branch alias",
+    "The production homepage"
+   ],
+   "key": 0,
+   "why": "A deployment reference identifies the artifact that was reviewed."
+  },
+  {
+   "q": "A model returns a successful but empty response. What should the application test?",
+   "options": [
+    "Only the HTTP success status",
+    "Only the model region",
+    "The expected output field and content"
+   ],
+   "key": 2,
+   "why": "Transport success alone cannot validate a generated summary."
+  },
+  {
+   "q": "Before rolling back an order reader, what matters most?",
+   "options": [
+    "Does the candidate have a newer ID?",
+    "Did the old version use fewer colors?",
+    "Can the prior version read the current schema?"
+   ],
+   "key": 2,
+   "why": "A version rollback leaves external database changes in place."
+  },
+  {
+   "q": "A read must include a prior write in a new D1 session. What should be forwarded?",
+   "options": [
+    "An unrelated request ID",
+    "Only the replica region",
+    "The previous session bookmark"
+   ],
+   "key": 2,
+   "why": "A bookmark supplies the lower bound for the resumed session."
+  },
+  {
+   "q": "Which design survives transaction pooling?",
+   "options": [
+    "Set state once per user login",
+    "Assume one permanent origin connection",
+    "Execute SET LOCAL and its dependent query in one transaction"
+   ],
+   "key": 2,
+   "why": "Connections can change across transactions."
+  },
+  {
+   "q": "A failed payment appears in a DLQ. What must precede redrive?",
+   "options": [
+    "Change every ID and replay immediately",
+    "Reconcile the business key with previous effects",
+    "Delete the source ledger"
+   ],
+   "key": 1,
+   "why": "An earlier attempt may already have committed its effect."
+  },
+  {
+   "q": "Which result best establishes embedding compatibility?",
+   "options": [
+    "Matching encoder identity, dimensions and retrieval tests",
+    "Matching HTTP status codes",
+    "Equal vector lengths alone"
+   ],
+   "key": 0,
+   "why": "Equal length does not imply a shared embedding space."
+  },
+  {
+   "q": "A filter fails only for older vectors. What action addresses a late metadata index?",
+   "options": [
+    "Increase topK indefinitely",
+    "Re-upsert the original IDs after creating the index",
+    "Disable authorization"
+   ],
+   "key": 1,
+   "why": "Earlier records may lack indexed metadata until they are ingested again."
+  },
+  {
+   "q": "Why can a successful inference be absent from the expected gateway?",
+   "options": [
+    "All successful calls bypass logging by definition",
+    "An embedding is mandatory",
+    "The request used the direct model path"
+   ],
+   "key": 2,
+   "why": "A model response can arrive without the call traversing that gateway."
+  },
+  {
+   "q": "A tenant mapping is missing. What should the dispatcher do?",
+   "options": [
+    "Pass the raw URL to the namespace",
+    "Stop before invoking a user Worker",
+    "Use the first tenant as the default"
+   ],
+   "key": 1,
+   "why": "Rejecting an unknown mapping avoids delivering another tenant’s response."
+  },
+  {
+   "q": "Green has 3 errors in 10 calls. Blue has none in 90. What is green’s failure rate?",
+   "options": [
+    "30%",
+    "3%",
+    "10%"
+   ],
+   "key": 0,
+   "why": "Use the number of requests served by green as the denominator."
+  },
+  {
+   "q": "A downstream API times out after accepting an order. Which two observations distinguish delivery from completion?",
+   "options": [
+    "Two matching content lengths",
+    "Two HTTP 202 responses",
+    "Queue receipt and business ledger entry"
+   ],
+   "key": 2,
+   "why": "The ledger is independent evidence of a committed effect."
+  },
+  {
+   "q": "A region filter excludes another tenant’s documents. What must still be enforced?",
+   "options": [
+    "Authorization for the requesting identity",
+    "A single global topK value",
+    "A shorter embedding vector"
+   ],
+   "key": 0,
+   "why": "A similarity filter does not decide who is entitled to read a document."
+  },
+  {
+   "q": "The canary breaks a field and blue cannot read a migrated table. Which action is safest?",
+   "options": [
+    "Roll all traffic back without a read test",
+    "Delete historical records",
+    "Prepare a compatible reader before moving traffic back"
+   ],
+   "key": 2,
+   "why": "An incompatible rollback can make every request fail."
+  },
+  {
+   "q": "What best verifies that a duplicate seat claim has been fixed?",
+   "options": [
+    "Race the same seat and confirm a different seat still works",
+    "Read only the latest booking ID",
+    "Repeat the public homepage request"
+   ],
+   "key": 0,
+   "why": "A concurrency test and an independent control distinguish correct coordination from blanket denial."
+  },
+  {
+   "q": "Which change most directly limits inference exposure during a lab?",
+   "options": [
+    "Record every full prompt forever",
+    "Publish an unrestricted generation endpoint",
+    "Use a restricted route and a bounded request budget"
+   ],
+   "key": 2,
+   "why": "Access control and bounded invocations reduce unintended use."
+  },
+  {
+   "q": "A new release changes only the dispatcher mapping. Which regression test is strongest?",
+   "options": [
+    "Only the default tenant",
+    "Both known tenants plus an unknown path",
+    "Only the dashboard deployment status"
+   ],
+   "key": 1,
+   "why": "The three calls cover successful dispatch and isolation of unknown routes."
+  },
+  {
+   "q": "A report claims no errors because no logs appeared in a one-minute window. What is missing?",
+   "options": [
+    "A second hostname certificate",
+    "Evidence of sampling, scope and actual invocations",
+    "A larger object bucket"
+   ],
+   "key": 1,
+   "why": "Absent sampled events cannot establish that all requests succeeded."
+  }
+ ]
+}
