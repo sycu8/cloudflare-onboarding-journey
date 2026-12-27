@@ -1,0 +1,99 @@
+---
+import paths from './request-paths.json';
+---
+<section id="flow" aria-labelledby="path-title">
+ <div class="ac-index">Application Services　 /　 Zero Trust</div>
+ <h2 id="path-title">Theo dấu một HTTP request</h2>
+ <p lang="en">Choose a transaction. Predict the outcome before you inspect the path. These twelve exercises use synthetic records. Each path shows selected decisions for one configuration.</p>
+ <label for="path-select">Chọn tình huống</label>
+ <select id="path-select" lang="en">{paths.map((v,i)=><option value={i}>{String(i+1).padStart(2,'0')} · {v.title}</option>)}</select>
+ {paths.map((v,i)=><article data-trace={i} hidden={i!==0} lang="en">
+  <p>{v.brief}</p>
+  <fieldset><legend>{v.prompt}</legend>
+   {v.options.map((o,j)=><button type="button" class="choice" data-option={j} aria-pressed="false">{o}</button>)}
+  </fieldset>
+  <p class="step-feedback" aria-live="polite"></p>
+  <ol>{v.steps.map(([a,b])=><li hidden><strong>{a}</strong><br/>{b}</li>)}</ol>
+  <div class="verify" hidden><b>Evidence to collect</b><p>{v.proof}</p>
+   <a lang="vi" href={'#bai-'+v.s}>Đọc bài {v.s} ↘</a>
+   <a lang="vi" href={'https://lab-'+v.s.toLowerCase()+'.orangecloud.vn/'} target="_blank" rel="noopener noreferrer">Mở lab ↗</a>
+  </div>
+  <div lang="vi" class="actions">
+   <button class="next" type="button" disabled>Bước tiếp theo</button>
+   <button class="reset" type="button">Làm lại</button>
+   <button class="forward" type="button" hidden>{i===paths.length-1?'Về tình huống đầu':'Tình huống kế tiếp'} →</button>
+  </div>
+ </article>)}
+ <details><summary>Kiểm chứng bằng request thật trên website lab</summary>
+ <div lang="en">
+  <p>Open <a href="https://lab-01.orangecloud.vn/" target="_blank" rel="noopener noreferrer">Lab 01</a>. In DevTools, select Network, preserve the log and disable the browser cache. Open <a href="https://lab-01.orangecloud.vn/public/logo.css" target="_blank" rel="noopener noreferrer">the stylesheet</a> in that same lab tab using its path. Reload twice. Record the UTC time, CF-Ray suffix and X-Lab-Cache for each network response. A warm location can return HIT twice.</p>
+  <p>Repeat with <a href="https://lab-03.orangecloud.vn/receipt/alpha" target="_blank" rel="noopener noreferrer">receipt alpha</a> and <a href="https://lab-03.orangecloud.vn/receipt/beta" target="_blank" rel="noopener noreferrer">receipt beta</a> in both orders. Compare the synthetic bodies and Cache-Control. These paths have different URLs. To test actual user isolation, repeat with two identities on one authorized private URL in your Enterprise sandbox.</p>
+  <p>The stylesheet uses the Worker Cache API. To test the CDN, select a proxied, cacheable asset with no direct Worker response in your sandbox and compare CF-Cache-Status with origin logs. Restore browser caching afterward.</p>
+  <p><a href="https://developers.cloudflare.com/ruleset-engine/reference/phases-list/">Ruleset Engine phases ↗</a> · <a href="https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers/">Workers and cache ↗</a> · <a href="https://developers.cloudflare.com/cloudflare-one/traffic-policies/order-of-enforcement/">Gateway policies ↗</a></p>
+ </div></details>
+</section>
+<script>
+ import paths from './request-paths.json';
+ const sel=document.querySelector<HTMLSelectElement>('#path-select')!;
+ const cards=Array.from(document.querySelectorAll<HTMLElement>('#flow [data-trace]'));
+ function showCard(){cards.forEach((card,i)=>card.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',showCard);
+ showCard();
+ cards.forEach((card,i)=>{
+  const v=paths[i];
+  const options=Array.from(card.querySelectorAll<HTMLButtonElement>('.choice'));
+  const line=card.querySelector<HTMLElement>('.step-feedback')!;
+  const steps=card.querySelectorAll('li');
+  const next=card.querySelector<HTMLButtonElement>('.next')!;
+  const forward=card.querySelector<HTMLButtonElement>('.forward')!;
+  const verify=card.querySelector<HTMLElement>('.verify')!;
+  let count=0,answer=-1;
+  options.forEach((btn,idx)=>btn.addEventListener('click',()=>{
+   answer=idx;
+   options.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===idx)));
+   next.disabled=false;
+   line.textContent='Prediction recorded. Follow the request one step at a time.';
+  }));
+  next.addEventListener('click',()=>{
+   if(answer<0||count>=steps.length)return;
+   options.forEach(btn=>btn.disabled=true);
+   steps[count++].hidden=false;
+   line.textContent='Step '+count+' / '+steps.length+' · '+v.steps[count-1][0];
+   if(count===steps.length){
+    line.textContent=(answer===v.answer?'Correct. ':'Review your prediction. ')+'The supported answer is “'+v.options[v.answer]+'”.';
+    next.hidden=true; forward.hidden=false; verify.hidden=false;
+   }
+   if(steps[count-1].getBoundingClientRect().bottom>window.innerHeight-90)steps[count-1].scrollIntoView({block:'center'});
+  });
+  card.querySelector('.reset')!.addEventListener('click',()=>{
+   count=0;answer=-1; line.textContent='';
+   steps.forEach(a=>a.hidden=true);
+   options.forEach(btn=>{btn.disabled=false;btn.setAttribute('aria-pressed','false')});
+   next.disabled=true;next.hidden=false;verify.hidden=true;forward.hidden=true;
+   options[0].focus();
+  });
+  forward.addEventListener('click',()=>{sel.selectedIndex=(i+1)%cards.length;showCard();sel.focus();sel.scrollIntoView({block:'center'})});
+ });
+</script>
+<style>
+#flow{margin:2rem 0;padding:1.7rem 0;border-block:1px solid var(--edge);scroll-margin-top:95px}
+#flow label{font-weight:550;display:block;margin-bottom:.55rem}
+#flow select,#flow button{border:1px solid var(--edge);font:inherit;cursor:pointer;padding:.72em .95em;color:var(--type);background:var(--paper);border-radius:5px}
+#flow select{width:100%;font-weight:550;white-space:normal}
+#flow article{margin:1rem 0;padding:0;overflow-wrap:anywhere}
+#flow fieldset{padding:0;min-width:0;border:0;margin:0}
+#flow legend{font-weight:600;margin-bottom:8px;padding:0}
+#flow button{margin:4px 6px 4px 0;text-align:left;font-size:.96rem}
+#flow button[aria-pressed=true],#flow .next:enabled{background:var(--type);color:var(--paper)}
+#flow button:enabled:hover{border-color:var(--fg-orange)}
+#flow button:disabled{cursor:auto}
+#flow button:disabled:not([aria-pressed=true]){opacity:.68}
+#flow ol{list-style:decimal-leading-zero;margin:0 0 0 1.7rem;padding:0}
+#flow ol li{margin:.5rem 0;padding:.35rem 0 .35rem 1rem;border-left:2px solid var(--fg-orange);line-height:1.5}
+#flow .step-feedback{font-weight:550}
+#flow .verify{padding:1rem 0}
+#flow .verify a{margin-right:1.2rem}
+#flow details{padding:.9rem 0}
+#flow summary{display:list-item;cursor:pointer;font-weight:550}
+#flow a{text-decoration:underline;text-underline-offset:3px}
+</style>
