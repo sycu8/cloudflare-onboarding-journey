@@ -1,0 +1,26 @@
+{
+  "slug": "browser-rendering-chup-va-tuong-tac-trang",
+  "claims": [
+    {
+      "id": "C3",
+      "location": "s0.p1",
+      "text": "Deploy within Cloudflare Workers, connect from any environment via CDP, or submit a script over HTTP with Custom scripts .",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Deploy within Cloudflare Workers, connect from any environment via CDP, or submit a script over HTTP with Custom scripts ."
+    },
+    {
+      "id": "C6",
+      "location": "faq0.a",
+      "text": "Pay only for browser time used with generous free tier ( view pricing )",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Flexible pricing : Pay only for browser time used with generous free tier ( view pricing )"
+    },
+    {
+      "id": "C9",
+      "location": "faq1.a",
+      "text": "Using Durable Objects to persist browser sessions improves performance by eliminating the time that it takes to spin up a new browser session.",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Using Durable Objects to persist browser sessions improves performance by eliminating the time that it takes to spin up a new browser session."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "rubricVersion": "2026-11-22.1",
+  "slug": "browser-rendering-chup-va-tuong-tac-trang",
+  "date": "2026-10-29",
+  "round": 2,
+  "reviewedAt": "2026-12-28T19:15:11.035Z",
+  "reviewer": {
+    "deterministic": true,
+    "model": "@cf/openai/gpt-oss-120b",
+    "network": true
+  },
+  "verdict": "pass",
+  "overallScore": 100,
+  "categories": {
+    "factual": {
+      "score": 100,
+      "threshold": 100,
+      "pass": true
+    },
+    "structure": {
+      "score": 100,
+      "threshold": 80,
+      "pass": true
+    },
+    "bilingual": {
+      "score": 100,
+      "threshold": 80,
+      "pass": true
+    },
+    "seo": {
+      "score": 100,
+      "threshold": 80,
+      "pass": true
+    },
+    "code": {
+      "score": 100,
+      "threshold": 90,
+      "pass": true
+    },
+    "images": {
+      "score": 100,
+      "threshold": 90,
+      "pass": true
+    },
+    "diagrams": {
+      "score": 100,
+      "threshold": 90,
+      "pass": true
+    }
+  },
+  "claims": [
+    {
+      "id": "C3",
+      "text": "Deploy within Cloudflare Workers, connect from any environment via CDP, or submit a script over HTTP with Custom scripts .",
+      "location": "s0.p2",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Deploy within Cloudflare Workers, connect from any environment via CDP, or submit a script over HTTP with Custom scripts .",
+      "quoteFound": true,
+      "verdict": "supported"
+    },
+    {
+      "id": "C6",
+      "text": "Pay only for browser time used with generous free tier ( view pricing )",
+      "location": "faq0.a",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Flexible pricing : Pay only for browser time used with generous free tier ( view pricing )",
+      "quoteFound": true,
+      "verdict": "supported"
+    },
+    {
+      "id": "C9",
+      "text": "Using Durable Objects to persist browser sessions improves performance by eliminating the time that it takes to spin up a new browser session.",
+      "location": "faq1.a",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Using Durable Objects to persist browser sessions improves performance by eliminating the time that it takes to spin up a new browser session.",
+      "quoteFound": true,
+      "verdict": "supported"
+    },
+    {
+      "id": "C10",
+      "text": "Scale to thousands of browsers : Instant access to a global pool of browsers with low cold-start time, ideal for high-volume screenshot generation, data extraction, or automation at scale",
+      "location": "s2.p0",
+      "sourceUrl": "https://developers.cloudflare.com/browser-rendering/",
+      "quote": "Scale to thousands of browsers : Instant access to a global pool of browsers with low cold-start time, ideal for high-volume screenshot generation, data extraction, or automation at scale",
+      "quoteFound": true,
+      "verdict": "unverifiable",
+      "note": "Post sentence omits “instant access” and the specific “ideal for high‑volume screenshot generation, data extraction, or automation” phrasing, so it does not fully match the claim."
+    }
+  ],
+  "findings": [],
+  "sourcesChecked": [
+    {
+      "url": "https://developers.cloudflare.com/browser-rendering/",
+      "official": true,
+      "status": 200
+    }
+  ]
+}
