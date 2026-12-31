@@ -31,6 +31,10 @@
     {
       "slug": "browser-rendering-chup-va-tuong-tac-trang",
       "on": "2026-12-29"
+    },
+    {
+      "slug": "api-shield-bao-ve-api-schema",
+      "on": "2027-01-01"
     }
   ]
 }

@@ -40,6 +40,7 @@ import { postTransformRulesSuaHeaderUrl } from './blogPosts/transform-rules-sua-
 import { postHyperdriveKetNoiPostgresNhanhHon } from './blogPosts/hyperdrive-ket-noi-postgres-nhanh';
 import { postCasbSaasSecurityChoIt } from './blogPosts/casb-saas-security-cho-it';
 import { postBrowserRenderingChupVaTuongTacTrang } from './blogPosts/browser-rendering-chup-va-tuong';
+import { postApiShieldBaoVeApiSchema } from './blogPosts/api-shield-bao-ve-api';
 
 export type BlogTopic = 'ai' | 'security' | 'cdn' | 'workers' | 'developer-platform';
 export type BlogLevel = 'entry' | 'intermediate';
@@ -190,6 +191,7 @@ export const blogPosts: BlogPost[] = [
   postHyperdriveKetNoiPostgresNhanhHon,
   postCasbSaasSecurityChoIt,
   postBrowserRenderingChupVaTuongTacTrang,
+  postApiShieldBaoVeApiSchema,
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 export function getBlogPost(slug: string): BlogPost | undefined {

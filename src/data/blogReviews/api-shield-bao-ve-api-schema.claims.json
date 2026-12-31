@@ -1,0 +1,68 @@
+{
+  "slug": "api-shield-bao-ve-api-schema",
+  "claims": [
+    {
+      "id": "C1",
+      "location": "s0.p0",
+      "text": "API Shield protects your APIs by discovering endpoints, validating request schemas, and detecting abuse patterns.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/get-started/",
+      "quote": "API Shield protects your APIs by discovering endpoints, validating request schemas, and detecting abuse patterns."
+    },
+    {
+      "id": "C2",
+      "location": "s1.p0",
+      "text": "Unless a feature page states otherwise, API Shield features require the paid API Shield add‑on on an Enterprise plan.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/plans/",
+      "quote": "Unless a feature page states otherwise, API Shield features require the paid API Shield add-on on an Enterprise plan."
+    },
+    {
+      "id": "C11",
+      "location": "faq2.a",
+      "text": "You can upload a new OpenAPI file via the API Shield Developer Portal.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/management-and-monitoring/developer-portal/",
+      "quote": "API Shield can build an interactive documentation portal with the knowledge it has of your APIs, or you can upload a new OpenAPI schema file to build a documentation portal ad-hoc."
+    },
+    {
+      "id": "C5",
+      "location": "faq0.a",
+      "text": "Configuring session identifiers requires a valid API Shield subscription or trial.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/management-and-monitoring/session-identifiers/",
+      "quote": "An API Shield subscription or eligible API Shield trial is required to configure session identifiers, including cookie-based identifiers."
+    },
+    {
+      "id": "C3",
+      "location": "description",
+      "text": "API Shield protects your APIs by discovering endpoints, validating request schemas, and detecting abuse patterns.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/get-started/",
+      "quote": "API Shield protects your APIs by discovering endpoints, validating request schemas, and detecting abuse patterns."
+    },
+    {
+      "id": "C9",
+      "location": "faq3.a",
+      "text": "Yes.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/",
+      "quote": "Yes No Edit page Report issue On this page Overview Why care about API security?"
+    },
+    {
+      "id": "C10",
+      "location": "faq3.a",
+      "text": "Yes.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/plans/",
+      "quote": "Yes No Edit page Report issue On this page Overview Resource limits by zone plan Edit page Report issue API Shield / Overview Get started Plans Security Overview Discovery Volumetric Abuse Detection Sequence Analytics Sequence mitigation Beta Overview Manage sequence rules API Custom rules GraphQL malicious query protection Overview API JSON Web Tokens validation Overview API Configure the Worker Enhance Request Header Transform Rules Mutual TLS (mTLS) Overview Configure mTLS Bring your own CA ↗︎ Schema validation Overview API Authentication Posture BOLA vulnerability detection Vulnerability Scanner Beta Management and Monitoring Endpoint Management Overview Schema learning Labeling service Session identifiers API Routing Legacy Build developer portals Reference Classic Schema validation Deprecated Terraform API Gateway Glossary Changelog Agent resources Agent setup ↗︎ Cloudflare Skills ↗︎ Code Mode MCP Server ↗︎ Domain-specific MCP Servers ↗︎ MCP API Shield llms.txt ↗︎ API Shield llms-full.txt ↗︎ Cloudflare Docs llms.txt ↗︎ Cloudflare Docs llms-full.txt ↗︎ Getting started Plans Contact sales Partners Find a partner Startups Under attack?"
+    },
+    {
+      "id": "C12",
+      "location": "faq3.a",
+      "text": "Yes.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/get-started/",
+      "quote": "Yes No Edit page Report issue On this page Overview Session identifiers To set up session identifiers Create a Schema Profile Enable the Sensitive Data Detection ruleset and accompanying rules Manage operations Add rate limits to your most sensitive endpoints Export a learned schema View and configure Sequence Analytics Additional configuration Set up JSON Web Tokens (JWT) validation Set up GraphQL malicious query protection Mutual TLS (mTLS) authentication Edit page Report issue API Shield / Overview Get started Plans Security Overview Discovery Volumetric Abuse Detection Sequence Analytics Sequence mitigation Beta Overview Manage sequence rules API Custom rules GraphQL malicious query protection Overview API JSON Web Tokens validation Overview API Configure the Worker Enhance Request Header Transform Rules Mutual TLS (mTLS) Overview Configure mTLS Bring your own CA ↗︎ Schema validation Overview API Authentication Posture BOLA vulnerability detection Vulnerability Scanner Beta Management and Monitoring Endpoint Management Overview Schema learning Labeling service Session identifiers API Routing Legacy Build developer portals Reference Classic Schema validation Deprecated Terraform API Gateway Glossary Changelog Agent resources Agent setup ↗︎ Cloudflare Skills ↗︎ Code Mode MCP Server ↗︎ Domain-specific MCP Servers ↗︎ MCP API Shield llms.txt ↗︎ API Shield llms-full.txt ↗︎ Cloudflare Docs llms.txt ↗︎ Cloudflare Docs llms-full.txt ↗︎ Getting started Plans Contact sales Partners Find a partner Startups Under attack?"
+    },
+    {
+      "id": "C13",
+      "location": "faq3.a",
+      "text": "Yes.",
+      "sourceUrl": "https://developers.cloudflare.com/api-shield/reference/classic-schema-validation/",
+      "quote": "Yes No Edit page Report issue On this page Overview Create an API Shield with Schema validation Edit page Report issue API Shield / Overview Get started Plans Security Overview Discovery Volumetric Abuse Detection Sequence Analytics Sequence mitigation Beta Overview Manage sequence rules API Custom rules GraphQL malicious query protection Overview API JSON Web Tokens validation Overview API Configure the Worker Enhance Request Header Transform Rules Mutual TLS (mTLS) Overview Configure mTLS Bring your own CA ↗︎ Schema validation Overview API Authentication Posture BOLA vulnerability detection Vulnerability Scanner Beta Management and Monitoring Endpoint Management Overview Schema learning Labeling service Session identifiers API Routing Legacy Build developer portals Reference Classic Schema validation Deprecated Terraform API Gateway Glossary Changelog Agent resources Agent setup ↗︎ Cloudflare Skills ↗︎ Code Mode MCP Server ↗︎ Domain-specific MCP Servers ↗︎ MCP API Shield llms.txt ↗︎ API Shield llms-full.txt ↗︎ Cloudflare Docs llms.txt ↗︎ Cloudflare Docs llms-full.txt ↗︎ Getting started Plans Contact sales Partners Find a partner Startups Under attack?"
+    }
+  ]
+}
